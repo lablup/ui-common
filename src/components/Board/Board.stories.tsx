@@ -93,6 +93,51 @@ export const Editable: Story = {
   render: renderEditable,
 };
 
+/**
+ * The first card of a group with `definition.startsRow` starts on a new row:
+ * the gap beside the first card stays empty, and the rest of the group holds
+ * together below it instead of moving up into the gap.
+ */
+export const StartsRow: Story = {
+  args: {
+    items: [
+      {
+        id: "sessions",
+        columnSpan: 2,
+        rowSpan: 2,
+        title: "Active sessions",
+        description: "1,284 running across 3 regions.",
+        data: null,
+      },
+      {
+        id: "resources",
+        columnSpan: 2,
+        rowSpan: 2,
+        definition: { startsRow: true },
+        title: "Resource usage",
+        description: "The first card of the next group starts a new row.",
+        data: null,
+      },
+      {
+        id: "queue",
+        columnSpan: 2,
+        rowSpan: 2,
+        title: "Queue",
+        description: "12 pending jobs.",
+        data: null,
+      },
+      {
+        id: "storage",
+        columnSpan: 2,
+        rowSpan: 2,
+        title: "Storage",
+        description: "3.2 TiB of 8 TiB used.",
+        data: null,
+      },
+    ],
+  },
+};
+
 /** A `BoardItemTitle` node as the title: a help tooltip and end-of-row actions. Removing is the consumer's: filter the items. */
 export const TitleWithActions: Story = {
   args: { isMovable: true, isResizable: true },
