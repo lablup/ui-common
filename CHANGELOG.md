@@ -7,6 +7,16 @@ Versioning follows the policy in [CONTRIBUTING.md](CONTRIBUTING.md#versioning).
 
 ### Added
 
+- **`Board`: `definition.startsRow` starts an item on a new row (#179).**
+  `Board` fills any gap left above the current row with later items, so on a
+  dashboard whose card groups differ in height the next group's first cards
+  move up into the gap and the groups mix. With `startsRow: true` on an
+  item's definition, the board raises everything placed before it to the
+  tallest column and places the item below it (`columnOffset` still picks the
+  item's column; the option picks its row), so the gap beside earlier rows
+  stays empty and the rest of the group holds together beside it. Off by
+  default: an item without the option lays out exactly as before. The option
+  survives moves and resizes (`onItemsChange` keeps the definition).
 - **`PasswordInput`** (`@lablup/ui-common/PasswordInput`): a password
   field with a show/hide toggle, for `Form.Item`.
   It takes `TextInput`'s props, minus `type`, `hasSpellCheck`,

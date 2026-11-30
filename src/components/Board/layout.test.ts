@@ -114,6 +114,62 @@ describe("interpretItems", () => {
   it("is empty at zero columns and with no items", () => {
     expect(interpretItems([], 4)).toEqual({ items: [], columns: 4, rows: 0 });
   });
+
+  describe("definition.startsRow", () => {
+    /** A 2x3 status group, then a 2x2 action group (8 columns). */
+    const GROUPS = (firstOfGroup: Partial<BoardItem>) => [
+      item("a", { rowSpan: 3, columnSpan: 2 }),
+      item("b", { rowSpan: 3, columnSpan: 2 }),
+      item("c", { rowSpan: 3, columnSpan: 2 }),
+      item("d", { rowSpan: 2, columnSpan: 2, ...firstOfGroup }),
+      item("e", { rowSpan: 2, columnSpan: 2 }),
+    ];
+
+    it("starts a new row when the definition asks, leaving the gap empty", () => {
+      const layout = interpretItems(GROUPS({ definition: { startsRow: true } }), 8);
+      expect(positions(layout)).toEqual([
+        "a:0,0 2x3",
+        "b:2,0 2x3",
+        "c:4,0 2x3",
+        "d:0,3 2x2",
+        "e:2,3 2x2",
+      ]);
+      expect(layout.rows).toBe(5);
+    });
+
+    it("without the option the next group's first card still backfills the gap", () => {
+      const layout = interpretItems(GROUPS({}), 8);
+      expect(positions(layout)).toEqual([
+        "a:0,0 2x3",
+        "b:2,0 2x3",
+        "c:4,0 2x3",
+        "d:6,0 2x2",
+        "e:0,3 2x2",
+      ]);
+    });
+
+    it("keeps the offset's column but still places the item below everything before it", () => {
+      const layout = interpretItems(
+        GROUPS({ columnOffset: { 8: 6 }, definition: { startsRow: true } }),
+        8,
+      );
+      expect(positions(layout)).toEqual([
+        "a:0,0 2x3",
+        "b:2,0 2x3",
+        "c:4,0 2x3",
+        "e:0,3 2x2",
+        "d:6,3 2x2",
+      ]);
+    });
+
+    it("is a no-op on the first item", () => {
+      const layout = interpretItems(
+        [item("a", { rowSpan: 2, columnSpan: 2, definition: { startsRow: true } })],
+        4,
+      );
+      expect(positions(layout)).toEqual(["a:0,0 2x2"]);
+    });
+  });
 });
 
 describe("transformItems", () => {
@@ -195,6 +251,33 @@ describe("transformItems", () => {
     const layout = interpretItems(THREE, 4);
     const next = transformItems(THREE, layout);
     expect(interpretItems(next, 4)).toEqual(layout);
+  });
+
+  it("round-trips: a layout with the option interprets back to itself", () => {
+    const GROUPS: BoardItem[] = [
+      item("a", { rowSpan: 3, columnSpan: 2 }),
+      item("b", { rowSpan: 3, columnSpan: 2 }),
+      item("c", { rowSpan: 3, columnSpan: 2 }),
+      item("d", { rowSpan: 2, columnSpan: 2, definition: { startsRow: true } }),
+      item("e", { rowSpan: 2, columnSpan: 2 }),
+    ];
+    const layout = interpretItems(GROUPS, 8);
+    const next = transformItems(GROUPS, layout);
+    expect(interpretItems(next, 8)).toEqual(layout);
+  });
+
+  it("keeps the option through a move and a resize", () => {
+    const GROUPS: BoardItem[] = [
+      item("a", { rowSpan: 3, columnSpan: 2 }),
+      item("b", { rowSpan: 3, columnSpan: 2 }),
+      item("c", { rowSpan: 3, columnSpan: 2 }),
+      item("d", { rowSpan: 2, columnSpan: 2, definition: { startsRow: true } }),
+    ];
+    const layout = interpretItems(GROUPS, 8);
+    const moved = transformItems(GROUPS, moveItem(layout, "d", 4, 3));
+    expect(moved[3]?.definition?.startsRow).toBe(true);
+    const resized = transformItems(moved, resizeItem(layout, "d", 4, 2), "d");
+    expect(resized[3]?.definition?.startsRow).toBe(true);
   });
 });
 

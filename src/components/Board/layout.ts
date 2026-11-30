@@ -22,6 +22,14 @@ export interface BoardItemDefinition {
   defaultRowSpan?: number;
   /** Columns the item takes when it has no `columnSpan`. Floored at `minColumnSpan`. */
   defaultColumnSpan?: number;
+  /**
+   * Whether the item starts on a new row: everything placed before it is
+   * raised to the tallest column, so the item places below it and nothing
+   * backfills the gap left beside earlier rows. Set it on the first item of
+   * a group of cards to keep the group on its own rows. `columnOffset` still
+   * picks the item's column; the option picks its row. @default false
+   */
+  startsRow?: boolean;
 }
 
 export interface BoardItem<D = unknown> {
@@ -108,7 +116,11 @@ export function compareLayoutItems(a: GridLayoutItem, b: GridLayoutItem): number
  * Each item in turn takes `columnOffset[columns]` when it fits there, else the
  * first offset, scanning right from where the previous item ended and then
  * from the start, where it fits without rising above the tallest column; the
- * row is the height of the columns it covers. The result is in reading order.
+ * row is the height of the columns it covers. An item with
+ * `definition.startsRow` starts a row: everything placed is raised to the
+ * tallest column and the scan restarts from column 0, so the item places
+ * below it and the gap beside earlier rows stays empty. The result is in
+ * reading order.
  */
 export function interpretItems<D>(
   items: ReadonlyArray<BoardItem<D>>,
@@ -140,6 +152,11 @@ export function interpretItems<D>(
   for (const item of items) {
     const width = getColumnSpan(item, columns);
     const height = getRowSpan(item);
+    if (item.definition?.startsRow) {
+      const tallest = rowOffset(0, columns);
+      for (let col = 0; col < columns; col++) columnHeights[col] = tallest;
+      next = 0;
+    }
     const wanted = item.columnOffset?.[columns] ?? findOffset(next, width, height);
     const x = wanted + width <= columns ? wanted : 0;
     const y = rowOffset(x, width);

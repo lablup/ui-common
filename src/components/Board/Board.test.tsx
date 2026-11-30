@@ -170,6 +170,28 @@ describe("Board", () => {
     expect(placement("Delta")).toBe("2 / span 2 | 4 / span 2");
   });
 
+  it("places an item with definition.startsRow on a new row, the rest beside it", () => {
+    renderBoard({
+      items: [
+        { id: "a", rowSpan: 2, columnSpan: 2, title: "Alpha", data: null },
+        { id: "b", rowSpan: 2, columnSpan: 2, title: "Beta", data: null },
+        {
+          id: "c",
+          rowSpan: 2,
+          columnSpan: 2,
+          definition: { startsRow: true },
+          title: "Gamma",
+          data: null,
+        },
+        { id: "d", rowSpan: 2, columnSpan: 2, title: "Delta", data: null },
+      ],
+    });
+    expect(placement("Alpha")).toBe("1 / span 2 | 1 / span 2");
+    expect(placement("Beta")).toBe("3 / span 2 | 1 / span 2");
+    expect(placement("Gamma")).toBe("1 / span 2 | 3 / span 2");
+    expect(placement("Delta")).toBe("3 / span 2 | 3 / span 2");
+  });
+
   it("stacks everything on one column when narrow", () => {
     containerWidth = 500;
     const { container } = renderBoard();
