@@ -94,9 +94,9 @@ export const Editable: Story = {
 };
 
 /**
- * The first card of a group with `definition.startsRow` starts on a new row:
- * the gap beside the first card stays empty, and the rest of the group holds
- * together below it instead of moving up into the gap.
+ * The first card of the next group starts a new row below everything placed
+ * before it: the empty cells beside the previous row stay empty, and the rest
+ * of the group sits beside and below that card instead of moving up into them.
  */
 export const StartsRow: Story = {
   args: {
