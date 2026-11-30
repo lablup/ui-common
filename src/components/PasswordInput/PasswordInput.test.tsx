@@ -136,10 +136,16 @@ describe("PasswordInput", () => {
     expect(field()).toHaveAttribute("type", "text");
     await userEvent.click(screen.getByRole("button", { name: "flip" }));
     expect(field()).toHaveAttribute("type", "password");
-    expect(screen.getByRole("button", { name: "Show password" })).toBeDisabled();
+    // Disabled, the toggle keeps its Tab stop (aria-disabled) and ignores a press.
+    const toggle = screen.getByRole("button", { name: "Show password" });
+    expect(toggle).toHaveAttribute("aria-disabled", "true");
+    await userEvent.click(toggle);
+    expect(field()).toHaveAttribute("type", "password");
     await userEvent.click(screen.getByRole("button", { name: "flip" }));
     expect(field()).toHaveAttribute("type", "password");
-    expect(screen.getByRole("button", { name: "Show password" })).toBeEnabled();
+    expect(screen.getByRole("button", { name: "Show password" })).not.toHaveAttribute(
+      "aria-disabled",
+    );
   });
 
   it("keeps the password out of the input's value attribute", async () => {
@@ -305,7 +311,10 @@ describe("PasswordInput", () => {
     expect(form.current!.getFieldValue("password")).toBe("abcd");
     rerender(<Harness disabled />);
     expect(field()).toHaveAttribute("aria-disabled", "true");
-    expect(screen.getByRole("button", { name: "Show password" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "Show password" })).toHaveAttribute(
+      "aria-disabled",
+      "true",
+    );
   });
 
   it("takes explicit toggle names over the catalog's", async () => {

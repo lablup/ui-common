@@ -1,7 +1,7 @@
 // Copyright (c) Meta Platforms, Inc. and affiliates.
 // Modifications copyright (c) Lablup Inc.
 //
-// Forked from @astryxdesign/core 0.7.7, src/Switch/Switch.test.tsx
+// Forked from @astryxdesign/core 0.7.17, src/Switch/Switch.test.tsx
 // (MIT; see NOTICE). Upstream's tests, run against the fork; ui-common's own tests are
 // in the *.fork.test.tsx beside it.
 // Left out: the blocks that read the CSS the StyleX dev runtime injects (pressed
@@ -36,7 +36,7 @@
  */
 
 import { StrictMode } from "react";
-import { describe, it, expect, vi, beforeEach } from "vitest";
+import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import { act, render, screen, fireEvent, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { Switch } from "./Switch";
@@ -578,9 +578,9 @@ describe("Switch", () => {
 
   // Retained after review. The shared contract's switch.required.declared
   // accepts either the native attribute or aria-required, because a non-native
-  // switch can only offer the latter — and Switch sets aria-required from a
-  // form-level default too. Only this test pins `isRequired` to the NATIVE
-  // attribute, which is what makes the browser block submission.
+  // switch can only offer the latter. Switch sets aria-required from its own
+  // `isRequired` only. This test pins `isRequired` to the NATIVE attribute,
+  // which is what makes the browser block submission.
   it("sets required attribute when isRequired is true", () => {
     render(
       <Switch
@@ -994,5 +994,28 @@ describe("label theme target", () => {
     const label = screen.getByText("Wi-Fi").closest("label");
     expect(label).toHaveClass("astryx-field-label");
     expect(label).toHaveClass("astryx-switch-label");
+  });
+});
+
+describe("mount cost (react-component-runtime INV18)", () => {
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
+  it("reads no box when two hundred switches mount", () => {
+    const boxReads = vi.spyOn(HTMLElement.prototype, "getBoundingClientRect");
+    render(
+      <>
+        {Array.from({ length: 200 }, (_, index) => (
+          <Switch
+            key={index}
+            label={`Setting ${index}`}
+            value={index % 2 === 0}
+            onChange={() => {}}
+          />
+        ))}
+      </>,
+    );
+    expect(boxReads).not.toHaveBeenCalled();
   });
 });

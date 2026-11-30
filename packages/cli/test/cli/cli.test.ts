@@ -398,7 +398,13 @@ describe("upgrade registry", () => {
     expect(registeredVersions()).toContain("0.2.0-alpha.21");
     const steps = await stepsBetween("0.2.0-alpha.20", "0.2.0-alpha.21");
     expect(steps.map((s) => s.step.title)).toEqual([expect.stringContaining("Astryx")]);
-    expect(await stepsBetween("0.2.0-alpha.21", "0.2.0")).toHaveLength(0);
+  });
+
+  it("registers the Astryx 0.7.17 codemods under 0.2.0-alpha.22", async () => {
+    expect(registeredVersions()).toContain("0.2.0-alpha.22");
+    const steps = await stepsBetween("0.2.0-alpha.21", "0.2.0-alpha.22");
+    expect(steps.map((s) => s.step.title)).toEqual([expect.stringContaining("Astryx")]);
+    expect(await stepsBetween("0.2.0-alpha.22", "0.2.0")).toHaveLength(0);
   });
 
   it("maps every removed export onto something the installed Astryx exports", () => {

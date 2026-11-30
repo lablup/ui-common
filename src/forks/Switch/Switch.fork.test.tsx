@@ -15,7 +15,14 @@ import { comparableMarkup } from "../../test/forkParity";
 import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import * as compiled from "./Switch.styles";
-import { Switch, TOUCH_ONLY_ATOMS, coarseMinTarget, type SwitchProps } from "./Switch";
+import {
+  SWITCH_WRAPPER_CLASS,
+  Switch,
+  TOUCH_ACTION_ATOM,
+  TOUCH_ONLY_ATOMS,
+  coarseMinTarget,
+  type SwitchProps,
+} from "./Switch";
 
 type Props = Partial<SwitchProps>;
 
@@ -121,7 +128,7 @@ describe("Switch: a passed aria-describedby", () => {
  */
 const LEFT_OUT = new Set([
   ...TOUCH_ONLY_ATOMS,
-  compiled.styles.switchWrapperInteractive.kFalU9,
+  TOUCH_ACTION_ATOM,
   coarseMinTarget.kjFi6P,
   coarseMinTarget.kHzOjL,
 ]);
@@ -230,7 +237,6 @@ describe("Switch fork: a coarse pointer gets the mouse presentation", () => {
     );
   };
   const ownAtoms = [
-    compiled.wrapperSizeStyles,
     compiled.trackSizeStyles,
     compiled.thumbOffSizeStyles,
     compiled.thumbOnSizeStyles,
@@ -261,6 +267,20 @@ describe("Switch fork: a coarse pointer gets the mouse presentation", () => {
     expect(missing).toEqual([]);
   });
 
+  it("carries the wrapper classes upstream's compiler folded, less touch-action", () => {
+    const dist = readFileSync(
+      createRequire(import.meta.url)
+        .resolve("@astryxdesign/core/Switch")
+        .replace(/index\.js$/, "Switch.js"),
+      "utf8",
+    );
+    expect(dist).toContain(`className: "${SWITCH_WRAPPER_CLASS}"`);
+    expect(dist).toContain(`className: "${SWITCH_WRAPPER_CLASS} ${TOUCH_ACTION_ATOM}"`);
+    expect(css).toMatch(
+      new RegExp(`\\.${TOUCH_ACTION_ATOM}[^{]*\\{touch-action:pan-y pinch-zoom\\}`),
+    );
+  });
+
   it("keeps a 24 px minimum target under a coarse pointer, from rules astryx.css has", () => {
     const rules = (atom: string) =>
       css.match(new RegExp(`\\.${atom}[^{]*\\{([^}]*)\\}`))?.[1];
@@ -280,8 +300,6 @@ describe("Switch fork: a coarse pointer gets the mouse presentation", () => {
       <Switch label="Notifications" value={false} onChange={() => {}} />,
     );
     expect(container.querySelector("[data-astryx-press-holds-drag]")).toBeNull();
-    expect(
-      container.querySelector(`.${compiled.styles.switchWrapperInteractive.kFalU9}`),
-    ).toBeNull();
+    expect(container.querySelector(`.${TOUCH_ACTION_ATOM}`)).toBeNull();
   });
 });

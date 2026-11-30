@@ -46,7 +46,7 @@ describe("TimeRangeInput", () => {
     render(<TimeRangeInput aria-label="Hours" onChange={onChange} />);
     const dialog = await open();
     expect(within(dialog).queryByRole("grid")).toBeNull();
-    expect(confirm(dialog)).toBeDisabled();
+    expect(confirm(dialog)).toHaveAttribute("aria-disabled", "true");
     await userEvent.click(option(dialog, "Hour", "09"));
     await userEvent.click(option(dialog, "Minute", "30"));
     expect(startButton()).toHaveTextContent("09:30");

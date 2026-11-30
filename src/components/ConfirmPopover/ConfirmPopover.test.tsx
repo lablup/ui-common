@@ -92,14 +92,25 @@ describe("ConfirmPopover", () => {
     );
   });
 
+  // A disabled Astryx Button keeps its Tab stop (aria-disabled, not the
+  // native attribute) and ignores a press.
   it("styles and disables the action as asked", async () => {
+    const onAction = vi.fn();
     render(
-      <ConfirmPopover title="Delete?" actionVariant="destructive" isActionDisabled>
+      <ConfirmPopover
+        title="Delete?"
+        actionVariant="destructive"
+        isActionDisabled
+        onAction={onAction}
+      >
         <Button label="Open" />
       </ConfirmPopover>,
     );
     await openWith("Open");
-    expect(screen.getByRole("button", { name: "Confirm" })).toBeDisabled();
+    const confirm = screen.getByRole("button", { name: "Confirm" });
+    expect(confirm).toHaveAttribute("aria-disabled", "true");
+    await userEvent.click(confirm);
+    expect(onAction).not.toHaveBeenCalled();
   });
 
   it("is named by label or the action when the title is not text", async () => {

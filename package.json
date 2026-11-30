@@ -1,6 +1,6 @@
 {
   "name": "@lablup/ui-common",
-  "version": "0.2.0-alpha.21",
+  "version": "0.2.0-alpha.22",
   "description": "Lablup's UI layer on Astryx: the Astryx surface re-exported 1:1, the Lablup theme, and shared components",
   "license": "Apache-2.0",
   "author": "Lablup Inc.",
@@ -433,6 +433,10 @@
       "types": "./dist/astryx/Stepper.d.ts",
       "import": "./dist/astryx/Stepper.js"
     },
+    "./Swipe": {
+      "types": "./dist/astryx/Swipe.d.ts",
+      "import": "./dist/astryx/Swipe.js"
+    },
     "./TabList": {
       "types": "./dist/astryx/TabList.d.ts",
       "import": "./dist/astryx/TabList.js"
@@ -500,6 +504,10 @@
     "./i18n": {
       "types": "./dist/astryx/i18n.d.ts",
       "import": "./dist/astryx/i18n.js"
+    },
+    "./palette": {
+      "types": "./dist/astryx/palette.d.ts",
+      "import": "./dist/astryx/palette.js"
     },
     "./theme": {
       "types": "./dist/astryx/theme.d.ts",
@@ -593,6 +601,10 @@
       "types": "./dist/astryx/internal/indicatorPress.stylex.d.ts",
       "import": "./dist/astryx/internal/indicatorPress.stylex.js"
     },
+    "./internal/reorder": {
+      "types": "./dist/astryx/internal/reorder.d.ts",
+      "import": "./dist/astryx/internal/reorder.js"
+    },
     "./internal/touchHitArea.stylex": {
       "types": "./dist/astryx/internal/touchHitArea.stylex.d.ts",
       "import": "./dist/astryx/internal/touchHitArea.stylex.js"
@@ -612,6 +624,34 @@
     "./internal/dialog-context": {
       "types": "./dist/astryx/internal/dialog-context.d.ts",
       "import": "./dist/astryx/internal/dialog-context.js"
+    },
+    "./internal/scroll-anchoring": {
+      "types": "./dist/astryx/internal/scroll-anchoring.d.ts",
+      "import": "./dist/astryx/internal/scroll-anchoring.js"
+    },
+    "./internal/page-scroller": {
+      "types": "./dist/astryx/internal/page-scroller.d.ts",
+      "import": "./dist/astryx/internal/page-scroller.js"
+    },
+    "./internal/line-clamp": {
+      "types": "./dist/astryx/internal/line-clamp.d.ts",
+      "import": "./dist/astryx/internal/line-clamp.js"
+    },
+    "./internal/virtualization": {
+      "types": "./dist/astryx/internal/virtualization.d.ts",
+      "import": "./dist/astryx/internal/virtualization.js"
+    },
+    "./internal/committed-ref": {
+      "types": "./dist/astryx/internal/committed-ref.d.ts",
+      "import": "./dist/astryx/internal/committed-ref.js"
+    },
+    "./internal/clipboard-copy": {
+      "types": "./dist/astryx/internal/clipboard-copy.d.ts",
+      "import": "./dist/astryx/internal/clipboard-copy.js"
+    },
+    "./internal/shared-context": {
+      "types": "./dist/astryx/internal/shared-context.d.ts",
+      "import": "./dist/astryx/internal/shared-context.js"
     },
     "./lab": {
       "types": "./dist/astryx/lab.d.ts",
@@ -761,8 +801,8 @@
     "verify": "pnpm run typecheck && pnpm run lint && pnpm run format:check && pnpm run check:boundary && pnpm run theme:check && pnpm run test && pnpm run build && pnpm run check:pack && pnpm run check:integration"
   },
   "dependencies": {
-    "@astryxdesign/core": "0.7.11",
-    "@astryxdesign/theme-neutral": "0.7.11",
+    "@astryxdesign/core": "0.7.17",
+    "@astryxdesign/theme-neutral": "0.7.17",
     "@dnd-kit/core": "6.3.1",
     "@dnd-kit/modifiers": "9.0.0",
     "@dnd-kit/sortable": "10.0.0",
@@ -772,7 +812,7 @@
   },
   "peerDependencies": {
     "@astryxdesign/cli": ">=0.6.7",
-    "@astryxdesign/lab": "0.7.11-canary.d810271",
+    "@astryxdesign/lab": "0.7.17-canary.g4493a3c",
     "@stylexjs/stylex": "^0.19.0",
     "react": "^19.2.0",
     "react-dom": "^19.2.0"
@@ -786,8 +826,8 @@
     }
   },
   "devDependencies": {
-    "@astryxdesign/cli": "0.7.11",
-    "@astryxdesign/lab": "0.7.11-canary.d810271",
+    "@astryxdesign/cli": "0.7.17",
+    "@astryxdesign/lab": "0.7.17-canary.g4493a3c",
     "@eslint/js": "^9.39.5",
     "@storybook/addon-docs": "10.6.6",
     "@storybook/addon-vitest": "10.6.6",

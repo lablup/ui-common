@@ -160,7 +160,7 @@ describe("DateTimeRangeInput", () => {
     const onChange = vi.fn();
     render(<DateTimeRangeInput aria-label="Period" onChange={onChange} showTime />);
     const dialog = await open();
-    expect(confirm(dialog)).toBeDisabled();
+    expect(confirm(dialog)).toHaveAttribute("aria-disabled", "true");
     await userEvent.click(day(dialog, "November 3"));
     expect(selected(dialog, "Hour")).toBe("00");
     await userEvent.click(option(dialog, "Hour", "10"));
@@ -170,7 +170,7 @@ describe("DateTimeRangeInput", () => {
     // On to the end: days before the start are off.
     expect(endButton()).toHaveAttribute("aria-expanded", "true");
     expect(day(dialog, "November 2")).toHaveAttribute("aria-disabled", "true");
-    expect(confirm(dialog)).toBeDisabled();
+    expect(confirm(dialog)).toHaveAttribute("aria-disabled", "true");
     await userEvent.click(day(dialog, "November 4"));
     expect(selected(dialog, "Hour")).toBe("23");
     expect(selected(dialog, "Minute")).toBe("59");
@@ -455,7 +455,7 @@ describe("DateTimeRangeInput", () => {
       );
       const dialog = await open();
       const preset = within(dialog).getByRole("button", { name: "Last 1 hour" });
-      expect(preset).toBeEnabled();
+      expect(preset).not.toHaveAttribute("aria-disabled");
       await userEvent.click(preset);
       expect(onChange).toHaveBeenCalledWith(
         range("2026-11-05T11:00", "2026-11-05T12:00"),
@@ -488,7 +488,7 @@ describe("DateTimeRangeInput", () => {
         within(dialog).getByRole("button", { name: "Last 24 hours" }),
       ).toHaveAttribute("aria-current", "true");
       const tooLong = within(dialog).getByRole("button", { name: "Last 30 days" });
-      expect(tooLong).toBeDisabled();
+      expect(tooLong).toHaveAttribute("aria-disabled", "true");
       await userEvent.click(tooLong);
       expect(onChange).not.toHaveBeenCalled();
     });

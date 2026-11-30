@@ -3,8 +3,9 @@
 #
 # This is the block a pnpm 11 consumer of @lablup/ui-common needs: Astryx's
 # packages have a postinstall that only prints an `astryx init` nudge, and
-# pnpm refuses to install (ERR_PNPM_IGNORED_BUILDS) until each one is either
-# allowed or declined. Nothing needs to run, so both are declined.
+# esbuild's only checks that its platform binary is in place, and pnpm
+# refuses to install (ERR_PNPM_IGNORED_BUILDS) until each one is either
+# allowed or declined. Nothing needs to run, so all three are declined.
 # (No ui-common template needs the @astryxdesign/lab canary any more: the
 # Drawer is core's since Astryx 0.7.2.)
 
@@ -13,3 +14,6 @@ allowBuilds:
   "@astryxdesign/core": false
   # A dependency of @lablup/ui-common-cli (the ui-common bin).
   "@astryxdesign/cli": false
+  # A dependency of @astryxdesign/cli since 0.7.17. The binary comes from its
+  # optional platform package and works without the postinstall.
+  esbuild: false
