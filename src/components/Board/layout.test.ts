@@ -276,7 +276,12 @@ describe("transformItems", () => {
     const layout = interpretItems(GROUPS, 8);
     const moved = transformItems(GROUPS, moveItem(layout, "d", 4, 3));
     expect(moved[3]?.definition?.startsRow).toBe(true);
-    const resized = transformItems(moved, resizeItem(layout, "d", 4, 2), "d");
+    // As Board.commit does: the resize's shift comes from the items it reports.
+    const resized = transformItems(
+      moved,
+      resizeItem(interpretItems(moved, 8), "d", 4, 2),
+      "d",
+    );
     expect(resized[3]?.definition?.startsRow).toBe(true);
   });
 });

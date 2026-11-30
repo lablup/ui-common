@@ -154,7 +154,7 @@ export function interpretItems<D>(
     const height = getRowSpan(item);
     if (item.definition?.startsRow) {
       const tallest = rowOffset(0, columns);
-      for (let col = 0; col < columns; col++) columnHeights[col] = tallest;
+      columnHeights.fill(tallest);
       next = 0;
     }
     const wanted = item.columnOffset?.[columns] ?? findOffset(next, width, height);
