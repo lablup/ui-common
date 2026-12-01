@@ -1,7 +1,7 @@
 // Copyright (c) Meta Platforms, Inc. and affiliates.
 // Modifications copyright (c) Lablup Inc.
 //
-// Forked from @astryxdesign/core 0.7.11, src/Switch/Switch.tsx
+// Forked from @astryxdesign/core 0.7.17, src/Switch/Switch.tsx
 // (MIT; see NOTICE). Provenance and the drift guard: src/forks/provenance.json.
 
 "use client";
@@ -72,11 +72,8 @@ import * as compiled from "./Switch.styles";
  * `Switch.fork.test.tsx` checks the list against astryx.css on every bump.
  */
 export const TOUCH_ONLY_ATOMS: ReadonlySet<string> = new Set([
-  "x13kxlb5",
   "xhyyqqw",
-  "xsprn4g",
   "xskqmzm",
-  "x1syr3z6",
   "x1pxz8w1",
   "x6su2wr",
   "x1uj43hb",
@@ -95,13 +92,18 @@ export const TOUCH_ONLY_ATOMS: ReadonlySet<string> = new Set([
   "x15baseh",
   "xq2jpp1",
   "x1ep27e9",
-  "xqycr0j",
   "x8imsj1",
   "x1s6gw0t",
   "xfmjvo4",
   "x1e8ofxz",
   "x1bjav06",
   "xiz4dsw",
+  "xng8syq",
+  "x1mhib4p",
+  "x1nnvw05",
+  "x16m5fjt",
+  "xwqqzpe",
+  "x177mwkx",
 ]);
 
 function withoutTouchAtoms<K extends string>(
@@ -136,9 +138,19 @@ export const coarseMinTarget = {
   $$css: true,
 } as const;
 
+/**
+ * ui-common: the wrapper's classes. Since 0.7.17 the wrapper takes no size
+ * of its own, and upstream's compiler folds its `stylex.props` call into two
+ * class strings, so dist/Switch/Switch.js has no namespace to copy. This is
+ * the string of a switch that takes no drag; an interactive one adds
+ * `TOUCH_ACTION_ATOM` (`touch-action: pan-y pinch-zoom`), left out with the
+ * touch presentation. `Switch.fork.test.tsx` checks both against dist.
+ */
+export const SWITCH_WRAPPER_CLASS = "x1n2onr6 x78zum5 x6s0dn4 x2lah0s xc8icb0";
+export const TOUCH_ACTION_ATOM = "xge0x1e";
+
 // dist/Switch/Switch.js, dist/Switch/switch.markers.stylex.js and
 // dist/utils/interactionOverlay.stylex.js, less the touch-only atoms.
-const wrapperSizeStyles = compiledStyles(withoutTouchAtoms(compiled.wrapperSizeStyles));
 const trackSizeStyles = compiledStyles(withoutTouchAtoms(compiled.trackSizeStyles));
 const thumbOffSizeStyles = compiledStyles(
   withoutTouchAtoms(compiled.thumbOffSizeStyles),
@@ -429,7 +441,7 @@ export function Switch({
       ),
     );
   const switchElement = (
-    <div {...stylex.props(styles.switchWrapper, wrapperSizeStyles[size])}>
+    <div className={SWITCH_WRAPPER_CLASS}>
       <input
         ref={useMergedRefs(ref, disabledMessageTooltip.positionRef)}
         id={id}

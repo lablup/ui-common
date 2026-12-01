@@ -1,7 +1,7 @@
 // Copyright (c) Meta Platforms, Inc. and affiliates.
 // Modifications copyright (c) Lablup Inc.
 //
-// Forked from @astryxdesign/core 0.7.11, src/ComplexSelector/ComplexSelector.tsx
+// Forked from @astryxdesign/core 0.7.17, src/ComplexSelector/ComplexSelector.tsx
 // (MIT; see NOTICE). Provenance and the drift guard: src/forks/provenance.json.
 
 "use client";
@@ -16,7 +16,8 @@
  * and the internals Astryx does not export are inlined —
  * `useResolvedRequired` (read through the public `FormLayoutContext`),
  * `useFieldInputStyling`, `interactionOverlayStyles` (compiled, like the
- * rest); `useBusyAnnouncement` is ../useBusyAnnouncement.ts, reduced to the
+ * rest), `devPropError` (through the public `formatDevMessage`);
+ * `useBusyAnnouncement` is ../useBusyAnnouncement.ts, reduced to the
  * public `useAnnounce` route. Strings come from the public `useTranslator`.
  *
  * Delete this fork, and its exports.exclude.json entry, once Astryx ships
@@ -55,6 +56,7 @@ import {
 import { Icon, renderIconSlot, type IconType } from "@astryxdesign/core/Icon";
 import { useInputGroup } from "@astryxdesign/core/InputGroup";
 import { Spinner } from "@astryxdesign/core/Spinner";
+import { useTooltip } from "@astryxdesign/core/Tooltip";
 import { useTranslator } from "@astryxdesign/core/i18n";
 import {
   layerAnimations,
@@ -66,6 +68,7 @@ import { spacingVars } from "@astryxdesign/core/theme/tokens.stylex";
 import {
   composeEventHandlers,
   focusOutlineStyles,
+  formatDevMessage,
   isFocusDetached,
   isRenderable,
   mergeProps,
@@ -83,7 +86,7 @@ import { useBusyAnnouncement } from "../useBusyAnnouncement";
 const styles = compiledStyles(compiled.styles);
 const interactionOverlayStyles = compiledStyles(compiled.interactionOverlayStyles);
 
-// @astryxdesign/core 0.7.11 src/utils/focusReturn.ts `isFocusLost`, which core
+// @astryxdesign/core 0.7.17 src/utils/focusReturn.ts `isFocusLost`, which core
 // does not export (`isFocusDetached`, which it uses, is public).
 function isFocusLost(surface: Element | null, doc?: Document): boolean {
   const ownerDocument = doc ?? surface?.ownerDocument ?? document;
@@ -93,7 +96,7 @@ function isFocusLost(surface: Element | null, doc?: Document): boolean {
   );
 }
 
-// @astryxdesign/core 0.7.11 src/hooks/useResolvedRequired.ts, which core does
+// @astryxdesign/core 0.7.17 src/hooks/useResolvedRequired.ts, which core does
 // not export: a field under `FormLayout defaultOptionality="required"` is
 // required unless it opts out.
 function useResolvedRequired({
@@ -116,7 +119,7 @@ const CONTAINER_WITHOUT_FIELD_MESSAGE =
   "`containerXstyle`/`containerClassName`/`containerStyle` have no effect here because no Field box renders " +
   "(inside InputGroup or a `horizontal-labels` FormLayout). Inside InputGroup, style the InputGroup.";
 
-// @astryxdesign/core 0.7.11 src/Field/fieldParts.ts `useFieldInputStyling`,
+// @astryxdesign/core 0.7.17 src/Field/fieldParts.ts `useFieldInputStyling`,
 // which core does not export.
 function useFieldInputStyling<R extends object>(
   component: string,
@@ -323,6 +326,30 @@ export interface ComplexSelectorProps<Value> extends Omit<
   isRequired?: boolean;
   /** Blocks opening and value commits, including from an already-open popup. */
   isDisabled?: boolean;
+  /**
+   * Explains why the selector is disabled. With `isDisabled`, a tooltip shows
+   * this text on hover and keyboard focus, and the text describes the trigger
+   * through `aria-describedby`. The disabled trigger keeps its tab stop and
+   * still cannot open. With `renderTrigger`, the tooltip and the description
+   * go to the control you render. Drop that control's own tooltip while the
+   * selector is disabled (for example `tooltip={isDisabled ? undefined :
+   * 'Filter'}`), so it never shows two.
+   *
+   * Use this instead of wrapping a disabled selector in `Tooltip`, whose text
+   * would not describe the trigger.
+   *
+   * @example
+   * ```
+   * <ComplexSelector
+   *   label="Fruit blend"
+   *   value={value}
+   *   isDisabled
+   *   disabledMessage="You need the Editor role to change this">
+   *   {(value, onChange, close) => <FruitGrid ... />}
+   * </ComplexSelector>
+   * ```
+   */
+  disabledMessage?: string;
   /** Shows loading state on the trigger. */
   isLoading?: boolean;
   /**
@@ -453,6 +480,7 @@ export function ComplexSelector<Value>({
   isOptional = false,
   isRequired = false,
   isDisabled = false,
+  disabledMessage,
   isLoading = false,
   hasClear = false,
   onClear,
@@ -482,6 +510,15 @@ export function ComplexSelector<Value>({
   "aria-describedby": ariaDescribedByProp,
   ...restProps
 }: ComplexSelectorProps<Value>) {
+  if (process.env.NODE_ENV !== "production" && typeof children !== "function") {
+    // Upstream's `devPropError`, which core does not export.
+    throw new Error(
+      formatDevMessage(
+        "ComplexSelector",
+        "`children` must be a function that renders the picker, for example {(value, onChange, close) => <MyPicker value={value} onChange={onChange} />}.",
+      ),
+    );
+  }
   const { rest, container } = useFieldInputStyling("ComplexSelector", restProps, {
     containerXstyle,
     containerClassName,
@@ -521,16 +558,29 @@ export function ComplexSelector<Value>({
       statusVariant: effectiveStatusVariant,
       size: "sm",
     });
+  // The tooltip listens on the trigger button, not the control box. So the
+  // status info-tip in the box opens only its own message.
+  const showsDisabledMessage = isDisabled && !!disabledMessage;
+  const disabledMessageTooltip = useTooltip({
+    placement: "above",
+    isEnabled: showsDisabledMessage,
+  });
+
   const ariaDescribedBy =
     [
       description ? descriptionId : null,
       isTooltipStatus ? statusTipDescribedBy : status?.message ? statusMessageId : null,
+      showsDisabledMessage ? disabledMessageTooltip.describedBy : null,
     ]
       .filter((id): id is string => id != null)
       .join(" ") || undefined;
 
   const triggerRef = useRef<HTMLElement>(null);
-  const triggerButtonRef = useMergedRefs<HTMLElement>(triggerRef, ref);
+  const triggerButtonRef = useMergedRefs<HTMLElement>(
+    triggerRef,
+    ref,
+    disabledMessageTooltip.interactionRef,
+  );
 
   const [isPending, startTransition] = useTransition();
   const [optimisticValue, setOptimisticValue] = useOptimistic(value);
@@ -567,6 +617,9 @@ export function ComplexSelector<Value>({
     surfaceTarget: "complex-selector-popup",
     onShow: handlePopoverShow,
     onHide: handlePopoverHide,
+    // The entrance runs on the surface: an anchored layer lays out again on
+    // each frame its own style animates.
+    xstyle: layerAnimations[placement],
   });
   popupContentRef.current = popover.contentRef.current;
 
@@ -712,22 +765,33 @@ export function ComplexSelector<Value>({
     placement,
     alignment,
     offset: spacingVars["--spacing-1"],
-    xstyle: [styles.popover, layerAnimations[placement]],
+    xstyle: styles.popover,
   });
 
   if (renderTrigger != null) {
     // Anchor-only mode: the caller renders the opener and spreads these props
     // on it. No Field, no status, no chevron — the caller owns the control;
-    // the selector owns the popup, its anchor, and focus return.
+    // the selector owns the popup, its anchor, focus return, and the disabled
+    // reason's tooltip.
     const triggerProps: ComplexSelectorRenderTriggerProps = {
       // Base props reach the caller's control, the primary semantic control
       // in this mode; the selector's own wiring below wins over them.
       ...rest,
-      "aria-describedby": ariaDescribedByProp,
-      ref: mergeRefs<HTMLElement>((el) => {
-        popover.triggerRef(el);
-        triggerRef.current = el;
-      }, ref),
+      "aria-describedby":
+        [
+          ariaDescribedByProp,
+          showsDisabledMessage ? disabledMessageTooltip.describedBy : null,
+        ]
+          .filter(Boolean)
+          .join(" ") || undefined,
+      ref: mergeRefs<HTMLElement>(
+        (el) => {
+          popover.triggerRef(el);
+          triggerRef.current = el;
+        },
+        disabledMessageTooltip.ref,
+        ref,
+      ),
       id: triggerId,
       // This path never forwarded caller handlers before, so the newly
       // forwarded ones compose component first and cannot cancel opening.
@@ -758,6 +822,7 @@ export function ComplexSelector<Value>({
       <>
         {renderTrigger(triggerProps)}
         {popup}
+        {showsDisabledMessage && disabledMessageTooltip.renderTooltip(disabledMessage)}
       </>
     );
   }
@@ -765,7 +830,11 @@ export function ComplexSelector<Value>({
   const selectorContent = (
     <>
       <div
-        ref={popover.triggerRef}
+        ref={(el) => {
+          popover.triggerRef(el);
+          // Anchor names compose, so the tooltip can anchor here in every state.
+          disabledMessageTooltip.positionRef(el);
+        }}
         {...pressable}
         onClick={handleControlBoxClick}
         {...mergeProps(
@@ -827,8 +896,9 @@ export function ComplexSelector<Value>({
           aria-busy={isBusy || undefined}
           // A disabled trigger keeps its tab stop and says so through
           // aria-disabled (`spec:AST-085` FR1). Its press runs neither the
-          // caller's handler nor the toggle (FR2).
-          aria-disabled={isDisabled ? "true" : undefined}
+          // caller's handler nor the toggle (FR2). Otherwise a caller's own
+          // aria-disabled reaches the trigger.
+          {...(isDisabled ? { "aria-disabled": "true" as const } : null)}
           onClick={isDisabled ? swallowDisabledPress : handleTriggerButtonClick}
           onKeyDown={handleTriggerButtonKeyDown}
           {...stylex.props(styles.trigger)}
@@ -890,6 +960,8 @@ export function ComplexSelector<Value>({
       </div>
 
       {popup}
+
+      {showsDisabledMessage && disabledMessageTooltip.renderTooltip(disabledMessage)}
     </>
   );
 

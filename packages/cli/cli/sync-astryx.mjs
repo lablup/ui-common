@@ -271,6 +271,8 @@ export async function syncAstryxCommand(argv) {
     return 1;
   }
   const recordAs = as ?? nextBreaking(pkg.version);
+  // Read before the pins move: the manifest records the canary moved from.
+  const labFrom = pkg.peerDependencies?.[LAB] ?? pkg.devDependencies?.[LAB];
   const out = (/** @type {string} */ line) => process.stdout.write(`${line}\n`);
 
   out(
@@ -360,9 +362,7 @@ export async function syncAstryxCommand(argv) {
       recordAs,
       { from: current, to: target },
       listed,
-      lab
-        ? { from: pkg.peerDependencies?.[LAB] ?? pkg.devDependencies?.[LAB], to: lab }
-        : null,
+      lab ? { from: labFrom, to: lab } : null,
     );
     out(
       `\nWould record ${manifest.codemods.length} codemod(s) in ${file.slice(repo.length + 1)} (as listed by the installed CLI; the new CLI may add more):`,
@@ -439,9 +439,7 @@ export async function syncAstryxCommand(argv) {
       recordAs,
       { from: current, to: target },
       listed,
-      lab
-        ? { from: pkg.peerDependencies?.[LAB] ?? pkg.devDependencies?.[LAB], to: lab }
-        : null,
+      lab ? { from: labFrom, to: lab } : null,
     );
     mkdirSync(join(file, ".."), { recursive: true });
     writeFileSync(file, `${JSON.stringify(manifest, null, 2)}\n`);

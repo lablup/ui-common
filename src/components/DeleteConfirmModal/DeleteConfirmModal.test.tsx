@@ -35,7 +35,7 @@ describe("DeleteConfirmModal", () => {
     expect(within(screen.getByRole("list")).getByText("my-folder")).toBeInTheDocument();
     expect(screen.getByText("This action cannot be undone.")).toBeInTheDocument();
     expect(screen.queryByRole("textbox")).toBeNull();
-    expect(deleteButton()).toBeEnabled();
+    expect(deleteButton()).not.toHaveAttribute("aria-disabled");
   });
 
   it("runs the action and leaves closing to the caller", async () => {
@@ -56,18 +56,22 @@ describe("DeleteConfirmModal", () => {
     expect(onAction).not.toHaveBeenCalled();
   });
 
+  // The gated button is aria-disabled, not natively disabled (Astryx 0.7.12):
+  // it keeps its Tab stop, so the test presses it too.
   it("gates the action on the exact confirm text", async () => {
     const user = userEvent.setup();
-    renderModal({ isConfirmInputRequired: true });
+    const { onAction } = renderModal({ isConfirmInputRequired: true });
 
     const input = screen.getByRole("textbox", { name: "Type my-folder to confirm." });
-    expect(deleteButton()).toBeDisabled();
+    expect(deleteButton()).toHaveAttribute("aria-disabled", "true");
 
     await user.type(input, "my-folde");
-    expect(deleteButton()).toBeDisabled();
+    expect(deleteButton()).toHaveAttribute("aria-disabled", "true");
+    await user.click(deleteButton());
+    expect(onAction).not.toHaveBeenCalled();
 
     await user.type(input, "r");
-    expect(deleteButton()).toBeEnabled();
+    expect(deleteButton()).not.toHaveAttribute("aria-disabled");
     // The single item is the token in the label, not a list.
     expect(screen.queryByRole("list")).toBeNull();
   });
@@ -94,26 +98,26 @@ describe("DeleteConfirmModal", () => {
     expect(screen.getByRole("dialog")).toHaveAccessibleName("Delete 3 items");
     expect(within(screen.getByRole("list")).getAllByRole("listitem")).toHaveLength(3);
     await user.type(screen.getByRole("textbox"), "Delete");
-    expect(deleteButton()).toBeEnabled();
+    expect(deleteButton()).not.toHaveAttribute("aria-disabled");
   });
 
   it("keeps the action disabled, with no field, while the confirm text is empty", () => {
     renderModal({ isConfirmInputRequired: true, confirmText: "" });
 
     expect(screen.queryByRole("textbox")).toBeNull();
-    expect(deleteButton()).toBeDisabled();
+    expect(deleteButton()).toHaveAttribute("aria-disabled", "true");
   });
 
   it("cannot open the gate with isActionDisabled={false}", () => {
     renderModal({ isConfirmInputRequired: true, isActionDisabled: false });
 
-    expect(deleteButton()).toBeDisabled();
+    expect(deleteButton()).toHaveAttribute("aria-disabled", "true");
   });
 
   it("disables the action for no items", () => {
     renderModal({ items: [] });
 
-    expect(deleteButton()).toBeDisabled();
+    expect(deleteButton()).toHaveAttribute("aria-disabled", "true");
   });
 
   it("drops the field and the warning for a reversible action", () => {
@@ -128,7 +132,7 @@ describe("DeleteConfirmModal", () => {
 
     expect(screen.queryByRole("textbox")).toBeNull();
     expect(screen.queryByText("This action cannot be undone.")).toBeNull();
-    expect(deleteButton()).toBeEnabled();
+    expect(deleteButton()).not.toHaveAttribute("aria-disabled");
   });
 
   it("names the target, as text or as a node", () => {
@@ -171,7 +175,7 @@ describe("DeleteConfirmModal", () => {
     rerender(<DeleteConfirmModal isOpen {...props} />);
 
     expect(screen.getByRole("textbox")).toHaveValue("");
-    expect(deleteButton()).toBeDisabled();
+    expect(deleteButton()).toHaveAttribute("aria-disabled", "true");
   });
 
   it("draws the list plain on request", () => {
@@ -202,7 +206,10 @@ describe("DeleteConfirmModal", () => {
     );
 
     expect(screen.getByRole("dialog")).toHaveAccessibleName("2개 항목 삭제");
-    expect(screen.getByRole("button", { name: "삭제" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "삭제" })).toHaveAttribute(
+      "aria-disabled",
+      "true",
+    );
     expect(screen.getByRole("button", { name: "취소" })).toBeInTheDocument();
   });
 });

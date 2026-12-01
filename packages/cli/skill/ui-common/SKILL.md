@@ -12,8 +12,9 @@ WORKFLOW — start every page from a template, never from scratch:
 
 1. `ui-common build "<idea>"` — names the template to scaffold from and the parts it lacks.
 2. `ui-common template <name> <path>` — scaffold it; keep its frame, gap and padding; replace the content.
-3. `ui-common template <Block>` for parts it lacks; `ui-common component <Name>` to read props before using one.
+3. `ui-common component <Name>` to read props before using one; `ui-common template <Block>` prints a block example to read for a part it lacks. Astryx names differ from other libraries: buttons, badges, tokens and tabs take their text in `label` (Text, Heading and Link take children), booleans start with `is` or `has` (`isOpen`, `isDisabled`), and every input takes `value` and `onChange`.
 
+ui-common's form controls (`TextInput`, `Selector`, `Switch` and the other inputs) go inside `Form.Item`, which owns their label and status message, and take `disabled`, not `isDisabled`.
 Follow the project's own agent docs (the UI-COMMON block); `ui-common agents --write AGENTS.md` writes one where there is none.
 Before you deliver, re-read each file; replace any raw <div>/<span>, imported .css/@apply, or hardcoded #hex/px with the component or a token. Then build the project and deliver that build, not a description of it.
 If the project has no `ui-common` command, add `@lablup/ui-common-cli` as a devDependency at the version of its `@lablup/ui-common`.

@@ -1,7 +1,7 @@
 // Copyright (c) Meta Platforms, Inc. and affiliates.
 // Modifications copyright (c) Lablup Inc.
 //
-// Forked from @astryxdesign/core 0.7.11, src/FileInput/FileInput.tsx
+// Forked from @astryxdesign/core 0.7.17, src/FileInput/FileInput.tsx
 // (MIT; see NOTICE). Provenance and the drift guard: src/forks/provenance.json.
 
 "use client";
@@ -82,7 +82,7 @@ import { compiledStyles } from "../compiled";
 import * as compiled from "./FileInput.styles";
 import { useBusyAnnouncement } from "../useBusyAnnouncement";
 
-// @astryxdesign/core 0.7.11 src/i18n/useListFormatter.ts, which core does not
+// @astryxdesign/core 0.7.17 src/i18n/useListFormatter.ts, which core does not
 // export: joins items as a narrow conjunction in the active locale.
 function useListFormatter(): (items: ReadonlyArray<string>) => string {
   const ctx = use(InternationalizationContext);
@@ -95,7 +95,7 @@ function useListFormatter(): (items: ReadonlyArray<string>) => string {
   }, [ctx.locale]);
 }
 
-// @astryxdesign/core 0.7.11 src/hooks/useResolvedRequired.ts, which core does
+// @astryxdesign/core 0.7.17 src/hooks/useResolvedRequired.ts, which core does
 // not export: a field under `FormLayout defaultOptionality="required"` is
 // required unless it opts out.
 function useResolvedRequired({
@@ -208,7 +208,7 @@ const folded = {
   },
 };
 
-// @astryxdesign/core 0.7.11 src/Field/fieldParts.ts, which core does not
+// @astryxdesign/core 0.7.17 src/Field/fieldParts.ts, which core does not
 // export: drops root styling a Field-composed input does not accept, and
 // styles the Field box only where one renders.
 const ROOT_STYLING_MESSAGE =
@@ -392,9 +392,10 @@ export interface FileInputProps extends Omit<
    * - 'tooltip': no message box; the status icon becomes a focusable info-tip button that reveals the message on hover, keyboard focus, or tap
    *
    * Dropzone mode does not support 'attached': its tall surface cannot carry an
-   * overlapping message. Use 'detached' or 'tooltip' there. From the next minor
-   * release, a dropzone resolves 'attached' to 'detached' and defaults to it.
-   * @default 'attached'
+   * overlapping message, so a dropzone defaults to 'detached'. An explicit
+   * 'attached' keeps its released rendering until the next minor release,
+   * which resolves it to 'detached'.
+   * @default 'attached' in input mode; 'detached' in dropzone mode
    */
   statusVariant?: FieldStatusPlacement;
   /**
@@ -453,7 +454,7 @@ export function FileInput({
   isRequired = false,
   isLoading = false,
   status: statusProp,
-  statusVariant = "attached",
+  statusVariant: statusVariantProp,
   description,
   placeholder,
   mode = "input",
@@ -536,6 +537,11 @@ export function FileInput({
     (validationError
       ? { type: "error" as const, message: validationError }
       : undefined);
+
+  // A dropzone's tall surface cannot carry an attached message, so an unset
+  // placement is detached there.
+  const statusVariant =
+    statusVariantProp ?? (mode === "dropzone" ? "detached" : "attached");
 
   const { statusIcon, describedBy: statusTooltipDescribedBy } = useInputStatusIcon({
     status,

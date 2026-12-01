@@ -1,0 +1,24 @@
+{
+  "$comment": "Written by `ui-common sync-astryx`. Astryx codemods consumers need when they upgrade across this ui-common version; `ui-common upgrade` runs them with @lablup/ui-common specifiers swapped for Astryx's, and moves the consumer's lab pin and core override.",
+  "astryx": {
+    "from": "0.7.11",
+    "to": "0.7.17"
+  },
+  "lab": {
+    "from": "0.7.11-canary.d810271",
+    "to": "0.7.17-canary.g4493a3c"
+  },
+  "codemods": [
+    {
+      "id": "migrate-item-swipe-actions-to-swipe",
+      "version": "0.7.17",
+      "title": "Migrate Item and ListItem swipe actions to createSwipe"
+    },
+    {
+      "id": "preserve-chat-radius",
+      "version": "0.7.17",
+      "title": "Keep the old chat corners"
+    }
+  ],
+  "optional": []
+}

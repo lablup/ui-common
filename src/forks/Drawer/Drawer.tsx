@@ -1,7 +1,7 @@
 // Copyright (c) Meta Platforms, Inc. and affiliates.
 // Modifications copyright (c) Lablup Inc.
 //
-// Forked from @astryxdesign/core 0.7.11, src/Drawer/Drawer.tsx
+// Forked from @astryxdesign/core 0.7.17, src/Drawer/Drawer.tsx
 // (MIT; see NOTICE). Provenance and the drift guard: src/forks/provenance.json.
 
 "use client";
@@ -44,7 +44,10 @@
  * left out: the touch entrance's input hold (`holdEntranceInput`, 800 lines of
  * module state in core's `inputHold`), so a finger's tap during the slide-in
  * reaches the drawer as it did before; and `useBackdropPress` keeps only
- * the part of upstream's 0.7.8 backdrop rule that reads the DOM.
+ * the part of upstream's 0.7.8 backdrop rule that reads the DOM. 0.7.12's
+ * focus return when the drawer is removed while open is ../focusReturn.ts:
+ * upstream's `prepareFocusReturnOnRemoval` less its focus-ring rule, which
+ * reads core's private interaction-modality state.
  *
  * Delete this fork, and its exports.exclude.json entry, once ui-common's
  * `Modal` and notification stack are top layer themselves and Astryx passes
@@ -178,7 +181,7 @@ function registerNonModalDrawer(id: string): number {
 function unregisterNonModalDrawer(id: string): void {
   openNonModalDrawers.delete(id);
 }
-// @astryxdesign/core 0.7.11 src/hooks/useIsHydrating.ts, which core does not
+// @astryxdesign/core 0.7.17 src/hooks/useIsHydrating.ts, which core does not
 // export: true during server render and the hydrating client render.
 const subscribeNever = () => () => {};
 function useIsHydrating(): boolean {
@@ -189,7 +192,7 @@ function useIsHydrating(): boolean {
   );
 }
 
-// @astryxdesign/core 0.7.11 src/hooks/useSettledOpen.ts, which core does not
+// @astryxdesign/core 0.7.17 src/hooks/useSettledOpen.ts, which core does not
 // export: the open state as the server rendered it, until it first changes.
 function useSettledOpen<T>(
   requested: T,
@@ -205,7 +208,7 @@ function useSettledOpen<T>(
   return [settled, release];
 }
 
-// @astryxdesign/core 0.7.11 src/Layer/useBackdropPress.ts, which core does not
+// @astryxdesign/core 0.7.17 src/Layer/useBackdropPress.ts, which core does not
 // export: a backdrop press dismisses only when it starts and ends there, and
 // not when it light-dismissed a `popover="auto"` layer open above the drawer
 // (a menu in it), which keeps the press as its own. Left out: upstream's
@@ -272,7 +275,7 @@ function useBackdropPress(onBackdropPress: () => void, isEnabled: boolean) {
   return { onPointerDownCapture, onPointerUpCapture, onPointerCancelCapture, onClick };
 }
 
-// @astryxdesign/core 0.7.11 src/utils/chainEventHandlers.ts, which core does
+// @astryxdesign/core 0.7.17 src/utils/chainEventHandlers.ts, which core does
 // not export: every handler runs, in argument order.
 function chainEventHandlers<E extends React.SyntheticEvent>(
   ...handlers: (((event: E) => void) | undefined)[]
@@ -284,7 +287,7 @@ function chainEventHandlers<E extends React.SyntheticEvent>(
   };
 }
 
-// @astryxdesign/core 0.7.11 src/Layer/layerClickBoundary.ts and
+// @astryxdesign/core 0.7.17 src/Layer/layerClickBoundary.ts and
 // src/privateAttributes/layerRoot.stylex.ts, which core does not export: a
 // press inside the drawer runs the drawer's handlers, then stops in the React
 // tree (never natively), and the root carries the layer-root mark.
@@ -623,12 +626,14 @@ export function Drawer({
   // the same state that drives `isOpen` (`side={selected?.side ?? 'end'}`):
   // that state clears on close, so the live prop flips mid-exit and the panel
   // teleports to the other edge and slides out the wrong way. Children stay
-  // mounted for the exit for the same reason; so does the anchor.
-  const exitSideRef = useRef(side);
-  if (isOpen) {
-    exitSideRef.current = side;
+  // mounted for the exit for the same reason; so does the anchor. It is state,
+  // adjusted while the open drawer renders: a ref written here would keep the
+  // side of a render that React discards.
+  const [exitSide, setExitSide] = useState(side);
+  if (isOpen && side !== exitSide) {
+    setExitSide(side);
   }
-  const anchoredSide = isOpen ? side : exitSideRef.current;
+  const anchoredSide = isOpen ? side : exitSide;
 
   const sideStyle = anchoredSide === "start" ? styles.start : styles.end;
   const sideOpenStyle = anchoredSide === "start" ? styles.startOpen : styles.endOpen;

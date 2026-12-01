@@ -1,6 +1,6 @@
 // Copyright (c) Meta Platforms, Inc. and affiliates.
 //
-// Forked from @astryxdesign/lab 0.7.11-canary.d810271, src/Tour/TourContext.ts
+// Forked from @astryxdesign/lab 0.7.17-canary.g4493a3c, src/Tour/TourContext.ts
 // (MIT; see NOTICE). Unchanged: forked with TourStep, which reads it.
 // Provenance and the drift guard: src/forks/provenance.json.
 
@@ -57,6 +57,8 @@ export interface TourContextValue {
   onPrevious: () => void;
   /** Dismiss the tour with a reason. */
   onDismiss: (source: TourDismissSource) => void;
+  /** The element that had focus when the tour started, if any. */
+  getOpener: () => HTMLElement | null;
 }
 
 export const TourContext = createContext<TourContextValue | null>(null);

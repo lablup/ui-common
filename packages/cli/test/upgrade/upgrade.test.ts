@@ -26,6 +26,7 @@ import { fileURLToPath } from "node:url";
 import { afterEach, describe, expect, it } from "vitest";
 
 import { runUpgrade } from "../../cli/upgrade.mjs";
+import { DECLINED_BUILDS } from "../../codemods/0.2/package-json.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const FIXTURES = join(here, "fixtures");
@@ -67,7 +68,7 @@ function copyFixture(name: string) {
 const quiet = { log: () => {}, warn: () => {} };
 
 /** The block the fixture/ consumer carries, as a pnpm 11 project needs it. */
-const ALLOW_BUILDS = `allowBuilds:\n  "@astryxdesign/core": false\n  "@astryxdesign/cli": false`;
+const ALLOW_BUILDS = `allowBuilds:\n  "@astryxdesign/core": false\n  "@astryxdesign/cli": false\n  "esbuild": false`;
 
 const cases = readdirSync(FIXTURES).filter((name) =>
   existsSync(join(FIXTURES, name, "input")),
@@ -210,12 +211,27 @@ describe("ui-common upgrade fixtures", () => {
         join(here, "../../../../fixture/pnpm-workspace.yaml"),
         "utf8",
       );
+      // The indented lines under `allowBuilds:`, up to the next top-level key.
+      const block = /^allowBuilds:[^\n]*\n((?:[ \t][^\n]*(?:\n|$))*)/m.exec(
+        fixture,
+      )?.[1];
+      expect(block).toBeDefined();
       const keys = [
-        ...fixture.matchAll(/^\s+"(@astryxdesign\/[\w-]+)":\s*false/gm),
+        ...(block ?? "").matchAll(/^[ \t]+"?([@\w/.-]+)"?:[ \t]*false/gm),
       ].map((m) => m[1]);
-      expect(keys).toEqual(["@astryxdesign/core", "@astryxdesign/cli"]);
+      expect(keys).toEqual(DECLINED_BUILDS);
       expect(ALLOW_BUILDS).toBe(
         `allowBuilds:\n${keys.map((k) => `  "${k}": false`).join("\n")}`,
+      );
+    });
+
+    it("declines the Astryx and esbuild postinstalls in a pnpm project", async () => {
+      const dir = copyFixture("root-barrel");
+      writeFileSync(join(dir, "pnpm-lock.yaml"), "lockfileVersion: '9.0'\n");
+      const result = await runUpgrade({ cwd: dir, paths: ["src"], to: TO, ...quiet });
+      expect(result.code, JSON.stringify(result.errors)).toBe(0);
+      expect(readFileSync(join(dir, "pnpm-workspace.yaml"), "utf8")).toBe(
+        `${ALLOW_BUILDS}\n`,
       );
     });
 

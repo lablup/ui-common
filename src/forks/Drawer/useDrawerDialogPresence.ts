@@ -1,8 +1,10 @@
 // Copyright (c) Meta Platforms, Inc. and affiliates.
 //
-// Forked from @astryxdesign/core 0.7.11, src/Drawer/useDrawerDialogPresence.ts
+// Forked from @astryxdesign/core 0.7.17, src/Drawer/useDrawerDialogPresence.ts
 // (MIT; see NOTICE). Changed (marked `ui-common:`): a non-modal drawer opens
 // with `show()`, not `showPopover()`, so it stays out of the top layer (Drawer.tsx).
+// 0.7.17's focus return when the drawer is removed while open comes from
+// ../focusReturn.ts, upstream's helper less its focus-ring rule.
 // Provenance and the drift guard: src/forks/provenance.json.
 
 "use client";
@@ -10,7 +12,7 @@
 /**
  * @file useDrawerDialogPresence.ts
  * @input Controlled open state, modal mode, dialog ref, and rendered-state setter
- * @output Coordinates native dialog presence, exit timing, focus restoration, and unmount cleanup
+ * @output Coordinates native dialog presence, exit timing, focus restoration, and unmount cleanup, including focus return after removal while open
  * @position Drawer-internal hook; consumed only by Drawer.tsx
  *
  * The drawer has two independent notions of presence:
@@ -38,6 +40,8 @@ import {
   type SetStateAction,
 } from "react";
 import { flushSync } from "react-dom";
+
+import { prepareFocusReturnOnRemoval } from "../focusReturn";
 
 /** Slack past the computed transition before the backstop gives up waiting. */
 const EXIT_BACKSTOP_BUFFER_MS = 50;
@@ -146,10 +150,14 @@ export function useDrawerDialogPresence({
   // that cleanup would cut off every delayed slide-out.
   useEffect(() => {
     const dialog = dialogRef.current;
+    const returnFocusOnRemoval =
+      dialog == null ? null : prepareFocusReturnOnRemoval(dialog);
     return () => {
       if (dialog && isDrawerHostOpen(dialog)) {
         hideDrawerHost(dialog);
       }
+      // The trigger is null outside an open cycle.
+      returnFocusOnRemoval?.(triggerElementRef.current);
     };
   }, [dialogRef]);
 }

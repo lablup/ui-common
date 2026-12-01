@@ -1,13 +1,13 @@
 {
   "ComplexSelector": {
     "package": "@astryxdesign/core",
-    "version": "0.7.11",
+    "version": "0.7.17",
     "upstream": "https://github.com/facebook/astryx/pull/6362",
     "files": {
-      "src/ComplexSelector/ComplexSelector.tsx": "571b48604bb541b75be5c7c5977f3b6e02eed4cb0a75305ac46795603e6fe17b",
-      "src/ComplexSelector/index.ts": "afba2b6a8d7b7e686cae84eb033c2ad4eafc8b48c8f30997022a1597d943b359",
-      "src/hooks/useResolvedRequired.ts": "626dce28ac1196af80121dd025837f75f53d6f1adaf1fa6e8206d17b536d3883",
-      "dist/ComplexSelector/ComplexSelector.js": "fca0d9a905a673cf8cd44fc9058db11b5d0b7dbb087b28700f25cee3a5e8091b",
+      "src/ComplexSelector/ComplexSelector.tsx": "c19553aafc5e7c16a7ffa3ed80823d53456c75cd5afc69224ff49685aa755b61",
+      "src/ComplexSelector/index.ts": "c9bc2038a5bbd40668905c29ebdf626a0375d51a00fad0ee7a8e0aa084f159bd",
+      "src/hooks/useResolvedRequired.ts": "78fae8b7495759f9384a2cd75a3803646787bdf7eb764a1d9da7dc369d47e215",
+      "dist/ComplexSelector/ComplexSelector.js": "d0177dd661e057296cbb0c01e0c74a372b1946fc37613b1e24b7cabb97fa2677",
       "dist/utils/interactionOverlay.stylex.js": "e198c951ce6ecd01f304c1d67f3ea7493294faed7129db73da2566550f601d8b",
       "src/Field/fieldParts.ts": "67444f567388150535f53437f686d0c950a5360f2e9f15b0ff941f6f5ac74083",
       "src/hooks/useBusyAnnouncement.ts": "ad49bcccafe13863bbde5c936af92c4eee25d0c13491960bfb713c47d66e4af1"
@@ -25,21 +25,22 @@
   },
   "Drawer": {
     "package": "@astryxdesign/core",
-    "version": "0.7.11",
+    "version": "0.7.17",
     "upstream": null,
-    "notes": "Deliberate divergence beyond a fix: a scrimless drawer opens with show() and a z-index (base 1000, later drawers above) instead of upstream's manual popover (showPopover), because ui-common's Modal and notification stack are z-index surfaces a top-layer drawer would cover; aria-modal passes through; a scrimmed (modal) drawer provides its dialog through ModalPortalContext so ui-common's Modal opened inside renders there, in the top layer. Escape routing is upstream's. On an Astryx bump, keep these until ui-common's Modal and notification stack are top layer and Astryx passes aria-modal through. Since 0.7.7, core's private useModalOutlet (toast viewport hosted in an open modal drawer) and ModalAnnounceProvider (announcements from inside the modal drawer) are left out, as is LayerContentBoundary; the stateless helpers 0.7.7 added are inlined.",
+    "notes": "Deliberate divergence beyond a fix: a scrimless drawer opens with show() and a z-index (base 1000, later drawers above) instead of upstream's manual popover (showPopover), because ui-common's Modal and notification stack are z-index surfaces a top-layer drawer would cover; aria-modal passes through; a scrimmed (modal) drawer provides its dialog through ModalPortalContext so ui-common's Modal opened inside renders there, in the top layer. Escape routing is upstream's. On an Astryx bump, keep these until ui-common's Modal and notification stack are top layer and Astryx passes aria-modal through. Since 0.7.7, core's private useModalOutlet (toast viewport hosted in an open modal drawer) and ModalAnnounceProvider (announcements from inside the modal drawer) are left out, as is LayerContentBoundary; the stateless helpers 0.7.7 added are inlined. Since 0.7.12 upstream returns focus to the opener when the drawer is removed while open; the fork does so through src/forks/focusReturn.ts, upstream's prepareFocusReturnOnRemoval less its focus-ring rule (core's private interaction-modality state).",
     "files": {
-      "src/Drawer/Drawer.tsx": "b0de61ae2337c7470793db5f5625b033b22a5e07382feddff8a140da33038083",
-      "src/Drawer/useDrawerDialogPresence.ts": "61bc2c3aae4d281c1a0a40def27314076fdabddf3abec8cb6bef9b7cdfbaebf4",
+      "src/Drawer/Drawer.tsx": "c472f926679349d833b03682b772d9e4f714524c362b6663d1b4fdab8840ea25",
+      "src/Drawer/useDrawerDialogPresence.ts": "404df1357afdad7403a4aac12468831d587eff7d4f8c86dd4240c5311179475e",
       "src/Drawer/index.ts": "9361a3abfdb99a10cae6473e3ad1095fb6845c695673d44ec4ac7f104d0533cd",
-      "dist/Drawer/Drawer.js": "bfdf06366c5a7d089ee6300702075a5328b1a893d778b79fcd371fba644f1c16",
+      "dist/Drawer/Drawer.js": "8fbe0be85deeca58cfdcc4646de1a51576c8a6195e33c3e02535e45c45b1dd55",
       "dist/Layer/layerStructureReset.stylex.js": "c0699e4e2b709929d205dc171ff5d474b0b95865420f31c327855a993e277844",
       "src/hooks/useIsHydrating.ts": "61c0a3581a6fa2b8a40dc47e4b1343b4d75d54c854df27060e747662af7747c0",
       "src/hooks/useSettledOpen.ts": "d95838c17f12a86bec1090e2cc3cbd2bf8370d02a18a20ad5e49214b77bbf30c",
       "src/Layer/useBackdropPress.ts": "16631bac61a53f9d01eca22f114be09966a86a41a0049dfd7475d9a8c3bb0c2a",
       "src/utils/chainEventHandlers.ts": "12375fe37071db75ab037fe6ed620b79a864553c8e452a3278bd7dfc14e41613",
       "src/Layer/layerClickBoundary.ts": "4cdce6e435c278b268fdd1870b57ab75d77db2249e0d6820108e5319a5f9ef28",
-      "src/privateAttributes/layerRoot.stylex.ts": "3ae6eff027819e798e33ab3079928948866161b30489e512eacd5007aa52d13d"
+      "src/privateAttributes/layerRoot.stylex.ts": "ebe9c6261aabb5e6faf5391d0aa24eafd9cf1ebfd3c760ff90d7beba0fe5e621",
+      "src/utils/focusReturn.ts": "ea0c2ab23b47be146fb3e27159f973b7c17157f99a25b357fd501159424c04a0"
     },
     "styles": {
       "file": "src/forks/Drawer/Drawer.styles.ts",
@@ -57,15 +58,16 @@
   },
   "Tour": {
     "package": "@astryxdesign/lab",
-    "version": "0.7.11-canary.d810271",
+    "version": "0.7.17-canary.g4493a3c",
     "upstream": null,
+    "notes": "Since 0.7.17-canary.g4493a3c the step's callout is a non-modal useLayer anchored to the highlight box, not a Popover. Lab reads prepareFocusReturnOnRemoval and useInteractionModalityTracking from @astryxdesign/core/internal/touch, core's entry for its own packages: the fork returns focus through src/forks/focusReturn.ts (upstream's helper less its focus-ring rule) and leaves the modality tracking, which only feeds that rule, out. On a bump, re-check whether lab still hides and re-promotes the highlight overlay (Tour.fork.test.tsx).",
     "files": {
-      "src/Tour/Tour.tsx": "bc639d0d841ae518d00a871d1628f03c97e6813c08a625e4119e8068d7752d0c",
-      "src/Tour/TourStep.tsx": "1cea8429701ef9210e98e985151578c4b220faa112ee85eb6818818cacaa6e06",
-      "src/Tour/TourContext.ts": "638a4cde7e3b10952a04dc1d86de5e2fbc3fff88c7ed12243e30f072458dff36",
+      "src/Tour/Tour.tsx": "7a4326971058118279e27061e8dea7040fb2482458497b2cc448747526160558",
+      "src/Tour/TourStep.tsx": "be31e806fa87d74db57adac2419ff7831f9cd38c922007c4ab3ca39e4fab9768",
+      "src/Tour/TourContext.ts": "649485eea13fcb7d8467c8cef6781c341fc6f2a640c5b1cc7ec5b3ebf1a41d70",
       "src/Tour/useTour.ts": "431878830f7c070e7520dd8c402e6c8cfab1e5ececefa289b3058791ec0ac49b",
       "src/Tour/index.ts": "127c290fb8ed1a977d282e0dd407724c0f133634ec8f38b515dc038f1da2efa8",
-      "dist/Tour/TourStep.js": "e7b192fd1a168aa78b6c8d70f775cb261cc95a46cd4030d24ffb3315d87e6d15"
+      "dist/Tour/TourStep.js": "df64bd88bf2da0d054450ea525516bf375cb7115677f0720a38ae4c8ace824d8"
     },
     "styles": {
       "file": "src/forks/Tour/TourStep.styles.ts",
@@ -74,7 +76,7 @@
   },
   "Stat": {
     "package": "@astryxdesign/lab",
-    "version": "0.7.11-canary.d810271",
+    "version": "0.7.17-canary.g4493a3c",
     "upstream": null,
     "notes": "An addition, not a fix: deltaTooltip, a tooltip anchored to the delta that the delta takes keyboard focus for, with media outside it. Without deltaTooltip the markup is upstream's. On an Astryx bump, keep it until lab has a way to explain the delta.",
     "files": {
@@ -94,13 +96,13 @@
   },
   "Switch": {
     "package": "@astryxdesign/core",
-    "version": "0.7.11",
+    "version": "0.7.17",
     "upstream": null,
     "wrappedBy": "Switch",
     "files": {
-      "src/Switch/Switch.tsx": "771925206b31f08dd068e08361a0f3da0b0d6c896cba63b2a87900d02162de6d",
-      "src/Switch/index.ts": "b3e10a21443b08868eedcb4a26660145c16f7a06216e5e5bed85148c9d78168b",
-      "dist/Switch/Switch.js": "3f4dc312267025e6391e20f045dbca67666c18471d85dfde0ab08fbd19cd8193",
+      "src/Switch/Switch.tsx": "816724ef1fe43542c1cb0bc4a58042fa0627d3f4ffab28ae50ff39dbe2bb4c03",
+      "src/Switch/index.ts": "9f6c578ddda5ded3fb8da92243095ede0a62ffa4e2f0d5e49996153f1f0212d5",
+      "dist/Switch/Switch.js": "a948c68b683915374948882e18be31fa1df4bc679bbc6e5805673b25a8a8841d",
       "dist/Switch/switch.markers.stylex.js": "46f763479368037c8da5ad3b5ec7fdc17d8e4414626b5d2e16220cd376fe9bba",
       "dist/utils/interactionOverlay.stylex.js": "e198c951ce6ecd01f304c1d67f3ea7493294faed7129db73da2566550f601d8b",
       "src/privateAttributes/pressHoldsDrag.stylex.ts": "7c2cfa1fe06a7f05f4136b1796355ac3bce483e5c7c2d7c7d8e1b3e73fcb5292"
@@ -111,7 +113,6 @@
         {
           "file": "dist/Switch/Switch.js",
           "consts": [
-            "wrapperSizeStyles",
             "trackSizeStyles",
             "thumbOffSizeStyles",
             "thumbOnSizeStyles",
@@ -131,20 +132,20 @@
         }
       ]
     },
-    "notes": "Upstream 0.7.7's touch presentation (useSwitchTouch, switchTouch.ts, switchFill.ts and the utils/hitArea observers) is not copied: it runs on core's private gesture, motion and hit-area modules. Its touch-only atoms (TOUCH_ONLY_ATOMS in Switch.tsx), touch-action: pan-y and the press-holds-drag mark are left out with it, so a coarse pointer gets the mouse presentation, plus core's 24px min-width/min-height atoms under (pointer: coarse). Switch.fork.test.tsx re-checks the atom list against astryx.css; re-check on a bump whether core exports those modules."
+    "notes": "Upstream 0.7.7's touch presentation (useSwitchTouch, switchTouch.ts, switchFill.ts and the utils/hitArea observers) is not copied: it runs on core's private gesture, motion and hit-area modules. Its touch-only atoms (TOUCH_ONLY_ATOMS in Switch.tsx), touch-action: pan-y and the press-holds-drag mark are left out with it, so a coarse pointer gets the mouse presentation, plus core's 24px min-width/min-height atoms under (pointer: coarse). Switch.fork.test.tsx re-checks the atom list against astryx.css; re-check on a bump whether core exports those modules. Since 0.7.17 the wrapper has no size namespace and upstream's compiler folds its stylex.props call into class strings: the fork carries the one without touch-action (SWITCH_WRAPPER_CLASS in Switch.tsx), which Switch.fork.test.tsx checks against dist."
   },
   "FileInput": {
     "package": "@astryxdesign/core",
-    "version": "0.7.11",
+    "version": "0.7.17",
     "upstream": null,
     "wrappedBy": "FileInput",
     "files": {
-      "src/FileInput/FileInput.tsx": "d3799d45302ce73bd07767e23c9778b896d6512434ef6e6ecc01b059280be5cc",
-      "src/FileInput/index.ts": "7b0a29d5e380a860c86919aa059e607e3bf3d36ebb67108670e8bf629145bedc",
+      "src/FileInput/FileInput.tsx": "07557369c6c07c5c6c87aaa88df4790222330ac08413418649891d025f4ccd38",
+      "src/FileInput/index.ts": "998d91e1ba729be2d77c038609d41c6f6486298769827ac820890df4be356b5f",
       "src/Field/fieldParts.ts": "67444f567388150535f53437f686d0c950a5360f2e9f15b0ff941f6f5ac74083",
-      "dist/FileInput/FileInput.js": "5ee1344b3619d2169f4fe6f70c29a63cdc644b64aae1ea88772e10543356dd18",
-      "src/hooks/useResolvedRequired.ts": "626dce28ac1196af80121dd025837f75f53d6f1adaf1fa6e8206d17b536d3883",
-      "src/i18n/useListFormatter.ts": "496935def0603872d4ea71dff10f0fce98b361d44e2dbf3785bb0465d0f17698",
+      "dist/FileInput/FileInput.js": "fe73d0eb430bb948a67edc117db2c8ee8c0f52775632ecdd0ec50e0f1ac23c2a",
+      "src/hooks/useResolvedRequired.ts": "78fae8b7495759f9384a2cd75a3803646787bdf7eb764a1d9da7dc369d47e215",
+      "src/i18n/useListFormatter.ts": "78003e1209a54105d09e38c1cf420302611da918a0893b5cdfd69fd7f92100cc",
       "src/hooks/useBusyAnnouncement.ts": "ad49bcccafe13863bbde5c936af92c4eee25d0c13491960bfb713c47d66e4af1"
     },
     "styles": {

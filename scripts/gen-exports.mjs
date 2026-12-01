@@ -614,7 +614,9 @@ export async function generate() {
   );
 
   const droppedFromRoot = new Set();
-  // name -> the exclusion that dropped it, and the declaration it names.
+  // name -> each exclusion that dropped it, and the declaration it names. Two
+  // excluded subpaths can export one name: DateInput and DateTimeInput both
+  // export `DateInputEntryError`.
   const droppedBy = new Map();
   // excluded subpath -> every name it exports.
   const excludedSubpathNames = new Map();
@@ -628,10 +630,10 @@ export async function generate() {
     excludedSubpathNames.set(s.subpath, [...names.values, ...names.types]);
     for (const n of [...names.values, ...names.types]) {
       droppedFromRoot.add(n);
-      droppedBy.set(n, {
-        exclusion,
-        target: exportTarget(checker, sourceOf(types), n),
-      });
+      droppedBy.set(n, [
+        ...(droppedBy.get(n) ?? []),
+        { exclusion, target: exportTarget(checker, sourceOf(types), n) },
+      ]);
     }
   }
   report.droppedFromRoot = [...droppedFromRoot].sort();
@@ -643,12 +645,8 @@ export async function generate() {
    * qualifies: a name that means something else still breaks the name rule,
    * unless the custom is that subpath's same-name fork.
    */
-  const droppedFor = (custom, n) => {
-    const dropped = droppedBy.get(n);
-    return dropped && dropped.exclusion?.replacedBy === custom.name
-      ? dropped
-      : undefined;
-  };
+  const droppedFor = (custom, n) =>
+    droppedBy.get(n)?.find((d) => d.exclusion?.replacedBy === custom.name);
   const isReinstated = (custom, n) => {
     const dropped = droppedFor(custom, n);
     if (!dropped) return false;
@@ -666,6 +664,8 @@ export async function generate() {
   const customBlocks = [];
   const rootNames = new Set([...coreValues, ...coreTypes]);
   const forkedInRoot = [];
+  // name -> the Astryx declaration a replacement already put back in the barrel.
+  const reinstatedTargets = new Map();
 
   for (const custom of customs) {
     // Emitted into the mirror whose names it replaces, above.
@@ -696,13 +696,19 @@ export async function generate() {
       for (const n of list) {
         const reinstated = isReinstated(custom, n);
         if (reinstated || isForkedName(custom, n)) {
+          // Two replacements re-export one Astryx declaration unchanged: the
+          // barrel takes it from the first, and each keeps it on its subpath.
+          if (reinstated && reinstatedTargets.get(n) === droppedFor(custom, n).target)
+            continue;
           if (rootNames.has(n)) {
             throw new Error(
               `exports.customs.json: "${n}" is exported twice from the root barrel.`,
             );
           }
-          if (reinstated) report.reinstated.push(n);
-          else forkedInRoot.push(n);
+          if (reinstated) {
+            report.reinstated.push(n);
+            reinstatedTargets.set(n, droppedFor(custom, n).target);
+          } else forkedInRoot.push(n);
           rootNames.add(n);
           keep[bucket].push(n);
           continue;

@@ -59,6 +59,25 @@ describe("AlertModal", () => {
     expect(document.activeElement).toBe(screen.getByRole("button", { name: "Cancel" }));
   });
 
+  // A disabled Cancel is not stood in for by the action: a stray Enter must
+  // not confirm a destructive action.
+  it("focuses the dialog surface, not the action, when Cancel is disabled", () => {
+    renderAlert({ isCancelDisabled: true });
+
+    const surface = screen.getByRole("alertdialog").firstElementChild;
+    expect(document.activeElement).toBe(surface);
+    expect(screen.getByRole("button", { name: "Delete" })).not.toHaveFocus();
+  });
+
+  it("focuses the dialog surface when both buttons are disabled", () => {
+    renderAlert({ isCancelDisabled: true, isActionLoading: true });
+
+    const surface = screen.getByRole("alertdialog").firstElementChild;
+    expect(document.activeElement).toBe(surface);
+    expect(screen.getByRole("button", { name: "Cancel" })).not.toHaveFocus();
+    expect(screen.getByRole("button", { name: "Delete" })).not.toHaveFocus();
+  });
+
   it.each([
     { label: "Escape", cancels: true },
     { label: "a backdrop click", cancels: false },
@@ -93,11 +112,22 @@ describe("AlertModal", () => {
     expect(onOpenChange).not.toHaveBeenCalled();
   });
 
-  it("disables either button on request", () => {
-    renderAlert({ isCancelDisabled: true, isActionDisabled: true });
+  // A disabled Astryx Button keeps its Tab stop (aria-disabled, not the
+  // native attribute) and ignores a press.
+  it("disables either button on request", async () => {
+    const { onAction, onOpenChange } = renderAlert({
+      isCancelDisabled: true,
+      isActionDisabled: true,
+    });
 
-    expect(screen.getByRole("button", { name: "Cancel" })).toBeDisabled();
-    expect(screen.getByRole("button", { name: "Delete" })).toBeDisabled();
+    const cancel = screen.getByRole("button", { name: "Cancel" });
+    const action = screen.getByRole("button", { name: "Delete" });
+    expect(cancel).toHaveAttribute("aria-disabled", "true");
+    expect(action).toHaveAttribute("aria-disabled", "true");
+    await userEvent.click(cancel);
+    await userEvent.click(action);
+    expect(onAction).not.toHaveBeenCalled();
+    expect(onOpenChange).not.toHaveBeenCalled();
   });
 
   it("takes a caller's cancel label over the catalog", () => {

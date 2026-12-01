@@ -5,8 +5,54 @@ Versioning follows the policy in [CONTRIBUTING.md](CONTRIBUTING.md#versioning).
 
 ## [Unreleased]
 
+## [0.2.0-alpha.22]
+
+Astryx 0.7.11 → 0.7.17 (`@astryxdesign/lab` 0.7.17-canary.g4493a3c). Astryx's
+own release notes:
+https://github.com/facebook/astryx/releases/tag/v0.7.12,
+https://github.com/facebook/astryx/releases/tag/v0.7.13,
+https://github.com/facebook/astryx/releases/tag/v0.7.14,
+https://github.com/facebook/astryx/releases/tag/v0.7.15,
+https://github.com/facebook/astryx/releases/tag/v0.7.16,
+https://github.com/facebook/astryx/releases/tag/v0.7.17
+(`Theme` keeps a runtime theme's CSS while any `Theme` uses it, disabled
+`Button`s keep their Tab stop, `Item` / `ListItem` swipe actions through
+`createSwipe`, palette seeds for `defineTheme`, row and column windowing and
+infinite loading for `Table`, `entryErrorBehavior` on the date, time and
+number inputs, chat corners that follow the container radius, text inside a
+`Theme` on the theme's body size and leading, semibold field labels).
+`ui-common upgrade --from 0.2.0-alpha.21` runs Astryx's two codemods for the
+span, `migrate-item-swipe-actions-to-swipe` and `preserve-chat-radius` (both
+0.7.17), and moves the lab pin and its core override. No export or subpath is
+removed. **Breaking:** rendering and behaviour defaults change (see Changed),
+and consumers set the `@astryxdesign/lab` core override to `0.7.17`.
+
 ### Added
 
+- New root names: `createSwipe`, `Swipe`, `SwipeAction`,
+  `CreateSwipeOptions`, `createReorderable`, `Reorderable`,
+  `ReorderableOptions`, `ReorderMove`, `useTableRowsVirtualization`,
+  `useTableColumnsVirtualization`, `useTableInfiniteScroll` and their
+  `Use…Config` types, `TableVirtualizationCapability`,
+  `TablePluginRenderState`, `TableRenderContext`, `TableRowContext`,
+  `StyleBlock`, `EntryErrorBehavior`, `DateInputEntryError`,
+  `NumberInputEntryError`, `TimeInputEntryError`, `BaseTypeaheadMenu`,
+  `BaseTypeaheadHandle`, `BaseTypeaheadDialogMenuInfo` and
+  `BaseTypeaheadListboxMenuInfo`. New mirrored subpaths: `Swipe` and
+  `palette` (`themePalette` and the tonal palette generator, for
+  `defineTheme({ palette })`). The eight `internal/*` subpaths core adds
+  (`internal/{reorder,scroll-anchoring,page-scroller,line-clamp,virtualization,committed-ref,clipboard-copy,shared-context}`)
+  are not mirrored (`exports.exclude.json`), as `internal/touch` is not:
+  Astryx reserves them for its own packages, outside its public API. New in
+  `@lablup/ui-common/lab`: `MediaPlayer`,
+  `MediaPlayerElement`, `AudioPlayer`, `VideoPlayer`, the media controls
+  (`MediaPlayButton`, `MediaSeekButton`, `MediaTimeSlider`, `MediaTime`,
+  `MediaVolume`, `MediaPlaybackRate`, `MediaCaptionsButton`,
+  `MediaFullscreenButton`), `useMediaPlayer`, `useMediaPlaybackTime`,
+  `ChatVirtualizer`, `DialogHeroHeader`, `LineClamp`, `TabBar`, `TabBarItem`,
+  `TabBarMoreList`, the weighted icons (`WeightedSVGIcon`,
+  `WeightedIconSprite`, `buildWeightedIcon`, `ICON_WEIGHTS` and the starter
+  icons) and their types. No subpath was removed.
 - **`PasswordInput`** (`@lablup/ui-common/PasswordInput`): a password
   field with a show/hide toggle, for `Form.Item`.
   It takes `TextInput`'s props, minus `type`, `hasSpellCheck`,
@@ -71,8 +117,111 @@ Versioning follows the policy in [CONTRIBUTING.md](CONTRIBUTING.md#versioning).
   checkboxes are unchanged. Off by default, so existing call sites render as
   before.
 
+### Changed
+
+- **Astryx 0.7.12 to 0.7.17** (see the heading above for the notes). What a
+  consumer can see:
+  - **A disabled `Button` or `IconButton` keeps its Tab stop** (0.7.12): it
+    no longer renders the native `disabled` attribute, exposes
+    `aria-disabled="true"`, and ignores clicks, Enter and Space.
+    `toBeDisabled()` on one becomes `toHaveAttribute('aria-disabled', 'true')`.
+    The buttons of `AlertModal`, `ConfirmPopover`, `DeleteConfirmModal`,
+    `PasswordInput`'s toggle and the `DateTimeRangeInput` / `TimeRangeInput`
+    confirm and preset buttons follow. `Modal`'s first focus never lands on
+    such a disabled control, where Enter and Space do nothing; Tab still
+    reaches it. When the `[data-autofocus]` control is disabled, the dialog
+    surface takes focus, not another control, which could be the
+    destructive one. Without a `[data-autofocus]` control, a disabled
+    control is skipped for the next enabled one, as Astryx's `Popover`
+    does, and with no enabled control at all the surface takes focus too,
+    where a modal with no control left focus on the page. The surface is
+    focusable only until focus leaves it, and draws Astryx's focus ring for
+    keyboard focus, as Astryx's own dialog does. An `AlertModal` opened
+    with `isCancelDisabled` therefore focuses its surface, where it focused
+    the action, and so does one with `isActionLoading` as well, where it
+    focused the busy action.
+  - **Text inside a `Theme` that sets no size or line height takes the
+    theme's body size and leading** (`--text-body-size`, 14px by default, and
+    `--text-body-leading`), not the browser's 16px and the reset's 1.5
+    (0.7.17). Core parts that set a text role's size set its leading too, so
+    table rows, for one, are shorter. To keep the old text, set a
+    `font-size` / `line-height` on your container inside the `Theme`, or the
+    two tokens in your theme.
+  - **Field labels use the semibold weight**, `CheckboxInput` and `Switch`
+    labels too (0.7.17). A font with no medium face (Arial, Helvetica,
+    Liberation Sans) draws them bold.
+  - **Chat corners follow the container radius:** `--radius-chat` defaults to
+    `var(--radius-container)`, not 28px (0.7.17). The neutral theme, and so
+    the Lablup theme, still set 28px. `preserve-chat-radius` adds
+    `--radius-chat: 28px` to a consumer's own `defineTheme` call, so its chat
+    corners stay as they were.
+  - **`Item` and `ListItem` take swipe actions from one prop, `swipe`**, made
+    by `createSwipe({ leading, trailing, swipeBehavior })` (root or
+    `@lablup/ui-common/Swipe`); each action has an `id`, and `onActivate`
+    receives `{ id, itemKey }` (0.7.17). `swipeActions` and `swipeBehavior`
+    are deprecated: `migrate-item-swipe-actions-to-swipe` rewrites them.
+  - A data-driven `Table`'s column headings follow its `textOverflow`: under
+    the default `wrap`, a long heading wraps instead of ending in an ellipsis
+    (0.7.17).
+  - `Dialog` (so `Modal`), `Popover` and `DropdownMenu` move focus as they
+    close only when the close would strand it, and then along a fallback
+    chain (the opener, the trigger, …, the page's `main`) instead of to the
+    page body; a `DropdownMenu` no longer focuses its trigger at close when
+    focus never entered the menu (0.7.17).
+  - A `Theme` in `system` mode follows the page root's `color-scheme`, and
+    Astryx's stylesheet and built themes set no scheme on the page root: the
+    Lablup theme's `theme.css` no longer writes
+    `:root { color-scheme: light dark; }`. An app that loads `reset.css`
+    follows the device as before; one that does not, and names no scheme,
+    stays light (0.7.17).
+- **pnpm 11 consumers decide `esbuild`'s build:** `@astryxdesign/cli` 0.7.17,
+  which `@lablup/ui-common-cli` depends on, brings `esbuild`, whose
+  postinstall pnpm 11 stops the install for (`ERR_PNPM_IGNORED_BUILDS`) until
+  `allowBuilds` allows or declines it. It checks that the binary from
+  esbuild's platform package is in place, and fetches the binary itself only
+  when that optional package was not installed, so `esbuild: false` is
+  enough unless the project installs without optional dependencies; a
+  project that already allows it needs nothing. `ui-common adopt` and the
+  0.1 → 0.2 step of `ui-common upgrade` decline it with the Astryx packages
+  when the project does not decide it yet; an upgrade from an earlier 0.2
+  prerelease does not add it. The README's `allowBuilds` blocks and the
+  install fixture list it.
+- The forks follow Astryx 0.7.17 and lab 0.7.17-canary.g4493a3c (re-taken by
+  a three-way merge, `sync-forks --accept`): `ComplexSelector` takes
+  `disabledMessage`, a tooltip with the reason a disabled selector is
+  disabled, which also describes its trigger (0.7.14), and throws in
+  development when `children` is not a function; `Drawer` returns focus to its
+  opener when it is removed while open (0.7.12); `FileInput`'s dropzone
+  defaults `statusVariant` to `detached`; `Switch`'s wrapper has no size of
+  its own; lab `Tour`'s callout is a non-modal layer anchored to the
+  highlight, not a `Popover`, so its target can be any element; without a
+  backdrop, a press on the page or the target leaves the tour running, where
+  it ended the tour with `onDismiss("close")`, and Escape ends it with
+  `onDismiss("escape")`, where it reported `"close"`;
+  `Stat` is lab's file unchanged. `Drawer` and `Tour` return focus through
+  `src/forks/focusReturn.ts`, upstream's `prepareFocusReturnOnRemoval`
+  without its focus-ring rule, which reads core's private
+  interaction-modality state: the returned focus takes the browser's own
+  ring.
+- The `ui-common` agent skill (`ui-common init --user`) carries Astryx's
+  reworded workflow step, with its prop naming (`label`, `is` / `has`
+  booleans, `value` and `onChange`), and says that the form controls take
+  `disabled`, not `isDisabled`.
+
 ### Fixed
 
+- **`Theme` keeps a runtime theme's CSS while any `Theme` still uses it**
+  (Astryx 0.7.12, facebook/astryx#10178). `@lablup/ui-common/theme`
+  re-exports Astryx's `Theme`. On 0.7.11 the first `<Theme>` that used a
+  runtime (not built) theme injected its `<style>` tags and removed them when
+  its `theme` prop changed or it unmounted, even while other `<Theme>`s still
+  used that theme name, which then lost their component overrides and prose
+  defaults. A built theme, which imports its CSS as a file, was not affected.
+- `ui-common sync-astryx --lab` records the lab canary the bump moved from in
+  `upstream.json`; it read the pin after moving it, so `from` and `to` were
+  the same. `gen:exports` accepts one Astryx name dropped by two excluded
+  subpaths whose replacements re-export it unchanged (`DateInputEntryError`,
+  from `DateInput` and `DateTimeInput`): the root barrel exports it once.
 - **`BoardItemTitle`: a long title no longer overflows a narrow row.** The
   title group did not shrink (`flex-shrink: 0`), so it stayed as wide as its
   text: a title wider than the item spilled past its edge and was clipped,
