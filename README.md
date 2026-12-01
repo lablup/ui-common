@@ -616,11 +616,12 @@ pnpm add -D @lablup/ui-common-cli@<the @lablup/ui-common version>
 
 Under pnpm 11, allow or decline the Astryx packages' postinstall (it only
 prints an `astryx init` nudge) in `pnpm-workspace.yaml`, or the install stops
-with `ERR_PNPM_IGNORED_BUILDS` (`ui-common upgrade` adds the entries a pnpm
-project does not decide yet). Decide `esbuild` there too, a dependency of
+with `ERR_PNPM_IGNORED_BUILDS`. Decide `esbuild` there too, a dependency of
 `@astryxdesign/cli` since 0.7.17 whose postinstall checks its platform
-binary and fetches it only when optional dependencies were skipped;
-`ui-common upgrade` does not add it:
+binary and fetches it only when optional dependencies were skipped.
+`ui-common adopt` and `ui-common upgrade --from 0.1` add the entries a pnpm
+project does not decide yet, `esbuild` included; an upgrade from an earlier
+0.2 prerelease does not add `esbuild`:
 
 ```yaml
 allowBuilds:

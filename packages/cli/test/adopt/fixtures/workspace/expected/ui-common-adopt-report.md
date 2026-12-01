@@ -53,7 +53,7 @@ Ran the codemods over 9 files under `.`, `packages/kit`, `packages/web`; searche
 - packages/web/package.json: added @lablup/ui-common 0.2.0 to dependencies: the one dependency that brings Astryx (core, theme-neutral) at the versions it pins.
 - packages/web/package.json: added @lablup/ui-common-cli 0.2.0 to devDependencies: the `ui-common` bin (`ui-common doctor`, `ui-common agents`, the Astryx CLI in @lablup/ui-common terms), released at the same version as @lablup/ui-common.
 - packages/web/package.json: dependencies["@astryxdesign/core"] is "catalog:", which resolves to 0.6.2; @lablup/ui-common 0.2.0 pins 0.7.17. Move that entry to 0.7.17.
-- added @astryxdesign/core, @astryxdesign/cli to allowBuilds in pnpm-workspace.yaml, declined: their postinstall only prints an `astryx init` nudge, and pnpm 11 stops the install (ERR_PNPM_IGNORED_BUILDS) until each is allowed or declined.
+- added @astryxdesign/core, @astryxdesign/cli to allowBuilds in pnpm-workspace.yaml, declined: the Astryx postinstalls only print an `astryx init` nudge; pnpm 11 stops the install (ERR_PNPM_IGNORED_BUILDS) until each is allowed or declined.
 
 ## Manual review
 

@@ -38,12 +38,13 @@ and consumers set the `@astryxdesign/lab` core override to `0.7.17`.
   `StyleBlock`, `EntryErrorBehavior`, `DateInputEntryError`,
   `NumberInputEntryError`, `TimeInputEntryError`, `BaseTypeaheadMenu`,
   `BaseTypeaheadHandle`, `BaseTypeaheadDialogMenuInfo` and
-  `BaseTypeaheadListboxMenuInfo`. New mirrored subpaths: `Swipe`, `palette`
-  (`themePalette` and the tonal palette generator, for
-  `defineTheme({ palette })`) and
-  `internal/{reorder,scroll-anchoring,page-scroller,line-clamp,virtualization,committed-ref,clipboard-copy,shared-context}`,
-  which Astryx reserves for its own packages, mirrored as the `internal/*`
-  entries 0.7.11 added are. New in `@lablup/ui-common/lab`: `MediaPlayer`,
+  `BaseTypeaheadListboxMenuInfo`. New mirrored subpaths: `Swipe` and
+  `palette` (`themePalette` and the tonal palette generator, for
+  `defineTheme({ palette })`). The eight `internal/*` subpaths core adds
+  (`internal/{reorder,scroll-anchoring,page-scroller,line-clamp,virtualization,committed-ref,clipboard-copy,shared-context}`)
+  are not mirrored (`exports.exclude.json`), as `internal/touch` is not:
+  Astryx reserves them for its own packages, outside its public API. New in
+  `@lablup/ui-common/lab`: `MediaPlayer`,
   `MediaPlayerElement`, `AudioPlayer`, `VideoPlayer`, the media controls
   (`MediaPlayButton`, `MediaSeekButton`, `MediaTimeSlider`, `MediaTime`,
   `MediaVolume`, `MediaPlaybackRate`, `MediaCaptionsButton`,
@@ -126,10 +127,14 @@ and consumers set the `@astryxdesign/lab` core override to `0.7.17`.
     `toBeDisabled()` on one becomes `toHaveAttribute('aria-disabled', 'true')`.
     The buttons of `AlertModal`, `ConfirmPopover`, `DeleteConfirmModal`,
     `PasswordInput`'s toggle and the `DateTimeRangeInput` / `TimeRangeInput`
-    confirm and preset buttons follow. A `Modal`'s `data-autofocus` button
-    now takes focus while disabled: an `AlertModal` opened with
-    `isCancelDisabled` focuses its disabled Cancel, where it focused the
-    action.
+    confirm and preset buttons follow. `Modal`'s first focus skips such a
+    disabled control, as Astryx's `Popover` does, so it never lands where
+    Enter and Space do nothing; Tab still reaches it. With every control
+    disabled, or none at all, the dialog surface takes focus, where a modal
+    with no control left focus on the page, and draws Astryx's focus ring
+    for keyboard focus, as Astryx's own dialog does. An `AlertModal` opened
+    with `isCancelDisabled` focuses its action, as before; with
+    `isActionLoading` too, its surface, where it focused the busy action.
   - **Text inside a `Theme` that sets no size or line height takes the
     theme's body size and leading** (`--text-body-size`, 14px by default, and
     `--text-body-leading`), not the browser's 16px and the reset's 1.5
@@ -171,8 +176,10 @@ and consumers set the `@astryxdesign/lab` core override to `0.7.17`.
   esbuild's platform package is in place, and fetches the binary itself only
   when that optional package was not installed, so `esbuild: false` is
   enough unless the project installs without optional dependencies; a
-  project that already allows it needs nothing. `ui-common upgrade` and
-  `adopt` do not add the entry. The README's `allowBuilds` blocks and the
+  project that already allows it needs nothing. `ui-common adopt` and the
+  0.1 → 0.2 step of `ui-common upgrade` decline it with the Astryx packages
+  when the project does not decide it yet; an upgrade from an earlier 0.2
+  prerelease does not add it. The README's `allowBuilds` blocks and the
   install fixture list it.
 - The forks follow Astryx 0.7.17 and lab 0.7.17-canary.g4493a3c (re-taken by
   a three-way merge, `sync-forks --accept`): `ComplexSelector` takes

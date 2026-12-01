@@ -269,6 +269,34 @@ describe("Modal dismissal", () => {
   });
 });
 
+describe("Modal first focus", () => {
+  // An aria-disabled control keeps its Tab stop; the first focus skips it.
+  it("skips an aria-disabled [data-autofocus] control for the next enabled one", () => {
+    render(
+      <Modal isOpen onOpenChange={() => {}} aria-label="Pick">
+        <button type="button" aria-disabled="true" data-autofocus="">
+          Disabled
+        </button>
+        <button type="button">Enabled</button>
+      </Modal>,
+    );
+    expect(screen.getByRole("button", { name: "Enabled" })).toHaveFocus();
+  });
+
+  it("focuses its surface when no control can take focus", () => {
+    render(
+      <Modal isOpen onOpenChange={() => {}} aria-label="Note">
+        <button type="button" aria-disabled="true">
+          Disabled
+        </button>
+      </Modal>,
+    );
+    const surface = screen.getByRole("dialog").firstElementChild;
+    expect(document.activeElement).toBe(surface);
+    expect(surface).toHaveAttribute("tabindex", "-1");
+  });
+});
+
 /**
  * A tooltip is a layer on Astryx's dismissal stack while it shows, so Escape
  * closes it before the modal. These pin that the modal is never left behind a

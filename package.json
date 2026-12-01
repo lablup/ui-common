@@ -601,10 +601,6 @@
       "types": "./dist/astryx/internal/indicatorPress.stylex.d.ts",
       "import": "./dist/astryx/internal/indicatorPress.stylex.js"
     },
-    "./internal/reorder": {
-      "types": "./dist/astryx/internal/reorder.d.ts",
-      "import": "./dist/astryx/internal/reorder.js"
-    },
     "./internal/touchHitArea.stylex": {
       "types": "./dist/astryx/internal/touchHitArea.stylex.d.ts",
       "import": "./dist/astryx/internal/touchHitArea.stylex.js"
@@ -624,34 +620,6 @@
     "./internal/dialog-context": {
       "types": "./dist/astryx/internal/dialog-context.d.ts",
       "import": "./dist/astryx/internal/dialog-context.js"
-    },
-    "./internal/scroll-anchoring": {
-      "types": "./dist/astryx/internal/scroll-anchoring.d.ts",
-      "import": "./dist/astryx/internal/scroll-anchoring.js"
-    },
-    "./internal/page-scroller": {
-      "types": "./dist/astryx/internal/page-scroller.d.ts",
-      "import": "./dist/astryx/internal/page-scroller.js"
-    },
-    "./internal/line-clamp": {
-      "types": "./dist/astryx/internal/line-clamp.d.ts",
-      "import": "./dist/astryx/internal/line-clamp.js"
-    },
-    "./internal/virtualization": {
-      "types": "./dist/astryx/internal/virtualization.d.ts",
-      "import": "./dist/astryx/internal/virtualization.js"
-    },
-    "./internal/committed-ref": {
-      "types": "./dist/astryx/internal/committed-ref.d.ts",
-      "import": "./dist/astryx/internal/committed-ref.js"
-    },
-    "./internal/clipboard-copy": {
-      "types": "./dist/astryx/internal/clipboard-copy.d.ts",
-      "import": "./dist/astryx/internal/clipboard-copy.js"
-    },
-    "./internal/shared-context": {
-      "types": "./dist/astryx/internal/shared-context.d.ts",
-      "import": "./dist/astryx/internal/shared-context.js"
     },
     "./lab": {
       "types": "./dist/astryx/lab.d.ts",

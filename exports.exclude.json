@@ -160,5 +160,45 @@
     "name": "internal/touch",
     "replacedBy": null,
     "reason": "Astryx's internal entry for its own packages (lab imports it), outside Astryx's public API and compatibility promise; consumers never import it."
+  },
+  {
+    "name": "internal/reorder",
+    "replacedBy": null,
+    "reason": "Astryx's internal entry for its own packages (lab imports it), outside Astryx's public API and compatibility promise; consumers never import it."
+  },
+  {
+    "name": "internal/scroll-anchoring",
+    "replacedBy": null,
+    "reason": "Astryx's internal entry for its own packages (lab imports it), outside Astryx's public API and compatibility promise; consumers never import it."
+  },
+  {
+    "name": "internal/page-scroller",
+    "replacedBy": null,
+    "reason": "Astryx's internal entry for its own packages (lab imports it), outside Astryx's public API and compatibility promise; consumers never import it."
+  },
+  {
+    "name": "internal/line-clamp",
+    "replacedBy": null,
+    "reason": "Astryx's internal entry for its own packages (lab imports it), outside Astryx's public API and compatibility promise; consumers never import it."
+  },
+  {
+    "name": "internal/virtualization",
+    "replacedBy": null,
+    "reason": "Astryx's internal entry for its own packages (reserved for core and lab), outside Astryx's public API and compatibility promise; consumers never import it."
+  },
+  {
+    "name": "internal/committed-ref",
+    "replacedBy": null,
+    "reason": "Astryx's internal entry for its own packages (lab imports it), outside Astryx's public API and compatibility promise; consumers never import it."
+  },
+  {
+    "name": "internal/clipboard-copy",
+    "replacedBy": null,
+    "reason": "Astryx's internal entry for its own packages (lab imports it), outside Astryx's public API and compatibility promise; consumers never import it."
+  },
+  {
+    "name": "internal/shared-context",
+    "replacedBy": null,
+    "reason": "Astryx's internal entry for its own packages (lab imports it), outside Astryx's public API and compatibility promise; consumers never import it."
   }
 ]

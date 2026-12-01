@@ -69,7 +69,12 @@ import { Layout, LayoutContent, LayoutFooter } from "@astryxdesign/core/Layout";
 import { dataAttr } from "@astryxdesign/core/naming";
 import { HStack } from "@astryxdesign/core/Stack";
 import { useThemeName } from "@astryxdesign/core/theme";
-import { devWarn, isFocusDetached, mergeRefs } from "@astryxdesign/core/utils";
+import {
+  devWarn,
+  focusOutlineStyles,
+  isFocusDetached,
+  mergeRefs,
+} from "@astryxdesign/core/utils";
 
 import { useUicTranslator } from "../../i18n/useUicTranslator";
 import { NoFormItemContext } from "../Form/context";
@@ -79,6 +84,10 @@ import "./Modal.css";
 
 const HEADING_SELECTOR = '[role="heading"], h1, h2, h3, h4, h5, h6';
 const DIALOG_SELECTOR = 'dialog, [role="dialog"], [role="alertdialog"]';
+// SYNC: Astryx's `FOCUSABLE_SELECTOR` (core src/hooks/focusableSelector.ts),
+// which core exports only to its own packages; diff it on an Astryx bump.
+const FOCUSABLE_SELECTOR =
+  'button:not([disabled]), a[href], area[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"]):not([disabled]), [contenteditable]:not([contenteditable="false"]), audio[controls], video[controls], iframe, details > summary:first-child';
 
 /** Props for the primary action button, beyond what `Modal` sets itself. */
 export type ModalActionButtonProps = Partial<
@@ -157,6 +166,51 @@ function findDialogTitle(node: HTMLElement): HTMLElement | null {
     if (heading.closest(DIALOG_SELECTOR) === node) return heading;
   }
   return null;
+}
+
+/**
+ * Whether `element`, or an ancestor inside `container`, is aria-disabled: a
+ * disabled Astryx Button keeps its Tab stop that way. SYNC: Astryx's
+ * `isDisabledWithin` (core src/hooks/focusableSelector.ts), which core does
+ * not export.
+ */
+function isDisabledWithin(element: Element, container: Element): boolean {
+  const disabled = element.closest('[aria-disabled="true"]');
+  return disabled != null && container.contains(disabled);
+}
+
+/** A control the browser can focus and assistive technology can reach. */
+function isReachable(element: HTMLElement): boolean {
+  return element.closest('[inert], [hidden], [aria-hidden="true"]') == null;
+}
+
+/** Focuses `element`; whether focus landed on it. */
+function attemptFocus(element: HTMLElement): boolean {
+  element.focus();
+  return element.ownerDocument.activeElement === element;
+}
+
+/**
+ * The first focus of an open modal: a `[data-autofocus]` element, then the
+ * title, then the first focusable control. As in Astryx's Popover, an
+ * aria-disabled candidate is skipped; Tab still reaches it. With none left,
+ * the surface takes focus, as Astryx's native dialog does.
+ */
+function focusOnOpen(node: HTMLElement) {
+  const enabled = (element: HTMLElement) =>
+    isReachable(element) && !isDisabledWithin(element, node);
+  const title = findDialogTitle(node);
+  const candidates = [
+    ...[...node.querySelectorAll<HTMLElement>("[data-autofocus]")].filter(enabled),
+    ...(title ? [title] : []),
+    ...[...node.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR)].filter(enabled),
+  ];
+  if (candidates.some(attemptFocus)) return;
+  const surface = node.firstElementChild;
+  if (surface instanceof HTMLElement) {
+    surface.tabIndex = -1;
+    surface.focus();
+  }
 }
 
 /**
@@ -310,7 +364,7 @@ function ModalSurface({
     };
   }, [isActive, dialogHost]);
 
-  const { containerRef, focusFirst } = useFocusTrap<HTMLDivElement>({
+  const { containerRef } = useFocusTrap<HTMLDivElement>({
     isActive: isActive && isTopmost,
   });
 
@@ -368,15 +422,11 @@ function ModalSurface({
     };
   }, [isActive, containerRef]);
 
-  // `[data-autofocus]` wins, then the title, then the first focusable.
   useEffect(() => {
     const node = containerRef.current;
     if (!isActive || !node) return;
-    const target =
-      node.querySelector<HTMLElement>("[data-autofocus]") ?? findDialogTitle(node);
-    target?.focus();
-    if (document.activeElement !== target) focusFirst();
-  }, [isActive, containerRef, focusFirst]);
+    focusOnOpen(node);
+  }, [isActive, containerRef]);
 
   const hasWarnedRef = useRef(false);
   useEffect(() => {
@@ -541,7 +591,8 @@ function ModalSurface({
           maxHeight={maxHeight}
           variant={variant}
           padding={padding}
-          xstyle={xstyle}
+          // The ring Astryx's native dialog draws when it holds focus itself.
+          xstyle={[focusOutlineStyles.focusVisible, xstyle]}
           className={className}
           style={style}
         >
