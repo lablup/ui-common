@@ -457,15 +457,18 @@ describe("ComplexSelector", () => {
   // ui-common: narrowed. Upstream reads the layer's side and alignment from
   // the dev-mode StyleX class names Astryx's own test run compiles
   // (`useLayer__styles.alignInlineEnd`); this copy renders the compiled dist
-  // class names, so it checks that end alignment changes the layer's classes.
+  // class names, so it checks the inline alignment the layer writes and that
+  // end alignment changes the layer's classes.
   it("supports end-aligned popup positioning", () => {
     const start = render(
       <ComplexSelector label="View options" value={[]}>
         {() => <div>Columns</div>}
       </ComplexSelector>,
     );
-    const startAligned = document.querySelector("[popover]")?.className;
+    const startLayer = document.querySelector("[popover]");
+    const startAligned = startLayer?.className;
     expect(startAligned).toBeTruthy();
+    expect(startLayer?.getAttribute("style")).toMatch(/justify-self:\s*self-start/);
     start.unmount();
 
     render(
@@ -478,6 +481,7 @@ describe("ComplexSelector", () => {
     const popover = document.querySelector("[popover]");
     expect(popover?.className).toBeTruthy();
     expect(popover?.className).not.toBe(startAligned);
+    expect(popover?.getAttribute("style")).toMatch(/justify-self:\s*self-end/);
   });
 
   it("exposes imperative open, close, toggle, and isOpen via handleRef", async () => {

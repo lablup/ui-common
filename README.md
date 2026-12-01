@@ -89,9 +89,11 @@ so does `esbuild`, a dependency of `@astryxdesign/cli` since 0.7.17. pnpm 10
 and later run no dependency's install scripts until the project decides
 about each one: pnpm 10 installs and prints a warning, pnpm 11 fails
 `pnpm install` with `ERR_PNPM_IGNORED_BUILDS`. The Astryx scripts only print
-an `astryx init` hint, and esbuild's only checks that the binary from its
-platform package is in place, so decline them, in `pnpm-workspace.yaml` (keep
-`esbuild: true` if the project already allows it):
+an `astryx init` hint, and esbuild's checks that the binary from its
+platform package is in place, fetching the binary itself only when that
+optional package was not installed, so decline them, in `pnpm-workspace.yaml`
+(keep `esbuild: true` if the project already allows it or installs without
+optional dependencies):
 
 ```yaml
 allowBuilds:
@@ -616,8 +618,9 @@ Under pnpm 11, allow or decline the Astryx packages' postinstall (it only
 prints an `astryx init` nudge) in `pnpm-workspace.yaml`, or the install stops
 with `ERR_PNPM_IGNORED_BUILDS` (`ui-common upgrade` adds the entries a pnpm
 project does not decide yet). Decide `esbuild` there too, a dependency of
-`@astryxdesign/cli` since 0.7.17 whose postinstall only checks its platform
-binary; `ui-common upgrade` does not add it:
+`@astryxdesign/cli` since 0.7.17 whose postinstall checks its platform
+binary and fetches it only when optional dependencies were skipped;
+`ui-common upgrade` does not add it:
 
 ```yaml
 allowBuilds:

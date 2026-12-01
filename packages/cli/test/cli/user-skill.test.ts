@@ -83,6 +83,12 @@ describe("the ui-common skill text", () => {
     expect(body).toContain(SELF_CHECK_CSS);
   });
 
+  // Astryx's workflow line gives `isDisabled` as its boolean naming; the
+  // form controls are Form.Item wrappers that drop it for `disabled`.
+  it("says the form controls take `disabled`, not Astryx's `isDisabled`", () => {
+    expect(body).toMatch(/`Form\.Item`[^\n]*`disabled`, not `isDisabled`/);
+  });
+
   it("renders with a hash line after the frontmatter", () => {
     const rendered = renderUserSkill();
     expect(rendered).toMatch(/\n---\n<!-- ui-common-managed sha256:[0-9a-f]{64} -->\n/);

@@ -167,8 +167,10 @@ and consumers set the `@astryxdesign/lab` core override to `0.7.17`.
 - **pnpm 11 consumers decide `esbuild`'s build:** `@astryxdesign/cli` 0.7.17,
   which `@lablup/ui-common-cli` depends on, brings `esbuild`, whose
   postinstall pnpm 11 stops the install for (`ERR_PNPM_IGNORED_BUILDS`) until
-  `allowBuilds` allows or declines it. It only checks that the binary from
-  esbuild's platform package is in place, so `esbuild: false` is enough; a
+  `allowBuilds` allows or declines it. It checks that the binary from
+  esbuild's platform package is in place, and fetches the binary itself only
+  when that optional package was not installed, so `esbuild: false` is
+  enough unless the project installs without optional dependencies; a
   project that already allows it needs nothing. `ui-common upgrade` and
   `adopt` do not add the entry. The README's `allowBuilds` blocks and the
   install fixture list it.
@@ -180,13 +182,19 @@ and consumers set the `@astryxdesign/lab` core override to `0.7.17`.
   opener when it is removed while open (0.7.12); `FileInput`'s dropzone
   defaults `statusVariant` to `detached`; `Switch`'s wrapper has no size of
   its own; lab `Tour`'s callout is a non-modal layer anchored to the
-  highlight, not a `Popover`, so its target can be any element and, without
-  a backdrop, a press on the page or the target leaves the tour running;
+  highlight, not a `Popover`, so its target can be any element; without a
+  backdrop, a press on the page or the target leaves the tour running, where
+  it ended the tour with `onDismiss("close")`, and Escape ends it with
+  `onDismiss("escape")`, where it reported `"close"`;
   `Stat` is lab's file unchanged. `Drawer` and `Tour` return focus through
   `src/forks/focusReturn.ts`, upstream's `prepareFocusReturnOnRemoval`
   without its focus-ring rule, which reads core's private
   interaction-modality state: the returned focus takes the browser's own
   ring.
+- The `ui-common` agent skill (`ui-common init --user`) carries Astryx's
+  reworded workflow step, with its prop naming (`label`, `is` / `has`
+  booleans, `value` and `onChange`), and says that the form controls take
+  `disabled`, not `isDisabled`.
 
 ### Fixed
 
