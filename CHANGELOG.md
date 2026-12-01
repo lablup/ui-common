@@ -127,14 +127,19 @@ and consumers set the `@astryxdesign/lab` core override to `0.7.17`.
     `toBeDisabled()` on one becomes `toHaveAttribute('aria-disabled', 'true')`.
     The buttons of `AlertModal`, `ConfirmPopover`, `DeleteConfirmModal`,
     `PasswordInput`'s toggle and the `DateTimeRangeInput` / `TimeRangeInput`
-    confirm and preset buttons follow. `Modal`'s first focus skips such a
-    disabled control, as Astryx's `Popover` does, so it never lands where
-    Enter and Space do nothing; Tab still reaches it. With every control
-    disabled, or none at all, the dialog surface takes focus, where a modal
-    with no control left focus on the page, and draws Astryx's focus ring
-    for keyboard focus, as Astryx's own dialog does. An `AlertModal` opened
-    with `isCancelDisabled` focuses its action, as before; with
-    `isActionLoading` too, its surface, where it focused the busy action.
+    confirm and preset buttons follow. `Modal`'s first focus never lands on
+    such a disabled control, where Enter and Space do nothing; Tab still
+    reaches it. When the `[data-autofocus]` control is disabled, the dialog
+    surface takes focus, not another control, which could be the
+    destructive one. Without a `[data-autofocus]` control, a disabled
+    control is skipped for the next enabled one, as Astryx's `Popover`
+    does, and with no enabled control at all the surface takes focus too,
+    where a modal with no control left focus on the page. The surface is
+    focusable only until focus leaves it, and draws Astryx's focus ring for
+    keyboard focus, as Astryx's own dialog does. An `AlertModal` opened
+    with `isCancelDisabled` therefore focuses its surface, where it focused
+    the action, and so does one with `isActionLoading` as well, where it
+    focused the busy action.
   - **Text inside a `Theme` that sets no size or line height takes the
     theme's body size and leading** (`--text-body-size`, 14px by default, and
     `--text-body-leading`), not the browser's 16px and the reset's 1.5

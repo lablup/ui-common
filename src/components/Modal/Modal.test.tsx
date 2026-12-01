@@ -6,7 +6,7 @@
  * jsdom treats `inert` as markup only, and there is no layout, so these check
  * the attributes and custom properties the browser acts on.
  */
-import { StrictMode, useState, type ComponentProps } from "react";
+import { StrictMode, useRef, useState, type ComponentProps } from "react";
 import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -21,6 +21,7 @@ import { NotificationStack } from "../NotificationStack";
 import {
   MODAL_LIVE_ATTRIBUTE,
   MODAL_OPEN_ATTRIBUTE,
+  ModalPortalContext,
   configureModalZIndex,
 } from "./modalStack";
 
@@ -270,11 +271,31 @@ describe("Modal dismissal", () => {
 });
 
 describe("Modal first focus", () => {
-  // An aria-disabled control keeps its Tab stop; the first focus skips it.
-  it("skips an aria-disabled [data-autofocus] control for the next enabled one", () => {
+  const surfaceOf = (dialog: HTMLElement) => dialog.firstElementChild;
+
+  // The requested control is the least destructive choice; a disabled one is
+  // not stood in for by another control, which could be the destructive one.
+  it.each<[string, ComponentProps<"button">]>([
+    ["aria-disabled", { "aria-disabled": true }],
+    ["natively disabled", { disabled: true }],
+  ])("focuses its surface when the [data-autofocus] control is %s", (_label, props) => {
     render(
       <Modal isOpen onOpenChange={() => {}} aria-label="Pick">
-        <button type="button" aria-disabled="true" data-autofocus="">
+        <button type="button" data-autofocus="" {...props}>
+          Disabled
+        </button>
+        <button type="button">Enabled</button>
+      </Modal>,
+    );
+    expect(document.activeElement).toBe(surfaceOf(screen.getByRole("dialog")));
+    expect(screen.getByRole("button", { name: "Enabled" })).not.toHaveFocus();
+  });
+
+  // An aria-disabled control keeps its Tab stop; the first focus skips it.
+  it("without [data-autofocus], skips an aria-disabled control for the next enabled one", () => {
+    render(
+      <Modal isOpen onOpenChange={() => {}} aria-label="Pick">
+        <button type="button" aria-disabled="true">
           Disabled
         </button>
         <button type="button">Enabled</button>
@@ -291,9 +312,69 @@ describe("Modal first focus", () => {
         </button>
       </Modal>,
     );
-    const surface = screen.getByRole("dialog").firstElementChild;
+    const surface = surfaceOf(screen.getByRole("dialog"));
     expect(document.activeElement).toBe(surface);
     expect(surface).toHaveAttribute("tabindex", "-1");
+  });
+
+  it("takes the surface out of focus reach again once focus leaves it", () => {
+    render(
+      <Modal isOpen onOpenChange={() => {}} aria-label="Note">
+        <button type="button" aria-disabled="true">
+          Disabled
+        </button>
+      </Modal>,
+    );
+    const surface = surfaceOf(screen.getByRole("dialog"));
+    expect(document.activeElement).toBe(surface);
+
+    act(() => screen.getByRole("button", { name: "Disabled" }).focus());
+
+    expect(surface).not.toHaveAttribute("tabindex");
+  });
+
+  // A combobox's own focus handler may open its popup and move focus there.
+  it("leaves focus where a candidate's focus handler moved it inside the modal", () => {
+    function Combo() {
+      const popup = useRef<HTMLDivElement>(null);
+      return (
+        <>
+          <input
+            aria-label="Combo"
+            data-autofocus=""
+            onFocus={() => popup.current?.focus()}
+          />
+          <div ref={popup} tabIndex={-1} role="listbox" aria-label="Options" />
+          <button type="button">Later</button>
+        </>
+      );
+    }
+    render(
+      <Modal isOpen onOpenChange={() => {}} aria-label="Search">
+        <Combo />
+      </Modal>,
+    );
+    expect(screen.getByRole("listbox", { name: "Options" })).toHaveFocus();
+  });
+
+  it("focuses its controls when its host sits under an aria-hidden ancestor", () => {
+    const hidden = document.createElement("div");
+    hidden.setAttribute("aria-hidden", "true");
+    const host = document.createElement("div");
+    hidden.appendChild(host);
+    document.body.appendChild(hidden);
+    try {
+      render(
+        <ModalPortalContext value={host}>
+          <Modal isOpen onOpenChange={() => {}} aria-label="Hosted">
+            <button type="button">Inside</button>
+          </Modal>
+        </ModalPortalContext>,
+      );
+      expect(host.querySelector("button")).toHaveFocus();
+    } finally {
+      hidden.remove();
+    }
   });
 });
 

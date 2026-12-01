@@ -179,38 +179,73 @@ function isDisabledWithin(element: Element, container: Element): boolean {
   return disabled != null && container.contains(disabled);
 }
 
-/** A control the browser can focus and assistive technology can reach. */
-function isReachable(element: HTMLElement): boolean {
-  return element.closest('[inert], [hidden], [aria-hidden="true"]') == null;
-}
-
-/** Focuses `element`; whether focus landed on it. */
-function attemptFocus(element: HTMLElement): boolean {
-  element.focus();
-  return element.ownerDocument.activeElement === element;
+/**
+ * Whether assistive technology reaches `element`: no `inert`, `hidden` or
+ * `aria-hidden` between it and `container`, which may itself sit under an
+ * aria-hidden host. Astryx's `isVisiblyFocusable` also checks display,
+ * visibility and a closed `<dialog>`; there the browser refuses focus, which
+ * `attemptFocus` sees.
+ */
+function isReachableWithin(element: HTMLElement, container: HTMLElement): boolean {
+  const blocker = element.closest('[inert], [hidden], [aria-hidden="true"]');
+  return blocker == null || !container.contains(blocker);
 }
 
 /**
- * The first focus of an open modal: a `[data-autofocus]` element, then the
- * title, then the first focusable control. As in Astryx's Popover, an
- * aria-disabled candidate is skipped; Tab still reaches it. With none left,
- * the surface takes focus, as Astryx's native dialog does.
+ * Focuses `element`; whether focus landed on it, or on another element of
+ * `container` its own focus handler moved it to (a combobox opening its list).
+ */
+function attemptFocus(element: HTMLElement, container: HTMLElement): boolean {
+  const doc = element.ownerDocument;
+  const before = doc.activeElement;
+  element.focus();
+  const after = doc.activeElement;
+  return after === element || (after !== before && container.contains(after));
+}
+
+/** Focuses the surface itself, focusable only until focus leaves it. */
+function focusSurface(node: HTMLElement) {
+  const surface = node.firstElementChild;
+  if (!(surface instanceof HTMLElement)) return;
+  if (surface.hasAttribute("tabindex")) {
+    surface.focus();
+    return;
+  }
+  surface.tabIndex = -1;
+  surface.focus();
+  if (surface.ownerDocument.activeElement !== surface) {
+    surface.removeAttribute("tabindex");
+    return;
+  }
+  surface.addEventListener("blur", () => surface.removeAttribute("tabindex"), {
+    once: true,
+  });
+}
+
+/**
+ * The first focus of an open modal: its `[data-autofocus]` element, else the
+ * title, then the first focusable control, then the surface, as Astryx's
+ * native dialog does. A disabled `[data-autofocus]` element (aria-disabled
+ * keeps its Tab stop) sends focus to the surface: the control it marks is the
+ * least destructive one, and another may confirm. Without one, an
+ * aria-disabled control is skipped, as Astryx's Popover does.
  */
 function focusOnOpen(node: HTMLElement) {
-  const enabled = (element: HTMLElement) =>
-    isReachable(element) && !isDisabledWithin(element, node);
-  const title = findDialogTitle(node);
-  const candidates = [
-    ...[...node.querySelectorAll<HTMLElement>("[data-autofocus]")].filter(enabled),
-    ...(title ? [title] : []),
-    ...[...node.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR)].filter(enabled),
-  ];
-  if (candidates.some(attemptFocus)) return;
-  const surface = node.firstElementChild;
-  if (surface instanceof HTMLElement) {
-    surface.tabIndex = -1;
-    surface.focus();
+  const requested = node.querySelector<HTMLElement>("[data-autofocus]");
+  if (
+    requested &&
+    (requested.matches(":disabled") || isDisabledWithin(requested, node))
+  ) {
+    focusSurface(node);
+    return;
   }
+  const target = requested ?? findDialogTitle(node);
+  if (target && isReachableWithin(target, node) && attemptFocus(target, node)) return;
+  for (const control of node.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR)) {
+    if (!isReachableWithin(control, node) || isDisabledWithin(control, node)) continue;
+    if (attemptFocus(control, node)) return;
+  }
+  focusSurface(node);
 }
 
 /**

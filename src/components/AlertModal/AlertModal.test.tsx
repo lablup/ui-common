@@ -59,12 +59,14 @@ describe("AlertModal", () => {
     expect(document.activeElement).toBe(screen.getByRole("button", { name: "Cancel" }));
   });
 
-  // A disabled Astryx Button keeps its Tab stop, so Modal skips it for the
-  // first focus, as Astryx's Popover does.
-  it("focuses the action when Cancel is disabled", () => {
+  // A disabled Cancel is not stood in for by the action: a stray Enter must
+  // not confirm a destructive action.
+  it("focuses the dialog surface, not the action, when Cancel is disabled", () => {
     renderAlert({ isCancelDisabled: true });
 
-    expect(document.activeElement).toBe(screen.getByRole("button", { name: "Delete" }));
+    const surface = screen.getByRole("alertdialog").firstElementChild;
+    expect(document.activeElement).toBe(surface);
+    expect(screen.getByRole("button", { name: "Delete" })).not.toHaveFocus();
   });
 
   it("focuses the dialog surface when both buttons are disabled", () => {

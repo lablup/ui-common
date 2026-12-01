@@ -211,9 +211,14 @@ describe("ui-common upgrade fixtures", () => {
         join(here, "../../../../fixture/pnpm-workspace.yaml"),
         "utf8",
       );
-      const keys = [...fixture.matchAll(/^\s+"?([@\w/.-]+)"?:\s*false/gm)].map(
-        (m) => m[1],
-      );
+      // The indented lines under `allowBuilds:`, up to the next top-level key.
+      const block = /^allowBuilds:[^\n]*\n((?:[ \t][^\n]*(?:\n|$))*)/m.exec(
+        fixture,
+      )?.[1];
+      expect(block).toBeDefined();
+      const keys = [
+        ...(block ?? "").matchAll(/^[ \t]+"?([@\w/.-]+)"?:[ \t]*false/gm),
+      ].map((m) => m[1]);
       expect(keys).toEqual(DECLINED_BUILDS);
       expect(ALLOW_BUILDS).toBe(
         `allowBuilds:\n${keys.map((k) => `  "${k}": false`).join("\n")}`,
