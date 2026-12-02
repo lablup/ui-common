@@ -1,0 +1,9 @@
+/*
+ * Tooltip: the element that hosts the bubble's media context. It adds no box,
+ * so the bubble's padding and the content's layout are Astryx's.
+ */
+@layer ui-common {
+  .uic-tooltip__content {
+    display: contents;
+  }
+}

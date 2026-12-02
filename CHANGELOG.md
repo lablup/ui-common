@@ -14,22 +14,27 @@ Versioning follows the policy in [CONTRIBUTING.md](CONTRIBUTING.md#versioning).
   bubble of a light page: a `Code` box on `--color-background-muted`, an
   `Icon`, a ghost `Button`, a `Link` or a `Text`. `@lablup/ui-common/Tooltip`
   is now a same-API wrapper whose `Tooltip` and `useTooltip().renderTooltip`
-  render the content inside `MediaTheme mode="auto"`, as Astryx's `Toast`
-  does for its card: every `light-dark()` token flips with the bubble, and a
-  theme's `onDark` / `onLight` overrides apply in it. `auto` measures the
-  painted bubble, so a theme that recolours it (dark in both page modes, for
-  example) gets the side that reads on it, or none when the page side
-  already does; the measurement runs before the first paint. The bubble's
-  background, colour, position and size are unchanged. Plain text in the
-  bubble now takes the side's `--color-text-primary`, the colour `Toast`
-  uses on the same surface (in the Lablup theme `#ffffff` for `#fffbf8` on a
-  light page, `#111111` for `#211a16` on a dark one). `IconWithTooltip`,
-  `Statistic`, `Form.Item`'s `tooltip`, `Stat`'s `deltaTooltip` and the
-  `Selector` / `MultiSelector` trigger tooltips use the wrapper. The API and
-  import path are Astryx's, so no codemod is needed. Not covered: tooltips
-  Astryx's own components open internally (a disabled control's
-  `disabledMessage`, a truncated `Button` label) and the forks'
-  `disabledMessage`, which keep upstream's.
+  render the content inside `MediaTheme`, as Astryx's `Toast` does for its
+  card: every `light-dark()` token flips with the bubble, and a theme's
+  `onDark` / `onLight` overrides apply in it. While the bubble is shown the
+  side is measured from the painted bubble (`mode="auto"`), so a theme that
+  recolours it (dark in both page modes, for example) gets the side that
+  reads on it, or none when the page side already does. A closed tooltip
+  does not measure, since Astryx mounts every closed tooltip's content: it
+  keeps the side it last showed on, through its exit animation and into its
+  next open, or before its first open the side opposite the page's. The
+  first visible frame of an opening tooltip already has the measured side.
+  The bubble's background, colour, position and size are unchanged. Plain
+  text in the bubble now takes the side's `--color-text-primary`, the colour
+  `Toast` uses on the same surface (in the Lablup theme `#ffffff` for
+  `#fffbf8` on a light page, `#111111` for `#211a16` on a dark one).
+  `IconWithTooltip`, `Statistic`, `Form.Item`'s `tooltip`, `Stat`'s
+  `deltaTooltip`, a disabled option's reason and the `Selector` /
+  `MultiSelector` trigger tooltips use the wrapper. The API and import path
+  are Astryx's, so no codemod is needed. Not covered: tooltips Astryx's own
+  components open (`IconButton`'s `tooltip`, a truncated label, a disabled
+  control's `disabledMessage`) and the `Switch`, `FileInput` and
+  `ComplexSelector` forks' `disabledMessage`, which keep upstream's.
 
 ## [0.2.0-alpha.22]
 

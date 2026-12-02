@@ -478,7 +478,7 @@ replaced under the same names by ui-common's `Form.Item` wrappers (see Form).
 popover's content leaves the `Form.Item` it opens from, the palette sits at a
 fixed offset from the top of the viewport instead of centred, so its input
 stays put while the results change, and a tooltip's content takes the
-inverted bubble's token side (`MediaTheme mode="auto"`), so a code box, icon
+inverted bubble's token side (`MediaTheme`), so a code box, icon
 or ghost button in it keeps its contrast.
 
 ### Name rule

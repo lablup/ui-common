@@ -96,10 +96,11 @@ same-API wrapper: `Popover` (see "Boundaries" below), `CommandPalette`
 (src/components/CommandPalette), which sits at a fixed offset from the top of
 the viewport, not centred, so its input stays put while the results change,
 and `Tooltip` with `useTooltip` (src/components/Tooltip), whose bubble content
-renders inside `MediaTheme mode="auto"` so it takes the inverted bubble's
-token side. ui-common's own components import ui-common's `Tooltip`; the
-forks keep upstream's import, and Astryx's components that open a tooltip of
-their own (a disabled control's message, a truncated label) keep Astryx's.
+renders inside `MediaTheme` so it takes the inverted bubble's token side,
+measured (`mode="auto"`) only while the bubble is shown. ui-common's own
+components import ui-common's `Tooltip`; the forks keep upstream's import,
+and Astryx's components that open a tooltip of their own (`IconButton`'s
+`tooltip`, a disabled control's message, a truncated label) keep Astryx's.
 Each has an `exports.exclude.json` entry and an `exports.customs.json` entry
 with `"wraps"`, and exports exactly Astryx's names.
 
