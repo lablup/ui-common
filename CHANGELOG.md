@@ -5,6 +5,27 @@ Versioning follows the policy in [CONTRIBUTING.md](CONTRIBUTING.md#versioning).
 
 ## [Unreleased]
 
+### Added
+
+- `loadUiCommonMessages(locale)` and `resolveUiCommonLocale(locale)` in
+  `@lablup/ui-common/i18n-catalog` (#186). The loader imports one locale's
+  catalog on demand, each translation being a module of its own, and resolves
+  to the `MessagesByLocale` Astryx's `InternationalizationProvider` takes,
+  keyed by the requested locale and by the one it resolved to. A locale is
+  matched ignoring case and `_`, then by its parents, then by language and
+  script (`ko` → `ko-KR`, `pt` → `pt-BR`, `zh-Hant` → `zh-TW`); a locale
+  ui-common does not translate resolves to English. `uiCommonMessages` still
+  holds every locale and still bundles all of them: an application that shows
+  one locale at a time ships about a twentieth of it with the loader.
+
+### Changed
+
+- The translation modules the JS imports (`uiCommonMessages`, and now
+  `loadUiCommonMessages`) leave out each entry's translator `description`,
+  which nothing reads at run time: one locale's module drops from 19.7 to
+  9.1 KB (#186). The sources and the shipped
+  `ui-common-locales/<locale>.json` files keep it.
+
 ## [0.2.0-alpha.22]
 
 Astryx 0.7.11 → 0.7.17 (`@astryxdesign/lab` 0.7.17-canary.g4493a3c). Astryx's

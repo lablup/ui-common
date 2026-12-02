@@ -193,10 +193,11 @@ while an element with `MODAL_OPEN_ATTRIBUTE` that is not `inert` exists.
 
 ## 7. Strings
 
-- Pass `uiCommonMessages` (from `@lablup/ui-common/i18n-catalog`) into
-  Astryx's `InternationalizationProvider` for every locale you support, merged
-  with Astryx's own catalog. Without it, ui-common's built-in strings stay
-  English.
+- Pass ui-common's catalog (from `@lablup/ui-common/i18n-catalog`) into
+  Astryx's `InternationalizationProvider`, merged with Astryx's own catalog:
+  `await loadUiCommonMessages(locale)` for the active locale, or
+  `uiCommonMessages`, which bundles every locale. Without it, ui-common's
+  built-in strings stay English.
 - Map your language codes to Astryx's locale file names (`ko` → `ko-KR`).
   Locales Astryx has no file for fall back to English; list them explicitly
   so the fallback is a decision, not an accident.

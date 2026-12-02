@@ -91,7 +91,7 @@ Every row of `ui-common-adopt-report.md` gets a decision. The rules:
 | Escape handlers                      | Add `event.preventDefault()` where the handler consumed the key.                                                                                                                                                                                                             |
 | ASTRYX agent blocks / anchored tools | Replace the block (step 3); repoint each tool at `<!-- UI-COMMON:END -->` or its own marker.                                                                                                                                                                                 |
 | `astryx` CLI invocations             | `astryx <cmd>` → `ui-common <cmd>` in scripts, CI and docs. Keep `astryx theme build` if the project builds a theme; add the `.css` stub only if that build then fails.                                                                                                      |
-| InternationalizationProvider         | Merge `uiCommonMessages` for every supported locale; map app language codes to Astryx locale names; list unsupported ones explicitly.                                                                                                                                        |
+| InternationalizationProvider         | Merge `loadUiCommonMessages(locale)` for the active locale; map app language codes to Astryx locale names; list unsupported ones explicitly.                                                                                                                                 |
 
 Then add the guard that keeps it adopted: ban `@astryxdesign/*` in ESLint
 (static and dynamic imports, see the doc) and run

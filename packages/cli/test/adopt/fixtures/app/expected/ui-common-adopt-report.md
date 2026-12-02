@@ -141,7 +141,7 @@ None.
 
 ### InternationalizationProvider without ui-common's strings (1)
 
-ui-common's built-in strings resolve through Astryx's `InternationalizationProvider`. Merge `uiCommonMessages` (from `@lablup/ui-common/i18n-catalog`) into its `messages` with `mergeMessages`, or ui-common's components stay in English. Map your language codes to Astryx locale names (`ko` → `ko-KR`).
+ui-common's built-in strings resolve through Astryx's `InternationalizationProvider`. Merge `await loadUiCommonMessages(locale)` (from `@lablup/ui-common/i18n-catalog`) into its `messages` with `mergeMessages`, or ui-common's components stay in English. Map your language codes to Astryx locale names (`ko` → `ko-KR`).
 
 | Where | What | Detail |
 |---|---|---|
