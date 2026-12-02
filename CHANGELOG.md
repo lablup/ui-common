@@ -20,6 +20,15 @@ Versioning follows the policy in [CONTRIBUTING.md](CONTRIBUTING.md#versioning).
 
 ### Changed
 
+- `DataGrid` imports `DataGridSettingsModal` and `DataGridExportModal` on
+  first open, not with the grid (#186). The settings dialog is the only user
+  of dnd-kit, so a grid that is never configured or exported no longer ships
+  either dialog or dnd-kit. Each trigger starts the load on pointer-enter and
+  focus; a dialog stays mounted once opened, so closing and reopening behave
+  as before; a dialog whose module fails to load closes again and loads anew
+  on the next open. Both dialogs are still exported from
+  `@lablup/ui-common/components/DataGrid` and the root; importing them there
+  still loads them eagerly. No prop changes.
 - The translation modules the JS imports (`uiCommonMessages`, and now
   `loadUiCommonMessages`) leave out each entry's translator `description`,
   which nothing reads at run time: one locale's module drops from 19.7 to

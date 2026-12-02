@@ -355,6 +355,9 @@ Besides Astryx, the customs depend on `lucide-react` (glyphs),
 `intl-messageformat` (catalog fallback formatting) and `@dnd-kit/core`,
 `@dnd-kit/sortable`, `@dnd-kit/modifiers` and `@dnd-kit/utilities`
 (drag-to-reorder in `DataGridSettingsModal`; Astryx has no sortable list).
+`DataGrid` imports its settings and export dialogs on first open
+(`src/components/DataGrid/lazyModal.tsx`), so a grid that is never
+configured does not ship dnd-kit; keep it that way.
 The dnd-kit packages are exact-pinned and move together. A new runtime
 dependency is recorded here and in `CHANGELOG.md`.
 
