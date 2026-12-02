@@ -1,0 +1,1 @@
+@layer ui-common{.uic-tooltip__content{display:contents}[role=tooltip]:has(>*>.uic-tooltip__content){--lightningcss-light:initial;--lightningcss-dark: ;color-scheme:light}}
