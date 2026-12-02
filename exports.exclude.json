@@ -152,6 +152,11 @@
     "reason": "Its content is not part of the Form.Item it opens from, as antd's: a control inside takes none of the item's status or label. The API is Astryx's."
   },
   {
+    "name": "Tooltip",
+    "replacedBy": "Tooltip",
+    "reason": "Its bubble content renders inside MediaTheme mode=\"auto\", as Toast's inverted card does, so a code box, icon, ghost button or link in it takes the bubble's token side instead of the page's. The API is Astryx's."
+  },
+  {
     "name": "SegmentedControl",
     "replacedBy": "SegmentedControl",
     "reason": "Form.Item owns the label, description, required mark and status message, as in antd: ui-common's wrapper takes none of them and honours the item's id, disabled and aria-*."

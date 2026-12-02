@@ -477,10 +477,6 @@
       "types": "./dist/astryx/Toolbar.d.ts",
       "import": "./dist/astryx/Toolbar.js"
     },
-    "./Tooltip": {
-      "types": "./dist/astryx/Tooltip.d.ts",
-      "import": "./dist/astryx/Tooltip.js"
-    },
     "./TopNav": {
       "types": "./dist/astryx/TopNav.d.ts",
       "import": "./dist/astryx/TopNav.js"
@@ -735,6 +731,10 @@
     "./TimeInput": {
       "types": "./dist/formControls/TimeInput/index.d.ts",
       "import": "./dist/formControls/TimeInput/index.js"
+    },
+    "./Tooltip": {
+      "types": "./dist/components/Tooltip/index.d.ts",
+      "import": "./dist/components/Tooltip/index.js"
     },
     "./Tokenizer": {
       "types": "./dist/formControls/Tokenizer/index.d.ts",

@@ -35,7 +35,7 @@
 import { useRef, type ReactNode } from "react";
 import * as stylex from "@stylexjs/stylex";
 import type { BaseProps } from "@astryxdesign/core";
-import { Tooltip } from "@astryxdesign/core/Tooltip";
+import { Tooltip } from "../../components/Tooltip";
 import { mergeProps, themeProps } from "@astryxdesign/core/utils";
 
 import { compiledStyles } from "../compiled";

@@ -116,11 +116,20 @@ describe("export surface rules", () => {
   it("no custom shadows an Astryx name: the 0.1 look-alikes are gone", () => {
     const barrel = result.files.get("src/index.ts") ?? "";
     expect(result.report.legacyCollisions).toEqual([]);
-    for (const name of ["Button", "Badge", "Skeleton", "Tooltip", "EmptyState"]) {
+    for (const name of ["Button", "Badge", "Skeleton", "EmptyState"]) {
       expect(barrel).not.toMatch(
         new RegExp(`export \\{[^}]*\\b${name}\\b[^}]*\\} from "\\./components`),
       );
     }
+  });
+
+  it("exports Tooltip from components only as Astryx's same-API wrapper (#184)", () => {
+    const customs = JSON.parse(
+      readFileSync(join(ROOT, "exports.customs.json"), "utf8"),
+    ) as { name: string; wraps?: string }[];
+    expect(customs.find((c) => c.name === "Tooltip")?.wraps).toBe(
+      "@astryxdesign/core/Tooltip",
+    );
   });
 
   it("gives Modal its own subpath and keeps it in the root barrel", () => {

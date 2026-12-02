@@ -14,7 +14,7 @@
 import type { CSSProperties, HTMLAttributes, ReactNode } from "react";
 import { HStack, VStack } from "@astryxdesign/core/Stack";
 import { Text } from "@astryxdesign/core/Text";
-import { Tooltip } from "@astryxdesign/core/Tooltip";
+import { Tooltip } from "../Tooltip";
 
 import { useUicTranslator } from "../../i18n/useUicTranslator";
 import "./Statistic.css";

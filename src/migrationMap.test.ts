@@ -54,12 +54,13 @@ describe("migration/0.1-to-0.2.json", () => {
     ]);
   });
 
-  it.each(map.removedComponents.filter((e) => e.name !== "Skeleton"))(
-    "$name is gone from src/components",
-    ({ name }) => {
-      expect(existsSync(join(ROOT, "src", "components", name))).toBe(false);
-    },
-  );
+  // Skeleton's directory holds the Skeleton* blocks; Tooltip's holds the
+  // same-API wrapper of Astryx's Tooltip (#184), not the 0.1 component.
+  it.each(
+    map.removedComponents.filter((e) => e.name !== "Skeleton" && e.name !== "Tooltip"),
+  )("$name is gone from src/components", ({ name }) => {
+    expect(existsSync(join(ROOT, "src", "components", name))).toBe(false);
+  });
 
   it.each(map.removedComponents)(
     "$name's replacement is an exported subpath with the runtime export",

@@ -181,6 +181,12 @@
     "wraps": "@astryxdesign/core/TimeInput"
   },
   { "name": "TokenList", "source": "components/TokenList/index.ts" },
+  {
+    "name": "Tooltip",
+    "source": "components/Tooltip/index.ts",
+    "subpath": "Tooltip",
+    "wraps": "@astryxdesign/core/Tooltip"
+  },
   { "name": "TokenRow", "source": "components/TokenRow/index.ts" },
   {
     "name": "Tokenizer",
