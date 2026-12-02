@@ -95,9 +95,9 @@ The exceptions are a fork and a form-control wrapper (both below), and a
 same-API wrapper: `Popover` (see "Boundaries" below), `CommandPalette`
 (src/components/CommandPalette), which sits at a fixed offset from the top of
 the viewport, not centred, so its input stays put while the results change,
-and `Tooltip` with `useTooltip` (src/components/Tooltip), whose bubble content
-renders inside `MediaTheme` so it takes the inverted bubble's token side,
-measured (`mode="auto"`) only while the bubble is shown. ui-common's own
+and `Tooltip` with `useTooltip` (src/components/Tooltip), whose bubble is
+always a dark surface, with its content in `MediaTheme mode="dark"`; a theme
+styles tooltip content through `onDark`. ui-common's own
 components import ui-common's `Tooltip`; the forks keep upstream's import,
 and Astryx's components that open a tooltip of their own (`IconButton`'s
 `tooltip`, a disabled control's message, a truncated label) keep Astryx's.
@@ -456,7 +456,8 @@ A string with no prop is a bug. So is a prop with no catalog default.
   comment saying so.
 - No focus styling. Astryx primitives draw focus.
 - Restyle an Astryx primitive through a `uic-` class you pass it, never through
-  its `astryx-` class.
+  its `astryx-` class. The Tooltip bubble takes no class, so `Tooltip.css`
+  finds it by its role and the `uic-` host ui-common renders inside it.
 - No StyleX compile step for now. If one is added, it uses
   `classNamePrefix: "uic"`, and any exported `defineVars` uses keys that start
   with `--`. A hashed key never matches the name a consumer's compiler derives.

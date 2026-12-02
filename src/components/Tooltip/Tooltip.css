@@ -1,9 +1,20 @@
 /*
- * Tooltip: the element that hosts the bubble's media context. It adds no box,
- * so the bubble's padding and the content's layout are Astryx's.
+ * Tooltip: the bubble is a dark surface on every page.
+ *
+ * Astryx paints the bubble `--color-background-inverted`, a light-dark()
+ * pair whose light side is dark. A light colour scheme on the bubble keeps
+ * that side on a dark page too. Only `color-scheme` is set, so a theme's
+ * `components.tooltip` background still wins; a light-dark() value in it
+ * resolves to its light side. The content's own MediaTheme sets it back to
+ * dark. Astryx takes no class for the bubble, so it is found by its role and
+ * the host ui-common renders in it.
  */
 @layer ui-common {
   .uic-tooltip__content {
     display: contents;
+  }
+
+  [role="tooltip"]:has(> * > .uic-tooltip__content) {
+    color-scheme: light;
   }
 }

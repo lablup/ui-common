@@ -477,9 +477,10 @@ replaced under the same names by ui-common's `Form.Item` wrappers (see Form).
 `Popover`, `CommandPalette` and `Tooltip` are replaced by same-API wrappers: a
 popover's content leaves the `Form.Item` it opens from, the palette sits at a
 fixed offset from the top of the viewport instead of centred, so its input
-stays put while the results change, and a tooltip's content takes the
-inverted bubble's token side (`MediaTheme`), so a code box, icon
-or ghost button in it keeps its contrast.
+stays put while the results change, and a tooltip's bubble is always a dark
+surface with its content in `MediaTheme mode="dark"`, so a code box, icon or
+ghost button in it keeps its contrast (a theme styles that content through
+`onDark`).
 
 ### Name rule
 

@@ -154,7 +154,7 @@
   {
     "name": "Tooltip",
     "replacedBy": "Tooltip",
-    "reason": "Its bubble content renders inside MediaTheme, as Toast's inverted card does, so a code box, icon, ghost button or link in it takes the bubble's token side instead of the page's, except in tooltips Astryx components open themselves (IconButton's tooltip, truncation tips, the disabledMessage of controls and of the Switch, FileInput and ComplexSelector forks). The API is Astryx's."
+    "reason": "The bubble is always a dark surface and its content renders in MediaTheme mode=\"dark\", so a code box, icon, ghost button or link in it reads on the bubble; a theme styles tooltip content through onDark. Tooltips Astryx components open themselves (IconButton's tooltip, truncation tips, the disabledMessage of controls and of the Switch, FileInput and ComplexSelector forks) keep Astryx's own bubble. The API is Astryx's."
   },
   {
     "name": "SegmentedControl",

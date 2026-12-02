@@ -14,10 +14,11 @@ import { lablupTheme } from "../../theme/lablup/built/lablup";
 import { Tooltip } from "./Tooltip";
 
 /**
- * Astryx's Tooltip with one difference: the bubble's content takes the
- * bubble's token side (`MediaTheme mode="auto"`), not the page's. A code box,
- * an icon and a ghost button read their own tokens, so on Astryx's Tooltip
- * they came out dark on the dark bubble of a light page.
+ * Astryx's Tooltip with one difference: the bubble is a dark surface on every
+ * page, and its content renders in `MediaTheme mode="dark"`. A code box, an
+ * icon and a ghost button read their own tokens, so on Astryx's Tooltip they
+ * took the page's side and came out dark on the dark bubble of a light page.
+ * A theme styles tooltip content through `onDark`.
  */
 const meta = {
   title: "Components/Tooltip",
@@ -62,7 +63,8 @@ const richContent = (
 
 /**
  * A code box, an icon and a ghost button inside the bubble, on a light and a
- * dark page side by side. Each keeps its contrast against the bubble.
+ * dark page side by side. The bubble is dark on both, and each part keeps its
+ * contrast against it.
  */
 export const RichContentLightAndDark: Story = {
   render: function Render(args, { globals }) {

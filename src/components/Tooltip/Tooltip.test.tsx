@@ -1,14 +1,19 @@
 /**
- * Tooltip: Astryx's, with the bubble content in a media context.
+ * Tooltip: Astryx's, with a dark bubble whose content renders in
+ * `MediaTheme mode="dark"`.
  *
- * jsdom resolves no `var()` and paints nothing, so `mode="auto"` cannot
- * measure the bubble here and takes the fallback side, "dark" on a light
- * page. The tests read the media attribute, where it sits, and whether the
- * measurement runs; the side `auto` picks on a painted bubble is Astryx's
- * measurement, covered by its own tests.
+ * jsdom drops `@layer` and `@scope` blocks and resolves no `var()`, so these
+ * tests read the media attribute, where it sits, the CSS a theme generates
+ * for it, and the stylesheet that keeps the bubble dark; the painted result
+ * is in the visual baselines of the stories.
  */
-import { act, render, screen } from "@testing-library/react";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+
+import { render, screen } from "@testing-library/react";
 import { Tooltip as AstryxTooltip } from "@astryxdesign/core/Tooltip";
+import { defineTheme, Theme } from "@astryxdesign/core/theme";
+import { neutralTheme } from "@astryxdesign/theme-neutral/built";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { IconWithTooltip } from "../IconWithTooltip";
@@ -20,8 +25,8 @@ function mediaContextOf(element: HTMLElement) {
   return element.closest(`[${MEDIA}]`);
 }
 
-function HookTooltip({ content }: { content: string }) {
-  const tooltip = useTooltip({ isOpen: true });
+function HookTooltip({ content, isOpen }: { content: string; isOpen?: boolean }) {
+  const tooltip = useTooltip({ isOpen });
   return (
     <>
       <button type="button" ref={tooltip.ref} aria-describedby={tooltip.describedBy}>
@@ -32,22 +37,44 @@ function HookTooltip({ content }: { content: string }) {
   );
 }
 
-describe("Tooltip", () => {
-  it("renders its content inside a media context within the bubble", () => {
+describe.each(["light", "dark"] as const)("on a %s page", (mode) => {
+  it.each([
+    ["open", true],
+    ["closed", undefined],
+  ])("renders a %s Tooltip's content in the dark media context", (_, isOpen) => {
     render(
-      <Tooltip isOpen content={<code>pnpm install</code>}>
-        <button type="button">Trigger</button>
-      </Tooltip>,
+      <Theme theme={neutralTheme} mode={mode}>
+        <Tooltip isOpen={isOpen} content={<code>pnpm install</code>}>
+          <button type="button">Trigger</button>
+        </Tooltip>
+      </Theme>,
     );
     const bubble = screen.getByRole("tooltip", { hidden: true });
-    const code = screen.getByText("pnpm install");
-    const context = mediaContextOf(code);
-    expect(context).not.toBeNull();
+    const context = mediaContextOf(screen.getByText("pnpm install"));
     expect(context).toHaveAttribute(MEDIA, "dark");
     expect(bubble).toContainElement(context as HTMLElement);
     // The bubble itself paints the surface and stays outside the context.
     expect(bubble).not.toHaveAttribute(MEDIA);
   });
+
+  it.each([
+    ["open", true],
+    ["closed", undefined],
+  ])("renders %s useTooltip content in the dark media context", (_, isOpen) => {
+    render(
+      <Theme theme={neutralTheme} mode={mode}>
+        <HookTooltip content="--flag" isOpen={isOpen} />
+      </Theme>,
+    );
+    const bubble = screen.getByRole("tooltip", { hidden: true });
+    const context = mediaContextOf(screen.getByText("--flag"));
+    expect(context).toHaveAttribute(MEDIA, "dark");
+    expect(bubble).toContainElement(context as HTMLElement);
+  });
+});
+
+describe("Tooltip", () => {
+  afterEach(() => vi.restoreAllMocks());
 
   it("keeps the trigger described by the bubble", () => {
     render(
@@ -62,6 +89,65 @@ describe("Tooltip", () => {
     );
   });
 
+  it("measures nothing: the side is fixed, open or closed", () => {
+    const spy = vi.spyOn(window, "getComputedStyle");
+    const { rerender } = render(
+      <Tooltip content={<code>a</code>}>
+        <button type="button">Trigger</button>
+      </Tooltip>,
+    );
+    rerender(
+      <Tooltip isOpen content={<code>b</code>}>
+        <button type="button">Trigger</button>
+      </Tooltip>,
+    );
+    rerender(
+      <Tooltip isOpen content={<code>c</code>}>
+        <button type="button">Trigger</button>
+      </Tooltip>,
+    );
+    // MediaTheme's `auto` reads the computed style of the element around it.
+    const host = mediaContextOf(screen.getByText("c"))?.parentElement;
+    expect(host).toHaveClass("uic-tooltip__content");
+    expect(spy.mock.calls.some(([element]) => element === host)).toBe(false);
+  });
+
+  it("lets a theme's onDark tokens reach the content", () => {
+    const theme = defineTheme({
+      name: "tooltip-on-dark-test",
+      extends: neutralTheme,
+      onDark: { tokens: { "--color-background-muted": "#123456" } },
+    });
+    render(
+      <Theme theme={theme} mode="light">
+        <Tooltip isOpen content={<code>pnpm install</code>}>
+          <button type="button">Trigger</button>
+        </Tooltip>
+      </Theme>,
+    );
+    const css = [...document.querySelectorAll("style")]
+      .map((style) => style.textContent ?? "")
+      .join("\n");
+    // The theme writes its onDark tokens for the dark media context, scoped
+    // to its own subtree; the content sits in both.
+    expect(css).toMatch(
+      /\[data-astryx-media="dark"\][^{]*\{[^}]*--color-background-muted:\s*#123456/,
+    );
+    const code = screen.getByText("pnpm install");
+    expect(code.closest('[data-astryx-theme="tooltip-on-dark-test"]')).not.toBeNull();
+    expect(mediaContextOf(code)).toHaveAttribute(MEDIA, "dark");
+  });
+
+  it("keeps the bubble dark through color-scheme only, so a theme's background wins", () => {
+    const css = readFileSync(join(__dirname, "Tooltip.css"), "utf8").replace(
+      /\/\*[\s\S]*?\*\//g,
+      "",
+    );
+    const bubbleRule =
+      /\[role="tooltip"\]:has\(> \* > \.uic-tooltip__content\)\s*\{([^}]*)\}/.exec(css);
+    expect(bubbleRule?.[1]?.trim()).toBe("color-scheme: light;");
+  });
+
   it("is what Astryx's Tooltip is not: Astryx's leaves the content on the page side", () => {
     render(
       <AstryxTooltip isOpen content={<code>pnpm install</code>}>
@@ -72,87 +158,9 @@ describe("Tooltip", () => {
   });
 });
 
-describe("useTooltip", () => {
-  it("renders renderTooltip's children inside a media context", () => {
-    render(<HookTooltip content="--flag" />);
-    const bubble = screen.getByRole("tooltip", { hidden: true });
-    const context = mediaContextOf(screen.getByText("--flag"));
-    expect(context).toHaveAttribute(MEDIA, "dark");
-    expect(bubble).toContainElement(context as HTMLElement);
-  });
-});
-
 describe("components built on Tooltip", () => {
-  it("IconWithTooltip's bubble content is in the media context", () => {
+  it("IconWithTooltip's bubble content is in the dark media context", () => {
     render(<IconWithTooltip icon={<svg />} content={<code>quota</code>} isOpen />);
     expect(mediaContextOf(screen.getByText("quota"))).toHaveAttribute(MEDIA, "dark");
-  });
-});
-
-describe("the measurement", () => {
-  afterEach(() => vi.restoreAllMocks());
-
-  /** Calls of getComputedStyle on the element MediaTheme measures. */
-  function spyOnMeasurement() {
-    const spy = vi.spyOn(window, "getComputedStyle");
-    return () =>
-      spy.mock.calls.filter(
-        ([element]) =>
-          element instanceof HTMLElement &&
-          element.classList.contains("uic-tooltip__content"),
-      ).length;
-  }
-
-  function Hover({ label }: { label: string }) {
-    return (
-      <Tooltip content={<code>{label}</code>} delay={0}>
-        <button type="button">{label} trigger</button>
-      </Tooltip>
-    );
-  }
-
-  it("does not run for a closed tooltip, however often it renders", () => {
-    const measured = spyOnMeasurement();
-    const { rerender } = render(<Hover label="a" />);
-    rerender(<Hover label="b" />);
-    rerender(<Hover label="c" />);
-    expect(measured()).toBe(0);
-    // A closed bubble keeps a fixed side: the page's opposite before it opens.
-    expect(mediaContextOf(screen.getByText("c"))).toHaveAttribute(MEDIA, "dark");
-  });
-
-  it("runs while the tooltip is open, and stops when it closes", () => {
-    const measured = spyOnMeasurement();
-    const { rerender } = render(
-      <Tooltip isOpen content={<code>open</code>}>
-        <button type="button">Trigger</button>
-      </Tooltip>,
-    );
-    expect(measured()).toBeGreaterThan(0);
-
-    rerender(
-      <Tooltip isOpen={false} content={<code>open</code>}>
-        <button type="button">Trigger</button>
-      </Tooltip>,
-    );
-    const afterClose = measured();
-    rerender(
-      <Tooltip isOpen={false} content={<code>closed</code>}>
-        <button type="button">Trigger</button>
-      </Tooltip>,
-    );
-    expect(measured()).toBe(afterClose);
-    // It keeps the side it showed on.
-    expect(mediaContextOf(screen.getByText("closed"))).toHaveAttribute(MEDIA, "dark");
-  });
-
-  it("runs once an uncontrolled tooltip opens on focus", async () => {
-    const measured = spyOnMeasurement();
-    render(<Hover label="focus" />);
-    expect(measured()).toBe(0);
-    await act(async () => {
-      screen.getByRole("button", { name: "focus trigger" }).focus();
-    });
-    expect(measured()).toBeGreaterThan(0);
   });
 });

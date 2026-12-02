@@ -7,34 +7,35 @@ Versioning follows the policy in [CONTRIBUTING.md](CONTRIBUTING.md#versioning).
 
 ### Fixed
 
-- **`Tooltip`: content in the bubble takes the bubble's token side (#184).**
-  Astryx paints the bubble inverted (`--color-background-inverted` with
-  `--color-background-surface` text) but leaves the tokens inside it on the
-  page's side, so content that reads a token itself came out dark on the dark
-  bubble of a light page: a `Code` box on `--color-background-muted`, an
-  `Icon`, a ghost `Button`, a `Link` or a `Text`. `@lablup/ui-common/Tooltip`
-  is now a same-API wrapper whose `Tooltip` and `useTooltip().renderTooltip`
-  render the content inside `MediaTheme`, as Astryx's `Toast` does for its
-  card: every `light-dark()` token flips with the bubble, and a theme's
-  `onDark` / `onLight` overrides apply in it. While the bubble is shown the
-  side is measured from the painted bubble (`mode="auto"`), so a theme that
-  recolours it (dark in both page modes, for example) gets the side that
-  reads on it, or none when the page side already does. A closed tooltip
-  does not measure, since Astryx mounts every closed tooltip's content: it
-  keeps the side it last showed on, through its exit animation and into its
-  next open, or before its first open the side opposite the page's. The
-  first visible frame of an opening tooltip already has the measured side.
-  The bubble's background, colour, position and size are unchanged. Plain
-  text in the bubble now takes the side's `--color-text-primary`, the colour
-  `Toast` uses on the same surface (in the Lablup theme `#ffffff` for
-  `#fffbf8` on a light page, `#111111` for `#211a16` on a dark one).
+- **`Tooltip`: the bubble is always a dark surface, and its content reads
+  on it (#184).** Astryx inverts the bubble with the page (dark on a light
+  page, light on a dark one) and leaves the tokens inside it on the page's
+  side, so content that reads a token itself came out dark on the dark bubble
+  of a light page: a `Code` box on `--color-background-muted`, an `Icon`, a
+  ghost `Button`, a `Link` or a `Text`. `@lablup/ui-common/Tooltip` is now a
+  same-API wrapper:
+  - The bubble is dark on every page: Astryx's `--color-background-inverted`
+    at its light-page value, which ui-common keeps on a dark page by giving
+    the bubble a light `color-scheme`. Only `color-scheme` is set, so a
+    theme's `components.tooltip` background still wins; a `light-dark()`
+    value in it resolves to its light side on both pages.
+  - `Tooltip` and `useTooltip().renderTooltip` render the content in
+    `MediaTheme mode="dark"`, as Astryx's `Toast` does for its card, open or
+    closed, with no measurement: every `light-dark()` token takes its dark
+    side, plain text is `--color-on-dark`, and a theme styles tooltip
+    content (a code box's `--color-background-muted`, `--color-border`)
+    through `onDark`.
+
+  On a dark page the bubble changes from light to dark (in the Lablup theme
+  `#fffbf8` to `#211a16`). Plain text in it is `--color-on-dark` (`#ffffff`
+  in the Lablup theme, where the bubble's own text colour was `#fffbf8`).
+  Position, size and the API are unchanged, so no codemod is needed.
   `IconWithTooltip`, `Statistic`, `Form.Item`'s `tooltip`, `Stat`'s
   `deltaTooltip`, a disabled option's reason and the `Selector` /
-  `MultiSelector` trigger tooltips use the wrapper. The API and import path
-  are Astryx's, so no codemod is needed. Not covered: tooltips Astryx's own
+  `MultiSelector` trigger tooltips use the wrapper. Tooltips Astryx's own
   components open (`IconButton`'s `tooltip`, a truncated label, a disabled
-  control's `disabledMessage`) and the `Switch`, `FileInput` and
-  `ComplexSelector` forks' `disabledMessage`, which keep upstream's.
+  control's `disabledMessage`, also in the `Switch`, `FileInput` and
+  `ComplexSelector` forks) keep Astryx's own bubble.
 
 ## [0.2.0-alpha.22]
 
