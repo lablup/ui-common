@@ -457,7 +457,8 @@ A string with no prop is a bug. So is a prop with no catalog default.
 - No focus styling. Astryx primitives draw focus.
 - Restyle an Astryx primitive through a `uic-` class you pass it, never through
   its `astryx-` class. The Tooltip bubble takes no class, so `Tooltip.css`
-  finds it by its role and the `uic-` host ui-common renders inside it.
+  finds it by its role and the `uic-` host ui-common renders inside it, and
+  sets only tokens on it, so a theme's `components.tooltip` still wins.
 - No StyleX compile step for now. If one is added, it uses
   `classNamePrefix: "uic"`, and any exported `defineVars` uses keys that start
   with `--`. A hashed key never matches the name a consumer's compiler derives.

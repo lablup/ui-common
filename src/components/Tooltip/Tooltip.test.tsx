@@ -5,7 +5,8 @@
  * jsdom drops `@layer` and `@scope` blocks and resolves no `var()`, so these
  * tests read the media attribute, where it sits, the CSS a theme generates
  * for it, and the stylesheet that keeps the bubble dark; the painted result
- * is in the visual baselines of the stories.
+ * is checked in the browser by the stories (their play functions and visual
+ * baselines).
  */
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -138,14 +139,62 @@ describe("Tooltip", () => {
     expect(mediaContextOf(code)).toHaveAttribute(MEDIA, "dark");
   });
 
-  it("keeps the bubble dark through color-scheme only, so a theme's background wins", () => {
+  describe("the bubble's stylesheet", () => {
     const css = readFileSync(join(__dirname, "Tooltip.css"), "utf8").replace(
       /\/\*[\s\S]*?\*\//g,
       "",
     );
-    const bubbleRule =
-      /\[role="tooltip"\]:has\(> \* > \.uic-tooltip__content\)\s*\{([^}]*)\}/.exec(css);
-    expect(bubbleRule?.[1]?.trim()).toBe("color-scheme: light;");
+    /** The declarations of the rule whose selector list is exactly `selector`. */
+    function declarations(selector: string) {
+      const rule = [...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)].find(
+        (m) => (m[1] ?? "").replace(/\s+/g, " ").trim() === selector,
+      );
+      expect(rule, selector).toBeDefined();
+      return Object.fromEntries(
+        (rule?.[2] ?? "")
+          .split(";")
+          .map((d) => d.trim())
+          .filter(Boolean)
+          .map((d) => {
+            const i = d.indexOf(":");
+            return [
+              d.slice(0, i).trim(),
+              d
+                .slice(i + 1)
+                .replace(/\s+/g, " ")
+                .trim(),
+            ];
+          }),
+      );
+    }
+
+    it("defaults to a pair that is dark on both pages", () => {
+      // Light page: the inverted surface (dark there). Dark page: the surface,
+      // a step above the page body.
+      expect(declarations(":root, [data-astryx-theme]")["--tooltip-background"]).toBe(
+        "light-dark( var(--color-background-inverted), var(--color-background-surface) )",
+      );
+    });
+
+    it("sets only tokens on the bubble, so a theme's background wins and follows the page", () => {
+      // No background-color and no color-scheme: a theme's components.tooltip
+      // background (@layer astryx-theme) beats Astryx's base style, and its
+      // light-dark() resolves in the page's scheme.
+      expect(declarations('[role="tooltip"]:has(> * > .uic-tooltip__content)')).toEqual(
+        {
+          "--color-background-inverted": "var(--tooltip-background)",
+          "--color-background-surface": "var(--color-on-dark)",
+        },
+      );
+    });
+
+    it("gives the content the page's tokens back", () => {
+      expect(declarations(".uic-tooltip__content")).toEqual({
+        display: "contents",
+        "--color-background-inverted": "var(--tooltip-page-inverted)",
+        "--color-background-surface": "var(--tooltip-page-surface)",
+      });
+    });
   });
 
   it("is what Astryx's Tooltip is not: Astryx's leaves the content on the page side", () => {

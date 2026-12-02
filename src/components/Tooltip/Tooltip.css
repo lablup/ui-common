@@ -1,20 +1,38 @@
 /*
  * Tooltip: the bubble is a dark surface on every page.
  *
- * Astryx paints the bubble `--color-background-inverted`, a light-dark()
- * pair whose light side is dark. A light colour scheme on the bubble keeps
- * that side on a dark page too. Only `color-scheme` is set, so a theme's
- * `components.tooltip` background still wins; a light-dark() value in it
- * resolves to its light side. The content's own MediaTheme sets it back to
- * dark. Astryx takes no class for the bubble, so it is found by its role and
- * the host ui-common renders in it.
+ * Astryx paints the bubble `--color-background-inverted`, light on a dark
+ * page. ui-common's default is a pair that is dark on both: the inverted
+ * surface's light-page value, and on a dark page the surface a step above
+ * the page body. It is set as the token the bubble reads, never as its
+ * `background-color`, so a theme's `components.tooltip` background wins and
+ * its `light-dark()` follows the page, whose colour scheme the bubble keeps.
+ *
+ * The pair and the page's own values are computed where the theme declares
+ * its tokens (a token cannot name itself), and the host inside the bubble
+ * puts the page's values back for the content.
  */
 @layer ui-common {
-  .uic-tooltip__content {
-    display: contents;
+  :root,
+  [data-astryx-theme] {
+    --tooltip-background: light-dark(
+      var(--color-background-inverted),
+      var(--color-background-surface)
+    );
+    --tooltip-page-inverted: var(--color-background-inverted);
+    --tooltip-page-surface: var(--color-background-surface);
   }
 
+  /* Astryx gives the bubble no class: it is found by its role and the host. */
   [role="tooltip"]:has(> * > .uic-tooltip__content) {
-    color-scheme: light;
+    --color-background-inverted: var(--tooltip-background);
+    /* Astryx's bubble text colour. */
+    --color-background-surface: var(--color-on-dark);
+  }
+
+  .uic-tooltip__content {
+    display: contents;
+    --color-background-inverted: var(--tooltip-page-inverted);
+    --color-background-surface: var(--tooltip-page-surface);
   }
 }
