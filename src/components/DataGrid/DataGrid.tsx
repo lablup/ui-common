@@ -32,7 +32,6 @@
  */
 import {
   isValidElement,
-  Suspense,
   type Key,
   useRef,
   useState,
@@ -72,16 +71,14 @@ import type {
   DataGridSettingsModalProps,
   DataGridSettingsResult,
 } from "./DataGridSettingsModal";
-import { lazyModal, ModalLoadBoundary, useLazyModalLoading } from "./lazyModal";
+import {
+  LazyDataGridExportModal,
+  LazyDataGridSettingsModal,
+  useDataGridExportModal,
+  useDataGridSettingsModal,
+} from "./LazyDataGridModals";
 import { nodeToPlainText } from "./nodeToPlainText";
 import "./DataGrid.css";
-
-const settingsModal = /* @__PURE__ */ lazyModal(() =>
-  import("./DataGridSettingsModal").then((m) => m.DataGridSettingsModal),
-);
-const exportModal = /* @__PURE__ */ lazyModal(() =>
-  import("./DataGridExportModal").then((m) => m.DataGridExportModal),
-);
 
 /** A row identity, as `idKey` returns it. */
 export type DataGridKey = Key;
@@ -492,14 +489,8 @@ export function DataGrid<T extends object = AnyRow>({
   const isScrollX = scrollWidth !== undefined;
   const isScrollY = maxHeight !== undefined;
 
-  const [isSettingsOpen, setIsSettingsOpen] = useState(false);
-  const [isExportOpen, setIsExportOpen] = useState(false);
-  // A dialog mounts on its first open and stays mounted, so closing it plays
-  // its exit as before. A failed load unmounts it again (lazyModal.tsx).
-  const [hasOpenedSettings, setHasOpenedSettings] = useState(false);
-  const [hasOpenedExport, setHasOpenedExport] = useState(false);
-  const settingsLoading = useLazyModalLoading(settingsModal);
-  const exportLoading = useLazyModalLoading(exportModal);
+  const settingsDialog = useDataGridSettingsModal();
+  const exportDialog = useDataGridExportModal();
 
   /* ---- column overrides (visibility / order / width) ------------------- */
 
@@ -1024,7 +1015,7 @@ export function DataGrid<T extends object = AnyRow>({
   );
 
   const applySettings = (result: DataGridSettingsResult) => {
-    setIsSettingsOpen(false);
+    settingsDialog.close();
     setOverrides(
       dataGridSettingsToOverrides({
         columns,
@@ -1144,14 +1135,7 @@ export function DataGrid<T extends object = AnyRow>({
               icon={<Settings />}
               variant="ghost"
               size="sm"
-              isLoading={settingsLoading.isLoading}
-              onClick={() => {
-                settingsLoading.request();
-                setHasOpenedSettings(true);
-                setIsSettingsOpen(true);
-              }}
-              onPointerEnter={settingsModal.prefetch}
-              onFocus={settingsModal.prefetch}
+              {...settingsDialog.triggerProps}
             />
           ) : null}
           {csvExport ? (
@@ -1160,73 +1144,44 @@ export function DataGrid<T extends object = AnyRow>({
               icon={<FileDown />}
               variant="ghost"
               size="sm"
-              isLoading={exportLoading.isLoading}
-              onClick={() => {
-                exportLoading.request();
-                setHasOpenedExport(true);
-                setIsExportOpen(true);
-              }}
-              onPointerEnter={exportModal.prefetch}
-              onFocus={exportModal.prefetch}
+              {...exportDialog.triggerProps}
             />
           ) : null}
           {pager ? endContent : null}
         </HStack>
       ) : null}
 
-      {columnSettings && hasOpenedSettings ? (
-        <ModalLoadBoundary
-          onLoadError={() => {
-            settingsModal.reset();
-            setIsSettingsOpen(false);
-            setHasOpenedSettings(false);
-          }}
-        >
-          <Suspense fallback={null}>
-            <settingsModal.Component
-              {...columnSettings.modalProps}
-              isOpen={isSettingsOpen}
-              onOpenChange={setIsSettingsOpen}
-              columns={columns.map((column) => ({
-                key: column.key,
-                label: dataGridColumnLabel(column),
-                isAlwaysVisible: !!column.isAlwaysVisible,
-              }))}
-              visibleColumnKeys={orderedColumns.map((column) => column.key)}
-              isReorderable={isReorderable}
-              onApply={applySettings}
-            />
-          </Suspense>
-        </ModalLoadBoundary>
+      {columnSettings ? (
+        <LazyDataGridSettingsModal
+          {...columnSettings.modalProps}
+          {...settingsDialog.modalProps}
+          columns={columns.map((column) => ({
+            key: column.key,
+            label: dataGridColumnLabel(column),
+            isAlwaysVisible: !!column.isAlwaysVisible,
+          }))}
+          visibleColumnKeys={orderedColumns.map((column) => column.key)}
+          isReorderable={isReorderable}
+          onApply={applySettings}
+        />
       ) : null}
 
-      {csvExport && hasOpenedExport ? (
-        <ModalLoadBoundary
-          onLoadError={() => {
-            exportModal.reset();
-            setIsExportOpen(false);
-            setHasOpenedExport(false);
+      {csvExport ? (
+        <LazyDataGridExportModal
+          {...csvExport.modalProps}
+          {...exportDialog.modalProps}
+          columns={columns.map((column) => ({
+            key: column.key,
+            label: dataGridColumnLabel(column),
+            exportKeys: column.exportKeys ?? [],
+          }))}
+          supportedKeys={csvExport.supportedKeys}
+          notice={csvExport.notice}
+          onExport={async (keys) => {
+            await csvExport.onExport(keys);
+            exportDialog.close();
           }}
-        >
-          <Suspense fallback={null}>
-            <exportModal.Component
-              {...csvExport.modalProps}
-              isOpen={isExportOpen}
-              onOpenChange={setIsExportOpen}
-              columns={columns.map((column) => ({
-                key: column.key,
-                label: dataGridColumnLabel(column),
-                exportKeys: column.exportKeys ?? [],
-              }))}
-              supportedKeys={csvExport.supportedKeys}
-              notice={csvExport.notice}
-              onExport={async (keys) => {
-                await csvExport.onExport(keys);
-                setIsExportOpen(false);
-              }}
-            />
-          </Suspense>
-        </ModalLoadBoundary>
+        />
       ) : null}
     </div>
   );

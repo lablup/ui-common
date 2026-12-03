@@ -7,6 +7,28 @@ Versioning follows the policy in [CONTRIBUTING.md](CONTRIBUTING.md#versioning).
 
 ### Added
 
+- `LazyDataGridSettingsModal`, `LazyDataGridExportModal`,
+  `useDataGridSettingsModal()`, `useDataGridExportModal()`,
+  `preloadDataGridSettingsModal()` and `preloadDataGridExportModal()` in
+  `@lablup/ui-common/components/DataGrid` and the root, with the types
+  `DataGridModalTrigger` and `DataGridModalTriggerProps`: DataGrid's dialogs,
+  loaded on first open, for a trigger outside the grid (#188). Each `Lazy*`
+  dialog takes exactly its eager dialog's props, renders nothing until first
+  opened and stays mounted after that. A failed load calls
+  `onOpenChange(false)` once and the next open (`isOpen` false, then true)
+  loads again, also when the load failed with no dialog mounted (a prefetch,
+  or a dialog that unmounted while it loaded); a parent that keeps `isOpen`
+  true does not retry in a loop. Errors other than a failed load reach the
+  consumer's boundary. The hook returns `isOpen`, `open()` (never toggles),
+  `close()`, `triggerProps` (`isLoading`, `onClick`, `onPointerEnter`,
+  `onFocus` for `Button` / `IconButton`; hover and focus only prefetch) and
+  `modalProps` (`isOpen`, `onOpenChange`). They share the one load
+  DataGrid's own triggers use, and the module that holds them imports neither
+  dialog statically. A dialog whose module is already loaded (prefetched on
+  hover or focus, or opened before) renders directly in the click's render,
+  without suspending, so React's Suspense reveal delay (~300 ms) no longer
+  applies; DataGrid's own triggers get the same.
+
 - `loadUiCommonMessages(locale)` and `resolveUiCommonLocale(locale)` in
   `@lablup/ui-common/i18n-catalog` (#186). The loader imports one locale's
   catalog on demand, each translation being a module of its own, and resolves
