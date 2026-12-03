@@ -19,12 +19,8 @@
  *   confirmText={target?.name}
  *   isConfirmInputRequired
  *   onAction={async () => {
- *     try {
- *       await remove(target.id);
- *       setTarget(null);
- *     } catch {
- *       // Stay open and show the failure, e.g. a notification.
- *     }
+ *     await remove(target.id);
+ *     setTarget(null);
  *   }}
  * />
  */
@@ -112,12 +108,12 @@ export interface DeleteConfirmModalProps extends Omit<
   hasPlainItems?: boolean;
   /**
    * The deletion. Returning a promise shows the action pending until it
-   * settles, and a rejection clears the pending state; either way the modal
-   * stays open, since closing is the caller's to do. A rejection is not
-   * rethrown, it is reported through `devError`: catch it in `onAction` to
-   * show the failure in your own UI. (The return type stays `unknown` so a
-   * handler returning a value still type-checks; only a promise changes the
-   * button's state.)
+   * settles; it does not close the modal, since closing is the caller's to
+   * do. A rejection settles the button too and is not swallowed: it surfaces
+   * like any other uncaught error, so catch it in `onAction` when the failure
+   * needs a message of its own. (The return type stays `unknown` so a handler
+   * returning a value still type-checks; only a promise changes the button's
+   * state.)
    */
   onAction: () => unknown;
   /** Action label. Default: the catalog's `uic.common.delete` ("Delete") */
