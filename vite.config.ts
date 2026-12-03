@@ -8,11 +8,11 @@ import type { Plugin } from "vite";
 import { configDefaults, defineConfig } from "vitest/config";
 import dts from "vite-plugin-dts";
 import { globSync } from "tinyglobby";
+import { Features } from "lightningcss";
 
 import { uiCommonCatalog } from "./src/i18n/catalog.ts";
 import { buildDefines } from "./scripts/build-defines.mjs";
 import { withLayerOrder } from "./scripts/layer-order.mjs";
-import { CSS_TARGET, LIGHTNINGCSS_OPTIONS } from "./scripts/css-build.mjs";
 
 const root = dirname(fileURLToPath(import.meta.url));
 
@@ -273,12 +273,11 @@ export default defineConfig({
     copyAssets(),
     linkComponentStyles(),
   ],
-  // How ui-common's stylesheets are minified (scripts/css-build.mjs, which
-  // Storybook shares): light-dark() ships as is.
-  css: { lightningcss: { ...LIGHTNINGCSS_OPTIONS } },
+  // Ship light-dark() as is, as Astryx does; lowering it emits --lightningcss-*
+  // variables no consumer defines (#184).
+  css: { lightningcss: { exclude: Features.LightDark } },
   build: {
     target: "es2022",
-    cssTarget: [...CSS_TARGET],
     sourcemap: true,
     cssCodeSplit: true,
     lib: {
