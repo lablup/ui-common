@@ -72,7 +72,7 @@ import type {
   DataGridSettingsModalProps,
   DataGridSettingsResult,
 } from "./DataGridSettingsModal";
-import { lazyModal, ModalLoadBoundary } from "./lazyModal";
+import { lazyModal, ModalLoadBoundary, useLazyModalLoading } from "./lazyModal";
 import { nodeToPlainText } from "./nodeToPlainText";
 import "./DataGrid.css";
 
@@ -498,6 +498,8 @@ export function DataGrid<T extends object = AnyRow>({
   // its exit as before. A failed load unmounts it again (lazyModal.tsx).
   const [hasOpenedSettings, setHasOpenedSettings] = useState(false);
   const [hasOpenedExport, setHasOpenedExport] = useState(false);
+  const settingsLoading = useLazyModalLoading(settingsModal);
+  const exportLoading = useLazyModalLoading(exportModal);
 
   /* ---- column overrides (visibility / order / width) ------------------- */
 
@@ -1142,7 +1144,9 @@ export function DataGrid<T extends object = AnyRow>({
               icon={<Settings />}
               variant="ghost"
               size="sm"
+              isLoading={settingsLoading.isLoading}
               onClick={() => {
+                settingsLoading.request();
                 setHasOpenedSettings(true);
                 setIsSettingsOpen(true);
               }}
@@ -1156,7 +1160,9 @@ export function DataGrid<T extends object = AnyRow>({
               icon={<FileDown />}
               variant="ghost"
               size="sm"
+              isLoading={exportLoading.isLoading}
               onClick={() => {
+                exportLoading.request();
                 setHasOpenedExport(true);
                 setIsExportOpen(true);
               }}

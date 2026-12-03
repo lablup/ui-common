@@ -26,7 +26,10 @@ Versioning follows the policy in [CONTRIBUTING.md](CONTRIBUTING.md#versioning).
   either dialog or dnd-kit. Each trigger starts the load on pointer-enter and
   focus; a dialog stays mounted once opened, so closing and reopening behave
   as before; a dialog whose module fails to load closes again and loads anew
-  on the next open. Both dialogs are still exported from
+  on the next open. A click that waits for the module longer than 150 ms
+  puts its trigger in `IconButton`'s `isLoading` state (spinner, `aria-busy`,
+  further clicks ignored) until the dialog opens or the load fails; hover and
+  focus prefetch never do. Both dialogs are still exported from
   `@lablup/ui-common/components/DataGrid` and the root; importing them there
   still loads them eagerly. No prop changes.
 - The translation modules the JS imports (`uiCommonMessages`, and now
