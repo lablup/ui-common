@@ -5,6 +5,7 @@ import { fileURLToPath } from "node:url";
 import { defineConfig } from "vitest/config";
 
 import { buildDefines } from "./scripts/build-defines.mjs";
+import { cssAsBuilt } from "./scripts/css-build.mjs";
 
 const root = dirname(fileURLToPath(import.meta.url));
 
@@ -49,6 +50,8 @@ export default defineConfig({
   // that file's `define`.
   define: buildDefines(),
   plugins: [
+    // The plugin does not read .storybook/vite.config.ts's plugins either.
+    cssAsBuilt(),
     storybookTest({
       configDir: join(root, ".storybook"),
       tags: { exclude: ["no-vrt"] },

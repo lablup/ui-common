@@ -24,6 +24,9 @@ Versioning follows the policy in [CONTRIBUTING.md](CONTRIBUTING.md#versioning).
     `components.tooltip` background still wins and its `light-dark()`
     follows the page (`light-dark(rgba(0, 0, 0, 0.85), #424242)` paints
     `#424242` on a dark page). The content gets the page's tokens back.
+    The build ships `light-dark()` as is, as Astryx does: its Lightning CSS
+    minify no longer lowers it into `--lightningcss-*` variables, which no
+    consumer defines.
   - `Tooltip` and `useTooltip().renderTooltip` render the content in
     `MediaTheme mode="dark"`, as Astryx's `Toast` does for its card, open or
     closed, with no measurement: every `light-dark()` token takes its dark

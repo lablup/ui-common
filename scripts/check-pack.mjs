@@ -213,6 +213,51 @@ for (const stylesheet of packed.filter((f) => f.endsWith(".css"))) {
 }
 
 /**
+ * No packed file relies on a bundler's CSS polyfill. Lightning CSS, which the
+ * build minifies with, lowers `light-dark()` into `--lightningcss-light` /
+ * `--lightningcss-dark` variables that nothing in this package or Astryx
+ * defines; a value built from them is invalid at the consumer (the Tooltip
+ * bubble shipped transparent that way, #184). Every packed stylesheet that
+ * ships `light-dark()` must keep it.
+ */
+for (const file of packed.filter((f) => /\.(css|js)$/.test(f))) {
+  const code = await readFile(resolve(root, file), "utf8");
+  if (code.includes("--lightningcss-")) {
+    failures.push(
+      `"${file}" uses --lightningcss-* variables, a polyfill the consumer does not ` +
+        `define. Keep the feature out of Lightning CSS (LIGHTNINGCSS_OPTIONS in ` +
+        `scripts/css-build.mjs)`,
+    );
+  }
+}
+// Component stylesheets are emitted at dist/assets/<path under src>.
+const lightDarkSources = [];
+for (const dir of ["components", "formControls", "forks"]) {
+  for (const entry of await readdir(resolve(root, "src", dir), { recursive: true })) {
+    if (!entry.endsWith(".css")) continue;
+    const source = resolve(root, "src", dir, entry);
+    if ((await readFile(source, "utf8")).includes("light-dark(")) {
+      lightDarkSources.push({ packed: `dist/assets/${dir}/${entry}` });
+    }
+  }
+}
+if (lightDarkSources.length === 0) {
+  failures.push(
+    "no component stylesheet uses light-dark(); the guard below checks nothing",
+  );
+}
+for (const { packed: target } of lightDarkSources) {
+  if (!packedSet.has(target)) {
+    failures.push(`"${target}" is not packed`);
+    continue;
+  }
+  const packedCss = await readFile(resolve(root, target), "utf8");
+  if (!packedCss.includes("light-dark(")) {
+    failures.push(`"${target}" lost its light-dark(): the build lowered it`);
+  }
+}
+
+/**
  * Every bare specifier a packed module imports has to be something the
  * consumer is guaranteed to install: a dependency or a peer. Astryx and
  * StyleX are external on purpose, so a missing declaration does not fail the

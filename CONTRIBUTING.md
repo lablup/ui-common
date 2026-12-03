@@ -454,6 +454,11 @@ A string with no prop is a bug. So is a prop with no catalog default.
 - No colour literals. A length literal is allowed only where Astryx has no
   token (a media query breakpoint, a page width, a readable measure), with a
   comment saying so.
+- `light-dark()` ships as is, as Astryx's does: the build's Lightning CSS
+  minify excludes it (`scripts/css-build.mjs`), and Storybook and the visual
+  tests transform each component sheet the same way, so a story renders the
+  CSS a consumer gets. `check:pack` fails on any `--lightningcss-*` variable
+  in the tarball.
 - No focus styling. Astryx primitives draw focus.
 - Restyle an Astryx primitive through a `uic-` class you pass it, never through
   its `astryx-` class. The Tooltip bubble takes no class, so `Tooltip.css`

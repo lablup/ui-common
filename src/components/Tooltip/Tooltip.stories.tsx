@@ -122,6 +122,9 @@ export const RichContentLightAndDark: Story = {
   },
   play: async ({ canvasElement }) => {
     for (const background of await bubbleBackgrounds(canvasElement)) {
+      // Opaque: an invalid background (a value the consumer cannot resolve)
+      // paints transparent, and transparent is "dark" by luminance alone.
+      expect(background).toMatch(/^rgb\(/);
       expect(luminance(background)).toBeLessThan(0.05);
     }
   },

@@ -12,6 +12,7 @@ import { globSync } from "tinyglobby";
 import { uiCommonCatalog } from "./src/i18n/catalog.ts";
 import { buildDefines } from "./scripts/build-defines.mjs";
 import { withLayerOrder } from "./scripts/layer-order.mjs";
+import { CSS_TARGET, LIGHTNINGCSS_OPTIONS } from "./scripts/css-build.mjs";
 
 const root = dirname(fileURLToPath(import.meta.url));
 
@@ -272,8 +273,12 @@ export default defineConfig({
     copyAssets(),
     linkComponentStyles(),
   ],
+  // How ui-common's stylesheets are minified (scripts/css-build.mjs, which
+  // Storybook shares): light-dark() ships as is.
+  css: { lightningcss: { ...LIGHTNINGCSS_OPTIONS } },
   build: {
     target: "es2022",
+    cssTarget: [...CSS_TARGET],
     sourcemap: true,
     cssCodeSplit: true,
     lib: {
