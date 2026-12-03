@@ -361,6 +361,9 @@ Besides Astryx, the customs depend on `lucide-react` (glyphs),
 `intl-messageformat` (catalog fallback formatting) and `@dnd-kit/core`,
 `@dnd-kit/sortable`, `@dnd-kit/modifiers` and `@dnd-kit/utilities`
 (drag-to-reorder in `DataGridSettingsModal`; Astryx has no sortable list).
+`DataGrid` imports its settings and export dialogs on first open
+(`src/components/DataGrid/lazyModal.tsx`), so a grid that is never
+configured does not ship dnd-kit; keep it that way.
 The dnd-kit packages are exact-pinned and move together. A new runtime
 dependency is recorded here and in `CHANGELOG.md`.
 
@@ -419,6 +422,9 @@ const label = cancelLabel ?? t("uic.Modal.cancel");
   locale files (`ko-KR.json`, `ja-JP.json`). Four locales Astryx has no file
   for are named the way products hand them to Astryx's provider: `id-ID`,
   `mn-MN`, `ms-MY`, `th-TH`. Tests reject unknown keys and other locale names.
+  Each entry keeps its English `description` for the translator; the build
+  drops it from the JS modules (`scripts/compact-catalog.mjs`), not from the
+  shipped `ui-common-locales/*.json`.
 - Every key is translated in every locale file. A key a locale cannot
   translate yet goes on the allowlist in `src/i18n/useUicTranslator.test.tsx`,
   which fails once the translation lands. A component moved from a product

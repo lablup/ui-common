@@ -914,7 +914,7 @@ export function checkI18n(p) {
       `${providers.join(", ")} render${providers.length === 1 ? "s" : ""} InternationalizationProvider, and nothing imports ui-common's catalog.`,
       {
         details: providers,
-        fix: "Pass `mergeMessages({ [locale]: astryxCatalog }, uiCommonMessages)` (from @lablup/ui-common/i18n-catalog) as its `messages`.",
+        fix: "Pass `mergeMessages({ [locale]: astryxCatalog }, await loadUiCommonMessages(locale))` (from @lablup/ui-common/i18n-catalog) as its `messages`.",
       },
     );
   return result(

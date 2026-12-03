@@ -497,25 +497,38 @@ ui-common's components show a few built-in strings. Every one of them is also a
 prop, and an explicit prop always wins.
 
 The defaults resolve through Astryx's own `InternationalizationProvider`.
-Supply translations once, at the provider:
+Supply translations once, at the provider. Load the locale the user sees:
 
 ```tsx
 import { InternationalizationProvider } from "@lablup/ui-common/i18n";
-import { mergeMessages, uiCommonMessages } from "@lablup/ui-common/i18n-catalog";
+import { loadUiCommonMessages, mergeMessages } from "@lablup/ui-common/i18n-catalog";
 import astryxKo from "@lablup/ui-common/locales/ko-KR.json";
+
+const uiCommonKo = await loadUiCommonMessages("ko-KR");
 
 <InternationalizationProvider
   locale="ko-KR"
-  messages={mergeMessages({ "ko-KR": astryxKo }, uiCommonMessages)}
+  messages={mergeMessages({ "ko-KR": astryxKo }, uiCommonKo)}
 >
   <App />
 </InternationalizationProvider>;
 ```
 
+- `loadUiCommonMessages(locale)` imports one locale's catalog, a module of its
+  own, and resolves to the `messages` shape the provider takes, keyed by
+  `locale` and by the file's name. It accepts a name ui-common has no file
+  for: `ko` and `ko_KR` load `ko-KR`, `zh-Hant` loads `zh-TW`, and a locale
+  ui-common does not translate resolves to English (`{ en: … }`, with nothing
+  to load). `resolveUiCommonLocale(locale)` returns the locale it picks.
+- `uiCommonMessages` is every locale at once. Importing it bundles all of
+  them (about 20 times one locale), so use it only where that is fine, such
+  as tests or an app that switches locale without loading.
 - `@lablup/ui-common/locales/<locale>.json` is Astryx's own catalog;
   `@lablup/ui-common/locales/<locale>.generated.js` is the same catalog as a
   compact string map, without translator descriptions.
-- `@lablup/ui-common/ui-common-locales/<locale>.json` is ui-common's.
+- `@lablup/ui-common/ui-common-locales/<locale>.json` is ui-common's, with the
+  translators' descriptions. The modules `loadUiCommonMessages` and
+  `uiCommonMessages` import leave them out.
 - Without a provider, everything renders in English.
 
 ui-common never uses a product i18n runtime.

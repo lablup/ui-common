@@ -5,6 +5,39 @@ Versioning follows the policy in [CONTRIBUTING.md](CONTRIBUTING.md#versioning).
 
 ## [Unreleased]
 
+### Added
+
+- `loadUiCommonMessages(locale)` and `resolveUiCommonLocale(locale)` in
+  `@lablup/ui-common/i18n-catalog` (#186). The loader imports one locale's
+  catalog on demand, each translation being a module of its own, and resolves
+  to the `MessagesByLocale` Astryx's `InternationalizationProvider` takes,
+  keyed by the requested locale and by the one it resolved to. A locale is
+  matched ignoring case and `_`, then by its parents, then by language and
+  script (`ko` → `ko-KR`, `pt` → `pt-BR`, `zh-Hant` → `zh-TW`); a locale
+  ui-common does not translate resolves to English. `uiCommonMessages` still
+  holds every locale and still bundles all of them: an application that shows
+  one locale at a time ships about a twentieth of it with the loader.
+
+### Changed
+
+- `DataGrid` imports `DataGridSettingsModal` and `DataGridExportModal` on
+  first open, not with the grid (#186). The settings dialog is the only user
+  of dnd-kit, so a grid that is never configured or exported no longer ships
+  either dialog or dnd-kit. Each trigger starts the load on pointer-enter and
+  focus; a dialog stays mounted once opened, so closing and reopening behave
+  as before; a dialog whose module fails to load closes again and loads anew
+  on the next open. A click that waits for the module longer than 150 ms
+  puts its trigger in `IconButton`'s `isLoading` state (spinner, `aria-busy`,
+  further clicks ignored) until the dialog opens or the load fails; hover and
+  focus prefetch never do. Both dialogs are still exported from
+  `@lablup/ui-common/components/DataGrid` and the root; importing them there
+  still loads them eagerly. No prop changes.
+- The translation modules the JS imports (`uiCommonMessages`, and now
+  `loadUiCommonMessages`) leave out each entry's translator `description`,
+  which nothing reads at run time: one locale's module drops from 19.7 to
+  9.1 KB (#186). The sources and the shipped
+  `ui-common-locales/<locale>.json` files keep it.
+
 ### Fixed
 
 - **`Tooltip`: the bubble is always a dark surface, and its content reads

@@ -111,6 +111,21 @@ export const docs = {
         },
       ],
     },
+    {
+      title: "Strings",
+      content: [
+        {
+          type: "prose",
+          text: "Every built-in string of a ui-common component is a prop, defaulting to ui-common's catalog through Astryx's `InternationalizationProvider`. Without a provider everything is English. `loadUiCommonMessages(locale)` from `@lablup/ui-common/i18n-catalog` loads one locale's catalog on demand and resolves to the provider's `messages` shape; `resolveUiCommonLocale(locale)` names the locale it picks (`ko` → `ko-KR`, English when ui-common has no translation). `uiCommonMessages` holds every locale and bundles all of them.",
+        },
+        {
+          type: "code",
+          lang: "tsx",
+          label: "One locale, loaded on demand",
+          code: 'import { InternationalizationProvider } from "@lablup/ui-common/i18n";\nimport { loadUiCommonMessages, mergeMessages } from "@lablup/ui-common/i18n-catalog";\nimport astryxKo from "@lablup/ui-common/locales/ko-KR.json";\n\nconst uiCommonKo = await loadUiCommonMessages("ko-KR");\n\n<InternationalizationProvider\n  locale="ko-KR"\n  messages={mergeMessages({ "ko-KR": astryxKo }, uiCommonKo)}\n>\n  <App />\n</InternationalizationProvider>;',
+        },
+      ],
+    },
   ],
 };
 

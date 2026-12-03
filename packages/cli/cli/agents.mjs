@@ -101,7 +101,7 @@ function uiCommonSection({ version, astryxVersion, invocation, skill }) {
   }
   lines.push(
     "- Theme: <Theme theme={lablupTheme}> with lablupTheme from @lablup/ui-common/theme/lablup/built, plus @lablup/ui-common/theme/lablup/theme.css. A product palette is its own defineTheme over lablupTheme.",
-    "- Strings: every built-in string is a prop; defaults come from ui-common's catalog. Pass uiCommonMessages from @lablup/ui-common/i18n-catalog to Astryx's InternationalizationProvider. Never a product i18n runtime.",
+    "- Strings: every built-in string is a prop; defaults come from ui-common's catalog. Pass `await loadUiCommonMessages(locale)` from @lablup/ui-common/i18n-catalog to Astryx's InternationalizationProvider (uiCommonMessages bundles every locale). Never a product i18n runtime.",
   );
   if (components.length > 0) {
     lines.push(

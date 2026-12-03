@@ -12,6 +12,7 @@ import { Features } from "lightningcss";
 
 import { uiCommonCatalog } from "./src/i18n/catalog.ts";
 import { buildDefines } from "./scripts/build-defines.mjs";
+import { compactCatalog, TRANSLATION_CATALOG } from "./scripts/compact-catalog.mjs";
 import { withLayerOrder } from "./scripts/layer-order.mjs";
 
 const root = dirname(fileURLToPath(import.meta.url));
@@ -158,6 +159,23 @@ async function prependLayerOrder(dir: string): Promise<void> {
   }
 }
 
+/**
+ * Drop the translator `description` from the translation catalogs the JS
+ * imports (`scripts/compact-catalog.mjs`). Runs before Vite turns the JSON
+ * into a module; `copyAssets` ships the JSON files themselves unchanged.
+ */
+function compactTranslationCatalogs(): Plugin {
+  return {
+    name: "ui-common-compact-translation-catalogs",
+    apply: "build",
+    enforce: "pre",
+    transform(code, id) {
+      if (!TRANSLATION_CATALOG.test(id.split("?")[0] ?? id)) return null;
+      return { code: compactCatalog(code), map: null };
+    },
+  };
+}
+
 /** Strip a query suffix and express an id relative to the repository root. */
 function sourceKey(id: string): string {
   const path = id.split("?")[0] ?? id;
@@ -271,6 +289,7 @@ export default defineConfig({
       ],
     }),
     copyAssets(),
+    compactTranslationCatalogs(),
     linkComponentStyles(),
   ],
   // Ship light-dark() as is, as Astryx does; lowering it emits --lightningcss-*
