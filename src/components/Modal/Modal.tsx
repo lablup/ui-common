@@ -131,7 +131,14 @@ export interface ModalProps extends Omit<DialogProps, "ref" | "children"> {
    * `undefined`, a footer is generated when `onAction` is set.
    */
   footer?: ReactNode | null;
-  /** Primary action. Returning a promise shows the button pending until it settles. It does not close the modal. */
+  /**
+   * Primary action. Returning a promise shows the button pending until it
+   * settles, and a rejection clears the pending state; either way the modal
+   * stays open, since closing is the caller's to do. A rejection is not
+   * rethrown: the caller reports the error from its own action. (The return
+   * type stays `unknown` so a handler returning a value still type-checks;
+   * only a promise changes the button's state.)
+   */
   onAction?: () => unknown;
   /** Primary action label. Default: the catalog's `uic.common.ok` ("OK") */
   actionLabel?: string;
@@ -510,7 +517,14 @@ function ModalSurface({
           isLoading={isActionLoading ?? actionButtonProps?.isLoading}
           isDisabled={isActionDisabled ?? actionButtonProps?.isDisabled}
           clickAction={async () => {
-            await onAction();
+            try {
+              await onAction();
+            } catch {
+              // The button already cleared its pending state and the modal
+              // stays open. Rethrowing would only surface as an unhandled
+              // rejection out of the button's transition; the caller reports
+              // the error where its own action handles it.
+            }
           }}
         />
       </HStack>

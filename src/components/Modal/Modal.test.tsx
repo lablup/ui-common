@@ -873,6 +873,88 @@ describe("Modal structured mode", () => {
     expect(save).not.toHaveAttribute("aria-busy", "true");
   });
 
+  it("clears the pending state when the action rejects and leaves the modal open", async () => {
+    const user = userEvent.setup();
+    let reject: (reason: unknown) => void = () => undefined;
+    const rejection = new Error("save failed");
+    const onAction = vi.fn(
+      () =>
+        new Promise<void>((_resolve, rejectPromise) => {
+          reject = rejectPromise;
+        }),
+    );
+    const onOpenChange = vi.fn();
+    render(
+      <Modal
+        isOpen
+        onOpenChange={onOpenChange}
+        title="t"
+        onAction={onAction}
+        actionLabel="Save"
+      >
+        body
+      </Modal>,
+    );
+    const save = screen.getByRole("button", { name: "Save" });
+
+    await user.click(save);
+    expect(save).toHaveAttribute("aria-busy", "true");
+
+    await act(async () => {
+      reject(rejection);
+    });
+    expect(save).not.toHaveAttribute("aria-busy", "true");
+    expect(onOpenChange).not.toHaveBeenCalled();
+  });
+
+  it("shows the action pending from isActionLoading, and again once the promise settles", async () => {
+    const user = userEvent.setup();
+    let resolve: () => void = () => undefined;
+    const onAction = vi.fn(
+      () =>
+        new Promise<void>((r) => {
+          resolve = r;
+        }),
+    );
+    const { rerender } = render(
+      <Modal
+        isOpen
+        onOpenChange={vi.fn()}
+        title="t"
+        onAction={onAction}
+        actionLabel="Save"
+        isActionLoading
+      >
+        body
+      </Modal>,
+    );
+    expect(screen.getByRole("button", { name: "Save" })).toHaveAttribute(
+      "aria-busy",
+      "true",
+    );
+
+    rerender(
+      <Modal
+        isOpen
+        onOpenChange={vi.fn()}
+        title="t"
+        onAction={onAction}
+        actionLabel="Save"
+      >
+        body
+      </Modal>,
+    );
+    const save = screen.getByRole("button", { name: "Save" });
+    expect(save).not.toHaveAttribute("aria-busy");
+
+    await user.click(save);
+    expect(save).toHaveAttribute("aria-busy", "true");
+    await act(async () => {
+      resolve();
+    });
+    expect(save).not.toHaveAttribute("aria-busy");
+  });
+
   it("uses the destructive variant and passes button props through", () => {
     render(
       <Modal

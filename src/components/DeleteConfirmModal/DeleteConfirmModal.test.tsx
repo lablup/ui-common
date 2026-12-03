@@ -1,6 +1,6 @@
 import { useState, type ComponentProps } from "react";
 import { describe, expect, it, vi } from "vitest";
-import { render, screen, waitFor, within } from "@testing-library/react";
+import { render, screen, waitFor, within, act } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { InternationalizationProvider } from "@astryxdesign/core/i18n";
 
@@ -44,6 +44,30 @@ describe("DeleteConfirmModal", () => {
     await userEvent.click(deleteButton());
 
     expect(onAction).toHaveBeenCalledTimes(1);
+    expect(onOpenChange).not.toHaveBeenCalled();
+  });
+
+  it("holds the action pending until its promise settles", async () => {
+    const user = userEvent.setup();
+    let resolve: () => void = () => undefined;
+    const onAction = vi.fn(
+      () =>
+        new Promise<void>((r) => {
+          resolve = r;
+        }),
+    );
+    const { onOpenChange } = renderModal({ onAction });
+    const button = deleteButton();
+
+    await user.click(button);
+    await user.click(button);
+    expect(onAction).toHaveBeenCalledTimes(1);
+    expect(button).toHaveAttribute("aria-busy", "true");
+
+    await act(async () => {
+      resolve();
+    });
+    expect(button).not.toHaveAttribute("aria-busy", "true");
     expect(onOpenChange).not.toHaveBeenCalled();
   });
 
