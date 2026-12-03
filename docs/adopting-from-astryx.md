@@ -21,12 +21,13 @@ Two commands do the work:
 pnpm dlx @lablup/ui-common-cli adopt --from astryx --dry-run   # read the report it prints
 pnpm dlx @lablup/ui-common-cli adopt --from astryx             # apply
 pnpm install
-pnpm exec ui-common doctor                                          # fix, rerun, until it passes
+pnpm exec ui-common doctor                                     # fix, rerun, until it passes
 ```
 
-(`npx @lablup/ui-common-cli …` with npm.) Then work through every row of `ui-common-adopt-report.md`, run the
-build, the tests and a cold dev-server start, and compare screenshots of the
-main screens in light and dark with the version before.
+(`npx @lablup/ui-common-cli …` with npm.) Then work through every row of
+`ui-common-adopt-report.md`, run the build, the tests and a cold dev-server
+start, and compare screenshots of the main screens in light and dark with the
+version before.
 
 In a workspace, run both from the root: every member package is covered. Keep
 two checks in CI so the project stays adopted, since every merge can bring an

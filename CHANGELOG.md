@@ -2554,7 +2554,11 @@ mid-migration.
   validation, and a clean external React install fixture.
 - Apache-2.0 license and the initial public boundary rules.
 
-[Unreleased]: https://github.com/lablup/ui-common/compare/v0.2.0-alpha.18...HEAD
+[Unreleased]: https://github.com/lablup/ui-common/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/lablup/ui-common/compare/v0.2.0-alpha.21...v0.2.0
+[0.2.0-alpha.21]: https://github.com/lablup/ui-common/compare/v0.2.0-alpha.20...v0.2.0-alpha.21
+[0.2.0-alpha.20]: https://github.com/lablup/ui-common/compare/v0.2.0-alpha.19...v0.2.0-alpha.20
+[0.2.0-alpha.19]: https://github.com/lablup/ui-common/compare/v0.2.0-alpha.18...v0.2.0-alpha.19
 [0.2.0-alpha.18]: https://github.com/lablup/ui-common/compare/v0.2.0-alpha.17...v0.2.0-alpha.18
 [0.2.0-alpha.17]: https://github.com/lablup/ui-common/compare/v0.2.0-alpha.16...v0.2.0-alpha.17
 [0.2.0-alpha.16]: https://github.com/lablup/ui-common/compare/v0.2.0-alpha.15...v0.2.0-alpha.16
