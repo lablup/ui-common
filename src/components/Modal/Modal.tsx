@@ -33,8 +33,12 @@
  *   title="Rename folder"
  *   actionLabel="Rename"
  *   onAction={async () => {
- *     await rename();
- *     setIsOpen(false);
+ *     try {
+ *       await rename();
+ *       setIsOpen(false);
+ *     } catch {
+ *       // Stay open and show the failure, e.g. a notification.
+ *     }
  *   }}
  * >
  *   <TextInput label="Name" value={name} onChange={setName} />
@@ -70,6 +74,7 @@ import { dataAttr } from "@astryxdesign/core/naming";
 import { HStack } from "@astryxdesign/core/Stack";
 import { useThemeName } from "@astryxdesign/core/theme";
 import {
+  devError,
   devWarn,
   focusOutlineStyles,
   isFocusDetached,
@@ -131,7 +136,16 @@ export interface ModalProps extends Omit<DialogProps, "ref" | "children"> {
    * `undefined`, a footer is generated when `onAction` is set.
    */
   footer?: ReactNode | null;
-  /** Primary action. Returning a promise shows the button pending until it settles. It does not close the modal. */
+  /**
+   * Primary action. Returning a promise shows the button pending until it
+   * settles, and a rejection clears the pending state (a caller's own
+   * `isActionLoading` still keeps it pending); either way the modal stays
+   * open, since closing is the caller's to do. A rejection is not rethrown,
+   * it is reported through `devError`: catch it in `onAction` to show the
+   * failure in your own UI. (The return type stays `unknown` so a handler
+   * returning a value still type-checks; only a promise changes the button's
+   * state.)
+   */
   onAction?: () => unknown;
   /** Primary action label. Default: the catalog's `uic.common.ok` ("OK") */
   actionLabel?: string;
@@ -510,7 +524,17 @@ function ModalSurface({
           isLoading={isActionLoading ?? actionButtonProps?.isLoading}
           isDisabled={isActionDisabled ?? actionButtonProps?.isDisabled}
           clickAction={async () => {
-            await onAction();
+            try {
+              await onAction();
+            } catch (error) {
+              // A rejection left to escape the button's transition is
+              // rethrown by React during the render that would clear the
+              // pending state: the button stays pending and, with no error
+              // boundary, the subtree is unmounted. Report it here and keep
+              // the modal usable; the caller surfaces the failure from its
+              // own action.
+              devError("Modal", "onAction threw:", error);
+            }
           }}
         />
       </HStack>

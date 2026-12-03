@@ -9,7 +9,15 @@
 import { StrictMode, useRef, useState, type ComponentProps } from "react";
 import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import {
+  afterEach,
+  beforeEach,
+  describe,
+  expect,
+  it,
+  onTestFinished,
+  vi,
+} from "vitest";
 import { DialogHeader as CoreDialogHeader } from "@astryxdesign/core/Dialog";
 import { IconButton } from "@astryxdesign/core/IconButton";
 import { InternationalizationProvider } from "@astryxdesign/core/i18n";
@@ -871,6 +879,144 @@ describe("Modal structured mode", () => {
       resolve();
     });
     expect(save).not.toHaveAttribute("aria-busy", "true");
+  });
+
+  it("clears the pending state when the action rejects and leaves the modal open", async () => {
+    const user = userEvent.setup();
+    let reject: (reason: unknown) => void = () => undefined;
+    const rejection = new Error("save failed");
+    const onAction = vi.fn(
+      () =>
+        new Promise<void>((_resolve, rejectPromise) => {
+          reject = rejectPromise;
+        }),
+    );
+    const onOpenChange = vi.fn();
+    // The rejection is reported in the console by us, never as a global error
+    // or unhandled rejection, which is where a promise nobody caught goes.
+    const onError = vi.fn();
+    const onUnhandled = vi.fn();
+    const errorSpy = vi.spyOn(console, "error").mockImplementation(() => {});
+    window.addEventListener("error", onError);
+    window.addEventListener("unhandledrejection", onUnhandled);
+    onTestFinished(() => {
+      window.removeEventListener("error", onError);
+      window.removeEventListener("unhandledrejection", onUnhandled);
+      errorSpy.mockRestore();
+    });
+    render(
+      <Modal
+        isOpen
+        onOpenChange={onOpenChange}
+        title="t"
+        onAction={onAction}
+        actionLabel="Save"
+      >
+        body
+      </Modal>,
+    );
+    const save = screen.getByRole("button", { name: "Save" });
+
+    await user.click(save);
+    expect(save).toHaveAttribute("aria-busy", "true");
+
+    await act(async () => {
+      reject(rejection);
+    });
+    expect(save).not.toHaveAttribute("aria-busy", "true");
+    expect(onOpenChange).not.toHaveBeenCalled();
+    expect(onError).not.toHaveBeenCalled();
+    expect(onUnhandled).not.toHaveBeenCalled();
+    expect(errorSpy).toHaveBeenCalledWith("Modal: onAction threw:", rejection);
+  });
+
+  it("shows the action pending from isActionLoading, and again once the promise settles", async () => {
+    const user = userEvent.setup();
+    let resolve: () => void = () => undefined;
+    const onAction = vi.fn(
+      () =>
+        new Promise<void>((r) => {
+          resolve = r;
+        }),
+    );
+    const { rerender } = render(
+      <Modal
+        isOpen
+        onOpenChange={vi.fn()}
+        title="t"
+        onAction={onAction}
+        actionLabel="Save"
+        isActionLoading
+      >
+        body
+      </Modal>,
+    );
+    expect(screen.getByRole("button", { name: "Save" })).toHaveAttribute(
+      "aria-busy",
+      "true",
+    );
+
+    rerender(
+      <Modal
+        isOpen
+        onOpenChange={vi.fn()}
+        title="t"
+        onAction={onAction}
+        actionLabel="Save"
+      >
+        body
+      </Modal>,
+    );
+    const save = screen.getByRole("button", { name: "Save" });
+    expect(save).not.toHaveAttribute("aria-busy");
+
+    await user.click(save);
+    expect(save).toHaveAttribute("aria-busy", "true");
+    await act(async () => {
+      resolve();
+    });
+    expect(save).not.toHaveAttribute("aria-busy");
+  });
+
+  it("stays pending while isActionLoading is true after the promise settles", async () => {
+    const user = userEvent.setup();
+    let resolve: () => void = () => undefined;
+    const onAction = vi.fn(
+      () =>
+        new Promise<void>((r) => {
+          resolve = r;
+        }),
+    );
+    const renderModal = (isActionLoading: boolean) => (
+      <Modal
+        isOpen
+        onOpenChange={vi.fn()}
+        title="t"
+        onAction={onAction}
+        actionLabel="Save"
+        isActionLoading={isActionLoading}
+      >
+        body
+      </Modal>
+    );
+    const { rerender } = render(renderModal(false));
+    const save = screen.getByRole("button", { name: "Save" });
+
+    // The click has to happen while the prop is off: a controlled pending
+    // button is busy-only, so it would not call the action.
+    await user.click(save);
+    expect(onAction).toHaveBeenCalledTimes(1);
+    expect(save).toHaveAttribute("aria-busy", "true");
+
+    rerender(renderModal(true));
+    await act(async () => {
+      resolve();
+    });
+    // The controlled prop, not the settled promise, keeps the button pending.
+    expect(save).toHaveAttribute("aria-busy", "true");
+
+    rerender(renderModal(false));
+    expect(save).not.toHaveAttribute("aria-busy");
   });
 
   it("uses the destructive variant and passes button props through", () => {
