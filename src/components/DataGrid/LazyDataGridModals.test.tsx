@@ -155,10 +155,19 @@ describe("useDataGridSettingsModal with LazyDataGridSettingsModal", () => {
 
     render(<Page />);
     const seen = watchBusy(trigger());
-    const timersBefore = vi.getTimerCount();
-    fireEvent.click(trigger());
+    const fakeSetTimeout = globalThis.setTimeout;
+    const delays: unknown[] = [];
+    globalThis.setTimeout = ((handler: () => void, ms?: number) => {
+      delays.push(ms);
+      return fakeSetTimeout(handler, ms);
+    }) as typeof setTimeout;
+    try {
+      fireEvent.click(trigger());
+    } finally {
+      globalThis.setTimeout = fakeSetTimeout;
+    }
     // No grace timer is even started for a module that is already in.
-    expect(vi.getTimerCount()).toBe(timersBefore);
+    expect(delays).not.toContain(LOADING_GRACE_MS);
     await vi.waitFor(() => expect(screen.getByRole("dialog")).toBeInTheDocument());
     await advance(LOADING_GRACE_MS * 4);
     expect(seen.busy).toBe(false);
@@ -238,6 +247,72 @@ describe("useDataGridSettingsModal with LazyDataGridSettingsModal", () => {
       expect(screen.queryByRole("dialog")).not.toBeInTheDocument(),
     );
 
+    fireEvent.click(trigger());
+    dialog = await vi.waitFor(() => screen.getByRole("dialog"));
+    expect(control.mounts).toBe(1);
+    expect(control.loads).toBe(1);
+  });
+
+  it("renders a prefetched dialog in the click's own render pass, without suspending", async () => {
+    control.gate = undefined;
+    lazy.preloadDataGridSettingsModal();
+    await vi.waitFor(() => expect(control.loads).toBe(1));
+    await settle();
+
+    render(<Page />);
+    // Synchronous: no microtask, no timer. A suspending `lazy` shows nothing here.
+    act(() => {
+      fireEvent.click(trigger());
+    });
+    expect(screen.getByRole("dialog")).toBeInTheDocument();
+    expect(control.mounts).toBe(1);
+  });
+
+  it("renders a prefetched dialog in the same pass from DataGrid's own trigger", async () => {
+    control.gate = undefined;
+    lazy.preloadDataGridSettingsModal();
+    await vi.waitFor(() => expect(control.loads).toBe(1));
+    await settle();
+
+    render(
+      <DataGrid
+        idKey="id"
+        columns={[{ key: "name", header: "Name", renderCell: (row) => row.name }]}
+        data={[{ id: "1", name: "row-1" }]}
+        columnSettings={{}}
+      />,
+    );
+    act(() => {
+      fireEvent.click(screen.getByRole("button", { name: "Table Settings" }));
+    });
+    expect(screen.getByRole("dialog")).toBeInTheDocument();
+  });
+
+  it("suspends while the dialog is not loaded, then shows it", async () => {
+    render(<Page />);
+    act(() => {
+      fireEvent.click(trigger());
+    });
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    await settle();
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+
+    release();
+    await vi.waitFor(() => expect(screen.getByRole("dialog")).toBeInTheDocument());
+    expect(control.mounts).toBe(1);
+  });
+
+  it("keeps a mount that started before the load resolved, across close and reopen", async () => {
+    render(<Page />);
+    fireEvent.click(trigger());
+    release();
+    let dialog = await vi.waitFor(() => screen.getByRole("dialog"));
+    fireEvent.click(within(dialog).getByRole("button", { name: "Cancel" }));
+    await vi.waitFor(() =>
+      expect(screen.queryByRole("dialog")).not.toBeInTheDocument(),
+    );
+
+    // The load has resolved by now; the mount keeps its `lazy` element type.
     fireEvent.click(trigger());
     dialog = await vi.waitFor(() => screen.getByRole("dialog"));
     expect(control.mounts).toBe(1);

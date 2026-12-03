@@ -53,6 +53,8 @@ export interface LazyModal<P> extends ModalLoad {
   prefetch(): void;
   /** The dialog, for rendering inside `Suspense` and `ModalLoadBoundary`. */
   readonly Component: LazyExoticComponent<ComponentType<P>>;
+  /** The dialog itself once the load has succeeded, to render without suspending. */
+  readonly loaded: ComponentType<P> | undefined;
   /** After a failed load: render the next open through a fresh `lazy`. */
   reset(): void;
 }
@@ -60,10 +62,12 @@ export interface LazyModal<P> extends ModalLoad {
 export function lazyModal<P>(load: () => Promise<ComponentType<P>>): LazyModal<P> {
   let pending: Promise<ComponentType<P>> | undefined;
   let isLoaded = false;
+  let loaded: ComponentType<P> | undefined;
   const start = () =>
     (pending ??= load().then(
       (Loaded) => {
         isLoaded = true;
+        loaded = Loaded;
         return Loaded;
       },
       (cause: unknown) => {
@@ -83,6 +87,9 @@ export function lazyModal<P>(load: () => Promise<ComponentType<P>>): LazyModal<P
     },
     get Component() {
       return current;
+    },
+    get loaded() {
+      return loaded;
     },
     reset() {
       current = create();
@@ -186,7 +193,6 @@ export function lazyModalComponent<P extends LazyModalOpenProps>(
     if (isOpen && !hasOpened && !hasFailedOpen) setHasOpened(true);
     if (!hasOpened) return null;
 
-    const Loaded = modal.Component as ComponentType<P>;
     return (
       <ModalLoadBoundary
         onLoadError={() => {
@@ -197,13 +203,31 @@ export function lazyModalComponent<P extends LazyModalOpenProps>(
         }}
       >
         <Suspense fallback={null}>
-          <Loaded {...props} />
+          <LoadedOrLazy modal={modal} props={props} />
         </Suspense>
       </ModalLoadBoundary>
     );
   }
   LazyModalComponent.displayName = displayName;
   return LazyModalComponent;
+}
+
+/**
+ * A loaded dialog renders directly: a `lazy` suspends on its first render even
+ * when its load has resolved, and React then delays the reveal (~300 ms).
+ * Chosen once per mount, so the element type never changes mid-life.
+ */
+function LoadedOrLazy<P extends LazyModalOpenProps>({
+  modal,
+  props,
+}: {
+  modal: LazyModal<P>;
+  props: P;
+}): ReactElement {
+  const [Dialog] = useState<ComponentType<P>>(
+    () => modal.loaded ?? (modal.Component as ComponentType<P>),
+  );
+  return <Dialog {...props} />;
 }
 
 /** What a trigger spreads to open a lazy dialog (`Button`, `IconButton`). */

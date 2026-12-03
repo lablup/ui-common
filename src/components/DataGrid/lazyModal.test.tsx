@@ -3,13 +3,20 @@
  * loads again. The settings dialog's first load below fails, as a chunk
  * request does when the network drops or a deploy replaced the file.
  */
-import { Component, type ReactNode } from "react";
+import { Component, lazy, useEffect, type ComponentType, type ReactNode } from "react";
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 
 import { DataGrid } from "./DataGrid";
-import { lazyModal, ModalLoadBoundary, ModalLoadError } from "./lazyModal";
+import {
+  lazyModal,
+  lazyModalComponent,
+  ModalLoadBoundary,
+  ModalLoadError,
+  type LazyModal,
+  type LazyModalOpenProps,
+} from "./lazyModal";
 
 const loads = vi.hoisted(() => ({ settings: 0, failuresLeft: 1 }));
 
@@ -124,5 +131,42 @@ describe("DataGrid after a dialog failed to load", () => {
     await userEvent.click(trigger);
     expect(await screen.findByRole("dialog")).toBeInTheDocument();
     expect(loads.settings).toBe(2);
+  });
+});
+
+describe("lazyModalComponent", () => {
+  it("keeps the element type a mount started with when the load lands later", async () => {
+    let mounts = 0;
+    function Dialog({ isOpen }: LazyModalOpenProps) {
+      useEffect(() => {
+        mounts++;
+      }, []);
+      return isOpen ? <div role="dialog" /> : null;
+    }
+    // A lazy that resolves while `loaded` is still unset, so the mount commits
+    // on the lazy path and `loaded` appears afterwards.
+    const resolved: { dialog?: ComponentType<LazyModalOpenProps> } = {};
+    const Lazy = lazy(async () => ({ default: Dialog }));
+    const modal: LazyModal<LazyModalOpenProps> = {
+      isLoaded: false,
+      load: async () => Dialog,
+      prefetch: () => {},
+      Component: Lazy,
+      get loaded() {
+        return resolved.dialog;
+      },
+      reset: () => {},
+    };
+    const LazyDialog = lazyModalComponent(modal, "LazyDialog");
+
+    const { rerender } = render(<LazyDialog isOpen />);
+    expect(await screen.findByRole("dialog")).toBeInTheDocument();
+    expect(mounts).toBe(1);
+
+    resolved.dialog = Dialog;
+    rerender(<LazyDialog isOpen={false} />);
+    rerender(<LazyDialog isOpen />);
+    expect(screen.getByRole("dialog")).toBeInTheDocument();
+    expect(mounts).toBe(1);
   });
 });
