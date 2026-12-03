@@ -11,16 +11,21 @@
  *
  * `useLazyModalLoading` puts a trigger into its loading state while a click
  * waits for the module, unless the module arrives within `LOADING_GRACE_MS`.
+ * `lazyModalComponent` and `useLazyModalTrigger` put the pieces together for
+ * the public `Lazy*` dialogs and their hooks (LazyDataGridModals.tsx).
  */
 import {
   Component as ReactComponent,
   lazy,
+  Suspense,
   useCallback,
   useEffect,
+  useMemo,
   useRef,
   useState,
   type ComponentType,
   type LazyExoticComponent,
+  type ReactElement,
   type ReactNode,
 } from "react";
 
@@ -153,4 +158,100 @@ export function useLazyModalLoading(modal: ModalLoad): {
   }, [modal]);
 
   return { isLoading, request };
+}
+
+/** The open state every lazy dialog takes, as `Modal` does. */
+export interface LazyModalOpenProps {
+  isOpen?: boolean;
+  onOpenChange?: (isOpen: boolean) => void;
+}
+
+/**
+ * The dialog of `modal`, rendered only once it is first opened and kept
+ * mounted after that, inside `Suspense` and `ModalLoadBoundary`. A failed load
+ * unmounts it, resets `modal` and calls `onOpenChange(false)` once; it loads
+ * again only on the next open (`isOpen` false, then true), so a parent that
+ * keeps `isOpen` true does not retry in a loop. Other errors pass through.
+ */
+export function lazyModalComponent<P extends LazyModalOpenProps>(
+  modal: LazyModal<P>,
+  displayName: string,
+): (props: P) => ReactElement | null {
+  function LazyModalComponent(props: P): ReactElement | null {
+    const { isOpen = false, onOpenChange } = props;
+    const [hasOpened, setHasOpened] = useState(isOpen);
+    // Set by a failed load while open; cleared once the parent closes.
+    const [hasFailedOpen, setHasFailedOpen] = useState(false);
+    if (hasFailedOpen && !isOpen) setHasFailedOpen(false);
+    if (isOpen && !hasOpened && !hasFailedOpen) setHasOpened(true);
+    if (!hasOpened) return null;
+
+    const Loaded = modal.Component as ComponentType<P>;
+    return (
+      <ModalLoadBoundary
+        onLoadError={() => {
+          modal.reset();
+          setHasOpened(false);
+          setHasFailedOpen(true);
+          onOpenChange?.(false);
+        }}
+      >
+        <Suspense fallback={null}>
+          <Loaded {...props} />
+        </Suspense>
+      </ModalLoadBoundary>
+    );
+  }
+  LazyModalComponent.displayName = displayName;
+  return LazyModalComponent;
+}
+
+/** What a trigger spreads to open a lazy dialog (`Button`, `IconButton`). */
+export interface LazyModalTriggerProps {
+  /** On after `LOADING_GRACE_MS` while a click waits for the dialog. */
+  isLoading: boolean;
+  /** Opens the dialog. Never closes it. */
+  onClick: () => void;
+  /** Starts the load. Never sets `isLoading`. */
+  onPointerEnter: () => void;
+  /** Starts the load. Never sets `isLoading`. */
+  onFocus: () => void;
+}
+
+export interface LazyModalTrigger {
+  isOpen: boolean;
+  /** Opens the dialog, starting its load and the loading grace period. */
+  open: () => void;
+  close: () => void;
+  triggerProps: LazyModalTriggerProps;
+  /** Spread onto the lazy dialog. */
+  modalProps: { isOpen: boolean; onOpenChange: (isOpen: boolean) => void };
+}
+
+/** The open state of a lazy dialog and the props of the trigger that opens it. */
+export function useLazyModalTrigger(
+  modal: ModalLoad & { prefetch(): void },
+): LazyModalTrigger {
+  const [isOpen, setIsOpen] = useState(false);
+  const { isLoading, request } = useLazyModalLoading(modal);
+  const open = useCallback(() => {
+    request();
+    setIsOpen(true);
+  }, [request]);
+  const close = useCallback(() => setIsOpen(false), []);
+  return useMemo(
+    () => ({
+      isOpen,
+      open,
+      close,
+      triggerProps: {
+        isLoading,
+        onClick: open,
+        onPointerEnter: modal.prefetch,
+        onFocus: modal.prefetch,
+      },
+      modalProps: { isOpen, onOpenChange: setIsOpen },
+    }),
+    [isOpen, isLoading, open, close, modal],
+  );
 }
