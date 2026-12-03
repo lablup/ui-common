@@ -527,11 +527,12 @@ function ModalSurface({
             try {
               await onAction();
             } catch (error) {
-              // The button clears its pending state in its own `finally`, and
-              // React reports an escaped rejection as a global error, which
-              // would only reach the error console that way. Report it here
-              // instead; the modal stays open and the caller surfaces the
-              // failure from its own action.
+              // A rejection left to escape the button's transition is
+              // rethrown by React during the render that would clear the
+              // pending state: the button stays pending and, with no error
+              // boundary, the subtree is unmounted. Report it here and keep
+              // the modal usable; the caller surfaces the failure from its
+              // own action.
               devError("Modal", "onAction threw:", error);
             }
           }}
