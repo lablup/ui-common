@@ -1,5 +1,5 @@
 import { useState, type ComponentProps } from "react";
-import { describe, expect, it, vi } from "vitest";
+import { describe, expect, it, onTestFinished, vi } from "vitest";
 import { render, screen, waitFor, within, act } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { InternationalizationProvider } from "@astryxdesign/core/i18n";
@@ -82,18 +82,21 @@ describe("DeleteConfirmModal", () => {
     );
     const { onOpenChange } = renderModal({ onAction });
     const button = deleteButton();
+    const rejection = new Error("delete failed");
     const errorSpy = vi.spyOn(console, "error").mockImplementation(() => {});
+    onTestFinished(() => {
+      errorSpy.mockRestore();
+    });
 
     await user.click(button);
     expect(button).toHaveAttribute("aria-busy", "true");
 
     await act(async () => {
-      reject(new Error("delete failed"));
+      reject(rejection);
     });
     expect(button).not.toHaveAttribute("aria-busy", "true");
     expect(onOpenChange).not.toHaveBeenCalled();
-
-    errorSpy.mockRestore();
+    expect(errorSpy).toHaveBeenCalledWith("Modal: onAction threw:", rejection);
   });
 
   it("cancels through onOpenChange", async () => {

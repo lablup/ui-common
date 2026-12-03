@@ -9,7 +9,15 @@
 import { StrictMode, useRef, useState, type ComponentProps } from "react";
 import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import {
+  afterEach,
+  beforeEach,
+  describe,
+  expect,
+  it,
+  onTestFinished,
+  vi,
+} from "vitest";
 import { DialogHeader as CoreDialogHeader } from "@astryxdesign/core/Dialog";
 import { IconButton } from "@astryxdesign/core/IconButton";
 import { InternationalizationProvider } from "@astryxdesign/core/i18n";
@@ -884,11 +892,18 @@ describe("Modal structured mode", () => {
         }),
     );
     const onOpenChange = vi.fn();
-    // The rejection is reported in the console by us, never as a global
-    // error event, which is what React does with a promise it dropped.
+    // The rejection is reported in the console by us, never as a global error
+    // or unhandled rejection, which is where a promise nobody caught goes.
     const onError = vi.fn();
+    const onUnhandled = vi.fn();
     const errorSpy = vi.spyOn(console, "error").mockImplementation(() => {});
     window.addEventListener("error", onError);
+    window.addEventListener("unhandledrejection", onUnhandled);
+    onTestFinished(() => {
+      window.removeEventListener("error", onError);
+      window.removeEventListener("unhandledrejection", onUnhandled);
+      errorSpy.mockRestore();
+    });
     render(
       <Modal
         isOpen
@@ -911,10 +926,8 @@ describe("Modal structured mode", () => {
     expect(save).not.toHaveAttribute("aria-busy", "true");
     expect(onOpenChange).not.toHaveBeenCalled();
     expect(onError).not.toHaveBeenCalled();
+    expect(onUnhandled).not.toHaveBeenCalled();
     expect(errorSpy).toHaveBeenCalledWith("Modal: onAction threw:", rejection);
-
-    window.removeEventListener("error", onError);
-    errorSpy.mockRestore();
   });
 
   it("shows the action pending from isActionLoading, and again once the promise settles", async () => {
@@ -986,11 +999,16 @@ describe("Modal structured mode", () => {
         body
       </Modal>
     );
-    const { rerender } = render(renderModal(true));
+    const { rerender } = render(renderModal(false));
     const save = screen.getByRole("button", { name: "Save" });
+
+    // The click has to happen while the prop is off: a controlled pending
+    // button is busy-only, so it would not call the action.
+    await user.click(save);
+    expect(onAction).toHaveBeenCalledTimes(1);
     expect(save).toHaveAttribute("aria-busy", "true");
 
-    await user.click(save);
+    rerender(renderModal(true));
     await act(async () => {
       resolve();
     });
