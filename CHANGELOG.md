@@ -5,6 +5,18 @@ Versioning follows the policy in [CONTRIBUTING.md](CONTRIBUTING.md#versioning).
 
 ## [Unreleased]
 
+### Changed
+
+- Canaries and PR previews are cut from the last release tag reachable from
+  the commit, not from `package.json`: after 0.2.0 they are
+  `0.2.1-canary-<UTC time>-<sha>` and `0.2.1-pr-<n>-…`, which sort after 0.2.0
+  and before the next release (#189).
+- `ui-common upgrade` to a canary or PR preview of that form runs every
+  upgrade step its CLI registers above `--from`, including steps keyed to the
+  release that will carry them, which the build sorts below (#189). A project
+  on such a build runs those steps again when it upgrades past it; the steps
+  leave code they already rewrote as it is.
+
 ## [0.2.0] - 2026-12-03 (Astryx 0.7.17)
 
 The first plain release of the 0.2 line, and the end of the `0.2.0-alpha.N`

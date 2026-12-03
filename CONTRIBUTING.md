@@ -538,6 +538,19 @@ ui-common version that made the change, over a consumer's source.
 - **Upstream steps** are `packages/cli/codemods/<version>/upstream.json`, written by
   `sync-astryx`.
 
+A step is keyed to the release that carries it, and is registered before that
+release exists. A canary or PR preview that ships it is versioned off the last
+release (`0.2.1-canary-…`) and sorts below the key (`0.3.0`), so when the
+target is such a build (`isPrebuild` in `packages/cli/cli/semver.mjs`),
+`stepsBetween` runs every registered step above `--from`, with no upper bound
+(`runsBetween` in `packages/cli/codemods/registry.mjs`). A project that ran a
+step on a canary runs it again when it later upgrades past that canary, since
+a canary does not say which steps it had: a step must leave code it already
+rewrote as it is. A step whose release turns out to be another version than
+its key keeps the key, since the steps still run in the right order. The
+`0.2.0-alpha.22` step keeps its key too: it shipped in
+`0.2.0-alpha.22.canary-…` builds, which sort above it.
+
 A codemod that cannot prove a rewrite safe leaves the code as it was, with a
 `TODO(ui-common-upgrade):` comment and a report entry. `packages/cli/test/upgrade/` runs
 every step over fixture projects and compares the result with `expected/`,
@@ -668,23 +681,30 @@ under before `release/0.1` existed, is not moved either.
 
 Every merge to `main` that touches what ships publishes a canary of both
 packages under the `canary` dist-tag, to npmjs and GitHub Packages, with
-nothing committed. `scripts/canary-version.mjs` derives the version from
-`main`'s and the commit: `0.2.0-alpha.19.canary-20261019094312-2ba8853ab`
-sorts after `0.2.0-alpha.19` and before `0.2.0-alpha.20`. Try a merged change
-in a consumer before the next prerelease with
-`pnpm add @lablup/ui-common@canary` and `@lablup/ui-common-cli@canary`, or pin
-the exact version. A canary is not a release: it gets no `CHANGELOG.md` entry,
-tag or GitHub release, and the prereleases below are still cut by hand.
+nothing committed. `scripts/canary-version.mjs` derives the version from the
+last release, the newest `v*` tag reachable from the commit, not from
+`package.json`: after `v0.2.0`, `0.2.1-canary-20261204094312-2ba8853ab`. It
+sorts after `0.2.0` and before whichever release comes next, `0.2.1` or
+`0.3.0`, and canaries sort by time. Try a merged change in a consumer before
+the next release with `pnpm add @lablup/ui-common@canary` and
+`@lablup/ui-common-cli@canary`, or pin the exact version. A canary is not a
+release: it gets no `CHANGELOG.md` entry, tag or GitHub release.
 
 A PR from a branch of this repository publishes a preview on every push, to
-npmjs only, under `pr-<number>`: `0.2.0-alpha.19.pr-78-20261019094312-2ba8853ab`.
-A comment on the PR carries the exact version. A consumer PR pins it to verify
-the change before this PR merges, then repins to the canary once it has
-(backend.ai-webui: `pnpm run ui-common:pin pr-78`, later `… canary`). Fork and
-Dependabot PRs get no preview. A PR that registers an upgrade codemod bumps the
-version to the release that will carry it, as a "prepare" PR does: the preview
-of `0.2.0-alpha.20` sorts after `0.2.0-alpha.20`, so `ui-common upgrade` runs
-the step against it.
+npmjs only, under `pr-<number>`, from the same base:
+`0.2.1-pr-78-20261204094312-2ba8853ab`. A PR branched before the last release
+and not rebased since is cut from the release before it. A comment on the PR
+carries the exact version. A consumer PR pins it to verify the change before
+this PR merges, then repins to the canary once it has (backend.ai-webui:
+`pnpm run ui-common:pin pr-78`, later `… canary`). Fork and Dependabot PRs get
+no preview.
+
+A PR that registers an upgrade step does not touch the version. It keys the
+step to the release that will carry it (`sync-astryx` picks the next minor;
+a step for a change that is not breaking takes the next patch), which a
+canary or preview of it sorts below. `ui-common upgrade` runs it anyway: with
+a canary or preview as the target, every step the CLI registers above
+`--from` runs ([The upgrade tool](#the-upgrade-tool)).
 
 ### From main
 

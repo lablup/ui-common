@@ -73,8 +73,8 @@ jobs:
   # (scripts/dist-tag.mjs). 0.1's alphas before the release/0.1 branch went
   # out under `alpha`; that tag is no longer moved either. A push to main
   # publishes a canary instead, and a PR a preview: a version derived from the
-  # package's and the commit, under `canary` or `pr-<number>`, with nothing
-  # committed.
+  # last release tag reachable from the commit and the commit itself, under
+  # `canary` or `pr-<number>`, with nothing committed.
   build:
     # Dependabot PRs run without the release environment's trust; skip them.
     if: >-
@@ -91,6 +91,9 @@ jobs:
         with:
           # A PR publishes its head commit, not the merge with main.
           ref: ${{ github.event.pull_request.head.sha }}
+          # The history and tags, for the last release tag a canary or a
+          # preview is cut from.
+          fetch-depth: 0
 
       - uses: pnpm/action-setup@v6
 
@@ -106,24 +109,31 @@ jobs:
           if [ "$EVENT" = "push" ] || [ "$EVENT" = "pull_request" ]; then
             if [ "$EVENT" = "push" ]; then
               # A rerun of an older merge must not move `canary` back.
-              git fetch --no-tags --depth=1 origin main
+              git fetch --no-tags origin main
               if [ "$(git rev-parse FETCH_HEAD)" != "$GITHUB_SHA" ]; then
                 echo "main has moved past $GITHUB_SHA; its canary publishes instead."
                 echo "skip=true" >> "$GITHUB_OUTPUT"
                 exit 0
               fi
             fi
+            # The base is the last release, not package.json: package.json
+            # moves only in the release PR, and a canary cut under a version
+            # not yet published would sort above that release.
+            if ! RELEASE_TAG=$(git describe --tags --abbrev=0 --match 'v[0-9]*' HEAD); then
+              echo "::error::No v* release tag is reachable from $(git rev-parse HEAD)" >&2
+              exit 1
+            fi
             CHANNEL=canary
             [ "$EVENT" = "pull_request" ] && CHANNEL="pr-$PR_NUMBER"
             SHA=$(git rev-parse HEAD)
             STAMP=$(TZ=UTC git log -1 --format=%cd --date=format-local:%Y%m%d%H%M%S)
-            CANARY=$(node scripts/canary-version.mjs "$VERSION" "$STAMP" "$SHA" "$CHANNEL")
-            echo "Publishing $CANARY under dist-tag $CHANNEL (package.json is at $VERSION)"
+            CANARY=$(node scripts/canary-version.mjs "${RELEASE_TAG#v}" "$STAMP" "$SHA" "$CHANNEL")
+            echo "Publishing $CANARY under dist-tag $CHANNEL (cut from $RELEASE_TAG; package.json is at $VERSION)"
             echo "tag=$CHANNEL" >> "$GITHUB_OUTPUT"
             echo "version=$CANARY" >> "$GITHUB_OUTPUT"
             exit 0
           fi
-          git fetch --no-tags --depth=1 origin main
+          git fetch --no-tags origin main
           MAIN_VERSION=$(git show FETCH_HEAD:package.json | node -p "JSON.parse(require('fs').readFileSync(0, 'utf8')).version")
           TAG=$(node scripts/dist-tag.mjs "$VERSION" "$MAIN_VERSION")
           echo "Publishing $VERSION under dist-tag $TAG (main is at $MAIN_VERSION)"

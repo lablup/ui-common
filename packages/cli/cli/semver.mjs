@@ -82,6 +82,22 @@ export function compare(a, b) {
 }
 
 /**
+ * A canary or PR preview cut on top of a release (`0.2.1-canary-<UTC time>-<sha>`,
+ * `0.2.1-pr-<n>-…`, scripts/canary-version.mjs). Its version hangs off the patch
+ * after the release it was cut from, so it sorts below the release that will
+ * carry its unreleased changes, whatever that release turns out to be.
+ * Canaries of a prerelease (`0.2.0-alpha.21.canary-…`) are not matched: they
+ * were cut from `package.json`, which a prepare PR had already bumped.
+ *
+ * @param {string} version
+ */
+export function isPrebuild(version) {
+  return /^\d+\.\d+\.\d+-(?:canary|pr-[1-9]\d*)-\d{14}-[0-9a-f]{9}$/.test(
+    String(version).trim(),
+  );
+}
+
+/**
  * The version after `version` for a release that carries a breaking change:
  * the next prerelease number while in prerelease, else the next minor (pre-1.0
  * a breaking change bumps the minor).
