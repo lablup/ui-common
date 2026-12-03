@@ -9,6 +9,7 @@ import { Button } from "@astryxdesign/core/Button";
 import {
   Component,
   createElement,
+  Suspense,
   useEffect,
   useState,
   type ComponentType,
@@ -590,6 +591,83 @@ describe("LazyDataGridSettingsModal without the hook", () => {
       await vi.waitFor(() => screen.getByText("caught: render failed")),
     ).toBeVisible();
     expect(onOpenChange).not.toHaveBeenCalled();
+  });
+});
+
+describe("LazyDataGridSettingsModal under a Suspense that retries above it", () => {
+  // The dialog decides `renew()` once per open, but while an ancestor Suspense
+  // keeps retrying before the dialog commits, each retry after a failed load
+  // may start one more load. Bounded by those retries, never self-sustaining.
+  const props = {
+    onOpenChange: () => {},
+    columns: COLUMNS,
+    visibleColumnKeys: ["name"],
+    onApply: () => {},
+  };
+
+  it("starts at most one load per ancestor retry, and none once it stops", async () => {
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    control.gate = undefined;
+    control.failures = Infinity;
+    const retries = 5;
+    let left = retries;
+    let pending: Promise<void> | undefined;
+    function Sibling(): null {
+      if (left > 0) {
+        pending ??= new Promise<void>((resolve) =>
+          setTimeout(() => {
+            left--;
+            pending = undefined;
+            resolve();
+          }, 100),
+        );
+        throw pending;
+      }
+      return null;
+    }
+    render(
+      <Suspense fallback="outer">
+        <lazy.LazyDataGridSettingsModal isOpen {...props} />
+        <Sibling />
+      </Suspense>,
+    );
+    for (let i = 0; i < 20; i++) {
+      await settle();
+      await advance(100);
+    }
+    expect(left).toBe(0);
+    const loads = control.loads;
+    expect(loads).toBeGreaterThanOrEqual(1);
+    expect(loads).toBeLessThanOrEqual(retries + 1);
+
+    for (let i = 0; i < 20; i++) {
+      await settle();
+      await advance(LOADING_GRACE_MS);
+    }
+    expect(control.loads).toBe(loads);
+  });
+
+  it("stays at two loads under a sibling that never resolves, after a failed prefetch", async () => {
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    control.gate = undefined;
+    control.failures = Infinity;
+    lazy.preloadDataGridSettingsModal();
+    await settle();
+    const never = new Promise<void>(() => {});
+    function Never(): null {
+      throw never;
+    }
+    render(
+      <Suspense fallback="outer">
+        <lazy.LazyDataGridSettingsModal isOpen {...props} />
+        <Never />
+      </Suspense>,
+    );
+    for (let i = 0; i < 20; i++) {
+      await settle();
+      await advance(200);
+    }
+    expect(control.loads).toBeLessThanOrEqual(2);
   });
 });
 

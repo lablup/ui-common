@@ -60,7 +60,9 @@ export interface LazyModal<P> extends ModalLoad {
   /**
    * At the start of an open: swap in a fresh `lazy` if a load failed since
    * the current one was made, even one no mounted dialog saw (a prefetch, or
-   * a dialog that unmounted while it loaded). Never called from a retry.
+   * a dialog that unmounted while it loaded). The dialog decides it once per
+   * open; an ancestor Suspense that retries before the dialog commits can
+   * repeat it, one load per retry after a failure, never self-sustaining.
    */
   renew(): void;
 }
@@ -199,8 +201,9 @@ export function lazyModalComponent<P extends LazyModalOpenProps>(
 ): (props: P) => ReactElement | null {
   function LazyModalComponent(props: P): ReactElement | null {
     const { isOpen = false, onOpenChange } = props;
-    // Each open renews a lazy a failed load left behind. Only here, once per
-    // open: a retry render that did it would start a load per attempt.
+    // Each open renews a lazy a failed load left behind, decided here once per
+    // open; LoadedOrLazy's retries never renew. An ancestor Suspense retrying
+    // before this commits repeats it: at most one load per such retry.
     const [hasOpened, setHasOpened] = useState(() => {
       if (isOpen) modal.renew();
       return isOpen;
