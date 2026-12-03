@@ -57,12 +57,19 @@ export interface LazyModal<P> extends ModalLoad {
   readonly loaded: ComponentType<P> | undefined;
   /** After a failed load: render the next open through a fresh `lazy`. */
   reset(): void;
+  /**
+   * At the start of an open: swap in a fresh `lazy` if a load failed since
+   * the current one was made, even one no mounted dialog saw (a prefetch, or
+   * a dialog that unmounted while it loaded). Never called from a retry.
+   */
+  renew(): void;
 }
 
 export function lazyModal<P>(load: () => Promise<ComponentType<P>>): LazyModal<P> {
   let pending: Promise<ComponentType<P>> | undefined;
   let isLoaded = false;
   let loaded: ComponentType<P> | undefined;
+  let hasFailed = false;
   const start = () =>
     (pending ??= load().then(
       (Loaded) => {
@@ -72,11 +79,16 @@ export function lazyModal<P>(load: () => Promise<ComponentType<P>>): LazyModal<P
       },
       (cause: unknown) => {
         pending = undefined;
+        hasFailed = true;
         throw new ModalLoadError(cause);
       },
     ));
   const create = () => lazy(() => start().then((Loaded) => ({ default: Loaded })));
   let current = create();
+  const reset = () => {
+    hasFailed = false;
+    current = create();
+  };
   return {
     get isLoaded() {
       return isLoaded;
@@ -91,8 +103,9 @@ export function lazyModal<P>(load: () => Promise<ComponentType<P>>): LazyModal<P
     get loaded() {
       return loaded;
     },
-    reset() {
-      current = create();
+    reset,
+    renew() {
+      if (hasFailed) reset();
     },
   };
 }
@@ -186,11 +199,19 @@ export function lazyModalComponent<P extends LazyModalOpenProps>(
 ): (props: P) => ReactElement | null {
   function LazyModalComponent(props: P): ReactElement | null {
     const { isOpen = false, onOpenChange } = props;
-    const [hasOpened, setHasOpened] = useState(isOpen);
+    // Each open renews a lazy a failed load left behind. Only here, once per
+    // open: a retry render that did it would start a load per attempt.
+    const [hasOpened, setHasOpened] = useState(() => {
+      if (isOpen) modal.renew();
+      return isOpen;
+    });
     // Set by a failed load while open; cleared once the parent closes.
     const [hasFailedOpen, setHasFailedOpen] = useState(false);
     if (hasFailedOpen && !isOpen) setHasFailedOpen(false);
-    if (isOpen && !hasOpened && !hasFailedOpen) setHasOpened(true);
+    if (isOpen && !hasOpened && !hasFailedOpen) {
+      modal.renew();
+      setHasOpened(true);
+    }
     if (!hasOpened) return null;
 
     return (

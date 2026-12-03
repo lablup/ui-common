@@ -156,6 +156,7 @@ describe("lazyModalComponent", () => {
         return resolved.dialog;
       },
       reset: () => {},
+      renew: () => {},
     };
     const LazyDialog = lazyModalComponent(modal, "LazyDialog");
 

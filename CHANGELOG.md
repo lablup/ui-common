@@ -16,17 +16,18 @@ Versioning follows the policy in [CONTRIBUTING.md](CONTRIBUTING.md#versioning).
   dialog takes exactly its eager dialog's props, renders nothing until first
   opened and stays mounted after that. A failed load calls
   `onOpenChange(false)` once and the next open (`isOpen` false, then true)
-  loads again; a parent that keeps `isOpen` true does not retry in a loop.
-  Errors other than a failed load reach the consumer's boundary. The hook
-  returns `isOpen`, `open()` (never toggles), `close()`, `triggerProps`
-  (`isLoading`, `onClick`, `onPointerEnter`, `onFocus` for `Button` /
-  `IconButton`; hover and focus only prefetch) and `modalProps` (`isOpen`,
-  `onOpenChange`). A dialog whose module is already loaded (prefetched on
+  loads again, also when the load failed with no dialog mounted (a prefetch,
+  or a dialog that unmounted while it loaded); a parent that keeps `isOpen`
+  true does not retry in a loop. Errors other than a failed load reach the
+  consumer's boundary. The hook returns `isOpen`, `open()` (never toggles),
+  `close()`, `triggerProps` (`isLoading`, `onClick`, `onPointerEnter`,
+  `onFocus` for `Button` / `IconButton`; hover and focus only prefetch) and
+  `modalProps` (`isOpen`, `onOpenChange`). They share the one load
+  DataGrid's own triggers use, and the module that holds them imports neither
+  dialog statically. A dialog whose module is already loaded (prefetched on
   hover or focus, or opened before) renders directly in the click's render,
   without suspending, so React's Suspense reveal delay (~300 ms) no longer
-  applies; DataGrid's own triggers get the same. They share the one load DataGrid's own triggers use. The
-  module that holds them imports neither dialog statically, so dnd-kit still
-  arrives only with the settings dialog's chunk.
+  applies; DataGrid's own triggers get the same.
 
 - `loadUiCommonMessages(locale)` and `resolveUiCommonLocale(locale)` in
   `@lablup/ui-common/i18n-catalog` (#186). The loader imports one locale's

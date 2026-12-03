@@ -302,21 +302,58 @@ describe("useDataGridSettingsModal with LazyDataGridSettingsModal", () => {
     expect(control.mounts).toBe(1);
   });
 
-  it("keeps a mount that started before the load resolved, across close and reopen", async () => {
-    render(<Page />);
+  it("loads again on the next open after a dialog unmounted while its load failed", async () => {
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    control.failures = 1;
+    const { unmount } = render(<Page />);
     fireEvent.click(trigger());
-    release();
-    let dialog = await vi.waitFor(() => screen.getByRole("dialog"));
-    fireEvent.click(within(dialog).getByRole("button", { name: "Cancel" }));
-    await vi.waitFor(() =>
-      expect(screen.queryByRole("dialog")).not.toBeInTheDocument(),
-    );
-
-    // The load has resolved by now; the mount keeps its `lazy` element type.
-    fireEvent.click(trigger());
-    dialog = await vi.waitFor(() => screen.getByRole("dialog"));
-    expect(control.mounts).toBe(1);
+    await settle();
     expect(control.loads).toBe(1);
+    unmount();
+    release();
+    await settle();
+    await advance(1000);
+    await settle();
+
+    const onOpenChange = vi.fn();
+    render(<Page onOpenChange={onOpenChange} />);
+    fireEvent.click(trigger());
+    await vi.waitFor(() => expect(screen.getByRole("dialog")).toBeInTheDocument());
+    await settle();
+    expect(control.loads).toBe(2);
+    expect(onOpenChange).not.toHaveBeenCalled();
+  });
+
+  it("opens on the first click after a failed hover prefetch", async () => {
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    control.gate = undefined;
+    control.failures = 1;
+    const onOpenChange = vi.fn();
+    render(<Page onOpenChange={onOpenChange} />);
+    fireEvent.pointerEnter(trigger());
+    await vi.waitFor(() => expect(control.failures).toBe(0));
+    await settle();
+
+    fireEvent.click(trigger());
+    await vi.waitFor(() => expect(screen.getByRole("dialog")).toBeInTheDocument());
+    expect(control.loads).toBe(2);
+    expect(onOpenChange).not.toHaveBeenCalled();
+  });
+
+  it("makes one attempt per click when the import always fails", async () => {
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    control.gate = undefined;
+    control.failures = Infinity;
+    render(<Page />);
+    for (let open = 1; open <= 3; open++) {
+      fireEvent.click(trigger());
+      for (let i = 0; i < 5; i++) {
+        await settle();
+        await advance(LOADING_GRACE_MS);
+      }
+      expect(control.loads).toBe(open);
+      expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    }
   });
 
   it("shares one load with DataGrid's own trigger", async () => {
@@ -425,6 +462,97 @@ describe("LazyDataGridSettingsModal without the hook", () => {
     rerender(<lazy.LazyDataGridSettingsModal {...props} isOpen />);
     await vi.waitFor(() => expect(screen.getByRole("dialog")).toBeInTheDocument());
     expect(control.loads).toBe(2);
+  });
+
+  it("opens after a failed prefetch with nothing mounted", async () => {
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    control.gate = undefined;
+    control.failures = 1;
+    lazy.preloadDataGridSettingsModal();
+    await vi.waitFor(() => expect(control.failures).toBe(0));
+    await settle();
+
+    const onOpenChange = vi.fn();
+    render(<Controlled onOpenChange={onOpenChange} />);
+    fireEvent.click(trigger());
+    await vi.waitFor(() => expect(screen.getByRole("dialog")).toBeInTheDocument());
+    expect(control.loads).toBe(2);
+    expect(onOpenChange).not.toHaveBeenCalled();
+  });
+
+  it("mounts open after another dialog unmounted while its load failed", async () => {
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    control.failures = 1;
+    const { unmount } = render(<Page />);
+    fireEvent.click(trigger());
+    await settle();
+    unmount();
+    release();
+    await settle();
+
+    const onOpenChange = vi.fn();
+    render(
+      <lazy.LazyDataGridSettingsModal
+        isOpen
+        onOpenChange={onOpenChange}
+        columns={COLUMNS}
+        visibleColumnKeys={["name"]}
+        onApply={() => {}}
+      />,
+    );
+    await vi.waitFor(() => expect(screen.getByRole("dialog")).toBeInTheDocument());
+    expect(control.loads).toBe(2);
+    expect(onOpenChange).not.toHaveBeenCalled();
+  });
+
+  it("keeps one attempt per open when the import always fails and the parent keeps isOpen true", async () => {
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    control.gate = undefined;
+    control.failures = Infinity;
+    const onOpenChange = vi.fn();
+    const props = {
+      onOpenChange,
+      columns: COLUMNS,
+      visibleColumnKeys: ["name", "size"],
+      onApply: () => {},
+    };
+    const { rerender } = render(<lazy.LazyDataGridSettingsModal {...props} isOpen />);
+    for (let open = 1; open <= 3; open++) {
+      for (let i = 0; i < 5; i++) {
+        await settle();
+        await advance(LOADING_GRACE_MS);
+        rerender(<lazy.LazyDataGridSettingsModal {...props} isOpen />);
+      }
+      expect(control.loads).toBe(open);
+      expect(onOpenChange).toHaveBeenCalledTimes(open);
+      rerender(<lazy.LazyDataGridSettingsModal {...props} isOpen={false} />);
+      rerender(<lazy.LazyDataGridSettingsModal {...props} isOpen />);
+    }
+  });
+
+  it("does not loop when an always-failing load rejects while the dialog is still suspended", async () => {
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    control.failures = Infinity;
+    const onOpenChange = vi.fn();
+    render(
+      <lazy.LazyDataGridSettingsModal
+        isOpen
+        onOpenChange={onOpenChange}
+        columns={COLUMNS}
+        visibleColumnKeys={["name"]}
+        onApply={() => {}}
+      />,
+    );
+    await settle();
+    expect(control.loads).toBe(1);
+    // The dialog has never committed; the rejection lands now.
+    release();
+    for (let i = 0; i < 10; i++) {
+      await settle();
+      await advance(LOADING_GRACE_MS);
+    }
+    expect(control.loads).toBe(1);
+    expect(onOpenChange).toHaveBeenCalledTimes(1);
   });
 
   it("lets a render error inside the loaded dialog reach the outer boundary", async () => {
