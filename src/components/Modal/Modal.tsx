@@ -33,8 +33,12 @@
  *   title="Rename folder"
  *   actionLabel="Rename"
  *   onAction={async () => {
- *     await rename();
- *     setIsOpen(false);
+ *     try {
+ *       await rename();
+ *       setIsOpen(false);
+ *     } catch {
+ *       // Stay open and show the failure, e.g. a notification.
+ *     }
  *   }}
  * >
  *   <TextInput label="Name" value={name} onChange={setName} />
@@ -70,6 +74,7 @@ import { dataAttr } from "@astryxdesign/core/naming";
 import { HStack } from "@astryxdesign/core/Stack";
 import { useThemeName } from "@astryxdesign/core/theme";
 import {
+  devError,
   devWarn,
   focusOutlineStyles,
   isFocusDetached,
@@ -133,11 +138,12 @@ export interface ModalProps extends Omit<DialogProps, "ref" | "children"> {
   footer?: ReactNode | null;
   /**
    * Primary action. Returning a promise shows the button pending until it
-   * settles; it does not close the modal. A rejection settles the button too
-   * and is not swallowed: it surfaces like any other uncaught error, so catch
-   * it in `onAction` when the failure needs a message of its own. (The return
-   * type stays `unknown` so a handler returning a value still type-checks;
-   * only a promise changes the button's state.)
+   * settles, and a rejection clears the pending state; either way the modal
+   * stays open, since closing is the caller's to do. A rejection is not
+   * rethrown, it is reported through `devError`: catch it in `onAction` to
+   * show the failure in your own UI. (The return type stays `unknown` so a
+   * handler returning a value still type-checks; only a promise changes the
+   * button's state.)
    */
   onAction?: () => unknown;
   /** Primary action label. Default: the catalog's `uic.common.ok` ("OK") */
@@ -517,7 +523,16 @@ function ModalSurface({
           isLoading={isActionLoading ?? actionButtonProps?.isLoading}
           isDisabled={isActionDisabled ?? actionButtonProps?.isDisabled}
           clickAction={async () => {
-            await onAction();
+            try {
+              await onAction();
+            } catch (error) {
+              // The button clears its pending state in its own `finally`, and
+              // React reports an escaped rejection as a global error, which
+              // would only reach the error console that way. Report it here
+              // instead; the modal stays open and the caller surfaces the
+              // failure from its own action.
+              devError("Modal", "onAction threw:", error);
+            }
           }}
         />
       </HStack>

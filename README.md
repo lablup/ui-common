@@ -360,9 +360,11 @@ What it adds:
   `unmountOnClose` drops it. `afterOpenChange` reports each open and close.
 - With `title`, `onAction` or `footer`, it lays out a header, the body and a
   footer with a primary action and Cancel. `onAction` may return a promise; the
-  button stays pending until it settles. It does not close the modal. A
-  rejection settles the button too; it is not swallowed, so catch it in
-  `onAction` when the failure needs a message of its own.
+  button stays pending until it settles. It does not close the modal. If
+  `onAction` rejects, the button stops waiting on that promise and the modal
+  stays open (a caller's own `isActionLoading` still keeps it pending), and the
+  rejection is reported through `devError`, so catch it in `onAction` when the
+  failure needs a message of its own.
 
 ```tsx
 <Modal

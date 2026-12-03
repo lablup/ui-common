@@ -17,6 +17,17 @@ Versioning follows the policy in [CONTRIBUTING.md](CONTRIBUTING.md#versioning).
   on such a build runs those steps again when it upgrades past it; the steps
   leave code they already rewrote as it is.
 
+### Fixed
+
+- **`Modal` / `DeleteConfirmModal`: a rejected `onAction` clears the action
+  button's pending state, keeps the modal open, and no longer escapes as an
+  uncaught error.** A promise returned from `onAction` already held the
+  button pending until it settled; a rejection reached no one, since the
+  button's transition drops the promise, so it is now caught and reported
+  through `devError`, and a caller that catches it in `onAction` can show the
+  failure itself. Tests cover the pending state on resolve and reject on both
+  components, `isActionLoading`, and the repeated-click dedupe (#192).
+
 ## [0.2.0] - 2026-12-03 (Astryx 0.7.17)
 
 The first plain release of the 0.2 line, and the end of the `0.2.0-alpha.N`
