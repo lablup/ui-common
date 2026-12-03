@@ -570,22 +570,42 @@ lines, so an Astryx bump that rewords them fails until the skill follows.
 
 ## Versioning
 
-Semver. The public surface is: exported components and their props, exported
-hooks and types, the `exports` map, the Astryx version (it defines the token
-contract), and the CSS entry point paths.
+Semver, with plain `0.x` versions until 1.0. The public surface is: exported
+components and their props, exported hooks and types, the `exports` map, the
+Astryx version (it defines the token contract), and the CSS entry point paths.
 
-| Change                                                 | Release |
-| ------------------------------------------------------ | ------- |
-| New component, new optional prop, new mirrored subpath | Minor   |
-| Bug fix that keeps the rendered contract               | Patch   |
-| Removed or renamed prop, component, or export path     | Major   |
-| Astryx bump that removes or renames anything           | Major   |
-| Changed default value that alters rendering            | Major   |
-| Raised React or StyleX peer floor                      | Major   |
+| Change                                                 | Before 1.0 | From 1.0 |
+| ------------------------------------------------------ | ---------- | -------- |
+| New component, new optional prop, new mirrored subpath | Patch      | Minor    |
+| Bug fix that keeps the rendered contract               | Patch      | Patch    |
+| Removed or renamed prop, component, or export path     | Minor      | Major    |
+| Astryx bump that removes or renames anything           | Minor      | Major    |
+| Changed default value that alters rendering            | Minor      | Major    |
+| Raised React or StyleX peer floor                      | Minor      | Major    |
 
-While the API is migrating, releases are prereleases (`0.2.0-alpha.N`).
-Before 1.0, a breaking change bumps the minor version.
-An older line keeps getting patch releases from its `release/<line>` branch
+Before 1.0 the minor is the breaking part: `0.2.0` → `0.3.0` breaks, `0.2.0`
+→ `0.2.1` does not. A release that carries a breaking change anywhere bumps the
+minor, whatever else it carries. Judge an Astryx bump by what it changes, not
+by its own version number: Astryx's patch releases have removed and renamed
+things and changed rendering defaults (0.7.3 → 0.7.7, 0.7.11 → 0.7.17), so
+most Astryx bumps are minor releases here.
+
+ui-common's version does not follow Astryx's. Each release names the Astryx
+version it ships instead: the `CHANGELOG.md` heading
+(`## [0.2.0] - 2026-12-03 (Astryx 0.7.17)`) and the GitHub release title
+(`v0.2.0 (Astryx 0.7.17)`) carry it.
+
+1.0 comes when Astryx reaches 1.0, or when ui-common's public API has gone a
+sustained period without a breaking change, whichever is first.
+
+`main`'s `package.json` holds the last released version. Changes accumulate
+under `## [Unreleased]` in `CHANGELOG.md`; the version and the heading move
+only in the release pull request, which is merged and released right away
+([From main](#from-main)).
+
+0.2 went through prereleases (`0.2.0-alpha.0` … `0.2.0-alpha.21`) while its API
+migrated onto Astryx; 0.2.0 ended them. An older line keeps getting patch
+releases from its `release/<line>` branch
 ([Patching an older line](#patching-an-older-line)).
 
 ## Visual regression tests
@@ -634,13 +654,15 @@ the one on `main`:
 
 | Version                          | Dist-tag         |
 | -------------------------------- | ---------------- |
-| main's line, prerelease          | `next`           |
-| main's line, plain               | `latest`         |
+| main's line                      | `latest`         |
 | an older line, prerelease or not | `release-<line>` |
 | a line ahead of main             | refused          |
 
-A line is `<major>.<minor>` before 1.0 and `<major>` after. The `alpha` tag,
-which 0.1 published under before `release/0.1` existed, is no longer moved.
+A line is `<major>.<minor>` before 1.0 and `<major>` after. `main` releases
+plain versions only. `next` carried 0.2's prereleases and is no longer moved
+(it stays at `0.2.0-alpha.21`); `dist-tag.mjs` would still send a prerelease
+of main's line there, but none is cut. The `alpha` tag, which 0.1 published
+under before `release/0.1` existed, is not moved either.
 
 ### Canaries
 
@@ -666,17 +688,30 @@ the step against it.
 
 ### From main
 
-1. Update the version in `package.json` and `packages/cli/package.json` and
-   add a `CHANGELOG.md` entry.
+1. Open the release pull request: set the version in `package.json` and
+   `packages/cli/package.json` ([Versioning](#versioning) picks it), and turn
+   `## [Unreleased]` in `CHANGELOG.md` into
+   `## [<version>] - <YYYY-MM-DD> (Astryx <version>)`, leaving an empty
+   `## [Unreleased]` above it. Nothing else goes in this pull request.
 2. Merge to `main` and confirm CI is green, including the external install job.
-3. Create a GitHub release tagged `v<version>`. The publish workflow verifies
-   that the tag matches both `package.json` files and refuses to publish on a
-   mismatch.
+3. Right after, create the GitHub release from `main`, tagged `v<version>`,
+   titled `v<version> (Astryx <version>)`, with the `CHANGELOG.md` entry as
+   its notes. It is the Latest release, not a prerelease:
+
+   ```
+   gh release create v0.2.1 --target main --title "v0.2.1 (Astryx 0.7.17)" --notes-file notes.md
+   ```
+
+   The publish workflow verifies that the tag matches both `package.json`
+   files and refuses to publish on a mismatch.
+
 4. The workflow runs in the `release` environment with `packages: write` and
    the built-in `GITHUB_TOKEN` for GitHub Packages, and npm trusted
    publishing (OIDC) for npmjs: each package's npmjs settings trust
    `lablup/ui-common`, workflow `publish.yml`, environment `release`.
    `release/0.1`'s own workflow still publishes with the `NPM_TOKEN` secret.
+5. Check `npm view @lablup/ui-common dist-tags` and
+   `npm view @lablup/ui-common-cli dist-tags`: `latest` is the new version.
 
 ### Patching an older line
 
@@ -716,7 +751,7 @@ new components, props or exports, and no Astryx bump.
    `--latest=false` keeps GitHub's "Latest" badge on the current line.
 
 4. **Check** `npm view @lablup/ui-common dist-tags`: `release-0.1` is the new
-   version and `next` and `latest` did not move.
+   version and `latest` did not move.
 5. **Record it on main.** Copy the entry into `main`'s `CHANGELOG.md`, in
    version order below the 0.2 entries, so `main`'s changelog lists every
    release.

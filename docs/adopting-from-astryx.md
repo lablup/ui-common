@@ -18,14 +18,13 @@ Two commands do the work:
 ## The sequence
 
 ```
-pnpm dlx @lablup/ui-common-cli@next adopt --from astryx --dry-run   # read the report it prints
-pnpm dlx @lablup/ui-common-cli@next adopt --from astryx             # apply
+pnpm dlx @lablup/ui-common-cli adopt --from astryx --dry-run   # read the report it prints
+pnpm dlx @lablup/ui-common-cli adopt --from astryx             # apply
 pnpm install
 pnpm exec ui-common doctor                                          # fix, rerun, until it passes
 ```
 
-(`npx @lablup/ui-common-cli@next …` with npm; drop `@next` once 0.2.0 is
-published.) Then work through every row of `ui-common-adopt-report.md`, run the
+(`npx @lablup/ui-common-cli …` with npm.) Then work through every row of `ui-common-adopt-report.md`, run the
 build, the tests and a cold dev-server start, and compare screenshots of the
 main screens in light and dark with the version before.
 
@@ -48,7 +47,7 @@ project of the user. Or paste this:
 
 > Move this app off `@astryxdesign/*` onto `@lablup/ui-common`. Work on a new
 > branch with a clean tree. Run
-> `pnpm dlx @lablup/ui-common-cli@next adopt --from astryx --dry-run` and read
+> `pnpm dlx @lablup/ui-common-cli adopt --from astryx --dry-run` and read
 > the report, including the diffs of Astryx's codemods it runs when Astryx
 > moves to a newer version. Apply with `adopt --from astryx`, run
 > `pnpm install`, and commit that alone. Run `pnpm exec ui-common doctor` and

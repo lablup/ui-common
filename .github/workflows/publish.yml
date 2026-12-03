@@ -67,13 +67,11 @@ jobs:
   # the tarballs.
   #
   # The dist-tag is decided once, before either registry publishes. main's
-  # line publishes a prerelease under `next` and a plain version under
-  # `latest`; an older line, released from its release/<line> branch, under
-  # `release-<line>` only (scripts/dist-tag.mjs). 0.1's alphas before the
-  # release/0.1 branch went out under `alpha`; that tag is no longer moved.
-  # The registry still sets `latest` on a package's first publish, so
-  # @lablup/ui-common-cli's `latest` is its first alpha until 0.2.0; the docs
-  # say `@next` until then. Do not move `latest` here. A push to main
+  # line publishes under `latest` (main releases plain versions since 0.2.0;
+  # `next`, which carried 0.2's prereleases, is no longer moved); an older
+  # line, released from its release/<line> branch, under `release-<line>` only
+  # (scripts/dist-tag.mjs). 0.1's alphas before the release/0.1 branch went
+  # out under `alpha`; that tag is no longer moved either. A push to main
   # publishes a canary instead, and a PR a preview: a version derived from the
   # package's and the commit, under `canary` or `pr-<number>`, with nothing
   # committed.
