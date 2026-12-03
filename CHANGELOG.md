@@ -5,62 +5,14 @@ Versioning follows the policy in [CONTRIBUTING.md](CONTRIBUTING.md#versioning).
 
 ## [Unreleased]
 
-### Added
+## [0.2.0] - 2026-12-03 (Astryx 0.7.17)
 
-- `LazyDataGridSettingsModal`, `LazyDataGridExportModal`,
-  `useDataGridSettingsModal()`, `useDataGridExportModal()`,
-  `preloadDataGridSettingsModal()` and `preloadDataGridExportModal()` in
-  `@lablup/ui-common/components/DataGrid` and the root, with the types
-  `DataGridModalTrigger` and `DataGridModalTriggerProps`: DataGrid's dialogs,
-  loaded on first open, for a trigger outside the grid (#188). Each `Lazy*`
-  dialog takes exactly its eager dialog's props, renders nothing until first
-  opened and stays mounted after that. A failed load calls
-  `onOpenChange(false)` once and the next open (`isOpen` false, then true)
-  loads again, also when the load failed with no dialog mounted (a prefetch,
-  or a dialog that unmounted while it loaded); a parent that keeps `isOpen`
-  true does not retry in a loop. Errors other than a failed load reach the
-  consumer's boundary. The hook returns `isOpen`, `open()` (never toggles),
-  `close()`, `triggerProps` (`isLoading`, `onClick`, `onPointerEnter`,
-  `onFocus` for `Button` / `IconButton`; hover and focus only prefetch) and
-  `modalProps` (`isOpen`, `onOpenChange`). They share the one load
-  DataGrid's own triggers use, and the module that holds them imports neither
-  dialog statically. A dialog whose module is already loaded (prefetched on
-  hover or focus, or opened before) renders directly in the click's render,
-  without suspending, so React's Suspense reveal delay (~300 ms) no longer
-  applies; DataGrid's own triggers get the same.
-
-- `loadUiCommonMessages(locale)` and `resolveUiCommonLocale(locale)` in
-  `@lablup/ui-common/i18n-catalog` (#186). The loader imports one locale's
-  catalog on demand, each translation being a module of its own, and resolves
-  to the `MessagesByLocale` Astryx's `InternationalizationProvider` takes,
-  keyed by the requested locale and by the one it resolved to. A locale is
-  matched ignoring case and `_`, then by its parents, then by language and
-  script (`ko` → `ko-KR`, `pt` → `pt-BR`, `zh-Hant` → `zh-TW`); a locale
-  ui-common does not translate resolves to English. `uiCommonMessages` still
-  holds every locale and still bundles all of them: an application that shows
-  one locale at a time ships about a twentieth of it with the loader.
-
-### Changed
-
-- `DataGrid` imports `DataGridSettingsModal` and `DataGridExportModal` on
-  first open, not with the grid (#186). The settings dialog is the only user
-  of dnd-kit, so a grid that is never configured or exported no longer ships
-  either dialog or dnd-kit. Each trigger starts the load on pointer-enter and
-  focus; a dialog stays mounted once opened, so closing and reopening behave
-  as before; a dialog whose module fails to load closes again and loads anew
-  on the next open. A click that waits for the module longer than 150 ms
-  puts its trigger in `IconButton`'s `isLoading` state (spinner, `aria-busy`,
-  further clicks ignored) until the dialog opens or the load fails; hover and
-  focus prefetch never do. Both dialogs are still exported from
-  `@lablup/ui-common/components/DataGrid` and the root; importing them there
-  still loads them eagerly. No prop changes.
-- The translation modules the JS imports (`uiCommonMessages`, and now
-  `loadUiCommonMessages`) leave out each entry's translator `description`,
-  which nothing reads at run time: one locale's module drops from 19.7 to
-  9.1 KB (#186). The sources and the shipped
-  `ui-common-locales/<locale>.json` files keep it.
-
-## [0.2.0-alpha.22]
+The first plain release of the 0.2 line, and the end of the `0.2.0-alpha.N`
+prereleases: from here on a breaking change bumps the minor version and
+everything else the patch ([Versioning](CONTRIBUTING.md#versioning)). It is
+what was prepared as 0.2.0-alpha.22, which was never published, plus the
+changes merged after it (#186, #188). Upgrading from 0.2.0-alpha.21 is
+`ui-common upgrade --from 0.2.0-alpha.21`.
 
 Astryx 0.7.11 → 0.7.17 (`@astryxdesign/lab` 0.7.17-canary.g4493a3c). Astryx's
 own release notes:
@@ -172,6 +124,39 @@ and consumers set the `@astryxdesign/lab` core override to `0.7.17`.
   checkboxes are unchanged. Off by default, so existing call sites render as
   before.
 
+- `LazyDataGridSettingsModal`, `LazyDataGridExportModal`,
+  `useDataGridSettingsModal()`, `useDataGridExportModal()`,
+  `preloadDataGridSettingsModal()` and `preloadDataGridExportModal()` in
+  `@lablup/ui-common/components/DataGrid` and the root, with the types
+  `DataGridModalTrigger` and `DataGridModalTriggerProps`: DataGrid's dialogs,
+  loaded on first open, for a trigger outside the grid (#188). Each `Lazy*`
+  dialog takes exactly its eager dialog's props, renders nothing until first
+  opened and stays mounted after that. A failed load calls
+  `onOpenChange(false)` once and the next open (`isOpen` false, then true)
+  loads again, also when the load failed with no dialog mounted (a prefetch,
+  or a dialog that unmounted while it loaded); a parent that keeps `isOpen`
+  true does not retry in a loop. Errors other than a failed load reach the
+  consumer's boundary. The hook returns `isOpen`, `open()` (never toggles),
+  `close()`, `triggerProps` (`isLoading`, `onClick`, `onPointerEnter`,
+  `onFocus` for `Button` / `IconButton`; hover and focus only prefetch) and
+  `modalProps` (`isOpen`, `onOpenChange`). They share the one load
+  DataGrid's own triggers use, and the module that holds them imports neither
+  dialog statically. A dialog whose module is already loaded (prefetched on
+  hover or focus, or opened before) renders directly in the click's render,
+  without suspending, so React's Suspense reveal delay (~300 ms) no longer
+  applies; DataGrid's own triggers get the same.
+
+- `loadUiCommonMessages(locale)` and `resolveUiCommonLocale(locale)` in
+  `@lablup/ui-common/i18n-catalog` (#186). The loader imports one locale's
+  catalog on demand, each translation being a module of its own, and resolves
+  to the `MessagesByLocale` Astryx's `InternationalizationProvider` takes,
+  keyed by the requested locale and by the one it resolved to. A locale is
+  matched ignoring case and `_`, then by its parents, then by language and
+  script (`ko` → `ko-KR`, `pt` → `pt-BR`, `zh-Hant` → `zh-TW`); a locale
+  ui-common does not translate resolves to English. `uiCommonMessages` still
+  holds every locale and still bundles all of them: an application that shows
+  one locale at a time ships about a twentieth of it with the loader.
+
 ### Changed
 
 - **Astryx 0.7.12 to 0.7.17** (see the heading above for the notes). What a
@@ -262,6 +247,24 @@ and consumers set the `@astryxdesign/lab` core override to `0.7.17`.
   reworded workflow step, with its prop naming (`label`, `is` / `has`
   booleans, `value` and `onChange`), and says that the form controls take
   `disabled`, not `isDisabled`.
+
+- `DataGrid` imports `DataGridSettingsModal` and `DataGridExportModal` on
+  first open, not with the grid (#186). The settings dialog is the only user
+  of dnd-kit, so a grid that is never configured or exported no longer ships
+  either dialog or dnd-kit. Each trigger starts the load on pointer-enter and
+  focus; a dialog stays mounted once opened, so closing and reopening behave
+  as before; a dialog whose module fails to load closes again and loads anew
+  on the next open. A click that waits for the module longer than 150 ms
+  puts its trigger in `IconButton`'s `isLoading` state (spinner, `aria-busy`,
+  further clicks ignored) until the dialog opens or the load fails; hover and
+  focus prefetch never do. Both dialogs are still exported from
+  `@lablup/ui-common/components/DataGrid` and the root; importing them there
+  still loads them eagerly. No prop changes.
+- The translation modules the JS imports (`uiCommonMessages`, and now
+  `loadUiCommonMessages`) leave out each entry's translator `description`,
+  which nothing reads at run time: one locale's module drops from 19.7 to
+  9.1 KB (#186). The sources and the shipped
+  `ui-common-locales/<locale>.json` files keep it.
 
 ### Fixed
 
@@ -2551,7 +2554,11 @@ mid-migration.
   validation, and a clean external React install fixture.
 - Apache-2.0 license and the initial public boundary rules.
 
-[Unreleased]: https://github.com/lablup/ui-common/compare/v0.2.0-alpha.18...HEAD
+[Unreleased]: https://github.com/lablup/ui-common/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/lablup/ui-common/compare/v0.2.0-alpha.21...v0.2.0
+[0.2.0-alpha.21]: https://github.com/lablup/ui-common/compare/v0.2.0-alpha.20...v0.2.0-alpha.21
+[0.2.0-alpha.20]: https://github.com/lablup/ui-common/compare/v0.2.0-alpha.19...v0.2.0-alpha.20
+[0.2.0-alpha.19]: https://github.com/lablup/ui-common/compare/v0.2.0-alpha.18...v0.2.0-alpha.19
 [0.2.0-alpha.18]: https://github.com/lablup/ui-common/compare/v0.2.0-alpha.17...v0.2.0-alpha.18
 [0.2.0-alpha.17]: https://github.com/lablup/ui-common/compare/v0.2.0-alpha.16...v0.2.0-alpha.17
 [0.2.0-alpha.16]: https://github.com/lablup/ui-common/compare/v0.2.0-alpha.15...v0.2.0-alpha.16

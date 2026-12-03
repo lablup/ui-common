@@ -1,8 +1,9 @@
 /**
  * The npm dist-tag a release publishes under.
  *
- * `main` develops the current release line. Its versions publish under `next`
- * (a prerelease) or `latest` (a plain version). An older line is maintained on
+ * `main` develops the current release line and releases plain versions, which
+ * publish under `latest`. A prerelease of main's line would go under `next`,
+ * which carried 0.2's alphas; none is cut since 0.2.0. An older line is maintained on
  * a `release/<line>` branch, and its hotfixes publish under `release-<line>`
  * only, so a fix to an old line never moves the tags that point at the current
  * one. A line is `<major>.<minor>` before 1.0 and `<major>` from 1.0 on: the

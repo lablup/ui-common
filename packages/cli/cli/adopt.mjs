@@ -793,9 +793,9 @@ covered. \`ui-common upgrade --from astryx\` is the same command.
   Modal refs, body portals, global hotkeys, ASTRYX agent blocks, \`astryx\`
   CLI calls, i18n wiring).
 
-One-off, before ui-common is installed (\`@next\` until 0.2.0 is published):
-  pnpm dlx @lablup/ui-common-cli@next adopt --from astryx --dry-run
-  (npx @lablup/ui-common-cli@next adopt --from astryx --dry-run)
+One-off, before ui-common is installed:
+  pnpm dlx @lablup/ui-common-cli adopt --from astryx --dry-run
+  (npx @lablup/ui-common-cli adopt --from astryx --dry-run)
 
   --from astryx     What the project uses now. Required; \`astryx\` is the only value.
   --dry-run         Write nothing; list what would change and print the report.

@@ -405,6 +405,12 @@ describe("upgrade registry", () => {
     const steps = await stepsBetween("0.2.0-alpha.21", "0.2.0-alpha.22");
     expect(steps.map((s) => s.step.title)).toEqual([expect.stringContaining("Astryx")]);
     expect(await stepsBetween("0.2.0-alpha.22", "0.2.0")).toHaveLength(0);
+    // 0.2.0-alpha.22 was never published; 0.2.0 carries its step, and a
+    // 0.2.0-alpha.22 canary, which already has it, does not run it again.
+    expect(await stepsBetween("0.2.0-alpha.21", "0.2.0")).toHaveLength(1);
+    expect(
+      await stepsBetween("0.2.0-alpha.22.canary-20261203100155-71ad1fde9", "0.2.0"),
+    ).toHaveLength(0);
   });
 
   it("maps every removed export onto something the installed Astryx exports", () => {

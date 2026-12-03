@@ -16,7 +16,7 @@ failure prints its section).
 Run the CLI one-off until the project has it (`npx …` with npm):
 
 ```
-pnpm dlx @lablup/ui-common-cli@next <command>
+pnpm dlx @lablup/ui-common-cli <command>
 ```
 
 After `pnpm install` it is `pnpm exec ui-common <command>`.
