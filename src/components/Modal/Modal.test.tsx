@@ -884,6 +884,11 @@ describe("Modal structured mode", () => {
         }),
     );
     const onOpenChange = vi.fn();
+    // The rejection is reported in the console by us, never as a global
+    // error event, which is what React does with a promise it dropped.
+    const onError = vi.fn();
+    const errorSpy = vi.spyOn(console, "error").mockImplementation(() => {});
+    window.addEventListener("error", onError);
     render(
       <Modal
         isOpen
@@ -905,6 +910,11 @@ describe("Modal structured mode", () => {
     });
     expect(save).not.toHaveAttribute("aria-busy", "true");
     expect(onOpenChange).not.toHaveBeenCalled();
+    expect(onError).not.toHaveBeenCalled();
+    expect(errorSpy).toHaveBeenCalledWith("Modal: onAction threw:", rejection);
+
+    window.removeEventListener("error", onError);
+    errorSpy.mockRestore();
   });
 
   it("shows the action pending from isActionLoading, and again once the promise settles", async () => {
@@ -952,6 +962,42 @@ describe("Modal structured mode", () => {
     await act(async () => {
       resolve();
     });
+    expect(save).not.toHaveAttribute("aria-busy");
+  });
+
+  it("stays pending while isActionLoading is true after the promise settles", async () => {
+    const user = userEvent.setup();
+    let resolve: () => void = () => undefined;
+    const onAction = vi.fn(
+      () =>
+        new Promise<void>((r) => {
+          resolve = r;
+        }),
+    );
+    const renderModal = (isActionLoading: boolean) => (
+      <Modal
+        isOpen
+        onOpenChange={vi.fn()}
+        title="t"
+        onAction={onAction}
+        actionLabel="Save"
+        isActionLoading={isActionLoading}
+      >
+        body
+      </Modal>
+    );
+    const { rerender } = render(renderModal(true));
+    const save = screen.getByRole("button", { name: "Save" });
+    expect(save).toHaveAttribute("aria-busy", "true");
+
+    await user.click(save);
+    await act(async () => {
+      resolve();
+    });
+    // The controlled prop, not the settled promise, keeps the button pending.
+    expect(save).toHaveAttribute("aria-busy", "true");
+
+    rerender(renderModal(false));
     expect(save).not.toHaveAttribute("aria-busy");
   });
 

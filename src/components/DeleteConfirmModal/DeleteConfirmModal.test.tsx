@@ -71,6 +71,31 @@ describe("DeleteConfirmModal", () => {
     expect(onOpenChange).not.toHaveBeenCalled();
   });
 
+  it("clears the pending state when the action rejects and leaves the modal open", async () => {
+    const user = userEvent.setup();
+    let reject: (reason: unknown) => void = () => undefined;
+    const onAction = vi.fn(
+      () =>
+        new Promise<void>((_resolve, rejectPromise) => {
+          reject = rejectPromise;
+        }),
+    );
+    const { onOpenChange } = renderModal({ onAction });
+    const button = deleteButton();
+    const errorSpy = vi.spyOn(console, "error").mockImplementation(() => {});
+
+    await user.click(button);
+    expect(button).toHaveAttribute("aria-busy", "true");
+
+    await act(async () => {
+      reject(new Error("delete failed"));
+    });
+    expect(button).not.toHaveAttribute("aria-busy", "true");
+    expect(onOpenChange).not.toHaveBeenCalled();
+
+    errorSpy.mockRestore();
+  });
+
   it("cancels through onOpenChange", async () => {
     const { onAction, onOpenChange } = renderModal();
 
