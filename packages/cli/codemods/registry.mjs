@@ -4,6 +4,14 @@
  * step with A < version <= B, in version order (semver precedence, so
  * prerelease keys work: 0.1.0-alpha.19 < 0.2.0-alpha.0 < 0.2.0).
  *
+ * A step merged ahead of its release is keyed to the release that will carry
+ * it (0.3.0), but a canary or PR preview that ships it is versioned off the
+ * last release (0.2.1-canary-…) and sorts below that key. So when B is such a
+ * build (`isPrebuild`), every registered step above A runs: the build carries
+ * every step registered in the CLI it was built with. A project on a canary
+ * runs those steps again when it later upgrades past the canary, so a step
+ * must leave code it already rewrote as it is.
+ *
  * Two kinds of step:
  * - hand-written ones, listed in STATIC_STEPS (0.1 -> 0.2; the Drawer's move
  *   off the lab mirror in 0.2.0-alpha.20);
@@ -15,7 +23,7 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-import { compare, parse } from "../cli/semver.mjs";
+import { compare, isPrebuild, parse } from "../cli/semver.mjs";
 
 /**
  * @typedef {object} Transform
@@ -73,7 +81,20 @@ export function registeredVersions() {
 }
 
 /**
- * The steps to run for `from` (exclusive) to `to` (inclusive).
+ * Whether the step registered under `version` runs from `from` to `to`.
+ *
+ * @param {string} version
+ * @param {string} from
+ * @param {string} to
+ */
+export function runsBetween(version, from, to) {
+  if (compare(version, from) <= 0) return false;
+  return isPrebuild(to) || compare(version, to) <= 0;
+}
+
+/**
+ * The steps to run for `from` (exclusive) to `to` (inclusive; a canary or PR
+ * preview `to` has no upper bound, see the header).
  *
  * @param {string} from
  * @param {string} to
@@ -83,7 +104,7 @@ export async function stepsBetween(from, to) {
   /** @type {Array<{version: string, step: Step}>} */
   const out = [];
   for (const version of registeredVersions()) {
-    if (compare(version, from) <= 0 || compare(version, to) > 0) continue;
+    if (!runsBetween(version, from, to)) continue;
     for (const s of STATIC_STEPS.filter((x) => x.version === version)) {
       out.push({ version, step: await s.load() });
     }
