@@ -260,9 +260,9 @@ Vitest config whose tests render ui-common inlines it:
 ### i18n
 
 An `InternationalizationProvider` gets ui-common's catalog merged in:
-`messages={mergeMessages({ "ko-KR": astryxKo }, uiCommonMessages)}` from
-`@lablup/ui-common/i18n-catalog`. Without it, ui-common's built-in strings stay
-English.
+`messages={mergeMessages({ "ko-KR": astryxKo }, await loadUiCommonMessages("ko-KR"))}`
+from `@lablup/ui-common/i18n-catalog` (or `uiCommonMessages`, which bundles
+every locale). Without it, ui-common's built-in strings stay English.
 
 ### agents
 

@@ -16,7 +16,8 @@ import {
 } from "@astryxdesign/core/i18n";
 
 import { uiCommonCatalog } from "./catalog";
-import { mergeMessages, uiCommonMessages } from "./messages";
+import { mergeMessages } from "./mergeMessages";
+import { uiCommonMessages } from "./messages";
 import { localeChain, useUicTranslator } from "./useUicTranslator";
 
 const CATALOG: Catalog = {

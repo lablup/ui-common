@@ -134,7 +134,12 @@ Astryx's own translator falls back to Astryx's English catalog, which has no
 `uic.*` keys. That is why ui-common needs step 3.
 
 A consumer supplies ui-common's translations once, at the provider, together
-with Astryx's own: `mergeMessages({ "ko-KR": astryxKo }, uiCommonMessages)`.
+with Astryx's own:
+`mergeMessages({ "ko-KR": astryxKo }, await loadUiCommonMessages("ko-KR"))`.
+`loadUiCommonMessages` imports one locale's module; `uiCommonMessages` holds
+every locale and bundles all of them. The build drops the translators'
+`description` from those modules; the `ui-common-locales/*.json` files keep
+it.
 
 ## The Astryx CLI
 
