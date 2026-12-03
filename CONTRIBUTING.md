@@ -546,10 +546,13 @@ target is such a build (`isPrebuild` in `packages/cli/cli/semver.mjs`),
 (`runsBetween` in `packages/cli/codemods/registry.mjs`). A project that ran a
 step on a canary runs it again when it later upgrades past that canary, since
 a canary does not say which steps it had: a step must leave code it already
-rewrote as it is. A step whose release turns out to be another version than
-its key keeps the key, since the steps still run in the right order. The
-`0.2.0-alpha.22` step keeps its key too: it shipped in
-`0.2.0-alpha.22.canary-…` builds, which sort above it.
+rewrote as it is. A release target stays bounded, so the release PR rekeys
+every step keyed above the version it releases to that version (a step
+`sync-astryx` keyed `0.3.0` that ships in `0.2.1` moves to
+`codemods/0.2.1/`, or its `STATIC_STEPS` entry to `"0.2.1"`); otherwise
+`upgrade --to 0.2.1` skips it. A key below the release needs no change. The
+`0.2.0-alpha.22` step keeps its key: it shipped in `0.2.0-alpha.22.canary-…`
+builds, which sort above it.
 
 A codemod that cannot prove a rewrite safe leaves the code as it was, with a
 `TODO(ui-common-upgrade):` comment and a report entry. `packages/cli/test/upgrade/` runs
@@ -685,7 +688,9 @@ nothing committed. `scripts/canary-version.mjs` derives the version from the
 last release, the newest `v*` tag reachable from the commit, not from
 `package.json`: after `v0.2.0`, `0.2.1-canary-20261204094312-2ba8853ab`. It
 sorts after `0.2.0` and before whichever release comes next, `0.2.1` or
-`0.3.0`, and canaries sort by time. Try a merged change in a consumer before
+`0.3.0`, and canaries sort by time. Between a release PR's merge and its tag,
+`package.json` is ahead of the tag and is the base instead, so `canary` never
+drops below `latest`. Try a merged change in a consumer before
 the next release with `pnpm add @lablup/ui-common@canary` and
 `@lablup/ui-common-cli@canary`, or pin the exact version. A canary is not a
 release: it gets no `CHANGELOG.md` entry, tag or GitHub release.
@@ -693,7 +698,9 @@ release: it gets no `CHANGELOG.md` entry, tag or GitHub release.
 A PR from a branch of this repository publishes a preview on every push, to
 npmjs only, under `pr-<number>`, from the same base:
 `0.2.1-pr-78-20261204094312-2ba8853ab`. A PR branched before the last release
-and not rebased since is cut from the release before it. A comment on the PR
+and not rebased since is cut from the release before it, which can sort below
+the consumer's version or carry an alpha base that `ui-common upgrade` does not
+treat as a preview: rebase it before a consumer pins its preview. A comment on the PR
 carries the exact version. A consumer PR pins it to verify the change before
 this PR merges, then repins to the canary once it has (backend.ai-webui:
 `pnpm run ui-common:pin pr-78`, later `… canary`). Fork and Dependabot PRs get
@@ -712,7 +719,9 @@ a canary or preview as the target, every step the CLI registers above
    `packages/cli/package.json` ([Versioning](#versioning) picks it), and turn
    `## [Unreleased]` in `CHANGELOG.md` into
    `## [<version>] - <YYYY-MM-DD> (Astryx <version>)`, leaving an empty
-   `## [Unreleased]` above it. Nothing else goes in this pull request.
+   `## [Unreleased]` above it, and rekey any upgrade step keyed above the new
+   version to it ([The upgrade tool](#the-upgrade-tool)). Nothing else goes in
+   this pull request.
 2. Merge to `main` and confirm CI is green, including the external install job.
 3. Right after, create the GitHub release from `main`, tagged `v<version>`,
    titled `v<version> (Astryx <version>)`, with the `CHANGELOG.md` entry as
