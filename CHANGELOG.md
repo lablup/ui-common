@@ -20,10 +20,10 @@ Versioning follows the policy in [CONTRIBUTING.md](CONTRIBUTING.md#versioning).
 ### Fixed
 
 - **`Modal` / `DeleteConfirmModal`: a rejected `onAction` clears the action
-  button's pending state, keeps the modal open, and no longer escapes as an
-  uncaught error.** A promise returned from `onAction` already held the
-  button pending until it settled; a rejection reached no one, since the
-  button's transition drops the promise, so it is now caught and reported
+  button's pending state and keeps the modal open.** A promise returned from
+  `onAction` already held the button pending until it settled. A rejection
+  used to escape the button's transition into React's render, which left the
+  button pending and could unmount the subtree; it is now caught and reported
   through `devError`, and a caller that catches it in `onAction` can show the
   failure itself. Tests cover the pending state on resolve and reject on both
   components, `isActionLoading`, and the repeated-click dedupe (#192).
