@@ -213,6 +213,22 @@ for (const stylesheet of packed.filter((f) => f.endsWith(".css"))) {
 }
 
 /**
+ * No packed file relies on a bundler's CSS polyfill. Lightning CSS lowers
+ * `light-dark()` into `--lightningcss-light` / `--lightningcss-dark` variables
+ * that nothing in this package or Astryx defines, so a value built from them
+ * is invalid at the consumer (the Tooltip bubble shipped transparent, #184).
+ */
+for (const file of packed.filter((f) => /\.(css|js)$/.test(f))) {
+  const code = await readFile(resolve(root, file), "utf8");
+  if (code.includes("--lightningcss-")) {
+    failures.push(
+      `"${file}" uses --lightningcss-* variables, a polyfill the consumer does not ` +
+        `define. Exclude the feature in vite.config.ts's css.lightningcss`,
+    );
+  }
+}
+
+/**
  * Every bare specifier a packed module imports has to be something the
  * consumer is guaranteed to install: a dependency or a peer. Astryx and
  * StyleX are external on purpose, so a missing declaration does not fail the

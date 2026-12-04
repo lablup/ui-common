@@ -6,7 +6,7 @@
  * Shared by `Selector`, `MultiSelector` and `PagedSelector`.
  */
 import { useRef, type ReactNode } from "react";
-import { Tooltip } from "@astryxdesign/core/Tooltip";
+import { Tooltip } from "../components/Tooltip";
 import { VisuallyHidden } from "@astryxdesign/core/VisuallyHidden";
 
 import "./optionDisabledReason.css";

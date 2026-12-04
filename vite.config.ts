@@ -8,6 +8,7 @@ import type { Plugin } from "vite";
 import { configDefaults, defineConfig } from "vitest/config";
 import dts from "vite-plugin-dts";
 import { globSync } from "tinyglobby";
+import { Features } from "lightningcss";
 
 import { uiCommonCatalog } from "./src/i18n/catalog.ts";
 import { buildDefines } from "./scripts/build-defines.mjs";
@@ -291,6 +292,9 @@ export default defineConfig({
     compactTranslationCatalogs(),
     linkComponentStyles(),
   ],
+  // Ship light-dark() as is, as Astryx does; lowering it emits --lightningcss-*
+  // variables no consumer defines (#184).
+  css: { lightningcss: { exclude: Features.LightDark } },
   build: {
     target: "es2022",
     sourcemap: true,

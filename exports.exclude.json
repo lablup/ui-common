@@ -152,6 +152,11 @@
     "reason": "Its content is not part of the Form.Item it opens from, as antd's: a control inside takes none of the item's status or label. The API is Astryx's."
   },
   {
+    "name": "Tooltip",
+    "replacedBy": "Tooltip",
+    "reason": "The bubble is always a dark surface (a theme's components.tooltip background still wins and follows the page) and its content renders in MediaTheme mode=\"dark\", so a code box, icon, ghost button or link in it reads on the bubble; a theme styles tooltip content through onDark. Tooltips Astryx components open themselves (IconButton's tooltip, truncation tips, the disabledMessage of controls and of the Switch, FileInput and ComplexSelector forks) keep Astryx's own bubble. The API is Astryx's."
+  },
+  {
     "name": "SegmentedControl",
     "replacedBy": "SegmentedControl",
     "reason": "Form.Item owns the label, description, required mark and status message, as in antd: ui-common's wrapper takes none of them and honours the item's id, disabled and aria-*."

@@ -14,7 +14,7 @@
  */
 import type { CSSProperties, ReactNode } from "react";
 import { Text } from "@astryxdesign/core/Text";
-import { Tooltip, type TooltipProps } from "@astryxdesign/core/Tooltip";
+import { Tooltip, type TooltipProps } from "../Tooltip";
 
 import { nodeToAccessibleLabel } from "./accessibleLabel";
 import "./IconWithTooltip.css";

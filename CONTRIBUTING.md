@@ -92,9 +92,15 @@ A ui-common component never shares a name with an Astryx core or lab export.
 Pick a different name, or use the Astryx component.
 
 The exceptions are a fork and a form-control wrapper (both below), and a
-same-API wrapper: `Popover` (see "Boundaries" below) and `CommandPalette`
+same-API wrapper: `Popover` (see "Boundaries" below), `CommandPalette`
 (src/components/CommandPalette), which sits at a fixed offset from the top of
-the viewport, not centred, so its input stays put while the results change.
+the viewport, not centred, so its input stays put while the results change,
+and `Tooltip` with `useTooltip` (src/components/Tooltip), whose bubble is
+always a dark surface, with its content in `MediaTheme mode="dark"`; a theme
+styles tooltip content through `onDark`. ui-common's own
+components import ui-common's `Tooltip`; the forks keep upstream's import,
+and Astryx's components that open a tooltip of their own (`IconButton`'s
+`tooltip`, a disabled control's message, a truncated label) keep Astryx's.
 Each has an `exports.exclude.json` entry and an `exports.customs.json` entry
 with `"wraps"`, and exports exactly Astryx's names.
 
@@ -456,9 +462,13 @@ A string with no prop is a bug. So is a prop with no catalog default.
 - No colour literals. A length literal is allowed only where Astryx has no
   token (a media query breakpoint, a page width, a readable measure), with a
   comment saying so.
+- `light-dark()` ships as is, as Astryx's does: the build keeps it, and
+  `check:pack` fails on any `--lightningcss-*` variable in the tarball.
 - No focus styling. Astryx primitives draw focus.
 - Restyle an Astryx primitive through a `uic-` class you pass it, never through
-  its `astryx-` class.
+  its `astryx-` class. The Tooltip bubble takes no class, so `Tooltip.css`
+  finds it by its role and the `uic-` host ui-common renders inside it, and
+  sets only tokens on it, so a theme's `components.tooltip` still wins.
 - No StyleX compile step for now. If one is added, it uses
   `classNamePrefix: "uic"`, and any exported `defineVars` uses keys that start
   with `--`. A hashed key never matches the name a consumer's compiler derives.
