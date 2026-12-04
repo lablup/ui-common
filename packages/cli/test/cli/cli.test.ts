@@ -26,14 +26,18 @@ import {
   rewriteCommands,
   rewriteSpecifiers,
 } from "../../cli/rewrite.mjs";
-import { coerce, compare, nextBreaking } from "../../cli/semver.mjs";
+import { coerce, compare, isPrebuild, nextBreaking } from "../../cli/semver.mjs";
 import { keptClassRename, MOVED, REMOVED } from "../../codemods/0.2/map.mjs";
 import {
   LEGACY_CLASSES,
   astryxCustomProperties,
   describeClass,
 } from "../../codemods/0.2/scan.mjs";
-import { registeredVersions, stepsBetween } from "../../codemods/registry.mjs";
+import {
+  registeredVersions,
+  runsBetween,
+  stepsBetween,
+} from "../../codemods/registry.mjs";
 import { toAstryxSpecifiers, upstreamStep } from "../../codemods/upstream.mjs";
 
 // The CLI package (packages/cli) and the repository root, which is the
@@ -405,6 +409,38 @@ describe("upgrade registry", () => {
     const steps = await stepsBetween("0.2.0-alpha.21", "0.2.0-alpha.22");
     expect(steps.map((s) => s.step.title)).toEqual([expect.stringContaining("Astryx")]);
     expect(await stepsBetween("0.2.0-alpha.22", "0.2.0")).toHaveLength(0);
+    // 0.2.0-alpha.22 was never published; 0.2.0 carries its step, and a
+    // 0.2.0-alpha.22 canary, which already has it, does not run it again.
+    expect(await stepsBetween("0.2.0-alpha.21", "0.2.0")).toHaveLength(1);
+    expect(
+      await stepsBetween("0.2.0-alpha.22.canary-20261203100155-71ad1fde9", "0.2.0"),
+    ).toHaveLength(0);
+  });
+
+  it("runs a step not yet released for a canary or PR preview that carries it", async () => {
+    const build = "0.2.1-canary-20261204010203-2ba8853ab";
+    const preview = "0.2.1-pr-190-20261204010203-2ba8853ab";
+    expect(isPrebuild(build)).toBe(true);
+    expect(isPrebuild(preview)).toBe(true);
+    expect(isPrebuild("0.2.1")).toBe(false);
+    expect(isPrebuild("0.2.0-alpha.22.canary-20261203100155-71ad1fde9")).toBe(false);
+    // A step merged for the next release, which the build sorts below.
+    expect(runsBetween("0.3.0", "0.2.0", build)).toBe(true);
+    expect(runsBetween("0.2.1", "0.2.0", preview)).toBe(true);
+    // A release target stays bounded, and `from` still excludes what is done.
+    expect(runsBetween("0.3.0", "0.2.0", "0.2.1")).toBe(false);
+    expect(runsBetween("0.2.0-alpha.22", "0.2.0", build)).toBe(false);
+    // Canaries cut from a bumped package.json already sort above their steps.
+    expect(
+      runsBetween(
+        "0.2.0-alpha.22",
+        "0.2.0-alpha.21",
+        "0.2.0-alpha.21.canary-20261109014528-2ba8853ab",
+      ),
+    ).toBe(false);
+    const versions = async (to: string) =>
+      (await stepsBetween("0.2.0-alpha.21", to)).map((s) => s.version);
+    expect(await versions(build)).toEqual(await versions("999.0.0"));
   });
 
   it("maps every removed export onto something the installed Astryx exports", () => {

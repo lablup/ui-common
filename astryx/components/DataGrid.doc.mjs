@@ -23,7 +23,7 @@ export default {
     "expandable rows",
   ],
   description:
-    "The data table for a list page: Astryx Table with what the page needs around it: a page bar with a range line, client or server sorting, row selection by key, resizable and pinnable columns, expandable rows, per-user column settings (visibility, order, width in one overrides record) and a CSV export picker. Rows are paged unless pagination.totalItems says they already are one page. DataGridSettingsModal and DataGridExportModal, from the same import, are its dialogs on their own. Astryx Table props it does not own (isStriped, verticalAlign, aria-*) pass through.",
+    "The data table for a list page: Astryx Table with what the page needs around it: a page bar with a range line, client or server sorting, row selection by key, resizable and pinnable columns, expandable rows, per-user column settings (visibility, order, width in one overrides record) and a CSV export picker. Rows are paged unless pagination.totalItems says they already are one page. DataGridSettingsModal and DataGridExportModal, from the same import, are its dialogs on their own; LazyDataGridSettingsModal and LazyDataGridExportModal are the same dialogs loaded on first open, for a trigger outside the grid. Astryx Table props it does not own (isStriped, verticalAlign, aria-*) pass through.",
   props: [
     {
       name: "data",
@@ -158,12 +158,16 @@ export default {
   ],
   usage: {
     description:
-      "A paged list with sorting and per-user columns. Persist columnSettings.overrides where the product keeps user settings. For server paging pass totalItems and the page's rows; for server sorting pass sort and onSortChange and leave compare off. The dialogs: DataGridSettingsModal (isOpen, onOpenChange, columns, visibleColumnKeys, isReorderable, onApply) and DataGridExportModal (isOpen, onOpenChange, columns with exportKeys, supportedKeys, onExport, notice).",
+      "A paged list with sorting and per-user columns. Persist columnSettings.overrides where the product keeps user settings. For server paging pass totalItems and the page's rows; for server sorting pass sort and onSortChange and leave compare off. The dialogs: DataGridSettingsModal (isOpen, onOpenChange, columns, visibleColumnKeys, isReorderable, onApply) and DataGridExportModal (isOpen, onOpenChange, columns with exportKeys, supportedKeys, onExport, notice). For a trigger of your own, useDataGridSettingsModal() (or useDataGridExportModal()) returns triggerProps to spread on the Button and modalProps to spread on LazyDataGridSettingsModal (LazyDataGridExportModal), which take the same props as the eager dialog and share the grid's one load: hover and focus prefetch, a click shows the trigger loading after 150 ms, a failed load closes the dialog and the next open loads again. preloadDataGridSettingsModal() starts the load from anywhere.",
   },
   examples: [
     {
       label: "Server-paged grid with column settings",
       code: '<DataGrid\n  data={page.items}\n  idKey="id"\n  columns={[\n    { key: "name", header: "Name", renderCell: (u) => u.name, sortKey: "name", isAlwaysVisible: true },\n    { key: "email", header: "Email", renderCell: (u) => u.email, exportKeys: ["email"] },\n  ]}\n  sort={sort}\n  onSortChange={setSort}\n  pagination={{ page, pageSize, totalItems: page.total, onChange: setPage }}\n  columnSettings={{ overrides, onOverridesChange: setOverrides }}\n/>',
+    },
+    {
+      label: "Column settings from a trigger outside the grid",
+      code: 'const settings = useDataGridSettingsModal();\n\n<Button label="Columns" {...settings.triggerProps} />\n<LazyDataGridSettingsModal\n  {...settings.modalProps}\n  columns={columns}\n  visibleColumnKeys={visibleKeys}\n  onApply={(result) => {\n    save(result);\n    settings.close();\n  }}\n/>',
     },
   ],
 };

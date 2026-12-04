@@ -24,3 +24,15 @@ export type {
   DataGridExportColumn,
   DataGridExportModalProps,
 } from "./DataGridExportModal";
+export {
+  LazyDataGridExportModal,
+  LazyDataGridSettingsModal,
+  preloadDataGridExportModal,
+  preloadDataGridSettingsModal,
+  useDataGridExportModal,
+  useDataGridSettingsModal,
+} from "./LazyDataGridModals";
+export type {
+  DataGridModalTrigger,
+  DataGridModalTriggerProps,
+} from "./LazyDataGridModals";

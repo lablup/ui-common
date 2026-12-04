@@ -1536,8 +1536,14 @@ export {
   DataGrid,
   DataGridExportModal,
   DataGridSettingsModal,
+  LazyDataGridExportModal,
+  LazyDataGridSettingsModal,
   dataGridColumnLabel,
   isDataGridColumnVisible,
+  preloadDataGridExportModal,
+  preloadDataGridSettingsModal,
+  useDataGridExportModal,
+  useDataGridSettingsModal,
 } from "./components/DataGrid";
 export type {
   DataGridColumn,
@@ -1549,6 +1555,8 @@ export type {
   DataGridExportColumn,
   DataGridExportModalProps,
   DataGridKey,
+  DataGridModalTrigger,
+  DataGridModalTriggerProps,
   DataGridPagination,
   DataGridProps,
   DataGridSelection,

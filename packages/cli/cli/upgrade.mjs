@@ -691,16 +691,18 @@ source (TS/TSX/JS/JSX through jscodeshift, CSS through postcss), update
 package.json, and write a manual-review report. From 0.1, package.json also
 gains @lablup/ui-common-cli (this bin) as a devDependency at the new version.
 
-One-off, from a project still on 0.1 (\`@next\` until 0.2.0 is published):
-  pnpm dlx @lablup/ui-common-cli@next upgrade --from 0.1 --dry-run
-  (npx @lablup/ui-common-cli@next upgrade --from 0.1 --dry-run)
+One-off, from a project still on 0.1:
+  pnpm dlx @lablup/ui-common-cli upgrade --from 0.1 --dry-run
+  (npx @lablup/ui-common-cli upgrade --from 0.1 --dry-run)
 
   --from <version>  The ui-common version the code is written against.
                     Default: the version package.json declares.
                     \`--from astryx\` (an app on @astryxdesign/*) runs
                     \`ui-common adopt --from astryx\`; see its --help.
   --to <version>    Default: this CLI's version, which is the @lablup/ui-common
-                    version it ships with.
+                    version it ships with. For a canary or PR preview
+                    (0.2.1-canary-…), every step this CLI registers above
+                    --from runs.
   --dry-run         Write nothing; list what would change and print the report.
   --diff            With --dry-run, also print unified diffs.
   --report <path>   Where to write the report. Default: ui-common-upgrade-report.md,
