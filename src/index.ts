@@ -1481,6 +1481,20 @@ export type {
   CheckboxListProps,
 } from "./formControls/CheckboxList";
 
+// ChartTooltipContent
+export { ChartTooltipContent } from "./components/ChartTooltip/ChartTooltipContent";
+export type {
+  ChartTooltipContentProps,
+  ChartTooltipPayloadItem,
+} from "./components/ChartTooltip/ChartTooltipContent";
+
+// ChartTooltipSurface
+export { ChartTooltipSurface } from "./components/ChartTooltip/ChartTooltipSurface";
+export type {
+  ChartTooltipItem,
+  ChartTooltipSurfaceProps,
+} from "./components/ChartTooltip/ChartTooltipSurface";
+
 // ColorPicker
 export { ColorPicker, toHexColor } from "./components/ColorPicker";
 export type { ColorPickerProps } from "./components/ColorPicker";
