@@ -1,0 +1,94 @@
+/*
+ * ChartTooltipSurface: the same dark balloon as Tooltip, as a plain box.
+ *
+ * The pair is Tooltip's (Tooltip.css): on a light page the inverted surface's
+ * light-page value, on a dark page the surface a step above the page body. It
+ * is set as the token the surface paints with, never only as its
+ * `background-color`, so content that reads `--color-background-inverted`
+ * sees the bubble's side.
+ *
+ * Astryx's Tooltip paints its balloon in StyleX, below every theme layer, so a
+ * theme's `components.tooltip` rule can repaint it. This box has no StyleX
+ * styles of its own and ui-common's sheet sits above `astryx-theme`, so its
+ * default paint would win over a theme's `background-color`. A theme therefore
+ * reaches the bubble through the component's own knob,
+ * `--chart-tooltip-background`, which this sheet reads and never sets on the
+ * element: a `components.tooltip` rule that sets it on `.astryx-tooltip` lands
+ * on the surface and beats the inherited default.
+ *
+ * The surface puts the page's own token values back around its content, as
+ * Tooltip does, so a nested component reads the page and not the bubble.
+ * The typography, radius and padding are the ones Astryx's Tooltip surface
+ * uses, so a chart tooltip and a Tooltip read as one family.
+ */
+@layer ui-common {
+  :root,
+  [data-astryx-theme] {
+    --chart-tooltip-background: light-dark(
+      var(--color-background-inverted),
+      var(--color-background-surface)
+    );
+    --chart-tooltip-page-inverted: var(--color-background-inverted);
+    --chart-tooltip-page-surface: var(--color-background-surface);
+  }
+
+  .uic-chart-tooltip-surface {
+    box-sizing: border-box;
+    display: block;
+    max-width: 300px;
+    overflow-wrap: break-word;
+    padding-block: var(--spacing-1);
+    padding-inline: var(--spacing-2);
+    border-radius: var(--radius-container);
+    background-color: var(--chart-tooltip-background);
+    color: var(--color-background-surface);
+    font-family: var(--font-family-body);
+    font-size: var(--text-body-size);
+    line-height: var(--text-body-leading);
+    --color-background-inverted: var(--chart-tooltip-background);
+    /* Astryx's bubble text colour, as Tooltip.css sets it. */
+    --color-background-surface: var(--color-on-dark);
+  }
+
+  .uic-chart-tooltip-content {
+    display: contents;
+    --color-background-inverted: var(--chart-tooltip-page-inverted);
+    --color-background-surface: var(--chart-tooltip-page-surface);
+  }
+
+  .uic-chart-tooltip-title {
+    margin-block-end: var(--spacing-1);
+    font-weight: 600;
+  }
+
+  .uic-chart-tooltip-items {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-1);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .uic-chart-tooltip-item {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-1);
+  }
+
+  .uic-chart-tooltip-swatch {
+    flex: none;
+    inline-size: 0.5rem;
+    block-size: 0.5rem;
+    border-radius: 2px;
+  }
+
+  .uic-chart-tooltip-name {
+    color: var(--color-text-secondary);
+  }
+
+  .uic-chart-tooltip-value {
+    margin-inline-start: auto;
+    font-weight: 500;
+  }
+}

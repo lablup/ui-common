@@ -21,6 +21,14 @@
     "subpath": "CheckboxList",
     "wraps": "@astryxdesign/core/CheckboxList"
   },
+  {
+    "name": "ChartTooltipContent",
+    "source": "components/ChartTooltip/ChartTooltipContent.tsx"
+  },
+  {
+    "name": "ChartTooltipSurface",
+    "source": "components/ChartTooltip/ChartTooltipSurface.tsx"
+  },
   { "name": "ColorPicker", "source": "components/ColorPicker/index.ts" },
   {
     "name": "CommandPalette",
