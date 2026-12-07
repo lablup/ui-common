@@ -56,6 +56,21 @@ Versioning follows the policy in [CONTRIBUTING.md](CONTRIBUTING.md#versioning).
   control's `disabledMessage`, also in the `Switch`, `FileInput` and
   `ComplexSelector` forks) keep Astryx's own bubble.
 
+- **`Modal` / `DeleteConfirmModal`: a rejected `onAction` clears the action
+  button's pending state and keeps the modal open.** A promise returned from
+  `onAction` already held the button pending until it settled. A rejection
+  used to escape the button's transition into React's render, which left the
+  button pending and could unmount the subtree. The button now leaves its
+  pending state and the rejection is handed back outside the transition as an
+  `unhandledrejection`, as antd's `Modal.confirm` does; a caller catches it in
+  `onAction` to show the failure. Tests cover the pending state on resolve
+  and reject on both components, `isActionLoading`, and the repeated-click
+  dedupe (#192).
+- **`ConfirmPopover`: a rejected `onAction` is handled the same way.** It
+  used to escape the confirm button's transition like `Modal`'s did; now the
+  button leaves its pending state, the popover stays open, and the rejection
+  surfaces as an `unhandledrejection`, as antd's `Popconfirm` does (#192).
+
 ## [0.2.0] - 2026-12-03 (Astryx 0.7.17)
 
 The first plain release of the 0.2 line, and the end of the `0.2.0-alpha.N`

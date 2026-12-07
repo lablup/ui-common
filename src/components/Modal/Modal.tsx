@@ -33,8 +33,12 @@
  *   title="Rename folder"
  *   actionLabel="Rename"
  *   onAction={async () => {
- *     await rename();
- *     setIsOpen(false);
+ *     try {
+ *       await rename();
+ *       setIsOpen(false);
+ *     } catch {
+ *       // Stay open and show the failure, e.g. a notification.
+ *     }
  *   }}
  * >
  *   <TextInput label="Name" value={name} onChange={setName} />
@@ -131,7 +135,17 @@ export interface ModalProps extends Omit<DialogProps, "ref" | "children"> {
    * `undefined`, a footer is generated when `onAction` is set.
    */
   footer?: ReactNode | null;
-  /** Primary action. Returning a promise shows the button pending until it settles. It does not close the modal. */
+  /**
+   * Primary action. Returning a promise shows the button pending until it
+   * settles, and a rejection clears the pending state (a caller's own
+   * `isActionLoading` or `actionButtonProps.isLoading` still keeps it
+   * pending); either way the modal stays open, since closing is the caller's
+   * to do. The rejection itself is left unhandled (an `unhandledrejection`,
+   * as antd's `Modal.confirm` does): catch it in `onAction` to show the
+   * failure in your own UI. (The return
+   * type stays `unknown` so a handler returning a value still type-checks;
+   * only a promise changes the button's state.)
+   */
   onAction?: () => unknown;
   /** Primary action label. Default: the catalog's `uic.common.ok` ("OK") */
   actionLabel?: string;
@@ -510,7 +524,15 @@ function ModalSurface({
           isLoading={isActionLoading ?? actionButtonProps?.isLoading}
           isDisabled={isActionDisabled ?? actionButtonProps?.isDisabled}
           clickAction={async () => {
-            await onAction();
+            try {
+              await onAction();
+            } catch (error) {
+              // Escaping the transition, React would rethrow it in render
+              // (button stuck pending, subtree unmounted). End the transition
+              // and re-raise it outside as an unhandledrejection, like antd's
+              // ActionButton.
+              void Promise.reject(error);
+            }
           }}
         />
       </HStack>

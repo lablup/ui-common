@@ -46,7 +46,7 @@ export default {
       name: "onAction",
       type: "() => unknown",
       description:
-        "Primary action. A returned promise shows the button pending until it settles; it does not close the modal.",
+        "Primary action. A returned promise shows the button pending until it settles; it does not close the modal. A rejection clears the pending state, keeps the modal open and is left unhandled (an `unhandledrejection`, as antd's `Modal.confirm` does): catch it inside `onAction` to show the failure.",
     },
     {
       name: "actionLabel",
@@ -170,7 +170,7 @@ export default {
   examples: [
     {
       label: "Rename dialog",
-      code: '<Modal\n  isOpen={isOpen}\n  onOpenChange={setIsOpen}\n  title="Rename folder"\n  actionLabel="Rename"\n  onAction={async () => {\n    await rename(form.getFieldValue("name"));\n    setIsOpen(false);\n  }}\n>\n  <Form form={form} layout="vertical">\n    <Form.Item name="name" label="Name" rules={[{ required: true }]}>\n      <TextInput />\n    </Form.Item>\n  </Form>\n</Modal>',
+      code: '<Modal\n  isOpen={isOpen}\n  onOpenChange={setIsOpen}\n  title="Rename folder"\n  actionLabel="Rename"\n  onAction={async () => {\n    try {\n      await rename(form.getFieldValue("name"));\n      setIsOpen(false);\n    } catch {\n      // Stay open and show the failure, e.g. a notification.\n    }\n  }}\n>\n  <Form form={form} layout="vertical">\n    <Form.Item name="name" label="Name" rules={[{ required: true }]}>\n      <TextInput />\n    </Form.Item>\n  </Form>\n</Modal>',
     },
   ],
 };

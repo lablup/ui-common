@@ -360,7 +360,12 @@ What it adds:
   `unmountOnClose` drops it. `afterOpenChange` reports each open and close.
 - With `title`, `onAction` or `footer`, it lays out a header, the body and a
   footer with a primary action and Cancel. `onAction` may return a promise; the
-  button stays pending until it settles. It does not close the modal.
+  button stays pending until it settles. It does not close the modal. If
+  `onAction` rejects, the button stops waiting on that promise and the modal
+  stays open (a caller's own `isActionLoading` or `actionButtonProps.isLoading`
+  still keeps it pending). The rejection is left unhandled, so it surfaces as
+  an `unhandledrejection` the way antd's `Modal.confirm` does: catch it in
+  `onAction` and show the failure.
 
 ```tsx
 <Modal

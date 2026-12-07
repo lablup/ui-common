@@ -1,10 +1,11 @@
 import { useState, type ComponentProps } from "react";
 import { describe, expect, it, vi } from "vitest";
-import { render, screen, waitFor, within } from "@testing-library/react";
+import { render, screen, waitFor, within, act } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { InternationalizationProvider } from "@astryxdesign/core/i18n";
 
 import { uiCommonMessages } from "../../i18n/messages";
+import { captureUnhandledRejections } from "../../test/captureUnhandledRejections";
 import { DeleteConfirmModal } from "./DeleteConfirmModal";
 
 type Props = ComponentProps<typeof DeleteConfirmModal>;
@@ -45,6 +46,55 @@ describe("DeleteConfirmModal", () => {
 
     expect(onAction).toHaveBeenCalledTimes(1);
     expect(onOpenChange).not.toHaveBeenCalled();
+  });
+
+  it("holds the action pending until its promise settles", async () => {
+    const user = userEvent.setup();
+    let resolve: () => void = () => undefined;
+    const onAction = vi.fn(
+      () =>
+        new Promise<void>((r) => {
+          resolve = r;
+        }),
+    );
+    const { onOpenChange } = renderModal({ onAction });
+    const button = deleteButton();
+
+    await user.click(button);
+    await user.click(button);
+    expect(onAction).toHaveBeenCalledTimes(1);
+    expect(button).toHaveAttribute("aria-busy", "true");
+
+    await act(async () => {
+      resolve();
+    });
+    expect(button).not.toHaveAttribute("aria-busy", "true");
+    expect(onOpenChange).not.toHaveBeenCalled();
+  });
+
+  it("clears the pending state when the action rejects and leaves the modal open", async () => {
+    const user = userEvent.setup();
+    let reject: (reason: unknown) => void = () => undefined;
+    const onAction = vi.fn(
+      () =>
+        new Promise<void>((_resolve, rejectPromise) => {
+          reject = rejectPromise;
+        }),
+    );
+    const { onOpenChange } = renderModal({ onAction });
+    const button = deleteButton();
+    const rejection = new Error("delete failed");
+    const unhandled = captureUnhandledRejections();
+
+    await user.click(button);
+    expect(button).toHaveAttribute("aria-busy", "true");
+
+    await act(async () => {
+      reject(rejection);
+    });
+    expect(button).not.toHaveAttribute("aria-busy", "true");
+    expect(onOpenChange).not.toHaveBeenCalled();
+    await waitFor(() => expect(unhandled).toEqual([rejection]));
   });
 
   it("cancels through onOpenChange", async () => {

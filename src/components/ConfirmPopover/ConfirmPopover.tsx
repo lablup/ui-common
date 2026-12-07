@@ -8,8 +8,8 @@
  *
  * - `onAction` may return a promise. The action button shows its pending
  *   state (Astryx `clickAction`) and the popover closes once it resolves. A
- *   rejection does not close it; the error propagates as `clickAction`'s
- *   does.
+ *   rejection clears the pending state and keeps the popover open, and is
+ *   left unhandled (an `unhandledrejection`, as antd's `Popconfirm` does).
  * - Cancel comes first and takes focus on open, so an accidental Enter backs
  *   out. Focus returns to the trigger on close.
  * - `children` is the trigger, as on `Popover`. Its render-prop form keeps
@@ -42,7 +42,10 @@ export interface ConfirmPopoverProps extends Omit<PopoverProps, "content" | "lab
   icon?: ReactNode;
   /**
    * Runs on confirm, with the click event. A returned promise keeps the
-   * popover open, and the button pending, until it settles.
+   * popover open, and the button pending, until it settles. A rejection
+   * clears the pending state, keeps the popover open and is left unhandled
+   * (an `unhandledrejection`, as antd's `Popconfirm` does): catch it in
+   * `onAction` to show the failure.
    */
   onAction?: (event: React.MouseEvent<HTMLButtonElement>) => unknown;
   /** Confirm button label. @default the catalog's uic.common.confirm ("Confirm") */
@@ -156,8 +159,14 @@ export function ConfirmPopover({
               isDisabled={isActionDisabled}
               label={actionText}
               clickAction={async (event) => {
-                await onAction?.(event);
-                setIsOpen(false);
+                try {
+                  await onAction?.(event);
+                  setIsOpen(false);
+                } catch (error) {
+                  // Same as Modal's action: re-raised outside the transition,
+                  // like antd's Popconfirm, and the popover stays open.
+                  void Promise.reject(error);
+                }
               }}
             />
           </HStack>
