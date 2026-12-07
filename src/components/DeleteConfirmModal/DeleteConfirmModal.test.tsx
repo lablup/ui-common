@@ -1,10 +1,11 @@
 import { useState, type ComponentProps } from "react";
-import { describe, expect, it, onTestFinished, vi } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { render, screen, waitFor, within, act } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { InternationalizationProvider } from "@astryxdesign/core/i18n";
 
 import { uiCommonMessages } from "../../i18n/messages";
+import { captureUnhandledRejections } from "../../test/captureUnhandledRejections";
 import { DeleteConfirmModal } from "./DeleteConfirmModal";
 
 type Props = ComponentProps<typeof DeleteConfirmModal>;
@@ -83,10 +84,7 @@ describe("DeleteConfirmModal", () => {
     const { onOpenChange } = renderModal({ onAction });
     const button = deleteButton();
     const rejection = new Error("delete failed");
-    const errorSpy = vi.spyOn(console, "error").mockImplementation(() => {});
-    onTestFinished(() => {
-      errorSpy.mockRestore();
-    });
+    const unhandled = captureUnhandledRejections();
 
     await user.click(button);
     expect(button).toHaveAttribute("aria-busy", "true");
@@ -96,7 +94,7 @@ describe("DeleteConfirmModal", () => {
     });
     expect(button).not.toHaveAttribute("aria-busy", "true");
     expect(onOpenChange).not.toHaveBeenCalled();
-    expect(errorSpy).toHaveBeenCalledWith("Modal: onAction threw:", rejection);
+    await waitFor(() => expect(unhandled).toEqual([rejection]));
   });
 
   it("cancels through onOpenChange", async () => {

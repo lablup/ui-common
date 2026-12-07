@@ -74,7 +74,6 @@ import { dataAttr } from "@astryxdesign/core/naming";
 import { HStack } from "@astryxdesign/core/Stack";
 import { useThemeName } from "@astryxdesign/core/theme";
 import {
-  devError,
   devWarn,
   focusOutlineStyles,
   isFocusDetached,
@@ -140,9 +139,9 @@ export interface ModalProps extends Omit<DialogProps, "ref" | "children"> {
    * Primary action. Returning a promise shows the button pending until it
    * settles, and a rejection clears the pending state (a caller's own
    * `isActionLoading` still keeps it pending); either way the modal stays
-   * open, since closing is the caller's to do. A rejection is not rethrown,
-   * it is reported through `devError`: catch it in `onAction` to show the
-   * failure in your own UI. (The return type stays `unknown` so a handler
+   * open, since closing is the caller's to do. The rejection itself is left
+   * unhandled (an `unhandledrejection`, as antd's `Modal.confirm` does):
+   * catch it in `onAction` to show the failure in your own UI. (The return type stays `unknown` so a handler
    * returning a value still type-checks; only a promise changes the button's
    * state.)
    */
@@ -530,10 +529,12 @@ function ModalSurface({
               // A rejection left to escape the button's transition is
               // rethrown by React during the render that would clear the
               // pending state: the button stays pending and, with no error
-              // boundary, the subtree is unmounted. Report it here and keep
-              // the modal usable; the caller surfaces the failure from its
-              // own action.
-              devError("Modal", "onAction threw:", error);
+              // boundary, the subtree is unmounted. So the transition ends
+              // here, and the rejection is handed back outside it as a
+              // promise nobody handles — an `unhandledrejection`, as antd's
+              // ActionButton does (`Modal.confirm`, `Popconfirm`). Handling
+              // it is the caller's job, inside `onAction`.
+              void Promise.reject(error);
             }
           }}
         />

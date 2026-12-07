@@ -24,6 +24,7 @@ import { InternationalizationProvider } from "@astryxdesign/core/i18n";
 import { Layout, LayoutContent } from "@astryxdesign/core/Layout";
 import { Theme, defineTheme } from "@astryxdesign/core/theme";
 
+import { captureUnhandledRejections } from "../../test/captureUnhandledRejections";
 import { DialogHeader, Modal, ModalHeader } from ".";
 import { NotificationStack } from "../NotificationStack";
 import {
@@ -892,17 +893,13 @@ describe("Modal structured mode", () => {
         }),
     );
     const onOpenChange = vi.fn();
-    // The rejection is reported in the console by us, never as a global error
-    // or unhandled rejection, which is where a promise nobody caught goes.
+    // Like antd's ActionButton, the rejection goes back out as one nobody
+    // handled, never into React's render as an error.
+    const unhandled = captureUnhandledRejections();
     const onError = vi.fn();
-    const onUnhandled = vi.fn();
-    const errorSpy = vi.spyOn(console, "error").mockImplementation(() => {});
     window.addEventListener("error", onError);
-    window.addEventListener("unhandledrejection", onUnhandled);
     onTestFinished(() => {
       window.removeEventListener("error", onError);
-      window.removeEventListener("unhandledrejection", onUnhandled);
-      errorSpy.mockRestore();
     });
     render(
       <Modal
@@ -925,9 +922,9 @@ describe("Modal structured mode", () => {
     });
     expect(save).not.toHaveAttribute("aria-busy", "true");
     expect(onOpenChange).not.toHaveBeenCalled();
+    await waitFor(() => expect(unhandled).toEqual([rejection]));
     expect(onError).not.toHaveBeenCalled();
-    expect(onUnhandled).not.toHaveBeenCalled();
-    expect(errorSpy).toHaveBeenCalledWith("Modal: onAction threw:", rejection);
+    expect(save).toBeInTheDocument();
   });
 
   it("shows the action pending from isActionLoading, and again once the promise settles", async () => {

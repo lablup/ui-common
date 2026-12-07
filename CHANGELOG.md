@@ -23,9 +23,10 @@ Versioning follows the policy in [CONTRIBUTING.md](CONTRIBUTING.md#versioning).
   button's pending state and keeps the modal open.** A promise returned from
   `onAction` already held the button pending until it settled. A rejection
   used to escape the button's transition into React's render, which left the
-  button pending and could unmount the subtree; it is now caught and reported
-  through `devError`, and a caller that catches it in `onAction` can show the
-  failure itself. Tests cover the pending state on resolve and reject on both
+  button pending and could unmount the subtree. The button now leaves its
+  pending state and the rejection is handed back outside the transition as an
+  `unhandledrejection`, as antd's `Modal.confirm` does; a caller catches it in
+  `onAction` to show the failure. Tests cover the pending state on resolve and reject on both
   components, `isActionLoading`, and the repeated-click dedupe (#192).
 
 ## [0.2.0] - 2026-12-03 (Astryx 0.7.17)
