@@ -13,7 +13,9 @@
  * hovered point's label as the title and one row per series (colour swatch,
  * name, value); `formatLabel` and `formatValue` change the text, `items` and
  * `title` replace the derived ones, and `children` replaces the layout. All of
- * that also works outside recharts, where `active` is left out.
+ * that also works outside recharts, where `active` is left out. An active
+ * tooltip with no payload, label or children renders nothing at all, as
+ * recharts' own content does.
  */
 import type { ReactNode } from "react";
 
@@ -55,7 +57,10 @@ export interface ChartTooltipContentProps extends Omit<
   payload?: ReadonlyArray<ChartTooltipPayloadItem>;
   /** recharts: the hovered point's axis label. */
   label?: ReactNode;
-  /** Title line. Defaults to `formatLabel(label)`. */
+  /**
+   * Title line. Defaults to `formatLabel(label)`; `null` leaves the title
+   * out for a rows-only tooltip.
+   */
   title?: ReactNode;
   /** Series rows. Default to one row per `payload` entry. */
   items?: ReadonlyArray<ChartTooltipItem>;
@@ -81,7 +86,14 @@ function defaultValue(
   item: ChartTooltipPayloadItem,
 ): ReactNode {
   if (value == null) return null;
-  return item.unit != null ? `${value}${item.unit}` : value;
+  return item.unit != null ? (
+    <>
+      {value}
+      {item.unit}
+    </>
+  ) : (
+    value
+  );
 }
 
 export function ChartTooltipContent({
@@ -97,7 +109,8 @@ export function ChartTooltipContent({
 }: ChartTooltipContentProps) {
   if (active === false) return null;
 
-  const resolvedTitle = title ?? (formatLabel ? formatLabel(label) : label);
+  const resolvedTitle =
+    title !== undefined ? title : formatLabel ? formatLabel(label) : label;
   const resolvedItems =
     items ??
     (payload == null

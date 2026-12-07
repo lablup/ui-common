@@ -13,6 +13,12 @@
  * The surface paints the dark pair itself and renders its children in
  * `MediaTheme mode="dark"`, so text and tokens inside it (a secondary line, an
  * icon) read as they do inside `Tooltip`, on a light page and on a dark one.
+ * A theme repaints the balloon through the component's knob,
+ * `--chart-tooltip-background`, which a `components.tooltip` rule can set on
+ * the `astryx-tooltip` class.
+ * Like Tooltip, it puts the page's own values back around the content, so a
+ * nested component that reads a background token paints the page and not the
+ * bubble. It renders nothing when it has neither content nor a default layout.
  * It is not interactive: a chart tooltip follows the pointer, it is never a
  * drop target.
  */
@@ -56,7 +62,13 @@ export function ChartTooltipSurface({
   style,
 }: ChartTooltipSurfaceProps) {
   const { className: themeClassName } = themeProps("tooltip");
-  const hasDefaultLayout = children == null && (title != null || items?.length);
+  // `false` and "" are what a conditional child evaluates to when it is not
+  // shown; React renders nothing for them, so they are not content either.
+  const hasChildren = children != null && children !== false && children !== "";
+  const hasDefaultLayout =
+    !hasChildren && (title != null || (items != null && items.length > 0));
+
+  if (!hasChildren && !hasDefaultLayout) return null;
 
   return (
     <div
@@ -68,30 +80,32 @@ export function ChartTooltipSurface({
       style={style}
     >
       <MediaTheme mode="dark">
-        {hasDefaultLayout ? (
-          <div className="uic-chart-tooltip-layout">
-            {title != null && <div className="uic-chart-tooltip-title">{title}</div>}
-            {items != null && items.length > 0 && (
-              <ul className="uic-chart-tooltip-items">
-                {items.map((item, index) => (
-                  <li key={index} className="uic-chart-tooltip-item">
-                    {item.color != null && (
-                      <span
-                        aria-hidden="true"
-                        className="uic-chart-tooltip-swatch"
-                        style={{ backgroundColor: item.color }}
-                      />
-                    )}
-                    <span className="uic-chart-tooltip-name">{item.name}</span>
-                    <span className="uic-chart-tooltip-value">{item.value}</span>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </div>
-        ) : (
-          children
-        )}
+        <div className="uic-chart-tooltip-content">
+          {hasDefaultLayout ? (
+            <div className="uic-chart-tooltip-layout">
+              {title != null && <div className="uic-chart-tooltip-title">{title}</div>}
+              {items != null && items.length > 0 && (
+                <ul className="uic-chart-tooltip-items">
+                  {items.map((item, index) => (
+                    <li key={index} className="uic-chart-tooltip-item">
+                      {item.color != null && (
+                        <span
+                          aria-hidden="true"
+                          className="uic-chart-tooltip-swatch"
+                          style={{ backgroundColor: item.color }}
+                        />
+                      )}
+                      <span className="uic-chart-tooltip-name">{item.name}</span>
+                      <span className="uic-chart-tooltip-value">{item.value}</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          ) : (
+            children
+          )}
+        </div>
       </MediaTheme>
     </div>
   );

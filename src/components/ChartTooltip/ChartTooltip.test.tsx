@@ -148,6 +148,31 @@ describe("ChartTooltipContent", () => {
     expect(screen.queryByText("Ignored")).toBeNull();
   });
 
+  it("renders nothing for an active tooltip with nothing in it", () => {
+    const { container } = render(<ChartTooltipContent active payload={[]} />);
+    expect(container).toBeEmptyDOMElement();
+  });
+
+  it("falls back to the default layout when a conditional child is false", () => {
+    render(
+      <ChartTooltipSurface title="09:00" items={[{ name: "Running", value: "1" }]}>
+        {false}
+      </ChartTooltipSurface>,
+    );
+    expect(screen.getByText("09:00")).toBeInTheDocument();
+    expect(screen.getByText("Running")).toBeInTheDocument();
+  });
+
+  it("wraps the content in the host that restores the page's tokens", () => {
+    const { container } = render(<ChartTooltipSurface title="09:00" />);
+    const content = container.querySelector(".uic-chart-tooltip-content");
+    expect(content).not.toBeNull();
+    expect(content?.closest("[data-astryx-media]")).toHaveAttribute(
+      "data-astryx-media",
+      "dark",
+    );
+  });
+
   it("passes children through to the surface", () => {
     render(
       <ChartTooltipContent active label="09:00">
@@ -156,5 +181,30 @@ describe("ChartTooltipContent", () => {
     );
     expect(screen.getByText("Nothing at this point")).toBeInTheDocument();
     expect(screen.queryByText("09:00")).toBeNull();
+  });
+
+  it("renders a non-string unit as a node, not as text", () => {
+    const { container } = render(
+      <ChartTooltipContent
+        active
+        payload={[{ name: "Quota", value: 62.5, unit: <span>%</span> }]}
+      />,
+    );
+    expect(container.textContent).toContain("62.5%");
+    expect(container.textContent).not.toContain("[object Object]");
+    expect(container.querySelector(".uic-chart-tooltip-value span")).not.toBeNull();
+  });
+
+  it("leaves the title out when title is null", () => {
+    render(
+      <ChartTooltipContent
+        active
+        label="09:00"
+        title={null}
+        payload={[{ name: "Running", value: 1 }]}
+      />,
+    );
+    expect(screen.queryByText("09:00")).toBeNull();
+    expect(screen.getByText("Running")).toBeInTheDocument();
   });
 });

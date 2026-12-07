@@ -173,18 +173,30 @@ const darkTheme = defineTheme({
   name: "chart-tooltip-page-bubble",
   extends: lablupTheme,
   components: {
-    tooltip: { base: { backgroundColor: "light-dark(#000000, #424242)" } },
+    tooltip: {
+      base: { "--chart-tooltip-background": "light-dark(#000000, #424242)" },
+    },
   },
 });
 
 /**
- * The surface carries the theme's `astryx-tooltip` class, so a theme that
- * styles tooltips styles chart tooltips too, following the page mode.
+ * A theme styles the bubble through the component knob it reads,
+ * `--chart-tooltip-background`, set from `components.tooltip` on the
+ * `astryx-tooltip` class. The value wins over the inherited default pair, and
+ * its `light-dark()` follows the page.
  */
 export const ThemedBubble: Story = {
-  render: (_args, { globals }) => (
-    <BothPages theme={globals.themeStyle === "neutral" ? neutralTheme : darkTheme} />
-  ),
+  render: () => <BothPages theme={darkTheme} />,
+  play: async ({ canvasElement }) => {
+    const backgrounds = await waitFor(() => {
+      const surfaces = [
+        ...canvasElement.querySelectorAll<HTMLElement>(".uic-chart-tooltip-surface"),
+      ];
+      expect(surfaces).toHaveLength(2);
+      return surfaces.map((surface) => getComputedStyle(surface).backgroundColor);
+    });
+    expect(backgrounds).toEqual(["rgb(0, 0, 0)", "rgb(66, 66, 66)"]);
+  },
 };
 
 /** WCAG relative luminance of an `rgb()` / `rgba()` colour, alpha ignored. */
