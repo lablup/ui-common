@@ -362,9 +362,10 @@ What it adds:
   footer with a primary action and Cancel. `onAction` may return a promise; the
   button stays pending until it settles. It does not close the modal. If
   `onAction` rejects, the button stops waiting on that promise and the modal
-  stays open (a caller's own `isActionLoading` still keeps it pending). The
-  rejection is left unhandled, so it surfaces as an `unhandledrejection` the
-  way antd's `Modal.confirm` does: catch it in `onAction` and show the failure.
+  stays open (a caller's own `isActionLoading` or `actionButtonProps.isLoading`
+  still keeps it pending). The rejection is left unhandled, so it surfaces as
+  an `unhandledrejection` the way antd's `Modal.confirm` does: catch it in
+  `onAction` and show the failure.
 
 ```tsx
 <Modal

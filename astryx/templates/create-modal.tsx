@@ -4,7 +4,7 @@
  * The modal's primary action submits the form. `onAction` returns the
  * submission's promise, so the button shows its pending state until the
  * create call settles; validation errors keep the modal open on the first
- * invalid field.
+ * invalid field, and so does a failed create, which the action catches.
  *
  * Presentation only. `create` stands in for the app's mutation.
  *
@@ -63,7 +63,13 @@ export function CreateModal({
       onAction={async () => {
         const values = await formRef.current?.validateFields().catch(() => null);
         if (!values) return;
-        await create(values);
+        try {
+          await create(values);
+        } catch {
+          // Stay open and show the failure, e.g. a notification. Left
+          // uncaught, the modal reports it as an unhandled rejection.
+          return;
+        }
         onCreated?.();
         onOpenChange(false);
       }}

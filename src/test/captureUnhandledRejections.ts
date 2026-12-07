@@ -10,15 +10,18 @@ import { onTestFinished } from "vitest";
  */
 export function captureUnhandledRejections(): unknown[] {
   const reasons: unknown[] = [];
-  const previous = process.listeners("unhandledRejection");
+  // rawListeners keeps `once` wrappers, so restoring them keeps them `once`.
+  const previous = process.rawListeners("unhandledRejection");
   const listener = (reason: unknown) => {
     reasons.push(reason);
   };
   process.removeAllListeners("unhandledRejection");
   process.on("unhandledRejection", listener);
   onTestFinished(() => {
-    process.off("unhandledRejection", listener);
-    for (const restored of previous) process.on("unhandledRejection", restored);
+    process.removeAllListeners("unhandledRejection");
+    for (const restored of previous) {
+      process.on("unhandledRejection", restored as (...args: unknown[]) => void);
+    }
   });
   return reasons;
 }

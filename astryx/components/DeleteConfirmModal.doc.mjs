@@ -46,7 +46,7 @@ export default {
       name: "onAction",
       type: "() => unknown",
       description:
-        "The deletion. A returned promise keeps the action pending. It does not close the modal.",
+        "The deletion. A returned promise keeps the action pending. It does not close the modal. A rejection clears the pending state, keeps the modal open and is left unhandled (an `unhandledrejection`): catch it inside `onAction` to show the failure.",
       required: true,
     },
     {
@@ -158,8 +158,12 @@ export default {
   confirmText={preset?.name ?? ""}
   isConfirmInputRequired
   onAction={async () => {
-    await remove(preset.id);
-    setPreset(null);
+    try {
+      await remove(preset.id);
+      setPreset(null);
+    } catch {
+      // Stay open and show the failure, e.g. a notification.
+    }
   }}
 />`,
     },

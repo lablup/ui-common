@@ -92,7 +92,7 @@ export const docs = {
           type: "code",
           lang: "tsx",
           label: "Modal",
-          code: 'import { Modal } from "@lablup/ui-common/Modal";\n\n<Modal\n  isOpen={isOpen}\n  onOpenChange={setIsOpen}\n  title="Rename folder"\n  actionLabel="Rename"\n  onAction={async () => {\n    await rename(form.getFieldValue("name"));\n    setIsOpen(false);\n  }}\n>\n  <Form form={form} layout="vertical">\n    <Form.Item name="name" label="Name" rules={[{ required: true }]}>\n      <TextInput />\n    </Form.Item>\n  </Form>\n</Modal>',
+          code: 'import { Modal } from "@lablup/ui-common/Modal";\n\n<Modal\n  isOpen={isOpen}\n  onOpenChange={setIsOpen}\n  title="Rename folder"\n  actionLabel="Rename"\n  onAction={async () => {\n    try {\n      await rename(form.getFieldValue("name"));\n      setIsOpen(false);\n    } catch {\n      // Stay open and show the failure, e.g. a notification.\n    }\n  }}\n>\n  <Form form={form} layout="vertical">\n    <Form.Item name="name" label="Name" rules={[{ required: true }]}>\n      <TextInput />\n    </Form.Item>\n  </Form>\n</Modal>',
         },
         {
           type: "prose",

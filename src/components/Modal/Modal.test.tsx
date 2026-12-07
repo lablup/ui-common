@@ -927,7 +927,7 @@ describe("Modal structured mode", () => {
     expect(save).toBeInTheDocument();
   });
 
-  it("shows the action pending from isActionLoading, and again once the promise settles", async () => {
+  it("shows the action pending from isActionLoading, and from the promise until it settles", async () => {
     const user = userEvent.setup();
     let resolve: () => void = () => undefined;
     const onAction = vi.fn(
