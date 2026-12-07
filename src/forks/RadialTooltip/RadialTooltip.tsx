@@ -8,14 +8,16 @@
  * RadialTooltip, ui-common's copy of Astryx lab's, with the change the
  * ChartTooltip fork makes: the floating card is ui-common's dark
  * `ChartTooltipSurface`, not lab's light popover card (#199). `render`'s
- * output goes inside it; a `ChartTooltipSurface` returned from `render` draws
- * only its title and rows. The default content (no `render`) is the label as
- * the title, then the value and, for a pie or donut, the share.
+ * output goes inside it; a `ChartTooltipSurface` returned from `render` paints
+ * no box inside the card, and a card whose content renders nothing is hidden.
+ * The default content (no `render`) is the label as the title, then the value
+ * and, for a pie or donut, the share.
  *
  * Hit testing, highlight, touch handling and positioning are upstream's.
  * Lab's `useRadialInteractive` is not exported, so the fork reads
  * `interactive` from the context object `useRadial` returns, which is the
- * same value RadialChart provides.
+ * same value RadialChart provides. The default rows' names are ui-common
+ * catalog strings, overridable with `valueLabel` and `shareLabel`.
  *
  * Delete this fork with the ChartTooltip one (CONTRIBUTING, "Forks of Astryx
  * components").
@@ -40,15 +42,10 @@ import { createPortal } from "react-dom";
 import { useLayer } from "@astryxdesign/core/Layer";
 import { useRadial } from "@astryxdesign/lab";
 
-import { ChartTooltipSurface } from "../../components/ChartTooltip";
+import { useUicTranslator } from "../../i18n/useUicTranslator";
 
-/** Lab's `useRadialInteractive`, from the context RadialChart provides. */
-function useRadialInteractive(): boolean {
-  return (
-    (useRadial() as ReturnType<typeof useRadial> & { interactive?: boolean })
-      .interactive ?? false
-  );
-}
+import { ChartTooltipSurface } from "../../components/ChartTooltip";
+import { ChartTooltipCard } from "../../components/ChartTooltip/ChartTooltipCard";
 
 export interface RadialTooltipDatum {
   /** The slice key or axis name */
@@ -84,6 +81,18 @@ export interface RadialTooltipProps {
    * @default 6
    */
   highlightOffset?: number;
+
+  /**
+   * Name of the value row in the default content (no `render`).
+   * @default "Value", from ui-common's catalog (`uic.RadialTooltip.value`)
+   */
+  valueLabel?: string;
+
+  /**
+   * Name of a pie or donut's share row in the default content (no `render`).
+   * @default "Share", from ui-common's catalog (`uic.RadialTooltip.share`)
+   */
+  shareLabel?: string;
 }
 
 /**
@@ -102,6 +111,8 @@ export function RadialTooltip({
   render,
   highlight = true,
   highlightOffset = 6,
+  valueLabel,
+  shareLabel,
 }: RadialTooltipProps) {
   const {
     cx,
@@ -114,8 +125,9 @@ export function RadialTooltip({
     axes,
     angleByAxis,
     axisDomains,
-  } = useRadial();
-  const interactive = useRadialInteractive();
+    interactive = false,
+  } = useRadial() as ReturnType<typeof useRadial> & { interactive?: boolean };
+  const t = useUicTranslator();
 
   const [hoverState, setHoverState] = useState<RadialTooltipDatum | null>(null);
   const [tooltipCoords, setTooltipCoords] = useState({ x: 0, y: 0 });
@@ -303,9 +315,17 @@ export function RadialTooltip({
     <ChartTooltipSurface
       title={d.label}
       items={[
-        { name: "Value", value: d.value.toLocaleString() },
+        {
+          name: valueLabel ?? t("uic.RadialTooltip.value"),
+          value: d.value.toLocaleString(),
+        },
         ...(d.percentage != null
-          ? [{ name: "Share", value: `${Math.round(d.percentage * 100)}%` }]
+          ? [
+              {
+                name: shareLabel ?? t("uic.RadialTooltip.share"),
+                value: `${Math.round(d.percentage * 100)}%`,
+              },
+            ]
           : []),
       ]}
     />
@@ -360,11 +380,9 @@ export function RadialTooltip({
         createPortal(
           layer.render(
             hoverState ? (
-              <ChartTooltipSurface
-                style={{ width: "fit-content", pointerEvents: "none" }}
-              >
+              <ChartTooltipCard>
                 {render ? render(hoverState) : defaultRender(hoverState)}
-              </ChartTooltipSurface>
+              </ChartTooltipCard>
             ) : null,
             { x: tooltipCoords.x, y: tooltipCoords.y },
           ),

@@ -208,3 +208,30 @@ function luminance(color: string) {
   };
   return 0.2126 * channel(r) + 0.7152 * channel(g) + 0.0722 * channel(b);
 }
+
+/**
+ * A surface inside a plain surface (not a lab fork's card) keeps its own box:
+ * only the forks' card makes a nested surface draw content alone.
+ */
+export const NestedInPlainSurface: Story = {
+  args: {
+    children: (
+      <ChartTooltipSurface
+        title="Inner surface"
+        items={[{ name: "Running", value: "1,284", color: "#FF7A00" }]}
+      />
+    ),
+  },
+  play: async ({ canvas }) => {
+    const inner = canvas
+      .getByText("Inner surface")
+      .closest<HTMLElement>(".uic-chart-tooltip-surface")!;
+    const outer = inner.parentElement!.closest<HTMLElement>(
+      ".uic-chart-tooltip-surface",
+    )!;
+    expect(outer).not.toBeNull();
+    const background = await waitFor(() => getComputedStyle(inner).backgroundColor);
+    expect(background).not.toBe("rgba(0, 0, 0, 0)");
+    expect(getComputedStyle(inner).paddingInlineStart).not.toBe("0px");
+  },
+};

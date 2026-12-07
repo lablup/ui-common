@@ -3,7 +3,34 @@ import { expect, waitFor } from "storybook/test";
 
 import { RadialChart, RadialSlice } from "../../astryx/lab";
 import { ChartTooltipSurface } from "../../components/ChartTooltip";
+import { expectNoBalloon, expectOneBalloon } from "../ChartTooltip/balloonChecks";
 import { RadialTooltip } from "./RadialTooltip";
+
+/** Hovers the largest slice and returns the fork's card. */
+async function hoverLargestSlice(canvasElement: HTMLElement) {
+  const capture = await waitFor(() => {
+    const circle = canvasElement.querySelector<SVGCircleElement>(
+      'circle[fill="transparent"]',
+    );
+    expect(circle?.getBoundingClientRect().width).toBeGreaterThan(0);
+    return circle!;
+  });
+  const box = capture.getBoundingClientRect();
+  // On the ring, right of the centre: the first (largest) slice.
+  capture.dispatchEvent(
+    new PointerEvent("pointermove", {
+      bubbles: true,
+      pointerType: "mouse",
+      clientX: box.left + box.width * 0.88,
+      clientY: box.top + box.height / 2,
+    }),
+  );
+  return waitFor(() => {
+    const found = document.querySelectorAll<HTMLElement>(".uic-chart-tooltip-card");
+    expect(found).toHaveLength(1);
+    return found[0]!;
+  });
+}
 
 const data = [
   { status: "Running", count: 128 },
@@ -36,29 +63,9 @@ const meta = {
     ),
   ],
   play: async ({ canvasElement }) => {
-    const capture = await waitFor(() => {
-      const circle = canvasElement.querySelector<SVGCircleElement>(
-        'circle[fill="transparent"]',
-      );
-      expect(circle?.getBoundingClientRect().width).toBeGreaterThan(0);
-      return circle!;
-    });
-    const box = capture.getBoundingClientRect();
-    // On the ring, right of the centre: the first (largest) slice.
-    capture.dispatchEvent(
-      new PointerEvent("pointermove", {
-        bubbles: true,
-        pointerType: "mouse",
-        clientX: box.left + box.width * 0.88,
-        clientY: box.top + box.height / 2,
-      }),
-    );
-    const surfaces = await waitFor(() => {
-      const found = document.querySelectorAll(".uic-chart-tooltip-surface");
-      expect(found).toHaveLength(1);
-      return found;
-    });
-    expect(surfaces[0]).toHaveTextContent("Running");
+    const card = await hoverLargestSlice(canvasElement);
+    expect(card).toHaveTextContent("Running");
+    await expectOneBalloon(card);
   },
 } satisfies Meta<typeof RadialTooltip>;
 
@@ -78,5 +85,25 @@ export const SurfaceRender: Story = {
         items={[{ name: "Sessions", value: d.value.toLocaleString() }]}
       />
     ),
+  },
+};
+
+function RendersNothing() {
+  return null;
+}
+
+/** `render` returns an element that renders nothing: no balloon shows. */
+export const EmptyRender: Story = {
+  args: { render: () => <RendersNothing /> },
+  play: async ({ canvasElement }) => {
+    await expectNoBalloon(await hoverLargestSlice(canvasElement));
+  },
+};
+
+/** `render` returns a ChartTooltipSurface with nothing in it: no balloon shows. */
+export const EmptySurfaceRender: Story = {
+  args: { render: () => <ChartTooltipSurface /> },
+  play: async ({ canvasElement }) => {
+    await expectNoBalloon(await hoverLargestSlice(canvasElement));
   },
 };

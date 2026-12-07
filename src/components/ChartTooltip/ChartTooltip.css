@@ -50,6 +50,27 @@
     --color-background-surface: var(--color-on-dark);
   }
 
+  /* The lab ChartTooltip / RadialTooltip forks' card: sized to its content,
+     never a pointer target, and hidden when its content renders nothing. */
+  .uic-chart-tooltip-card {
+    width: fit-content;
+    pointer-events: none;
+  }
+
+  .uic-chart-tooltip-card:has(> * > .uic-chart-tooltip-content:empty) {
+    display: none;
+  }
+
+  /* A surface inside the card (one a render returned) paints no box of its
+     own. A DOM descendant only: a portal or a plain surface keeps its box. */
+  .uic-chart-tooltip-card .uic-chart-tooltip-surface {
+    max-width: none;
+    padding: 0;
+    border-radius: 0;
+    background-color: transparent;
+    color: inherit;
+  }
+
   .uic-chart-tooltip-content {
     display: contents;
     --color-background-inverted: var(--chart-tooltip-page-inverted);

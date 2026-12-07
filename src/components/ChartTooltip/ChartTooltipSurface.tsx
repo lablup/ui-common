@@ -19,13 +19,15 @@
  * Like Tooltip, it puts the page's own values back around the content, so a
  * nested component that reads a background token paints the page and not the
  * bubble. It renders nothing when it has neither content nor a default layout.
- * Inside another surface (the card of the lab `ChartTooltip` /
- * `RadialTooltip` forks) it draws only its content, so a surface returned from
- * a tooltip's `render` adds no second balloon.
+ * Inside the card of the lab `ChartTooltip` / `RadialTooltip` forks
+ * (`ChartTooltipCard.tsx`) it paints no box of its own, so a surface returned from
+ * a tooltip's `render` adds no second balloon. The rule is a DOM descendant
+ * selector in ChartTooltip.css, so it stops at a portal and leaves a surface
+ * inside a plain surface alone.
  * It is not interactive: a chart tooltip follows the pointer, it is never a
  * drop target.
  */
-import { createContext, useContext, type CSSProperties, type ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { MediaTheme } from "@astryxdesign/core/theme";
 import { themeProps } from "@astryxdesign/core/utils";
 
@@ -51,13 +53,19 @@ export interface ChartTooltipSurfaceProps {
    * layout the default two-part shape cannot express.
    */
   children?: ReactNode;
-  /** Extra classes on the surface. `className` stays after the surface's own. */
+  /**
+   * Extra classes on the surface. `className` stays after the surface's own.
+   * Inside a lab `ChartTooltip` / `RadialTooltip` card the surface is an inner
+   * wrapper with no box, so its classes style that wrapper, not the balloon.
+   */
   className?: string;
-  /** Inline styles on the surface, e.g. a series-specific border. */
+  /**
+   * Inline styles on the surface, e.g. a series-specific border. Inside a lab
+   * `ChartTooltip` / `RadialTooltip` card they apply to the inner wrapper, not
+   * the balloon.
+   */
   style?: CSSProperties;
 }
-
-const InsideSurface = createContext(false);
 
 export function ChartTooltipSurface({
   title,
@@ -66,7 +74,6 @@ export function ChartTooltipSurface({
   className,
   style,
 }: ChartTooltipSurfaceProps) {
-  const nested = useContext(InsideSurface);
   const { className: themeClassName } = themeProps("tooltip");
   // `false` and "" are what a conditional child evaluates to when it is not
   // shown; React renders nothing for them, so they are not content either.
@@ -75,41 +82,6 @@ export function ChartTooltipSurface({
     !hasChildren && (title != null || (items != null && items.length > 0));
 
   if (!hasChildren && !hasDefaultLayout) return null;
-
-  const content = hasDefaultLayout ? (
-    <div className="uic-chart-tooltip-layout">
-      {title != null && <div className="uic-chart-tooltip-title">{title}</div>}
-      {items != null && items.length > 0 && (
-        <ul className="uic-chart-tooltip-items">
-          {items.map((item, index) => (
-            <li key={index} className="uic-chart-tooltip-item">
-              {item.color != null && (
-                <span
-                  aria-hidden="true"
-                  className="uic-chart-tooltip-swatch"
-                  style={{ backgroundColor: item.color }}
-                />
-              )}
-              <span className="uic-chart-tooltip-name">{item.name}</span>
-              <span className="uic-chart-tooltip-value">{item.value}</span>
-            </li>
-          ))}
-        </ul>
-      )}
-    </div>
-  ) : (
-    children
-  );
-
-  if (nested) {
-    return className || style ? (
-      <div className={className} style={style}>
-        {content}
-      </div>
-    ) : (
-      content
-    );
-  }
 
   return (
     <div
@@ -122,7 +94,30 @@ export function ChartTooltipSurface({
     >
       <MediaTheme mode="dark">
         <div className="uic-chart-tooltip-content">
-          <InsideSurface.Provider value>{content}</InsideSurface.Provider>
+          {hasDefaultLayout ? (
+            <div className="uic-chart-tooltip-layout">
+              {title != null && <div className="uic-chart-tooltip-title">{title}</div>}
+              {items != null && items.length > 0 && (
+                <ul className="uic-chart-tooltip-items">
+                  {items.map((item, index) => (
+                    <li key={index} className="uic-chart-tooltip-item">
+                      {item.color != null && (
+                        <span
+                          aria-hidden="true"
+                          className="uic-chart-tooltip-swatch"
+                          style={{ backgroundColor: item.color }}
+                        />
+                      )}
+                      <span className="uic-chart-tooltip-name">{item.name}</span>
+                      <span className="uic-chart-tooltip-value">{item.value}</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          ) : (
+            children
+          )}
         </div>
       </MediaTheme>
     </div>

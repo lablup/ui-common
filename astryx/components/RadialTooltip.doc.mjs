@@ -17,7 +17,7 @@ export default {
     "dark tooltip",
   ],
   description:
-    "Hover tooltip for a lab RadialChart (pie, donut, spider). ui-common's copy of Astryx lab's RadialTooltip: the floating card is the dark ChartTooltipSurface, not lab's light popover card. render's output goes inside it; a ChartTooltipSurface returned from render draws only its title and rows. Import RadialTooltip from @lablup/ui-common/lab.",
+    "Hover tooltip for a lab RadialChart (pie, donut, spider). ui-common's copy of Astryx lab's RadialTooltip: the floating card is the dark ChartTooltipSurface, not lab's light popover card. render's output goes inside it; a ChartTooltipSurface returned from render paints no box inside the card, so it is still one balloon, and a card whose content renders nothing is hidden. Import RadialTooltip from @lablup/ui-common/lab.",
   props: [
     {
       name: "render",
@@ -38,6 +38,19 @@ export default {
       type: "number",
       description: "How far the hovered slice moves, in pixels.",
       default: "6",
+    },
+    {
+      name: "valueLabel",
+      type: "string",
+      description: "Name of the value row in the default content (no render).",
+      default: 'the catalog\'s uic.RadialTooltip.value ("Value")',
+    },
+    {
+      name: "shareLabel",
+      type: "string",
+      description:
+        "Name of a pie or donut's share row in the default content (no render).",
+      default: 'the catalog\'s uic.RadialTooltip.share ("Share")',
     },
   ],
   usage: {

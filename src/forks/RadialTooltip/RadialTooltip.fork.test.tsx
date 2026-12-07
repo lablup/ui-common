@@ -5,7 +5,8 @@
  */
 import type { ReactNode } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { act, fireEvent, render, screen } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { InternationalizationProvider } from "@astryxdesign/core/i18n";
 import {
   RadialChart,
   RadialSlice,
@@ -13,6 +14,7 @@ import {
 } from "@astryxdesign/lab";
 
 import { ChartTooltipSurface } from "../../components/ChartTooltip";
+import { uiCommonMessages } from "../../i18n/messages";
 import { RadialTooltip } from "./RadialTooltip";
 
 const pieData = [
@@ -77,14 +79,14 @@ function hover(tooltip: ReactNode) {
   return container;
 }
 
-const surfaces = () => document.querySelectorAll(".uic-chart-tooltip-surface");
+const cards = () => document.querySelectorAll(".uic-chart-tooltip-card");
 
 describe("RadialTooltip fork", () => {
   it("draws the default content on one dark surface", () => {
     hover(<RadialTooltip />);
-    expect(surfaces()).toHaveLength(1);
-    const surface = surfaces()[0]!;
-    expect(surface).toHaveClass("astryx-tooltip");
+    expect(cards()).toHaveLength(1);
+    const surface = cards()[0]!;
+    expect(surface).toHaveClass("uic-chart-tooltip-surface", "astryx-tooltip");
     expect(surface.querySelector(".uic-chart-tooltip-title")).toHaveTextContent("NA");
     const rows = [...surface.querySelectorAll(".uic-chart-tooltip-item")];
     expect(rows.map((row) => row.textContent)).toEqual(["Value500", "Share63%"]);
@@ -92,13 +94,13 @@ describe("RadialTooltip fork", () => {
 
   it("puts plain render output inside one dark surface, in the dark media context", () => {
     hover(<RadialTooltip render={(d) => <span>Plain {d.label}</span>} />);
-    expect(surfaces()).toHaveLength(1);
+    expect(cards()).toHaveLength(1);
     const content = screen.getByText("Plain NA");
-    expect(content.closest(".uic-chart-tooltip-surface")).toBe(surfaces()[0]);
+    expect(content.closest(".uic-chart-tooltip-surface")).toBe(cards()[0]);
     expect(content.closest("[data-astryx-media]")).not.toBeNull();
   });
 
-  it("draws a ChartTooltipSurface returned from render as one balloon", () => {
+  it("puts a ChartTooltipSurface returned from render inside the one card", () => {
     hover(
       <RadialTooltip
         render={(d) => (
@@ -109,8 +111,26 @@ describe("RadialTooltip fork", () => {
         )}
       />,
     );
-    expect(surfaces()).toHaveLength(1);
-    expect(screen.getByText("Sessions")).toBeInTheDocument();
+    expect(cards()).toHaveLength(1);
+    expect(screen.getByText("Sessions").closest(".uic-chart-tooltip-card")).toBe(
+      cards()[0],
+    );
+  });
+
+  it("names the default rows from the catalog, or from the label props", () => {
+    hover(
+      <InternationalizationProvider locale="ko-KR" messages={uiCommonMessages}>
+        <RadialTooltip />
+      </InternationalizationProvider>,
+    );
+    const names = () =>
+      [...document.querySelectorAll(".uic-chart-tooltip-name")].map(
+        (n) => n.textContent,
+      );
+    expect(names()).toEqual(["값", "비율"]);
+    cleanup();
+    hover(<RadialTooltip valueLabel="Sessions" shareLabel="Of all" />);
+    expect(names()).toEqual(["Sessions", "Of all"]);
   });
 
   it("is still needed: lab's tooltip paints a light card around render's output", () => {

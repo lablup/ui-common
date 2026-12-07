@@ -434,5 +434,13 @@
   "uic.PasswordInput.hidePassword": {
     "defaultMessage": "Απόκρυψη κωδικού πρόσβασης",
     "description": "Accessible name of the button in a password field that masks the shown password again"
+  },
+  "uic.RadialTooltip.value": {
+    "defaultMessage": "Τιμή",
+    "description": "Name of the row that shows a pie slice's or radar axis's value in a chart tooltip"
+  },
+  "uic.RadialTooltip.share": {
+    "defaultMessage": "Ποσοστό",
+    "description": "Name of the row that shows a pie slice's percentage of the total in a chart tooltip"
   }
 }

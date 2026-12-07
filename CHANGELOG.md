@@ -5,22 +5,31 @@ Versioning follows the policy in [CONTRIBUTING.md](CONTRIBUTING.md#versioning).
 
 ## [Unreleased]
 
-### Fixed
+### Changed
 
-- **Lab `ChartTooltip` and `RadialTooltip`: the card is the dark
-  `ChartTooltipSurface` (#199).** Lab draws the tooltip's card as a light
-  popover box with inline styles and no slot, so a `ChartTooltipSurface`
-  returned from `render` showed as a dark box inside a light frame, and every
-  other render sat on a light card unlike `Tooltip`. `@lablup/ui-common/lab`
-  now exports ui-common's copies of both, same API: the card is the dark
-  surface, `render`'s output goes inside it in the dark media context, and
-  with no `render` the default content is a surface layout (the x value or
-  label as the title, the other values as rows). Crosshair, dot, snapping,
-  hit testing and positioning are lab's. The card no longer sets
-  `white-space: nowrap`; it wraps at the surface's 300px, as `Tooltip` does.
-- `ChartTooltipSurface` inside another `ChartTooltipSurface` draws only its
-  content (title and rows, or children), with no box of its own, so a chart
-  tooltip `render` that returns one gets a single balloon (#199).
+- **Lab `ChartTooltip` and `RadialTooltip` draw their card as the dark
+  `ChartTooltipSurface` (#199).** `@lablup/ui-common/lab` now exports
+  ui-common's copies of both, same API, because lab paints the card itself as
+  a light popover box with inline styles and no slot. What changes for a
+  consumer:
+  - The card is the dark balloon `Tooltip` draws, not a light card.
+  - `render`'s output goes inside it, in the dark media context, so plain
+    content (a column of `Text`) reads as it does inside `Tooltip`.
+  - The card wraps at the surface's 300px, as `Tooltip` does; lab's card set
+    `white-space: nowrap` and grew with its content.
+  - A `render` that returns a `ChartTooltipSurface` draws one balloon: a
+    surface inside the card paints no box of its own, and its `className` and
+    `style` apply to an inner wrapper, not the balloon. A surface anywhere
+    else (inside a plain surface, or portalled out of `render`) keeps its box.
+  - No card shows when `render` returns `null`, as `render`'s docs promise
+    (lab draws an empty card), nor when its content renders nothing (an
+    element that renders `null`, an empty `ChartTooltipSurface`).
+  - With no `render`, the default content is a surface layout: the x value or
+    label as the title, the other values as rows. `RadialTooltip`'s row names
+    come from the catalog (`uic.RadialTooltip.value`, `uic.RadialTooltip.share`,
+    translated in every shipped locale) and take `valueLabel` and `shareLabel`.
+
+  Crosshair, dot, snapping, hit testing and positioning are lab's.
 
 ## [0.2.1] - 2026-12-07 (Astryx 0.7.17)
 

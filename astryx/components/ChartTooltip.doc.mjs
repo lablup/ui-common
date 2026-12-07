@@ -18,7 +18,7 @@ export default {
     "lab chart",
   ],
   description:
-    "Hover tooltip with an optional crosshair for a lab Chart. ui-common's copy of Astryx lab's ChartTooltip: the floating card is the dark ChartTooltipSurface (the balloon Tooltip draws), not lab's light popover card. render's output goes inside that surface, in its dark media context; a ChartTooltipSurface returned from render draws only its title and rows, so it is still one balloon. Import ChartTooltip from @lablup/ui-common/lab.",
+    "Hover tooltip with an optional crosshair for a lab Chart. ui-common's copy of Astryx lab's ChartTooltip: the floating card is the dark ChartTooltipSurface (the balloon Tooltip draws), not lab's light popover card. render's output goes inside that surface, in its dark media context; a ChartTooltipSurface returned from render paints no box inside the card, so it is still one balloon, and a card whose content renders nothing is hidden. Import ChartTooltip from @lablup/ui-common/lab.",
   props: [
     {
       name: "render",

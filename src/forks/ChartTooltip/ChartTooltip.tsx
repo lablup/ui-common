@@ -10,8 +10,9 @@
  * `Tooltip` draws, where lab paints a light popover card with inline styles
  * no consumer can replace (#199). `render`'s output goes inside the surface,
  * in its dark media context, so plain content (a column of `Text`) reads on
- * it. A `ChartTooltipSurface` returned from `render` draws only its title
- * and rows inside the card, so it is still one balloon. The default content
+ * it. A `ChartTooltipSurface` returned from `render` paints no box inside
+ * the card, so it is still one balloon, and a card whose content renders
+ * nothing is hidden. The default content
  * (no `render`) is the x value as the title and every other key as a row.
  *
  * Crosshair, dot, snapping, positioning and every other prop are upstream's.
@@ -42,6 +43,7 @@ import { useLayer } from "@astryxdesign/core/Layer";
 import { useChart, type ChartScale } from "@astryxdesign/lab";
 
 import { ChartTooltipSurface } from "../../components/ChartTooltip";
+import { ChartTooltipCard } from "../../components/ChartTooltip/ChartTooltipCard";
 
 /**
  * Lab's `xPixel` (src/Chart/utils.ts), not exported: the x pixel of a datum,
@@ -460,11 +462,9 @@ export function ChartTooltip({
         createPortal(
           layer.render(
             datum && hoverState && hoverState.index >= 0 ? (
-              <ChartTooltipSurface
-                style={{ width: "fit-content", pointerEvents: "none" }}
-              >
+              <ChartTooltipCard>
                 {render ? render(datum, hoverState.index) : defaultRender(datum)}
-              </ChartTooltipSurface>
+              </ChartTooltipCard>
             ) : null,
             { x: tooltipCoords.x, y: tooltipCoords.y },
           ),

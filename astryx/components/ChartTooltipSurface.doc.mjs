@@ -18,7 +18,7 @@ export default {
     "recharts",
   ],
   description:
-    "The dark balloon a chart draws on hover, as a plain box: the same background pair, radius, font, padding and secondary text as ui-common's Tooltip, with the theme's astryx-tooltip class and its content in the dark media context. It knows nothing about a chart library, so a hand-made SVG chart or a recharts Tooltip can put it inside its own tooltip. The lab ChartTooltip and RadialTooltip from @lablup/ui-common/lab already draw their card as this surface: return a ChartTooltipSurface from their render and, inside another surface, it draws only its title and rows, with no second box.",
+    "The dark balloon a chart draws on hover, as a plain box: the same background pair, radius, font, padding and secondary text as ui-common's Tooltip, with the theme's astryx-tooltip class and its content in the dark media context. It knows nothing about a chart library, so a hand-made SVG chart or a recharts Tooltip can put it inside its own tooltip. The lab ChartTooltip and RadialTooltip from @lablup/ui-common/lab already draw their card as this surface: return a ChartTooltipSurface from their render and, inside their card, it paints no box of its own, so there is one balloon. Anywhere else, inside a plain surface or a portal, a surface keeps its box.",
   props: [
     {
       name: "title",
@@ -40,12 +40,14 @@ export default {
     {
       name: "className",
       type: "string",
-      description: "Extra classes, kept after the surface's own.",
+      description:
+        "Extra classes, kept after the surface's own. Inside a lab ChartTooltip or RadialTooltip card they style an inner wrapper, not the balloon.",
     },
     {
       name: "style",
       type: "CSSProperties",
-      description: "Inline styles on the surface.",
+      description:
+        "Inline styles on the surface. Inside a lab ChartTooltip or RadialTooltip card they apply to an inner wrapper, not the balloon.",
     },
   ],
   usage: {

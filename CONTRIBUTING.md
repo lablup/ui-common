@@ -144,9 +144,12 @@ lab's markup. Keep it on a bump until lab has a way to explain the delta.
 the tooltip's card itself, with inline styles and no slot, so a dark
 `ChartTooltipSurface` returned from `render` showed inside a light frame. The
 forks draw the card as a `ChartTooltipSurface` and put `render`'s output in
-it; a `ChartTooltipSurface` inside another one draws only its content, so a
-`render` that returns one still gets a single balloon. Keep them on a bump
-until lab's tooltip can take a surface that paints itself.
+it; a `ChartTooltipSurface` inside the card paints no box, so a `render` that
+returns one still gets a single balloon, and a card whose content renders
+nothing is hidden. Both are CSS on the card (`ChartTooltipCard`, private to
+the forks), so they follow the DOM: a surface in a portal or inside a plain
+surface keeps its box. Keep them on a bump until lab's tooltip can take a
+surface that paints itself.
 
 How one is put together:
 

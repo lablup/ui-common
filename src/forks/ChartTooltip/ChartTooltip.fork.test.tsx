@@ -61,14 +61,14 @@ function hover(tooltip: ReactNode) {
   return container;
 }
 
-const surfaces = () => document.querySelectorAll(".uic-chart-tooltip-surface");
+const cards = () => document.querySelectorAll(".uic-chart-tooltip-card");
 
 describe("ChartTooltip fork", () => {
   it("draws the default content on one dark surface", () => {
     hover(<ChartTooltip />);
-    expect(surfaces()).toHaveLength(1);
-    const surface = surfaces()[0]!;
-    expect(surface).toHaveClass("astryx-tooltip");
+    expect(cards()).toHaveLength(1);
+    const surface = cards()[0]!;
+    expect(surface).toHaveClass("uic-chart-tooltip-surface", "astryx-tooltip");
     expect(surface.querySelector(".uic-chart-tooltip-title")).toHaveTextContent("Jan");
     expect(surface.querySelector(".uic-chart-tooltip-name")).toHaveTextContent(
       "revenue",
@@ -78,13 +78,13 @@ describe("ChartTooltip fork", () => {
 
   it("puts plain render output inside one dark surface, in the dark media context", () => {
     hover(<ChartTooltip render={(d) => <span>Plain {String(d.month)}</span>} />);
-    expect(surfaces()).toHaveLength(1);
+    expect(cards()).toHaveLength(1);
     const content = screen.getByText("Plain Jan");
-    expect(content.closest(".uic-chart-tooltip-surface")).toBe(surfaces()[0]);
+    expect(content.closest(".uic-chart-tooltip-surface")).toBe(cards()[0]);
     expect(content.closest("[data-astryx-media]")).not.toBeNull();
   });
 
-  it("draws a ChartTooltipSurface returned from render as one balloon", () => {
+  it("puts a ChartTooltipSurface returned from render inside the one card", () => {
     hover(
       <ChartTooltip
         render={(d) => (
@@ -95,16 +95,15 @@ describe("ChartTooltip fork", () => {
         )}
       />,
     );
-    expect(surfaces()).toHaveLength(1);
-    expect(surfaces()[0]!.querySelector(".uic-chart-tooltip-title")).toHaveTextContent(
-      "Jan",
+    expect(cards()).toHaveLength(1);
+    expect(screen.getByText("Revenue").closest(".uic-chart-tooltip-card")).toBe(
+      cards()[0],
     );
-    expect(screen.getByText("Revenue")).toBeInTheDocument();
   });
 
   it("shows no card when render returns null", () => {
     hover(<ChartTooltip render={() => null} />);
-    expect(surfaces()).toHaveLength(0);
+    expect(cards()).toHaveLength(0);
   });
 
   it("is still needed: lab's tooltip paints a light card around render's output", () => {
