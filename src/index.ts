@@ -53,12 +53,13 @@
  * TimeInputHourFormat, TimeInputNativePicker, TimeInputPresentation,
  * TimeInputSize, TimeInputStatus, TimeInputStatusType, TokenizerChange,
  * TokenizerHandle, TokenizerOverflowBehavior, TokenizerPresentation,
- * TokenizerSize, TokenizerStatus, TokenizerStatusType, TruncationTooltip,
- * TypeaheadItem, TypeaheadItemProps, TypeaheadSize, TypeaheadStatus,
- * TypeaheadStatusType, UIKIT_GESTURES, UseClipboardCopyOptions,
- * UseClipboardCopyReturn, UseFingerScrollOptions, UseListWindowOptions,
- * UsePopoverOptions, UsePopoverReturn, adaptReorderable, angleBetween,
- * animatorFor, browserClock, calculateListWindow, centroid,
+ * TokenizerSize, TokenizerStatus, TokenizerStatusType, TooltipFocusTrigger,
+ * TooltipOptions, TooltipProps, TooltipReturn, TooltipTouchTrigger,
+ * TruncationTooltip, TypeaheadItem, TypeaheadItemProps, TypeaheadSize,
+ * TypeaheadStatus, TypeaheadStatusType, UIKIT_GESTURES,
+ * UseClipboardCopyOptions, UseClipboardCopyReturn, UseFingerScrollOptions,
+ * UseListWindowOptions, UsePopoverOptions, UsePopoverReturn, adaptReorderable,
+ * angleBetween, animatorFor, browserClock, calculateListWindow, centroid,
  * createListWindowSegments, createMotionEngine, createSharedContext,
  * createStaticSource, cubicBezier, distance, flushMutations, focusForLastInput,
  * getGestureHost, isActive, isCoarsePointer, isFocusLost, isPositiveFinite,
@@ -110,10 +111,11 @@
  * TextInputStatus, TextInputStatusType, TextInputType, ISOTimeString,
  * TimeInputEntryError, TimeInputHourFormat, TimeInputNativePicker,
  * TimeInputPresentation, TimeInputSize, TimeInputStatus, TimeInputStatusType,
- * TokenizerChange, TokenizerHandle, TokenizerOverflowBehavior,
- * TokenizerPresentation, TokenizerSize, TokenizerStatus, TokenizerStatusType,
- * BaseTypeahead, TypeaheadItem, createStaticSource,
- * BaseTypeaheadDialogMenuInfo, BaseTypeaheadHandle,
+ * TooltipFocusTrigger, TooltipOptions, TooltipProps, TooltipReturn,
+ * TooltipTouchTrigger, TokenizerChange, TokenizerHandle,
+ * TokenizerOverflowBehavior, TokenizerPresentation, TokenizerSize,
+ * TokenizerStatus, TokenizerStatusType, BaseTypeahead, TypeaheadItem,
+ * createStaticSource, BaseTypeaheadDialogMenuInfo, BaseTypeaheadHandle,
  * BaseTypeaheadListboxMenuInfo, BaseTypeaheadMenu, BaseTypeaheadProps,
  * CreateStaticSourceOptions, SearchContext, SearchSource, SearchableItem,
  * TypeaheadItemProps, TypeaheadSize, TypeaheadStatus, TypeaheadStatusType.
@@ -132,7 +134,8 @@
  * SelectorOptionType, SelectorProps, SelectorSection, Slider, SliderBaseProps,
  * SliderProps, SliderRangeProps, SliderSingleProps, Switch, SwitchProps,
  * TextArea, TextAreaProps, TextInput, TextInputProps, TimeInput,
- * TimeInputProps, Tokenizer, TokenizerProps, Typeahead, TypeaheadProps.
+ * TimeInputProps, Tokenizer, TokenizerProps, Tooltip, Typeahead,
+ * TypeaheadProps, useTooltip.
  */
 
 export {
@@ -321,7 +324,6 @@ export {
   ToggleButtonGroup,
   Token,
   Toolbar,
-  Tooltip,
   TopNav,
   TopNavHeading,
   TopNavItem,
@@ -614,7 +616,6 @@ export {
   useTheme,
   useThemeName,
   useToast,
-  useTooltip,
   useTopNavRenderMode,
   useTranslator,
   useTreeFocus,
@@ -1304,11 +1305,6 @@ export type {
   TokenValue,
   ToolbarProps,
   ToolbarSize,
-  TooltipFocusTrigger,
-  TooltipOptions,
-  TooltipProps,
-  TooltipReturn,
-  TooltipTouchTrigger,
   TopNavHeadingProps,
   TopNavItemProps,
   TopNavMegaMenuFeaturedCardProps,
@@ -1484,6 +1480,20 @@ export type {
   CheckboxListItemProps,
   CheckboxListProps,
 } from "./formControls/CheckboxList";
+
+// ChartTooltipContent
+export { ChartTooltipContent } from "./components/ChartTooltip/ChartTooltipContent";
+export type {
+  ChartTooltipContentProps,
+  ChartTooltipPayloadItem,
+} from "./components/ChartTooltip/ChartTooltipContent";
+
+// ChartTooltipSurface
+export { ChartTooltipSurface } from "./components/ChartTooltip/ChartTooltipSurface";
+export type {
+  ChartTooltipItem,
+  ChartTooltipSurfaceProps,
+} from "./components/ChartTooltip/ChartTooltipSurface";
 
 // ColorPicker
 export { ColorPicker, toHexColor } from "./components/ColorPicker";
@@ -1993,6 +2003,16 @@ export type {
 // TokenList
 export { TokenList } from "./components/TokenList";
 export type { TokenListItem, TokenListProps } from "./components/TokenList";
+
+// Tooltip: ui-common's wrapper, same API, in place of Astryx's.
+export { Tooltip, useTooltip } from "./components/Tooltip";
+export type {
+  TooltipFocusTrigger,
+  TooltipOptions,
+  TooltipProps,
+  TooltipReturn,
+  TooltipTouchTrigger,
+} from "./components/Tooltip";
 
 // TokenRow
 export { TokenRow } from "./components/TokenRow";

@@ -5,7 +5,7 @@
  * first commit on.
  */
 import { useLayoutEffect, useState, type ReactNode } from "react";
-import { useTooltip } from "@astryxdesign/core/Tooltip";
+import { useTooltip } from "../components/Tooltip";
 
 /** What the tooltip needs from the trigger: disabled, and the listbox open. */
 const readTrigger = (trigger: HTMLElement) => ({

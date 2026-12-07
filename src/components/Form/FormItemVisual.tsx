@@ -21,7 +21,7 @@
  */
 import { CircleHelp } from "lucide-react";
 import * as React from "react";
-import { Tooltip } from "@astryxdesign/core/Tooltip";
+import { Tooltip } from "../Tooltip";
 
 import getFeedbackIcon from "./feedbackIcons";
 import "./FormItemVisual.css";
