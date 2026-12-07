@@ -65,13 +65,12 @@ export function CreateModal({
         if (!values) return;
         try {
           await create(values);
+          onCreated?.();
+          onOpenChange(false);
         } catch {
           // Stay open and show the failure, e.g. a notification. Left
           // uncaught, the modal reports it as an unhandled rejection.
-          return;
         }
-        onCreated?.();
-        onOpenChange(false);
       }}
     >
       <Form ref={formRef} layout="vertical" initialValues={{ type: "standard" }}>
