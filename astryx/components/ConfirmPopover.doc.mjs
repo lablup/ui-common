@@ -29,7 +29,7 @@ export default {
       name: "onAction",
       type: "(event: MouseEvent) => unknown",
       description:
-        "Runs on confirm. A returned promise keeps the button pending; the popover closes when it resolves.",
+        "Runs on confirm. A returned promise keeps the button pending; the popover closes when it resolves. A rejection clears the pending state, keeps the popover open and is left unhandled (an `unhandledrejection`, as antd's `Popconfirm` does): catch it inside `onAction` to show the failure.",
     },
     {
       name: "actionLabel",

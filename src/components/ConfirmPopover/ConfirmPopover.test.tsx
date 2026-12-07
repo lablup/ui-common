@@ -1,11 +1,12 @@
 import { describe, expect, it, vi } from "vitest";
-import { render, screen, waitFor } from "@testing-library/react";
+import { act, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { Button } from "@astryxdesign/core/Button";
 import { ButtonGroup } from "@astryxdesign/core/ButtonGroup";
 import { InternationalizationProvider } from "@astryxdesign/core/i18n";
 
 import { uiCommonMessages } from "../../i18n/messages";
+import { captureUnhandledRejections } from "../../test/captureUnhandledRejections";
 import { ConfirmPopover } from "./ConfirmPopover";
 
 const openWith = async (name: string) => {
@@ -49,6 +50,34 @@ describe("ConfirmPopover", () => {
     expect(screen.getByRole("dialog")).toBeInTheDocument();
     resolve();
     await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
+  });
+
+  it("stays open and leaves a rejection unhandled, like antd's Popconfirm", async () => {
+    let reject!: (reason: unknown) => void;
+    const rejection = new Error("deactivate failed");
+    const onAction = vi.fn(
+      () =>
+        new Promise<void>((_resolve, rejectPromise) => {
+          reject = rejectPromise;
+        }),
+    );
+    const unhandled = captureUnhandledRejections();
+    render(
+      <ConfirmPopover title="Deactivate?" actionLabel="Deactivate" onAction={onAction}>
+        <Button label="Open" />
+      </ConfirmPopover>,
+    );
+    await openWith("Open");
+    const action = screen.getByRole("button", { name: "Deactivate" });
+    await userEvent.click(action);
+    expect(action).toHaveAttribute("aria-busy", "true");
+
+    await act(async () => {
+      reject(rejection);
+    });
+    expect(action).not.toHaveAttribute("aria-busy", "true");
+    expect(screen.getByRole("dialog")).toBeInTheDocument();
+    await waitFor(() => expect(unhandled).toEqual([rejection]));
   });
 
   it("cancels and closes", async () => {

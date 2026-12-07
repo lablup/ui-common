@@ -29,6 +29,10 @@ Versioning follows the policy in [CONTRIBUTING.md](CONTRIBUTING.md#versioning).
   `onAction` to show the failure. Tests cover the pending state on resolve
   and reject on both components, `isActionLoading`, and the repeated-click
   dedupe (#192).
+- **`ConfirmPopover`: a rejected `onAction` is handled the same way.** It
+  used to escape the confirm button's transition like `Modal`'s did; now the
+  button leaves its pending state, the popover stays open, and the rejection
+  surfaces as an `unhandledrejection`, as antd's `Popconfirm` does (#192).
 
 ## [0.2.0] - 2026-12-03 (Astryx 0.7.17)
 
