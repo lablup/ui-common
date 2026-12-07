@@ -161,13 +161,12 @@ export function ConfirmPopover({
               clickAction={async (event) => {
                 try {
                   await onAction?.(event);
+                  setIsOpen(false);
                 } catch (error) {
                   // Same as Modal's action: re-raised outside the transition,
                   // like antd's Popconfirm, and the popover stays open.
                   void Promise.reject(error);
-                  return;
                 }
-                setIsOpen(false);
               }}
             />
           </HStack>
