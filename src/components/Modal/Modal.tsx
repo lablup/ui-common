@@ -141,9 +141,9 @@ export interface ModalProps extends Omit<DialogProps, "ref" | "children"> {
    * `isActionLoading` still keeps it pending); either way the modal stays
    * open, since closing is the caller's to do. The rejection itself is left
    * unhandled (an `unhandledrejection`, as antd's `Modal.confirm` does):
-   * catch it in `onAction` to show the failure in your own UI. (The return type stays `unknown` so a handler
-   * returning a value still type-checks; only a promise changes the button's
-   * state.)
+   * catch it in `onAction` to show the failure in your own UI. (The return
+   * type stays `unknown` so a handler returning a value still type-checks;
+   * only a promise changes the button's state.)
    */
   onAction?: () => unknown;
   /** Primary action label. Default: the catalog's `uic.common.ok` ("OK") */
@@ -526,14 +526,10 @@ function ModalSurface({
             try {
               await onAction();
             } catch (error) {
-              // A rejection left to escape the button's transition is
-              // rethrown by React during the render that would clear the
-              // pending state: the button stays pending and, with no error
-              // boundary, the subtree is unmounted. So the transition ends
-              // here, and the rejection is handed back outside it as a
-              // promise nobody handles — an `unhandledrejection`, as antd's
-              // ActionButton does (`Modal.confirm`, `Popconfirm`). Handling
-              // it is the caller's job, inside `onAction`.
+              // Escaping the transition, React would rethrow it in render
+              // (button stuck pending, subtree unmounted). End the transition
+              // and re-raise it outside as an unhandledrejection, like antd's
+              // ActionButton.
               void Promise.reject(error);
             }
           }}

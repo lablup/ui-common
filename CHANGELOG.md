@@ -26,8 +26,9 @@ Versioning follows the policy in [CONTRIBUTING.md](CONTRIBUTING.md#versioning).
   button pending and could unmount the subtree. The button now leaves its
   pending state and the rejection is handed back outside the transition as an
   `unhandledrejection`, as antd's `Modal.confirm` does; a caller catches it in
-  `onAction` to show the failure. Tests cover the pending state on resolve and reject on both
-  components, `isActionLoading`, and the repeated-click dedupe (#192).
+  `onAction` to show the failure. Tests cover the pending state on resolve
+  and reject on both components, `isActionLoading`, and the repeated-click
+  dedupe (#192).
 
 ## [0.2.0] - 2026-12-03 (Astryx 0.7.17)
 
