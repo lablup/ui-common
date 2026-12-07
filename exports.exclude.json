@@ -47,6 +47,18 @@
     "reason": "Adds deltaTooltip, a tooltip that explains the delta, anchored to it and reachable by keyboard, with media outside it."
   },
   {
+    "name": "lab",
+    "exports": ["ChartTooltip", "ChartTooltipProps", "ChartCrosshairMode"],
+    "replacedBy": "ChartTooltip",
+    "reason": "The floating card is ui-common's dark ChartTooltipSurface, the balloon Tooltip draws, instead of lab's light popover card; render's output goes inside it, and a ChartTooltipSurface returned from render draws only its content. Crosshair, dot, snapping and positioning are lab's."
+  },
+  {
+    "name": "lab",
+    "exports": ["RadialTooltip", "RadialTooltipProps", "RadialTooltipDatum"],
+    "replacedBy": "RadialTooltip",
+    "reason": "The floating card is ui-common's dark ChartTooltipSurface, the balloon Tooltip draws, instead of lab's light popover card; render's output goes inside it, and a ChartTooltipSurface returned from render draws only its content. Hit testing, highlight and positioning are lab's."
+  },
+  {
     "name": "Dialog",
     "replacedBy": "Modal",
     "reason": "ui-common ships Modal as the one dialog surface. Hiding Dialog keeps consumers from building a second, differently behaved dialog."

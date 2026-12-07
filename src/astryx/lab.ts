@@ -19,7 +19,6 @@ export {
   ChartReferenceLine,
   ChartSelect,
   ChartStreamGL,
-  ChartTooltip,
   ChartZoom,
   ChatEmojiPicker,
   ChatReactionBar,
@@ -64,7 +63,6 @@ export {
   RadialChart,
   RadialGrid,
   RadialSlice,
-  RadialTooltip,
   SVGIcon,
   SYNC_TOKENIZE_THRESHOLD,
   SankeyChart,
@@ -180,7 +178,6 @@ export type {
   ChartCandlestickProps,
   ChartColorsAPI,
   ChartContext,
-  ChartCrosshairMode,
   ChartDotGLInteractiveProps,
   ChartDotGLProps,
   ChartDotProps,
@@ -197,7 +194,6 @@ export type {
   ChartSelectProps,
   ChartStreamGLHandle,
   ChartStreamGLProps,
-  ChartTooltipProps,
   ChartZoomProps,
   ChatEmojiOption,
   ChatEmojiPickerProps,
@@ -302,8 +298,6 @@ export type {
   RadialGridProps,
   RadialMode,
   RadialSliceProps,
-  RadialTooltipDatum,
-  RadialTooltipProps,
   SVGIconColor,
   SVGIconDef,
   SVGIconProps,
@@ -398,3 +392,11 @@ export type {
   StatProps,
   StatSize,
 } from "../forks/Stat";
+
+// ChartTooltip: ui-common's own copy, in place of Astryx's.
+export { ChartTooltip } from "../forks/ChartTooltip";
+export type { ChartCrosshairMode, ChartTooltipProps } from "../forks/ChartTooltip";
+
+// RadialTooltip: ui-common's own copy, in place of Astryx's.
+export { RadialTooltip } from "../forks/RadialTooltip";
+export type { RadialTooltipDatum, RadialTooltipProps } from "../forks/RadialTooltip";

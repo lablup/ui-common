@@ -5,6 +5,23 @@ Versioning follows the policy in [CONTRIBUTING.md](CONTRIBUTING.md#versioning).
 
 ## [Unreleased]
 
+### Fixed
+
+- **Lab `ChartTooltip` and `RadialTooltip`: the card is the dark
+  `ChartTooltipSurface` (#199).** Lab draws the tooltip's card as a light
+  popover box with inline styles and no slot, so a `ChartTooltipSurface`
+  returned from `render` showed as a dark box inside a light frame, and every
+  other render sat on a light card unlike `Tooltip`. `@lablup/ui-common/lab`
+  now exports ui-common's copies of both, same API: the card is the dark
+  surface, `render`'s output goes inside it in the dark media context, and
+  with no `render` the default content is a surface layout (the x value or
+  label as the title, the other values as rows). Crosshair, dot, snapping,
+  hit testing and positioning are lab's. The card no longer sets
+  `white-space: nowrap`; it wraps at the surface's 300px, as `Tooltip` does.
+- `ChartTooltipSurface` inside another `ChartTooltipSurface` draws only its
+  content (title and rows, or children), with no box of its own, so a chart
+  tooltip `render` that returns one gets a single balloon (#199).
+
 ## [0.2.1] - 2026-12-07 (Astryx 0.7.17)
 
 ### Added
