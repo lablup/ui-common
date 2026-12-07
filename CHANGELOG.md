@@ -5,6 +5,18 @@ Versioning follows the policy in [CONTRIBUTING.md](CONTRIBUTING.md#versioning).
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-12-07 (Astryx 0.7.17)
+
+### Added
+
+- `ChartTooltipSurface` and `ChartTooltipContent`, from the root entry: the
+  dark balloon a chart draws on hover, as a plain box with the same
+  background pair, radius, font, padding and secondary text as `Tooltip`, its
+  content in the dark media context. `ChartTooltipSurface` takes `title` and
+  `items` (or `children`) and knows no chart library; `ChartTooltipContent`
+  is a recharts `Tooltip` content element drawn on it, with no recharts
+  dependency (#195).
+
 ### Changed
 
 - Canaries and PR previews are cut from the last release tag reachable from
