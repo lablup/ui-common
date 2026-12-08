@@ -25,6 +25,11 @@
  *   modal lays out a header (`ModalHeader`), the body, and a footer with a
  *   primary action and a Cancel button. Without them it renders `children`
  *   as they are, exactly like `Dialog`.
+ * - **No close while the action is pending.** While the primary action is
+ *   pending (its promise, `isActionLoading` or `actionButtonProps.isLoading`),
+ *   Escape, the backdrop, the header close button and Cancel do not close
+ *   the modal, and the two buttons render disabled. `isClosableWhilePending`
+ *   turns this off.
  *
  * @example
  * <Modal
@@ -51,6 +56,7 @@ import {
   useId,
   useInsertionEffect,
   useLayoutEffect,
+  useOptimistic,
   useRef,
   useState,
   type CSSProperties,
@@ -68,6 +74,8 @@ import {
 import { Dialog, DialogHeader, type DialogProps } from "@astryxdesign/core/Dialog";
 import type { DialogPosition } from "@astryxdesign/core/Dialog";
 import { useFocusTrap, useScrollLock } from "@astryxdesign/core/hooks";
+import { useTranslator } from "@astryxdesign/core/i18n";
+import { Icon } from "@astryxdesign/core/Icon";
 import { useLayerDismissal } from "@astryxdesign/core/Layer";
 import { Layout, LayoutContent, LayoutFooter } from "@astryxdesign/core/Layout";
 import { dataAttr } from "@astryxdesign/core/naming";
@@ -78,6 +86,7 @@ import {
   focusOutlineStyles,
   isFocusDetached,
   mergeRefs,
+  themeProps,
 } from "@astryxdesign/core/utils";
 
 import { useUicTranslator } from "../../i18n/useUicTranslator";
@@ -153,6 +162,12 @@ export interface ModalProps extends Omit<DialogProps, "ref" | "children"> {
   actionVariant?: ButtonVariant;
   /** Shows the primary action as pending, for work the modal does not await. */
   isActionLoading?: boolean;
+  /**
+   * Lets Escape, the backdrop, the header close button and Cancel close the
+   * modal while the primary action is pending. By default they do nothing
+   * then, and the two buttons render disabled. Default: false
+   */
+  isClosableWhilePending?: boolean;
   /** Disables the primary action. */
   isActionDisabled?: boolean;
   /** More props for the primary action button (`type`, `form`, `icon`, ...). */
@@ -344,6 +359,7 @@ function ModalSurface({
   actionLabel,
   actionVariant = "primary",
   isActionLoading,
+  isClosableWhilePending = false,
   isActionDisabled,
   actionButtonProps,
   cancelLabel,
@@ -359,6 +375,7 @@ function ModalSurface({
   ...rest
 }: ModalProps & { dialogHost: HTMLElement | null }) {
   const t = useUicTranslator();
+  const astryxT = useTranslator();
 
   // Content mounts on the first open and then follows `unmountOnClose`.
   const [hasOpened, setHasOpened] = useState(isOpen);
@@ -384,7 +401,16 @@ function ModalSurface({
   const hasConsumerName = rest["aria-label"] != null || rest["aria-labelledby"] != null;
   const titleId = useId();
 
-  const close = () => onOpenChange(false);
+  // Set from inside the action button's transition, so it falls back to
+  // false by itself once the `onAction` promise settles.
+  const [isActionRunning, setIsActionRunning] = useOptimistic(false);
+  const isActionPending =
+    isActionRunning || (isActionLoading ?? actionButtonProps?.isLoading) === true;
+  const isCloseBlocked = isActionPending && !isClosableWhilePending;
+
+  const close = () => {
+    if (!isCloseBlocked) onOpenChange(false);
+  };
 
   const rootRef = useRef<HTMLDivElement>(null);
   // An insertion effect runs before any layout effect of this commit: before
@@ -421,7 +447,7 @@ function ModalSurface({
   // to the top-most layer: a popover inside the modal closes alone.
   useLayerDismissal({
     isActive,
-    escapeBehavior: allowEscape ? "close" : "block",
+    escapeBehavior: allowEscape && !isCloseBlocked ? "close" : "block",
     onDismiss: close,
     getContainer: () => containerRef.current,
   });
@@ -514,6 +540,7 @@ function ModalSurface({
           <Button
             variant="secondary"
             label={cancelLabel ?? t("uic.common.cancel")}
+            isDisabled={isCloseBlocked}
             onClick={close}
           />
         )}
@@ -524,6 +551,7 @@ function ModalSurface({
           isLoading={isActionLoading ?? actionButtonProps?.isLoading}
           isDisabled={isActionDisabled ?? actionButtonProps?.isDisabled}
           clickAction={async () => {
+            setIsActionRunning(true);
             try {
               await onAction();
             } catch (error) {
@@ -556,8 +584,34 @@ function ModalSurface({
                 title={(title ?? "") as unknown as string}
                 subtitle={subtitle}
                 startContent={headerStartContent}
-                endContent={headerEndContent}
-                onOpenChange={hasCloseButton ? (next) => !next && close() : undefined}
+                endContent={
+                  hasCloseButton ? (
+                    <>
+                      {headerEndContent}
+                      {/* SYNC: DialogHeader's own close button, which takes no
+                          isDisabled; diff it on an Astryx bump. */}
+                      <Button
+                        variant="ghost"
+                        label={astryxT("@astryx.dialog.close")}
+                        tooltip={astryxT("@astryx.dialog.close")}
+                        icon={
+                          <Icon
+                            icon="close"
+                            color="inherit"
+                            {...themeProps("dialog-header-close-icon")}
+                          />
+                        }
+                        isIconOnly
+                        isDisabled={isCloseBlocked}
+                        onClick={close}
+                      />
+                    </>
+                  ) : (
+                    headerEndContent
+                  )
+                }
+                // What DialogHeader applies when it draws the close button.
+                endContentEdgeCompensation={hasCloseButton ? "all" : undefined}
                 className={headerClassName}
               />
             ) : undefined

@@ -66,6 +66,13 @@ export default {
       description: "Shows the primary action as pending.",
     },
     {
+      name: "isClosableWhilePending",
+      type: "boolean",
+      description:
+        "Lets Escape, the backdrop, the header close button and Cancel close the modal while the primary action is pending (its promise, `isActionLoading` or `actionButtonProps.isLoading`). By default they do nothing then, and the two buttons render disabled.",
+      default: "false",
+    },
+    {
       name: "isActionDisabled",
       type: "boolean",
       description: "Disables the primary action.",
