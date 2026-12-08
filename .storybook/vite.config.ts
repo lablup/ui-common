@@ -1,4 +1,5 @@
 import react from "@vitejs/plugin-react";
+import { Features } from "lightningcss";
 import { defineConfig } from "vite";
 
 import { buildDefines } from "../scripts/build-defines.mjs";
@@ -10,4 +11,6 @@ import { buildDefines } from "../scripts/build-defines.mjs";
 export default defineConfig({
   plugins: [react()],
   define: buildDefines(),
+  // Keep light-dark() unlowered, as the root vite.config.ts does (#184).
+  css: { lightningcss: { exclude: Features.LightDark } },
 });
