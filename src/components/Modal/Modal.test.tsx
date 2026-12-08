@@ -1149,8 +1149,16 @@ describe("Modal close while the action is pending", () => {
     const user = userEvent.setup();
     const { onAction, settle } = pendingAction();
     // An unrelated async action elsewhere on the page, still pending.
+    let finishElsewhere: () => void = () => undefined;
     render(
-      <Button label="Elsewhere" clickAction={() => new Promise<void>(() => {})} />,
+      <Button
+        label="Elsewhere"
+        clickAction={() =>
+          new Promise<void>((resolve) => {
+            finishElsewhere = resolve;
+          })
+        }
+      />,
     );
     fireEvent.click(screen.getByRole("button", { name: "Elsewhere" }));
     const { onOpenChange, save, cancel } = renderPending({ onAction });
@@ -1163,6 +1171,41 @@ describe("Modal close while the action is pending", () => {
     expect(cancel).not.toHaveAttribute("aria-disabled");
     await user.keyboard("{Escape}");
     expect(onOpenChange).toHaveBeenCalledWith(false);
+
+    // React keeps async-action entanglement module-wide; end it here.
+    await act(async () => {
+      finishElsewhere();
+    });
+  });
+
+  it("stays blocked until the last of overlapping interruptible runs settles", async () => {
+    const user = userEvent.setup();
+    const resolvers: Array<() => void> = [];
+    const onAction = vi.fn(
+      () =>
+        new Promise<void>((resolve) => {
+          resolvers.push(resolve);
+        }),
+    );
+    const { onOpenChange, save, cancel } = renderPending({
+      onAction,
+      actionButtonProps: { isInterruptible: true },
+    });
+
+    await user.click(save);
+    await user.click(save);
+    expect(onAction).toHaveBeenCalledTimes(2);
+    await act(async () => {
+      resolvers[0]?.();
+    });
+    expect(cancel).toHaveAttribute("aria-disabled", "true");
+    await user.keyboard("{Escape}");
+    expect(onOpenChange).not.toHaveBeenCalled();
+
+    await act(async () => {
+      resolvers[1]?.();
+    });
+    expect(cancel).not.toHaveAttribute("aria-disabled");
   });
 
   it("closes again once the action rejects", async () => {

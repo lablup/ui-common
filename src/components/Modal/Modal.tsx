@@ -146,9 +146,9 @@ export interface ModalProps extends Omit<DialogProps, "ref" | "children"> {
    * `isActionLoading` or `actionButtonProps.isLoading` still keeps it
    * pending); either way the modal stays open, since closing is the caller's
    * to do. While the promise is pending, Escape, the backdrop, the header
-   * close button and Cancel do not close the modal. The rejection itself is left unhandled (an `unhandledrejection`,
-   * as antd's `Modal.confirm` does): catch it in `onAction` to show the
-   * failure in your own UI. (The return
+   * close button and Cancel do not close the modal. The rejection itself is
+   * left unhandled (an `unhandledrejection`, as antd's `Modal.confirm` does):
+   * catch it in `onAction` to show the failure in your own UI. (The return
    * type stays `unknown` so a handler returning a value still type-checks;
    * only a promise changes the button's state.)
    */
@@ -398,7 +398,10 @@ function ModalSurface({
   // Set and cleared outside the action button's transition: React holds a
   // transition update until every entangled transition in the app ends, so
   // an unrelated pending action would keep the modal blocked.
-  const [isActionRunning, setIsActionRunning] = useState(false);
+  // A count, so overlapping runs (`isInterruptible`) unblock only when the
+  // last one settles.
+  const [runningActions, setRunningActions] = useState(0);
+  const isActionRunning = runningActions > 0;
   // `actionButtonProps.isLoading` spins without blocking close, as
   // backend.ai-ui's BAIModal treats `okButtonProps.loading`.
   const isActionPending = isActionRunning || isActionLoading === true;
@@ -546,7 +549,7 @@ function ModalSurface({
           isLoading={isActionLoading ?? actionButtonProps?.isLoading}
           isDisabled={isActionDisabled ?? actionButtonProps?.isDisabled}
           // Button calls onClick synchronously, before it starts the transition.
-          onClick={() => setIsActionRunning(true)}
+          onClick={() => setRunningActions((count) => count + 1)}
           clickAction={async () => {
             try {
               await onAction();
@@ -558,7 +561,7 @@ function ModalSurface({
               void Promise.reject(error);
             } finally {
               // After an await, so not a transition update.
-              setIsActionRunning(false);
+              setRunningActions((count) => count - 1);
             }
           }}
         />
