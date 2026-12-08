@@ -22,11 +22,6 @@
     "wraps": "@astryxdesign/core/CheckboxList"
   },
   {
-    "name": "ChartTooltip",
-    "source": "forks/ChartTooltip/index.ts",
-    "fork": "@astryxdesign/lab"
-  },
-  {
     "name": "ChartTooltipContent",
     "source": "components/ChartTooltip/ChartTooltipContent.tsx"
   },
@@ -130,11 +125,6 @@
     "wraps": "@astryxdesign/core/Popover"
   },
   { "name": "ProgressWithLabel", "source": "components/ProgressWithLabel/index.ts" },
-  {
-    "name": "RadialTooltip",
-    "source": "forks/RadialTooltip/index.ts",
-    "fork": "@astryxdesign/lab"
-  },
   {
     "name": "RadioList",
     "source": "formControls/RadioList/index.ts",

@@ -454,13 +454,5 @@
   "uic.PasswordInput.hidePassword": {
     "defaultMessage": "パスワードを隠す",
     "description": "Accessible name of the button in a password field that masks the shown password again"
-  },
-  "uic.RadialTooltip.value": {
-    "defaultMessage": "値",
-    "description": "Name of the row that shows a pie slice's or radar axis's value in a chart tooltip"
-  },
-  "uic.RadialTooltip.share": {
-    "defaultMessage": "割合",
-    "description": "Name of the row that shows a pie slice's percentage of the total in a chart tooltip"
   }
 }

@@ -157,29 +157,5 @@
         }
       ]
     }
-  },
-  "ChartTooltip": {
-    "package": "@astryxdesign/lab",
-    "version": "0.7.17-canary.g4493a3c",
-    "upstream": null,
-    "notes": "A deliberate divergence, not an upstream fix: the floating card is ui-common's dark ChartTooltipSurface instead of lab's inline-styled light popover card, render's output goes inside it, and the default content is a surface layout built from the datum. Lab's context comes through its public useChart; xPixel (src/Chart/utils.ts) is inlined and DataPoint (src/Chart/types.ts) restated. The tooltip has no StyleX styles, so there is no styles file. On an Astryx bump, keep it until lab's tooltip can take a surface that paints itself.",
-    "files": {
-      "src/Chart/ChartTooltip.tsx": "900805f1e8540ed139e4e5831db05f151452657bd6be9c935e42cde0ed50d6da",
-      "src/Chart/index.ts": "4540f4909d0b3f663bc21173717b181d92af6ef6fe9f3f2af4d6b0e8cc5484fb",
-      "src/Chart/types.ts": "007dd2667b495c7b19f1c8e148c054491e0290f2ac8f9bf597c926539d44487e",
-      "src/Chart/utils.ts": "e3b2fce69b466fcfa2c62f1fa8fc983fbba409daa864a920c2d7faf7c12cff6c"
-    }
-  },
-  "RadialTooltip": {
-    "package": "@astryxdesign/lab",
-    "version": "0.7.17-canary.g4493a3c",
-    "upstream": null,
-    "notes": "The ChartTooltip fork's change on the radial tooltip: the card is ui-common's dark ChartTooltipSurface and the default content (label, Value, Share) is a surface layout. useRadialInteractive is not exported, so the fork reads interactive from the context object useRadial returns (RadialChart provides it there); re-check src/Radial/RadialChart.tsx on a bump. No StyleX styles, no styles file.",
-    "files": {
-      "src/Radial/RadialTooltip.tsx": "cf94a6dd411248e5b9a1d749887572846f280030b5d9f513f0db90e0ab56cd92",
-      "src/Radial/RadialContext.ts": "becfbe35a2a4083555f7c20206752f26661fbefc57c47de9557bf20affc3fee7",
-      "src/Radial/RadialChart.tsx": "53dc31c311fc8019ce09f2ac47b384e9df1749929a73de7f9c1e01600ee4e2fb",
-      "src/Radial/index.ts": "3ef05981def6e069878fd97709904b666ddd7bdfe5bb396c96f3ddc3faf04854"
-    }
   }
 }

@@ -9,6 +9,8 @@
  * It is a plain `div`: it knows nothing about a chart library, so a hand-made
  * SVG chart, a recharts `Tooltip` and a lab `Chart` can all put it inside
  * their own tooltip. `ChartTooltipContent` is the recharts adapter over it.
+ * Returned from a lab `ChartTooltip` / `RadialTooltip` `render`, it gets the
+ * dark balloon: the lab card around it turns transparent (ChartTooltip.css).
  *
  * The surface paints the dark pair itself and renders its children in
  * `MediaTheme mode="dark"`, so text and tokens inside it (a secondary line, an
@@ -19,11 +21,6 @@
  * Like Tooltip, it puts the page's own values back around the content, so a
  * nested component that reads a background token paints the page and not the
  * bubble. It renders nothing when it has neither content nor a default layout.
- * Inside the card of the lab `ChartTooltip` / `RadialTooltip` forks
- * (`ChartTooltipCard.tsx`) it paints no box of its own, so a surface returned from
- * a tooltip's `render` adds no second balloon. The rule is a DOM descendant
- * selector in ChartTooltip.css, so it stops at a portal and leaves a surface
- * inside a plain surface alone.
  * It is not interactive: a chart tooltip follows the pointer, it is never a
  * drop target.
  */
@@ -53,17 +50,9 @@ export interface ChartTooltipSurfaceProps {
    * layout the default two-part shape cannot express.
    */
   children?: ReactNode;
-  /**
-   * Extra classes on the surface. `className` stays after the surface's own.
-   * Inside a lab `ChartTooltip` / `RadialTooltip` card the surface is an inner
-   * wrapper with no box, so its classes style that wrapper, not the balloon.
-   */
+  /** Extra classes on the surface. `className` stays after the surface's own. */
   className?: string;
-  /**
-   * Inline styles on the surface, e.g. a series-specific border. Inside a lab
-   * `ChartTooltip` / `RadialTooltip` card they apply to the inner wrapper, not
-   * the balloon.
-   */
+  /** Inline styles on the surface, e.g. a series-specific border. */
   style?: CSSProperties;
 }
 

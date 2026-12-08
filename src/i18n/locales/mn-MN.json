@@ -430,13 +430,5 @@
   "uic.PasswordInput.hidePassword": {
     "defaultMessage": "Нууц үг нуух",
     "description": "Accessible name of the button in a password field that masks the shown password again"
-  },
-  "uic.RadialTooltip.value": {
-    "defaultMessage": "Утга",
-    "description": "Name of the row that shows a pie slice's or radar axis's value in a chart tooltip"
-  },
-  "uic.RadialTooltip.share": {
-    "defaultMessage": "Хувь",
-    "description": "Name of the row that shows a pie slice's percentage of the total in a chart tooltip"
   }
 }

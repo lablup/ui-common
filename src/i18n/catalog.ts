@@ -45,7 +45,6 @@ import { numberStepperMessages } from "../components/StepNumberInput/NumberStepp
 import { tokenRowMessages } from "../components/TokenRow/TokenRow.messages";
 import { uncontrolledInputMessages } from "../components/UncontrolledInput/UncontrolledInput.messages";
 import { unitGridMessages } from "../components/UnitGrid/UnitGrid.messages";
-import { radialTooltipMessages } from "../forks/RadialTooltip/RadialTooltip.messages";
 import { tagsInputMessages } from "../formControls/TagsInput/TagsInput.messages";
 import { commonMessages } from "./common.messages";
 
@@ -67,7 +66,6 @@ export const uiCommonCatalog: Catalog = {
   ...pageHeaderMessages,
   ...pagedSelectorMessages,
   ...passwordInputMessages,
-  ...radialTooltipMessages,
   ...selectionLabelMessages,
   ...skeletonMessages,
   ...statisticMessages,

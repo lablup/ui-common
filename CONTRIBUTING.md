@@ -119,8 +119,6 @@ consumers, and ui-common's consumers import Astryx through ui-common.
 | `Drawer`          | `@lablup/ui-common/Drawer`          | stays out of the top layer (`show()` + z-index); `aria-modal` passes through; a `Modal` inside a scrimmed drawer opens above it (see below) | not filed                                                            |
 | `Tour`            | `@lablup/ui-common/lab`             | a step's highlight is promoted once (StrictMode)                                                                                            | not filed                                                            |
 | `Stat`            | `@lablup/ui-common/lab`             | `deltaTooltip`: a tooltip anchored to the delta, which takes keyboard focus for it, with `media` outside it (see below)                     | not filed                                                            |
-| `ChartTooltip`    | `@lablup/ui-common/lab`             | the card is the dark `ChartTooltipSurface`, not a light popover card; `render`'s output goes inside it (see below)                          | not filed                                                            |
-| `RadialTooltip`   | `@lablup/ui-common/lab`             | as `ChartTooltip`                                                                                                                           | not filed                                                            |
 
 `Drawer`'s other changes are ui-common's own, not upstream fixes. Astryx (lab
 from 0.6.5, core since 0.7.2) opens a scrimless drawer as a manual popover,
@@ -139,17 +137,6 @@ string, so a wrapper cannot anchor a tooltip to the delta: wrapping the whole
 `Stat` opens it away from the change it explains and nests a `media`
 sparkline's own tooltip inside it. Without `deltaTooltip` the fork renders
 lab's markup. Keep it on a bump until lab has a way to explain the delta.
-
-`ChartTooltip` and `RadialTooltip` are a divergence, not a fix. Lab paints
-the tooltip's card itself, with inline styles and no slot, so a dark
-`ChartTooltipSurface` returned from `render` showed inside a light frame. The
-forks draw the card as a `ChartTooltipSurface` and put `render`'s output in
-it; a `ChartTooltipSurface` inside the card paints no box, so a `render` that
-returns one still gets a single balloon, and a card whose content renders
-nothing is hidden. Both are CSS on the card (`ChartTooltipCard`, private to
-the forks), so they follow the DOM: a surface in a portal or inside a plain
-surface keeps its box. Keep them on a bump until lab's tooltip can take a
-surface that paints itself.
 
 How one is put together:
 
