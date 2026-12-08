@@ -12,9 +12,7 @@ Versioning follows the policy in [CONTRIBUTING.md](CONTRIBUTING.md#versioning).
   `isActionLoading` / `actionButtonProps.isLoading` is set, Escape, a
   backdrop click, the header close button and the generated Cancel button no
   longer call `onOpenChange(false)`, and Cancel and the close button render
-  disabled. It is on by default; `isClosableWhilePending` restores the old
-  behaviour for a modal that lets the user walk away from a long action. The
-  header close button is now drawn by `Modal` (same look, label and theme
+  disabled. The header close button is now drawn by `Modal` (same look, label and theme
   hook as `DialogHeader`'s), since `DialogHeader`'s own cannot be disabled.
 
 - **A `ChartTooltipSurface` returned from a lab `ChartTooltip` or

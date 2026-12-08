@@ -1176,19 +1176,4 @@ describe("Modal close while the action is pending", () => {
     await tryEveryClosePath(user, { cancel, closeButton });
     expect(onOpenChange).not.toHaveBeenCalled();
   });
-
-  it("closes while pending with isClosableWhilePending", async () => {
-    const user = userEvent.setup();
-    const { onOpenChange, cancel, closeButton } = renderPending({
-      isActionLoading: true,
-      isClosableWhilePending: true,
-    });
-
-    expect(cancel).not.toHaveAttribute("aria-disabled");
-    expect(closeButton).not.toHaveAttribute("aria-disabled");
-    await user.keyboard("{Escape}");
-    await user.click(cancel);
-    await user.click(closeButton);
-    expect(onOpenChange).toHaveBeenCalledTimes(3);
-  });
 });

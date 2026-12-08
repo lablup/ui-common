@@ -61,11 +61,6 @@ export const ActionLoading: Story = {
   args: { isActionLoading: true },
 };
 
-/** `isClosableWhilePending` keeps every close path working during a pending action. */
-export const ActionLoadingClosable: Story = {
-  args: { isActionLoading: true, isClosableWhilePending: true },
-};
-
 /** Without `onAction` or `footer` there is no footer; closing is the header's job. */
 export const WithoutFooter: Story = {
   args: {

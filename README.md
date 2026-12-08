@@ -369,7 +369,7 @@ What it adds:
 - While the primary action is pending (its promise, `isActionLoading` or
   `actionButtonProps.isLoading`), Escape, the backdrop, the header close
   button and Cancel do not close the modal, and the two buttons render
-  disabled. `isClosableWhilePending` lets them close it.
+  disabled.
 
 ```tsx
 <Modal

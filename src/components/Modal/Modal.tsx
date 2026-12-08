@@ -28,8 +28,7 @@
  * - **No close while the action is pending.** While the primary action is
  *   pending (its promise, `isActionLoading` or `actionButtonProps.isLoading`),
  *   Escape, the backdrop, the header close button and Cancel do not close
- *   the modal, and the two buttons render disabled. `isClosableWhilePending`
- *   turns this off.
+ *   the modal, and the two buttons render disabled.
  *
  * @example
  * <Modal
@@ -162,12 +161,6 @@ export interface ModalProps extends Omit<DialogProps, "ref" | "children"> {
   actionVariant?: ButtonVariant;
   /** Shows the primary action as pending, for work the modal does not await. */
   isActionLoading?: boolean;
-  /**
-   * Lets Escape, the backdrop, the header close button and Cancel close the
-   * modal while the primary action is pending. By default they do nothing
-   * then, and the two buttons render disabled. Default: false
-   */
-  isClosableWhilePending?: boolean;
   /** Disables the primary action. */
   isActionDisabled?: boolean;
   /** More props for the primary action button (`type`, `form`, `icon`, ...). */
@@ -359,7 +352,6 @@ function ModalSurface({
   actionLabel,
   actionVariant = "primary",
   isActionLoading,
-  isClosableWhilePending = false,
   isActionDisabled,
   actionButtonProps,
   cancelLabel,
@@ -406,10 +398,9 @@ function ModalSurface({
   const [isActionRunning, setIsActionRunning] = useOptimistic(false);
   const isActionLoadingSet = isActionLoading ?? actionButtonProps?.isLoading;
   const isActionPending = isActionRunning || isActionLoadingSet === true;
-  const isCloseBlocked = isActionPending && !isClosableWhilePending;
 
   const close = () => {
-    if (!isCloseBlocked) onOpenChange(false);
+    if (!isActionPending) onOpenChange(false);
   };
 
   const rootRef = useRef<HTMLDivElement>(null);
@@ -447,7 +438,7 @@ function ModalSurface({
   // to the top-most layer: a popover inside the modal closes alone.
   useLayerDismissal({
     isActive,
-    escapeBehavior: allowEscape && !isCloseBlocked ? "close" : "block",
+    escapeBehavior: allowEscape && !isActionPending ? "close" : "block",
     onDismiss: close,
     getContainer: () => containerRef.current,
   });
@@ -540,7 +531,7 @@ function ModalSurface({
           <Button
             variant="secondary"
             label={cancelLabel ?? t("uic.common.cancel")}
-            isDisabled={isCloseBlocked}
+            isDisabled={isActionPending}
             onClick={close}
           />
         )}
@@ -602,7 +593,7 @@ function ModalSurface({
                           />
                         }
                         isIconOnly
-                        isDisabled={isCloseBlocked}
+                        isDisabled={isActionPending}
                         onClick={close}
                       />
                     </>
