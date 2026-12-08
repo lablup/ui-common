@@ -404,8 +404,8 @@ function ModalSurface({
   // Set from inside the action button's transition, so it falls back to
   // false by itself once the `onAction` promise settles.
   const [isActionRunning, setIsActionRunning] = useOptimistic(false);
-  const isActionPending =
-    isActionRunning || (isActionLoading ?? actionButtonProps?.isLoading) === true;
+  const isActionLoadingSet = isActionLoading ?? actionButtonProps?.isLoading;
+  const isActionPending = isActionRunning || isActionLoadingSet === true;
   const isCloseBlocked = isActionPending && !isClosableWhilePending;
 
   const close = () => {
@@ -548,7 +548,7 @@ function ModalSurface({
           {...actionButtonProps}
           variant={actionVariant}
           label={actionLabel ?? t("uic.common.ok")}
-          isLoading={isActionLoading ?? actionButtonProps?.isLoading}
+          isLoading={isActionLoadingSet}
           isDisabled={isActionDisabled ?? actionButtonProps?.isDisabled}
           clickAction={async () => {
             setIsActionRunning(true);
