@@ -5,6 +5,8 @@ Versioning follows the policy in [CONTRIBUTING.md](CONTRIBUTING.md#versioning).
 
 ## [Unreleased]
 
+## [0.2.2] - 2026-12-08 (Astryx 0.7.17)
+
 ### Fixed
 
 - **A `ChartTooltipSurface` returned from a lab `ChartTooltip` or
