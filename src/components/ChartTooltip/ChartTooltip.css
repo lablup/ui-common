@@ -30,6 +30,9 @@
     );
     --chart-tooltip-page-inverted: var(--color-background-inverted);
     --chart-tooltip-page-surface: var(--color-background-surface);
+    --chart-tooltip-page-popover: var(--color-background-popover);
+    --chart-tooltip-page-border: var(--color-border);
+    --chart-tooltip-page-shadow: var(--shadow-med);
   }
 
   .uic-chart-tooltip-surface {
@@ -50,10 +53,21 @@
     --color-background-surface: var(--color-on-dark);
   }
 
+  /* A lab ChartTooltip / RadialTooltip card whose render returned a surface:
+     the card paints with these tokens inline, so it draws no box around it. */
+  :where(:has(> .uic-chart-tooltip-surface)) {
+    --color-background-popover: transparent;
+    --color-border: transparent;
+    --shadow-med: none;
+  }
+
   .uic-chart-tooltip-content {
     display: contents;
     --color-background-inverted: var(--chart-tooltip-page-inverted);
     --color-background-surface: var(--chart-tooltip-page-surface);
+    --color-background-popover: var(--chart-tooltip-page-popover);
+    --color-border: var(--chart-tooltip-page-border);
+    --shadow-med: var(--chart-tooltip-page-shadow);
   }
 
   .uic-chart-tooltip-title {

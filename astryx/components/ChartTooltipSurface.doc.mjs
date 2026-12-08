@@ -18,7 +18,7 @@ export default {
     "recharts",
   ],
   description:
-    "The dark balloon a chart draws on hover, as a plain box: the same background pair, radius, font, padding and secondary text as ui-common's Tooltip, with the theme's astryx-tooltip class and its content in the dark media context. It knows nothing about a chart library, so a hand-made SVG chart, a recharts Tooltip or a lab chart can put it inside its own tooltip.",
+    "The dark balloon a chart draws on hover, as a plain box: the same background pair, radius, font, padding and secondary text as ui-common's Tooltip, with the theme's astryx-tooltip class and its content in the dark media context. It knows nothing about a chart library, so a hand-made SVG chart, a recharts Tooltip or a lab chart can put it inside its own tooltip. To get the dark balloon in a lab ChartTooltip or RadialTooltip, return a ChartTooltipSurface from render; the card around it becomes transparent.",
   props: [
     {
       name: "title",
@@ -53,6 +53,10 @@ export default {
       "Put it inside a chart's hover layer. The surface paints the dark pair itself, so it stays a dark balloon on a light page and on a dark one.",
   },
   examples: [
+    {
+      label: "In a lab ChartTooltip's render",
+      code: '<ChartTooltip\n  render={(d) => (\n    <ChartTooltipSurface\n      title={String(d.month)}\n      items={[{ name: "Revenue", value: String(d.revenue) }]}\n    />\n  )}\n/>',
+    },
     {
       label: "In a hand-made chart tooltip",
       code: "<ChartTooltipSurface\n  title={formatDateTime(point.time)}\n  items={series.map((s) => ({ name: s.name, value: formatValue(s.value), color: s.color }))}\n/>",

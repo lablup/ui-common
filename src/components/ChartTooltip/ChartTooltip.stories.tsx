@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, waitFor } from "storybook/test";
 
 import { defineTheme, Theme, type DefinedTheme } from "../../astryx/theme";
+import { Chart, ChartAxis, ChartLine, ChartTooltip } from "../../astryx/lab";
 import { neutralTheme } from "../../astryx/theme/neutral/built";
 import { lablupTheme } from "../../theme/lablup/built/lablup";
 import { ChartTooltipSurface } from "./ChartTooltipSurface";
@@ -196,6 +197,84 @@ export const ThemedBubble: Story = {
       return surfaces.map((surface) => getComputedStyle(surface).backgroundColor);
     });
     expect(backgrounds).toEqual(["rgb(0, 0, 0)", "rgb(66, 66, 66)"]);
+  },
+};
+
+const gpuData = [
+  { hour: "09:00", gpu: 42 },
+  { hour: "10:00", gpu: 58 },
+  { hour: "11:00", gpu: 71 },
+  { hour: "12:00", gpu: 64 },
+  { hour: "13:00", gpu: 80 },
+];
+
+/**
+ * In a lab `ChartTooltip` or `RadialTooltip`, return the surface from
+ * `render`: lab's card around it turns transparent, so one dark balloon shows.
+ */
+export const InsideLabChartTooltip: Story = {
+  render: () => (
+    <div style={{ width: 480, paddingBottom: 96 }}>
+      <Chart data={gpuData} xKey="hour" yKeys={["gpu"]} height={220}>
+        <ChartAxis position="bottom" />
+        <ChartAxis position="left" />
+        <ChartLine dataKey="gpu" color="#FF7A00" />
+        <ChartTooltip
+          crosshair="xy"
+          crosshairLabels
+          render={(d) => (
+            <ChartTooltipSurface
+              title={String(d.hour)}
+              items={[
+                {
+                  name: "GPU utilization",
+                  value: `${String(d.gpu)}%`,
+                  color: "#FF7A00",
+                },
+              ]}
+            />
+          )}
+        />
+      </Chart>
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const capture = await waitFor(() => {
+      const rect = canvasElement.querySelector<SVGRectElement>(
+        'svg > g rect[fill="transparent"]',
+      );
+      expect(rect?.getBoundingClientRect().width).toBeGreaterThan(0);
+      return rect!;
+    });
+    const box = capture.getBoundingClientRect();
+    capture.dispatchEvent(
+      new PointerEvent("pointermove", {
+        bubbles: true,
+        pointerType: "mouse",
+        clientX: box.left + box.width / 2,
+        clientY: box.top + box.height / 2,
+      }),
+    );
+    const surface = await waitFor(() => {
+      const found = canvasElement.querySelector<HTMLElement>(
+        ".uic-chart-tooltip-surface",
+      );
+      expect(found).toHaveTextContent("11:00");
+      return found!;
+    });
+    const card = getComputedStyle(surface.parentElement!);
+    expect(card.getPropertyValue("--color-background-popover").trim()).toBe(
+      "transparent",
+    );
+    expect(card.backgroundColor).toBe("rgba(0, 0, 0, 0)");
+    expect(card.borderTopColor).toBe("rgba(0, 0, 0, 0)");
+    expect(card.boxShadow).toBe("none");
+    expect(luminance(getComputedStyle(surface).backgroundColor)).toBeLessThan(0.05);
+    // The crosshair labels paint with the same token, outside the card.
+    const label = canvasElement.querySelector<SVGRectElement>(
+      'rect[fill="var(--color-background-popover)"]',
+    )!;
+    expect(getComputedStyle(label).fill).not.toBe("rgba(0, 0, 0, 0)");
   },
 };
 

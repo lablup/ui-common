@@ -9,6 +9,8 @@
  * It is a plain `div`: it knows nothing about a chart library, so a hand-made
  * SVG chart, a recharts `Tooltip` and a lab `Chart` can all put it inside
  * their own tooltip. `ChartTooltipContent` is the recharts adapter over it.
+ * Returned from a lab `ChartTooltip` / `RadialTooltip` `render`, it gets the
+ * dark balloon: the lab card around it turns transparent (ChartTooltip.css).
  *
  * The surface paints the dark pair itself and renders its children in
  * `MediaTheme mode="dark"`, so text and tokens inside it (a secondary line, an

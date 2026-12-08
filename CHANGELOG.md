@@ -5,6 +5,15 @@ Versioning follows the policy in [CONTRIBUTING.md](CONTRIBUTING.md#versioning).
 
 ## [Unreleased]
 
+### Fixed
+
+- **A `ChartTooltipSurface` returned from a lab `ChartTooltip` or
+  `RadialTooltip` `render` is the only balloon (#199).** Lab's card around it
+  (a light popover box) turns transparent, so the tooltip is the dark surface
+  alone. The card redefines `--color-background-popover`, `--color-border` and
+  `--shadow-med` only when its direct child is a surface; the crosshair labels
+  and the surface's content keep the page's values.
+
 ## [0.2.1] - 2026-12-07 (Astryx 0.7.17)
 
 ### Added
