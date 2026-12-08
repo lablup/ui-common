@@ -366,10 +366,10 @@ What it adds:
   still keeps it pending). The rejection is left unhandled, so it surfaces as
   an `unhandledrejection` the way antd's `Modal.confirm` does: catch it in
   `onAction` and show the failure.
-- While the primary action is pending (its promise, `isActionLoading` or
-  `actionButtonProps.isLoading`), Escape, the backdrop, the header close
-  button and Cancel do not close the modal, and the two buttons render
-  disabled.
+- While the primary action is pending (its promise or `isActionLoading`),
+  Escape, the backdrop, the header close button and Cancel do not close the
+  modal, and Cancel renders disabled. `actionButtonProps.isLoading` only shows
+  the spinner, for an action the user may walk away from.
 
 ```tsx
 <Modal

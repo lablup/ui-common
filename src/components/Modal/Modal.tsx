@@ -26,9 +26,10 @@
  *   primary action and a Cancel button. Without them it renders `children`
  *   as they are, exactly like `Dialog`.
  * - **No close while the action is pending.** While the primary action is
- *   pending (its promise, `isActionLoading` or `actionButtonProps.isLoading`),
- *   Escape, the backdrop, the header close button and Cancel do not close
- *   the modal, and the two buttons render disabled.
+ *   pending (its promise or `isActionLoading`), Escape, the backdrop, the
+ *   header close button and Cancel do not close the modal, and Cancel
+ *   renders disabled. `actionButtonProps.isLoading` only shows the spinner,
+ *   for an action the user may walk away from.
  *
  * @example
  * <Modal
@@ -73,8 +74,6 @@ import {
 import { Dialog, DialogHeader, type DialogProps } from "@astryxdesign/core/Dialog";
 import type { DialogPosition } from "@astryxdesign/core/Dialog";
 import { useFocusTrap, useScrollLock } from "@astryxdesign/core/hooks";
-import { useTranslator } from "@astryxdesign/core/i18n";
-import { Icon } from "@astryxdesign/core/Icon";
 import { useLayerDismissal } from "@astryxdesign/core/Layer";
 import { Layout, LayoutContent, LayoutFooter } from "@astryxdesign/core/Layout";
 import { dataAttr } from "@astryxdesign/core/naming";
@@ -85,7 +84,6 @@ import {
   focusOutlineStyles,
   isFocusDetached,
   mergeRefs,
-  themeProps,
 } from "@astryxdesign/core/utils";
 
 import { useUicTranslator } from "../../i18n/useUicTranslator";
@@ -159,7 +157,11 @@ export interface ModalProps extends Omit<DialogProps, "ref" | "children"> {
   actionLabel?: string;
   /** Primary action variant. Default: "primary" */
   actionVariant?: ButtonVariant;
-  /** Shows the primary action as pending, for work the modal does not await. */
+  /**
+   * Shows the primary action as pending, for work the modal does not await,
+   * and blocks closing meanwhile. `actionButtonProps.isLoading` shows the
+   * spinner without blocking.
+   */
   isActionLoading?: boolean;
   /** Disables the primary action. */
   isActionDisabled?: boolean;
@@ -367,7 +369,6 @@ function ModalSurface({
   ...rest
 }: ModalProps & { dialogHost: HTMLElement | null }) {
   const t = useUicTranslator();
-  const astryxT = useTranslator();
 
   // Content mounts on the first open and then follows `unmountOnClose`.
   const [hasOpened, setHasOpened] = useState(isOpen);
@@ -396,8 +397,9 @@ function ModalSurface({
   // Set from inside the action button's transition, so it falls back to
   // false by itself once the `onAction` promise settles.
   const [isActionRunning, setIsActionRunning] = useOptimistic(false);
-  const isActionLoadingSet = isActionLoading ?? actionButtonProps?.isLoading;
-  const isActionPending = isActionRunning || isActionLoadingSet === true;
+  // `actionButtonProps.isLoading` spins without blocking close, as
+  // backend.ai-ui's BAIModal treats `okButtonProps.loading`.
+  const isActionPending = isActionRunning || isActionLoading === true;
 
   const close = () => {
     if (!isActionPending) onOpenChange(false);
@@ -539,7 +541,7 @@ function ModalSurface({
           {...actionButtonProps}
           variant={actionVariant}
           label={actionLabel ?? t("uic.common.ok")}
-          isLoading={isActionLoadingSet}
+          isLoading={isActionLoading ?? actionButtonProps?.isLoading}
           isDisabled={isActionDisabled ?? actionButtonProps?.isDisabled}
           clickAction={async () => {
             setIsActionRunning(true);
@@ -575,34 +577,8 @@ function ModalSurface({
                 title={(title ?? "") as unknown as string}
                 subtitle={subtitle}
                 startContent={headerStartContent}
-                endContent={
-                  hasCloseButton ? (
-                    <>
-                      {headerEndContent}
-                      {/* SYNC: DialogHeader's own close button, which takes no
-                          isDisabled; diff it on an Astryx bump. */}
-                      <Button
-                        variant="ghost"
-                        label={astryxT("@astryx.dialog.close")}
-                        tooltip={astryxT("@astryx.dialog.close")}
-                        icon={
-                          <Icon
-                            icon="close"
-                            color="inherit"
-                            {...themeProps("dialog-header-close-icon")}
-                          />
-                        }
-                        isIconOnly
-                        isDisabled={isActionPending}
-                        onClick={close}
-                      />
-                    </>
-                  ) : (
-                    headerEndContent
-                  )
-                }
-                // What DialogHeader applies when it draws the close button.
-                endContentEdgeCompensation={hasCloseButton ? "all" : undefined}
+                endContent={headerEndContent}
+                onOpenChange={hasCloseButton ? (next) => !next && close() : undefined}
                 className={headerClassName}
               />
             ) : undefined

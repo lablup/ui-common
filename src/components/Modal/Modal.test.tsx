@@ -1133,7 +1133,6 @@ describe("Modal close while the action is pending", () => {
     await user.click(save);
     expect(save).toHaveAttribute("aria-busy", "true");
     expect(cancel).toHaveAttribute("aria-disabled", "true");
-    expect(closeButton).toHaveAttribute("aria-disabled", "true");
     await tryEveryClosePath(user, { cancel, closeButton });
     expect(onOpenChange).not.toHaveBeenCalled();
 
@@ -1141,7 +1140,6 @@ describe("Modal close while the action is pending", () => {
       settle.resolve();
     });
     expect(cancel).not.toHaveAttribute("aria-disabled");
-    expect(closeButton).not.toHaveAttribute("aria-disabled");
     await user.keyboard("{Escape}");
     expect(onOpenChange).toHaveBeenCalledWith(false);
   });
@@ -1164,16 +1162,27 @@ describe("Modal close while the action is pending", () => {
     expect(onOpenChange).toHaveBeenCalledWith(false);
   });
 
-  it.each([
-    ["isActionLoading", { isActionLoading: true }],
-    ["actionButtonProps.isLoading", { actionButtonProps: { isLoading: true } }],
-  ] as const)("ignores every close path while %s is set", async (_name, props) => {
+  it("ignores every close path while isActionLoading is set", async () => {
     const user = userEvent.setup();
-    const { onOpenChange, cancel, closeButton } = renderPending(props);
+    const { onOpenChange, cancel, closeButton } = renderPending({
+      isActionLoading: true,
+    });
 
     expect(cancel).toHaveAttribute("aria-disabled", "true");
-    expect(closeButton).toHaveAttribute("aria-disabled", "true");
     await tryEveryClosePath(user, { cancel, closeButton });
     expect(onOpenChange).not.toHaveBeenCalled();
+  });
+
+  it("still closes while only actionButtonProps.isLoading is set", async () => {
+    const user = userEvent.setup();
+    const { onOpenChange, save, cancel } = renderPending({
+      actionButtonProps: { isLoading: true },
+    });
+
+    expect(save).toHaveAttribute("aria-busy", "true");
+    expect(cancel).not.toHaveAttribute("aria-disabled");
+    await user.keyboard("{Escape}");
+    await user.click(cancel);
+    expect(onOpenChange).toHaveBeenCalledTimes(2);
   });
 });
