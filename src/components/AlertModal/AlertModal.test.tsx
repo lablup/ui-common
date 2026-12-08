@@ -102,6 +102,17 @@ describe("AlertModal", () => {
     expect(onAction).not.toHaveBeenCalled();
   });
 
+  it("does not cancel while the action is loading", async () => {
+    const user = userEvent.setup();
+    const { onOpenChange } = renderAlert({ isActionLoading: true });
+    const cancel = screen.getByRole("button", { name: "Cancel" });
+
+    expect(cancel).toHaveAttribute("aria-disabled", "true");
+    await user.keyboard("{Escape}");
+    await user.click(cancel);
+    expect(onOpenChange).not.toHaveBeenCalled();
+  });
+
   it("runs the action without closing itself", async () => {
     const user = userEvent.setup();
     const { onOpenChange, onAction } = renderAlert();

@@ -53,7 +53,8 @@ export default {
     {
       name: "isActionLoading",
       type: "boolean",
-      description: "Shows the action pending.",
+      description:
+        "Shows the action pending; meanwhile Escape does nothing and Cancel is disabled.",
     },
     { name: "isActionDisabled", type: "boolean", description: "Disables the action." },
     {
@@ -65,7 +66,8 @@ export default {
     {
       name: "isCancelDisabled",
       type: "boolean",
-      description: "Disables the Cancel button. Escape still cancels.",
+      description:
+        "Disables the Cancel button. Escape still cancels, unless the action is loading.",
     },
   ],
   usage: {

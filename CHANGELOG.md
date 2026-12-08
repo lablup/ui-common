@@ -16,6 +16,8 @@ Versioning follows the policy in [CONTRIBUTING.md](CONTRIBUTING.md#versioning).
   `actionButtonProps.isLoading` still only shows the spinner, so a caller
   that lets the user walk away from a long action shows it that way, as
   backend.ai-ui's `BAIModal` does with `okButtonProps.loading`.
+  `AlertModal`, which draws its own buttons, does the same while
+  `isActionLoading` is set: Escape does nothing and Cancel is disabled.
 
 - **A `ChartTooltipSurface` returned from a lab `ChartTooltip` or
   `RadialTooltip` `render` is the only balloon (#199).** Lab's card around it
