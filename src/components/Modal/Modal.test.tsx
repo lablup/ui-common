@@ -19,6 +19,7 @@ import {
   vi,
 } from "vitest";
 import { DialogHeader as CoreDialogHeader } from "@astryxdesign/core/Dialog";
+import { Button } from "@astryxdesign/core/Button";
 import { IconButton } from "@astryxdesign/core/IconButton";
 import { InternationalizationProvider } from "@astryxdesign/core/i18n";
 import { Layout, LayoutContent } from "@astryxdesign/core/Layout";
@@ -1136,6 +1137,26 @@ describe("Modal close while the action is pending", () => {
     await tryEveryClosePath(user, { cancel, closeButton });
     expect(onOpenChange).not.toHaveBeenCalled();
 
+    await act(async () => {
+      settle.resolve();
+    });
+    expect(cancel).not.toHaveAttribute("aria-disabled");
+    await user.keyboard("{Escape}");
+    expect(onOpenChange).toHaveBeenCalledWith(false);
+  });
+
+  it("unblocks when its own action settles, whatever else is pending", async () => {
+    const user = userEvent.setup();
+    const { onAction, settle } = pendingAction();
+    // An unrelated async action elsewhere on the page, still pending.
+    render(
+      <Button label="Elsewhere" clickAction={() => new Promise<void>(() => {})} />,
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Elsewhere" }));
+    const { onOpenChange, save, cancel } = renderPending({ onAction });
+
+    await user.click(save);
+    expect(cancel).toHaveAttribute("aria-disabled", "true");
     await act(async () => {
       settle.resolve();
     });

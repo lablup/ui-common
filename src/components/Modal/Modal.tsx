@@ -56,7 +56,6 @@ import {
   useId,
   useInsertionEffect,
   useLayoutEffect,
-  useOptimistic,
   useRef,
   useState,
   type CSSProperties,
@@ -146,7 +145,8 @@ export interface ModalProps extends Omit<DialogProps, "ref" | "children"> {
    * settles, and a rejection clears the pending state (a caller's own
    * `isActionLoading` or `actionButtonProps.isLoading` still keeps it
    * pending); either way the modal stays open, since closing is the caller's
-   * to do. The rejection itself is left unhandled (an `unhandledrejection`,
+   * to do. While the promise is pending, Escape, the backdrop, the header
+   * close button and Cancel do not close the modal. The rejection itself is left unhandled (an `unhandledrejection`,
    * as antd's `Modal.confirm` does): catch it in `onAction` to show the
    * failure in your own UI. (The return
    * type stays `unknown` so a handler returning a value still type-checks;
@@ -159,8 +159,9 @@ export interface ModalProps extends Omit<DialogProps, "ref" | "children"> {
   actionVariant?: ButtonVariant;
   /**
    * Shows the primary action as pending, for work the modal does not await,
-   * and blocks closing meanwhile. `actionButtonProps.isLoading` shows the
-   * spinner without blocking.
+   * and blocks closing meanwhile, with a custom `footer` too, as antd's
+   * `confirmLoading` does in backend.ai-ui's BAIModal.
+   * `actionButtonProps.isLoading` shows the spinner without blocking.
    */
   isActionLoading?: boolean;
   /** Disables the primary action. */
@@ -394,9 +395,10 @@ function ModalSurface({
   const hasConsumerName = rest["aria-label"] != null || rest["aria-labelledby"] != null;
   const titleId = useId();
 
-  // Set from inside the action button's transition, so it falls back to
-  // false by itself once the `onAction` promise settles.
-  const [isActionRunning, setIsActionRunning] = useOptimistic(false);
+  // Set and cleared outside the action button's transition: React holds a
+  // transition update until every entangled transition in the app ends, so
+  // an unrelated pending action would keep the modal blocked.
+  const [isActionRunning, setIsActionRunning] = useState(false);
   // `actionButtonProps.isLoading` spins without blocking close, as
   // backend.ai-ui's BAIModal treats `okButtonProps.loading`.
   const isActionPending = isActionRunning || isActionLoading === true;
@@ -543,8 +545,9 @@ function ModalSurface({
           label={actionLabel ?? t("uic.common.ok")}
           isLoading={isActionLoading ?? actionButtonProps?.isLoading}
           isDisabled={isActionDisabled ?? actionButtonProps?.isDisabled}
+          // Button calls onClick synchronously, before it starts the transition.
+          onClick={() => setIsActionRunning(true)}
           clickAction={async () => {
-            setIsActionRunning(true);
             try {
               await onAction();
             } catch (error) {
@@ -553,6 +556,9 @@ function ModalSurface({
               // and re-raise it outside as an unhandledrejection, like antd's
               // ActionButton.
               void Promise.reject(error);
+            } finally {
+              // After an await, so not a transition update.
+              setIsActionRunning(false);
             }
           }}
         />

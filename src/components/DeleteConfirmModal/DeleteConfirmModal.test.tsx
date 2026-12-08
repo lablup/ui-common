@@ -72,6 +72,32 @@ describe("DeleteConfirmModal", () => {
     expect(onOpenChange).not.toHaveBeenCalled();
   });
 
+  it("does not close while the deletion is pending", async () => {
+    const user = userEvent.setup();
+    let resolve: () => void = () => undefined;
+    const onAction = vi.fn(
+      () =>
+        new Promise<void>((r) => {
+          resolve = r;
+        }),
+    );
+    const { onOpenChange } = renderModal({ onAction });
+    const cancel = screen.getByRole("button", { name: "Cancel" });
+
+    await user.click(deleteButton());
+    expect(cancel).toHaveAttribute("aria-disabled", "true");
+    await user.keyboard("{Escape}");
+    await user.click(screen.getByRole("button", { name: "Close" }));
+    expect(onOpenChange).not.toHaveBeenCalled();
+
+    await act(async () => {
+      resolve();
+    });
+    expect(cancel).not.toHaveAttribute("aria-disabled");
+    await user.click(cancel);
+    expect(onOpenChange).toHaveBeenCalledWith(false);
+  });
+
   it("clears the pending state when the action rejects and leaves the modal open", async () => {
     const user = userEvent.setup();
     let reject: (reason: unknown) => void = () => undefined;
