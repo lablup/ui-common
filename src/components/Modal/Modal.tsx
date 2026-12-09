@@ -56,6 +56,7 @@ import {
   useId,
   useInsertionEffect,
   useLayoutEffect,
+  useOptimistic,
   useRef,
   useState,
   type CSSProperties,
@@ -395,13 +396,10 @@ function ModalSurface({
   const hasConsumerName = rest["aria-label"] != null || rest["aria-labelledby"] != null;
   const titleId = useId();
 
-  // Set and cleared outside the action button's transition: React holds a
-  // transition update until every entangled transition in the app ends, so
-  // an unrelated pending action would keep the modal blocked.
-  // A count, so overlapping runs (`isInterruptible`) unblock only when the
-  // last one settles.
-  const [runningActions, setRunningActions] = useState(0);
-  const isActionRunning = runningActions > 0;
+  // Set inside the action button's transition, so it reverts when the
+  // transition ends. React ends entangled async transitions together, so
+  // another action still pending in the app keeps this set too (#204).
+  const [isActionRunning, setIsActionRunning] = useOptimistic(false);
   // `actionButtonProps.isLoading` spins without blocking close, as
   // backend.ai-ui's BAIModal treats `okButtonProps.loading`.
   const isActionPending = isActionRunning || isActionLoading === true;
@@ -548,9 +546,8 @@ function ModalSurface({
           label={actionLabel ?? t("uic.common.ok")}
           isLoading={isActionLoading ?? actionButtonProps?.isLoading}
           isDisabled={isActionDisabled ?? actionButtonProps?.isDisabled}
-          // Button calls onClick synchronously, before it starts the transition.
-          onClick={() => setRunningActions((count) => count + 1)}
           clickAction={async () => {
+            setIsActionRunning(true);
             try {
               await onAction();
             } catch (error) {
@@ -559,9 +556,6 @@ function ModalSurface({
               // and re-raise it outside as an unhandledrejection, like antd's
               // ActionButton.
               void Promise.reject(error);
-            } finally {
-              // After an await, so not a transition update.
-              setRunningActions((count) => count - 1);
             }
           }}
         />
