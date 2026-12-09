@@ -9,6 +9,18 @@ Versioning follows the policy in [CONTRIBUTING.md](CONTRIBUTING.md#versioning).
 
 ### Fixed
 
+- **`Modal` / `DeleteConfirmModal`: no close while the primary action is
+  pending (#202).** While the action's promise is in flight, or
+  `isActionLoading` is set, Escape, a
+  backdrop click, the header close button and the generated Cancel button no
+  longer call `onOpenChange(false)`, and Cancel renders disabled. The header
+  close button stays as it is and does nothing while pending.
+  `actionButtonProps.isLoading` still only shows the spinner, so a caller
+  that lets the user walk away from a long action shows it that way, as
+  backend.ai-ui's `BAIModal` does with `okButtonProps.loading`.
+  `AlertModal`, which draws its own buttons, does the same while
+  `isActionLoading` is set: Escape does nothing and Cancel is disabled.
+
 - **A `ChartTooltipSurface` returned from a lab `ChartTooltip` or
   `RadialTooltip` `render` is the only balloon (#199).** Lab's card around it
   (a light popover box) turns transparent, so the tooltip is the dark surface

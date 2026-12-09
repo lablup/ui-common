@@ -1077,3 +1077,112 @@ describe("Modal exports", () => {
     expect(DialogHeader).toBe(CoreDialogHeader);
   });
 });
+
+describe("Modal close while the action is pending", () => {
+  const pendingAction = () => {
+    const settle: { resolve: () => void; reject: (reason: unknown) => void } = {
+      resolve: () => undefined,
+      reject: () => undefined,
+    };
+    const onAction = vi.fn(
+      () =>
+        new Promise<void>((resolve, reject) => {
+          settle.resolve = resolve;
+          settle.reject = reject;
+        }),
+    );
+    return { onAction, settle };
+  };
+  const renderPending = (props: ModalTestProps = {}) => {
+    const onOpenChange = vi.fn();
+    render(
+      <Modal
+        isOpen
+        onOpenChange={onOpenChange}
+        title="t"
+        actionLabel="Save"
+        onAction={vi.fn()}
+        {...props}
+      >
+        body
+      </Modal>,
+    );
+    return {
+      onOpenChange,
+      save: screen.getByRole("button", { name: "Save" }),
+      cancel: screen.getByRole("button", { name: "Cancel" }),
+      closeButton: screen.getByRole("button", { name: "Close" }),
+    };
+  };
+  const tryEveryClosePath = async (
+    user: ReturnType<typeof userEvent.setup>,
+    buttons: { cancel: HTMLElement; closeButton: HTMLElement },
+  ) => {
+    await user.keyboard("{Escape}");
+    fireEvent.mouseDown(getMask());
+    fireEvent.click(getMask());
+    fireEvent.click(buttons.cancel);
+    fireEvent.click(buttons.closeButton);
+  };
+
+  it("ignores every close path while the onAction promise is pending", async () => {
+    const user = userEvent.setup();
+    const { onAction, settle } = pendingAction();
+    const { onOpenChange, save, cancel, closeButton } = renderPending({ onAction });
+
+    await user.click(save);
+    expect(save).toHaveAttribute("aria-busy", "true");
+    expect(cancel).toHaveAttribute("aria-disabled", "true");
+    await tryEveryClosePath(user, { cancel, closeButton });
+    expect(onOpenChange).not.toHaveBeenCalled();
+
+    await act(async () => {
+      settle.resolve();
+    });
+    expect(cancel).not.toHaveAttribute("aria-disabled");
+    await user.keyboard("{Escape}");
+    expect(onOpenChange).toHaveBeenCalledWith(false);
+  });
+
+  it("closes again once the action rejects", async () => {
+    const user = userEvent.setup();
+    const { onAction, settle } = pendingAction();
+    const unhandled = captureUnhandledRejections();
+    const { onOpenChange, save, cancel } = renderPending({ onAction });
+    const rejection = new Error("save failed");
+
+    await user.click(save);
+    expect(cancel).toHaveAttribute("aria-disabled", "true");
+    await act(async () => {
+      settle.reject(rejection);
+    });
+    await waitFor(() => expect(unhandled).toEqual([rejection]));
+    expect(cancel).not.toHaveAttribute("aria-disabled");
+    await user.click(cancel);
+    expect(onOpenChange).toHaveBeenCalledWith(false);
+  });
+
+  it("ignores every close path while isActionLoading is set", async () => {
+    const user = userEvent.setup();
+    const { onOpenChange, cancel, closeButton } = renderPending({
+      isActionLoading: true,
+    });
+
+    expect(cancel).toHaveAttribute("aria-disabled", "true");
+    await tryEveryClosePath(user, { cancel, closeButton });
+    expect(onOpenChange).not.toHaveBeenCalled();
+  });
+
+  it("still closes while only actionButtonProps.isLoading is set", async () => {
+    const user = userEvent.setup();
+    const { onOpenChange, save, cancel } = renderPending({
+      actionButtonProps: { isLoading: true },
+    });
+
+    expect(save).toHaveAttribute("aria-busy", "true");
+    expect(cancel).not.toHaveAttribute("aria-disabled");
+    await user.keyboard("{Escape}");
+    await user.click(cancel);
+    expect(onOpenChange).toHaveBeenCalledTimes(2);
+  });
+});

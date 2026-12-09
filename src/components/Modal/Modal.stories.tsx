@@ -56,6 +56,7 @@ export const Loading: Story = {
   args: { isLoading: true, isActionDisabled: true },
 };
 
+/** While the action is pending, Cancel is disabled and nothing closes the modal. */
 export const ActionLoading: Story = {
   args: { isActionLoading: true },
 };

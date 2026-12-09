@@ -25,6 +25,11 @@
  *   modal lays out a header (`ModalHeader`), the body, and a footer with a
  *   primary action and a Cancel button. Without them it renders `children`
  *   as they are, exactly like `Dialog`.
+ * - **No close while the action is pending.** While the primary action is
+ *   pending (its promise or `isActionLoading`), Escape, the backdrop, the
+ *   header close button and Cancel do not close the modal, and Cancel
+ *   renders disabled. `actionButtonProps.isLoading` only shows the spinner,
+ *   for an action the user may walk away from.
  *
  * @example
  * <Modal
@@ -51,6 +56,7 @@ import {
   useId,
   useInsertionEffect,
   useLayoutEffect,
+  useOptimistic,
   useRef,
   useState,
   type CSSProperties,
@@ -140,9 +146,10 @@ export interface ModalProps extends Omit<DialogProps, "ref" | "children"> {
    * settles, and a rejection clears the pending state (a caller's own
    * `isActionLoading` or `actionButtonProps.isLoading` still keeps it
    * pending); either way the modal stays open, since closing is the caller's
-   * to do. The rejection itself is left unhandled (an `unhandledrejection`,
-   * as antd's `Modal.confirm` does): catch it in `onAction` to show the
-   * failure in your own UI. (The return
+   * to do. While the promise is pending, Escape, the backdrop, the header
+   * close button and Cancel do not close the modal. The rejection itself is
+   * left unhandled (an `unhandledrejection`, as antd's `Modal.confirm` does):
+   * catch it in `onAction` to show the failure in your own UI. (The return
    * type stays `unknown` so a handler returning a value still type-checks;
    * only a promise changes the button's state.)
    */
@@ -151,7 +158,12 @@ export interface ModalProps extends Omit<DialogProps, "ref" | "children"> {
   actionLabel?: string;
   /** Primary action variant. Default: "primary" */
   actionVariant?: ButtonVariant;
-  /** Shows the primary action as pending, for work the modal does not await. */
+  /**
+   * Shows the primary action as pending, for work the modal does not await,
+   * and blocks closing meanwhile, with a custom `footer` too, as antd's
+   * `confirmLoading` does in backend.ai-ui's BAIModal.
+   * `actionButtonProps.isLoading` shows the spinner without blocking.
+   */
   isActionLoading?: boolean;
   /** Disables the primary action. */
   isActionDisabled?: boolean;
@@ -384,7 +396,17 @@ function ModalSurface({
   const hasConsumerName = rest["aria-label"] != null || rest["aria-labelledby"] != null;
   const titleId = useId();
 
-  const close = () => onOpenChange(false);
+  // Set inside the action button's transition, so it reverts when the
+  // transition ends. React ends entangled async transitions together, so
+  // another action still pending in the app keeps this set too (#204).
+  const [isActionRunning, setIsActionRunning] = useOptimistic(false);
+  // `actionButtonProps.isLoading` spins without blocking close, as
+  // backend.ai-ui's BAIModal treats `okButtonProps.loading`.
+  const isActionPending = isActionRunning || isActionLoading === true;
+
+  const close = () => {
+    if (!isActionPending) onOpenChange(false);
+  };
 
   const rootRef = useRef<HTMLDivElement>(null);
   // An insertion effect runs before any layout effect of this commit: before
@@ -421,7 +443,7 @@ function ModalSurface({
   // to the top-most layer: a popover inside the modal closes alone.
   useLayerDismissal({
     isActive,
-    escapeBehavior: allowEscape ? "close" : "block",
+    escapeBehavior: allowEscape && !isActionPending ? "close" : "block",
     onDismiss: close,
     getContainer: () => containerRef.current,
   });
@@ -514,6 +536,7 @@ function ModalSurface({
           <Button
             variant="secondary"
             label={cancelLabel ?? t("uic.common.cancel")}
+            isDisabled={isActionPending}
             onClick={close}
           />
         )}
@@ -524,6 +547,7 @@ function ModalSurface({
           isLoading={isActionLoading ?? actionButtonProps?.isLoading}
           isDisabled={isActionDisabled ?? actionButtonProps?.isDisabled}
           clickAction={async () => {
+            setIsActionRunning(true);
             try {
               await onAction();
             } catch (error) {

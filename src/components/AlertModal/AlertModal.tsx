@@ -10,7 +10,9 @@
  * with every other modal surface.
  *
  * Escape cancels and the backdrop does not. Cancel takes focus first, as the
- * pattern asks. The action does not close the modal; the caller does.
+ * pattern asks. The action does not close the modal; the caller does. While
+ * `isActionLoading` is set, Escape does nothing and Cancel is disabled, as on
+ * `Modal`.
  *
  * SYNC: the anatomy is a copy of `@astryxdesign/core/AlertDialog`. On an
  * Astryx bump, diff its footer order, button variants and id wiring.
@@ -76,7 +78,7 @@ export interface AlertModalProps
     > {
   /** Cancel label. Default: the catalog's `uic.common.cancel` ("Cancel") */
   cancelLabel?: string;
-  /** Disables the Cancel button. Escape still cancels. */
+  /** Disables the Cancel button. Escape still cancels, unless the action is loading. */
   isCancelDisabled?: boolean;
   /** Disables the action button. */
   isActionDisabled?: boolean;
@@ -104,6 +106,8 @@ export function AlertModal({
     <Modal
       {...rest}
       onOpenChange={onOpenChange}
+      // Blocks Modal's close paths (Escape here) while the action runs.
+      isActionLoading={isActionLoading}
       // Escape cancels, the backdrop does not. `purpose="required"` would
       // give the role by disabling Escape too.
       purpose="form"
@@ -128,7 +132,7 @@ export function AlertModal({
               <Button
                 label={cancelLabel ?? t("uic.common.cancel")}
                 variant="ghost"
-                isDisabled={isCancelDisabled}
+                isDisabled={isCancelDisabled || isActionLoading === true}
                 onClick={() => onOpenChange(false)}
                 // The least destructive choice; Modal focuses it on open.
                 data-autofocus=""
