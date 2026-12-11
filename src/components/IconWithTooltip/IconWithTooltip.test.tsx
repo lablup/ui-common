@@ -45,8 +45,27 @@ describe("IconWithTooltip", () => {
     expect(screen.queryByRole("button")).not.toBeInTheDocument();
     const trigger = container.querySelector(".uic-icon-with-tooltip");
     expect(trigger?.tagName).toBe("SPAN");
-    expect(trigger).toHaveAttribute("aria-label", "Hint");
+    expect(trigger).not.toHaveAttribute("aria-label");
     expect(trigger).not.toHaveClass("uic-icon-with-tooltip--button");
+  });
+
+  it("stays out of the enclosing control's name when not focusable", () => {
+    render(
+      <button type="button">
+        Multi Node
+        <IconWithTooltip
+          icon={glyph}
+          content="Runs the session on several nodes"
+          focusable={false}
+        />
+      </button>,
+    );
+    expect(screen.getByRole("button", { name: "Multi Node" })).toContainElement(
+      screen.getByTestId("glyph"),
+    );
+    expect(
+      screen.queryByRole("button", { name: /Runs the session/ }),
+    ).not.toBeInTheDocument();
   });
 
   it("puts className and style on the trigger", () => {

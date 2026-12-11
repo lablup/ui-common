@@ -11,20 +11,20 @@ export default {
   category: "Overlay",
   keywords: ["help icon", "info icon", "tooltip", "hint", "question mark"],
   description:
-    "A glyph that explains itself: the icon in an unstyled, focusable button wrapped in an Astryx Tooltip, named by the tooltip's text. Takes every Tooltip prop except children and anchorRef.",
+    "A glyph that explains itself: the icon in an unstyled, focusable button wrapped in an Astryx Tooltip, named by the tooltip's text. With focusable={false} the trigger is a plain span with no accessible name. Takes every Tooltip prop except children and anchorRef.",
   props: [
     { name: "icon", type: "ReactNode", description: "The glyph.", required: true },
     {
       name: "content",
       type: "ReactNode",
-      description: "The tooltip; its text names the trigger.",
+      description: "The tooltip; its text names the focusable trigger.",
       required: true,
     },
     {
       name: "focusable",
       type: "boolean",
       description:
-        "false renders a plain span (hover only), for use inside a link or an option.",
+        "false renders a plain span (hover only), for use inside a link or an option. The span has no accessible name, so the tooltip's text does not join the enclosing control's name; when the hint matters to assistive technology, the control references the text itself, e.g. with aria-describedby.",
       default: "true",
     },
     {

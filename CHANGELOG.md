@@ -5,6 +5,18 @@ Versioning follows the policy in [CONTRIBUTING.md](CONTRIBUTING.md#versioning).
 
 ## [Unreleased]
 
+### Fixed
+
+- **`IconWithTooltip`: a `focusable={false}` trigger no longer leaks its
+  tooltip text into the enclosing control's name.** The `<span>` trigger had
+  `aria-label` set to the tooltip's text, which browsers add to the name of
+  the control it sits in: a segment labelled "Multi Node" was named
+  "Multi Node" plus the whole hint. The span now has no `aria-label`, so the
+  control keeps its own name. When the hint matters to assistive technology,
+  the enclosing control references the text itself, e.g. with
+  `aria-describedby`. The default focusable `<button>` is still named by the
+  tooltip's text.
+
 ## [0.2.2] - 2026-12-08 (Astryx 0.7.17)
 
 ### Fixed

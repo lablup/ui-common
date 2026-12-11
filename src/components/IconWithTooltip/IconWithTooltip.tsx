@@ -7,7 +7,10 @@
  *
  * `focusable={false}` renders a plain `<span>` instead (hover only), for use
  * inside another interactive element such as a link or an option, where a
- * nested button is invalid.
+ * nested button is invalid. The span carries no accessible name, so the
+ * tooltip's text does not join the enclosing control's name; when the hint
+ * matters to assistive technology, the control references the text itself,
+ * e.g. with `aria-describedby`.
  *
  * @example
  * <IconWithTooltip icon={<CircleHelp />} content="Counts only running sessions." />
@@ -27,7 +30,10 @@ export interface IconWithTooltipProps extends Omit<
   icon: ReactNode;
   /**
    * `false` renders the trigger as a plain `<span>` (hover only) instead of a
-   * focusable `<button>`. @default true
+   * focusable `<button>`. The span has no accessible name: the enclosing
+   * control keeps its own, and references the hint itself (e.g.
+   * `aria-describedby`) when it matters to assistive technology.
+   * @default true
    */
   focusable?: boolean;
   /** Extra class names on the trigger. */
@@ -43,7 +49,6 @@ export function IconWithTooltip({
   className,
   ...tooltipProps
 }: IconWithTooltipProps) {
-  const label = nodeToAccessibleLabel(tooltipProps.content) || undefined;
   const iconNode = (
     <Text color="placeholder" className="uic-icon-with-tooltip__icon">
       {icon}
@@ -57,14 +62,14 @@ export function IconWithTooltip({
       {focusable ? (
         <button
           type="button"
-          aria-label={label}
+          aria-label={nodeToAccessibleLabel(tooltipProps.content) || undefined}
           className={triggerClassName("uic-icon-with-tooltip--button")}
           style={style}
         >
           {iconNode}
         </button>
       ) : (
-        <span aria-label={label} className={triggerClassName("")} style={style}>
+        <span className={triggerClassName("")} style={style}>
           {iconNode}
         </span>
       )}
