@@ -582,8 +582,11 @@ export async function generate() {
           }
           report.replaced.push(...ownNames);
           const from = customSpecifier(custom.source, path);
+          const what = custom.wraps
+            ? "ui-common's wrapper, in place of Astryx's"
+            : "ui-common's own copy, in place of Astryx's";
           body +=
-            `\n// ${custom.name}: ui-common's own copy, in place of Astryx's.\n` +
+            `\n// ${custom.name}: ${what}.\n` +
             exportList("export", own.values, from) +
             exportList("export type", own.types, from);
         }

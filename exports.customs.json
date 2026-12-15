@@ -29,6 +29,11 @@
     "name": "ChartTooltipSurface",
     "source": "components/ChartTooltip/ChartTooltipSurface.tsx"
   },
+  {
+    "name": "CodeEditor",
+    "source": "components/CodeEditor/index.ts",
+    "wraps": "@astryxdesign/lab"
+  },
   { "name": "ColorPicker", "source": "components/ColorPicker/index.ts" },
   {
     "name": "CommandPalette",

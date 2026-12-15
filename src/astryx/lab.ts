@@ -29,7 +29,6 @@ export {
   ChatVirtualizer,
   CircleCheckIndicator,
   CircularProgress,
-  CodeEditor,
   CommentComposer,
   CommentPin,
   CommentThread,
@@ -212,7 +211,6 @@ export type {
   CircularProgressSize,
   CircularProgressVariant,
   CircularProgressVariantMap,
-  CodeEditorProps,
   CommentActivityEvent,
   CommentAgentCommand,
   CommentAnchor,
@@ -398,3 +396,7 @@ export type {
   StatProps,
   StatSize,
 } from "../forks/Stat";
+
+// CodeEditor: ui-common's wrapper, in place of Astryx's.
+export { CodeEditor } from "../components/CodeEditor";
+export type { CodeEditorProps } from "../components/CodeEditor";
