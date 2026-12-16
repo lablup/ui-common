@@ -1,0 +1,293 @@
+{
+  "components": {
+    "components-statistic": {
+      "id": "components-statistic",
+      "name": "Statistic",
+      "path": "./src/components/Statistic/Statistic.stories.tsx",
+      "import": "import { Statistic } from '@lablup/ui-common';",
+      "stories": {
+        "components-statistic--default": {
+          "id": "components-statistic--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <Statistic label=\"Memory\" value={12} total={64} unit=\"GiB\" />\n);",
+          "template": [
+            "const Default = () => (\n  <Statistic",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Memory\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "value",
+              "text": " value={12}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "total",
+              "text": " total={64}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "unit",
+              "text": " unit=\"GiB\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "value",
+                "total",
+                "unit"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ]
+        },
+        "components-statistic--progress-modes": {
+          "id": "components-statistic--progress-modes",
+          "name": "Progress Modes",
+          "snippet": "const ProgressModes = (args) => (\n  <div style={{ display: \"flex\", gap: 32 }}>\n    {([\"hidden\", \"placeholder\", \"visible\"] as const).map((progressMode) => (\n      <Statistic key={progressMode} {...args} progressMode={progressMode} />\n    ))}\n  </div>\n);",
+          "template": [
+            "const ProgressModes = (args) => (\n  <div style={{ display: \"flex\", gap: 32 }}>\n    {([\"hidden\", \"placeholder\", \"visible\"] as const).map((progressMode) => (\n      <Statistic key={progressMode} {...args} progressMode={progressMode} />\n    ))}\n  </div>\n);"
+          ]
+        },
+        "components-statistic--custom-steps": {
+          "id": "components-statistic--custom-steps",
+          "name": "Custom Steps",
+          "snippet": "const CustomSteps = () => (\n  <Statistic\n    label=\"Accelerators\"\n    value={3}\n    total={8}\n    unit=\"\"\n    progressMode=\"visible\"\n    progressSteps={8}\n  />\n);",
+          "template": [
+            "const CustomSteps = () => (\n  <Statistic",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Accelerators\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "value",
+              "text": "\n    value={3}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "total",
+              "text": "\n    total={8}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "unit",
+              "text": "\n    unit=\"\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "progressMode",
+              "text": "\n    progressMode=\"visible\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "progressSteps",
+              "text": "\n    progressSteps={8}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "value",
+                "total",
+                "unit",
+                "progressMode",
+                "progressSteps"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "components-statistic--custom-color": {
+          "id": "components-statistic--custom-color",
+          "name": "Custom Color",
+          "snippet": "const CustomColor = () => (\n  <Statistic\n    label=\"Disk\"\n    value={1.8}\n    total={2}\n    unit=\"TiB\"\n    progressMode=\"visible\"\n    color=\"var(--color-error)\"\n  />\n);",
+          "template": [
+            "const CustomColor = () => (\n  <Statistic",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Disk\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "value",
+              "text": "\n    value={1.8}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "total",
+              "text": "\n    total={2}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "unit",
+              "text": "\n    unit=\"TiB\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "progressMode",
+              "text": "\n    progressMode=\"visible\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "color",
+              "text": "\n    color=\"var(--color-error)\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "value",
+                "total",
+                "unit",
+                "progressMode",
+                "color"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "components-statistic--precision": {
+          "id": "components-statistic--precision",
+          "name": "Precision",
+          "snippet": "const Precision = () => (\n  <Statistic\n    label=\"Load average\"\n    value={3.14159}\n    total={undefined}\n    unit=\"\"\n    precision={3}\n  />\n);",
+          "template": [
+            "const Precision = () => (\n  <Statistic",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Load average\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "value",
+              "text": "\n    value={3.14159}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "total",
+              "text": "\n    total={undefined}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "unit",
+              "text": "\n    unit=\"\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "precision",
+              "text": "\n    precision={3}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "value",
+                "total",
+                "unit",
+                "precision"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "components-statistic--unlimited": {
+          "id": "components-statistic--unlimited",
+          "name": "Unlimited",
+          "snippet": "const Unlimited = () => (\n  <Statistic\n    label=\"Quota\"\n    value={Infinity}\n    total={Infinity}\n    unit=\"GiB\"\n    progressMode=\"visible\"\n  />\n);",
+          "template": [
+            "const Unlimited = () => (\n  <Statistic",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Quota\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "value",
+              "text": "\n    value={Infinity}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "total",
+              "text": "\n    total={Infinity}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "unit",
+              "text": "\n    unit=\"GiB\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "progressMode",
+              "text": "\n    progressMode=\"visible\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "value",
+                "total",
+                "unit",
+                "progressMode"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

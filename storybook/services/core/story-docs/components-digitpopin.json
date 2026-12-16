@@ -1,0 +1,54 @@
+{
+  "components": {
+    "components-digitpopin": {
+      "id": "components-digitpopin",
+      "name": "DigitPopIn",
+      "path": "./src/components/DigitPopIn/DigitPopIn.stories.tsx",
+      "import": "import { Button, DigitPopIn } from '@lablup/ui-common';",
+      "stories": {
+        "components-digitpopin--default": {
+          "id": "components-digitpopin--default",
+          "name": "Default",
+          "snippet": "const Default = () => <DigitPopIn text=\"1,234\" />;",
+          "template": [
+            "const Default = () => <DigitPopIn",
+            {
+              "kind": "attr",
+              "arg": "text",
+              "text": " text=\"1,234\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "text"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "components-digitpopin--formats": {
+          "id": "components-digitpopin--formats",
+          "name": "Formats",
+          "snippet": "const Formats = () => (\n  <div style={{ display: \"grid\", gap: 8 }}>\n    {[\"42\", \"98.5%\", \"1,048,576\", \"3 / 4\"].map((text) => (\n      <DigitPopIn key={text} text={text} />\n    ))}\n  </div>\n);",
+          "template": [
+            "const Formats = () => (\n  <div style={{ display: \"grid\", gap: 8 }}>\n    {[\"42\", \"98.5%\", \"1,048,576\", \"3 / 4\"].map((text) => (\n      <DigitPopIn key={text} text={text} />\n    ))}\n  </div>\n);"
+          ]
+        },
+        "components-digitpopin--replay": {
+          "id": "components-digitpopin--replay",
+          "name": "Replay",
+          "snippet": "const Replay = () => <ReplayDemo />;",
+          "template": [
+            "const Replay = () => <ReplayDemo />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

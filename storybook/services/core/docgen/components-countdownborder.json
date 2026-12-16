@@ -1,0 +1,256 @@
+{
+  "components": {
+    "components-countdownborder": {
+      "id": "components-countdownborder",
+      "path": "./src/components/CountdownBorder/CountdownBorder.stories.tsx",
+      "name": "CountdownBorder",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "CountdownBorder",
+        "exportName": "CountdownBorder",
+        "filePath": "src/components/CountdownBorder/CountdownBorder.tsx",
+        "props": {
+          "children": {
+            "name": "children",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "CountdownBorderProps",
+              "fileName": "src/components/CountdownBorder/CountdownBorder.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CountdownBorderProps",
+                "fileName": "src/components/CountdownBorder/CountdownBorder.tsx"
+              }
+            ]
+          },
+          "durationMs": {
+            "name": "durationMs",
+            "required": true,
+            "type": {
+              "name": "number"
+            },
+            "description": "Length of one fill cycle, in milliseconds.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CountdownBorderProps",
+              "fileName": "src/components/CountdownBorder/CountdownBorder.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CountdownBorderProps",
+                "fileName": "src/components/CountdownBorder/CountdownBorder.tsx"
+              }
+            ]
+          },
+          "isAnimated": {
+            "name": "isAnimated",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the border shows and fills. Default: true",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "CountdownBorderProps",
+              "fileName": "src/components/CountdownBorder/CountdownBorder.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CountdownBorderProps",
+                "fileName": "src/components/CountdownBorder/CountdownBorder.tsx"
+              }
+            ]
+          },
+          "resetKey": {
+            "name": "resetKey",
+            "required": false,
+            "type": {
+              "name": "Key | undefined"
+            },
+            "description": "Restarts the fill on this render when it changes. Pass the trigger of the\nreal refresh, so the countdown never drifts from it.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CountdownBorderProps",
+              "fileName": "src/components/CountdownBorder/CountdownBorder.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CountdownBorderProps",
+                "fileName": "src/components/CountdownBorder/CountdownBorder.tsx"
+              }
+            ]
+          },
+          "isPaused": {
+            "name": "isPaused",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Freezes the fill and hides the border, e.g. while a refresh runs. Default: false",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "CountdownBorderProps",
+              "fileName": "src/components/CountdownBorder/CountdownBorder.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CountdownBorderProps",
+                "fileName": "src/components/CountdownBorder/CountdownBorder.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "CountdownBorderProps",
+              "fileName": "src/components/CountdownBorder/CountdownBorder.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CountdownBorderProps",
+                "fileName": "src/components/CountdownBorder/CountdownBorder.tsx"
+              }
+            ]
+          },
+          "style": {
+            "name": "style",
+            "required": false,
+            "type": {
+              "name": "CSSProperties"
+            },
+            "description": "Wrapper style; `stroke`, `strokeWidth` and `borderRadius` style the border.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CountdownBorderProps",
+              "fileName": "src/components/CountdownBorder/CountdownBorder.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CountdownBorderProps",
+                "fileName": "src/components/CountdownBorder/CountdownBorder.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "children": {
+          "name": "children",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "durationMs": {
+          "name": "durationMs",
+          "description": "Length of one fill cycle, in milliseconds.",
+          "type": {
+            "required": true,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "isAnimated": {
+          "name": "isAnimated",
+          "description": "Whether the border shows and fills. Default: true",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        },
+        "resetKey": {
+          "name": "resetKey",
+          "description": "Restarts the fill on this render when it changes. Pass the trigger of the\nreal refresh, so the countdown never drifts from it.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "Key | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "Key | undefined"
+            }
+          }
+        },
+        "isPaused": {
+          "name": "isPaused",
+          "description": "Freezes the fill and hides the border, e.g. while a refresh runs. Default: false",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "style": {
+          "name": "style",
+          "description": "Wrapper style; `stroke`, `strokeWidth` and `borderRadius` style the border.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "CSSProperties"
+          },
+          "table": {
+            "type": {
+              "summary": "CSSProperties"
+            }
+          }
+        }
+      }
+    }
+  }
+}

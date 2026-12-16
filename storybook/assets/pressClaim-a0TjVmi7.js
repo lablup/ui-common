@@ -1,1 +1,0 @@
-import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{Wn as t}from"./iframe-DK09U4y0.js";function n(){for(let e of[...i.watchers])e()}function r(e){return i.watchers.add(e),()=>{i.watchers.delete(e)}}var i;function a(){return(a=e((()=>{i=t(`utils/press-claim/state`,1,()=>({watchers:new Set}))})))()}export{a as n,r,n as t};

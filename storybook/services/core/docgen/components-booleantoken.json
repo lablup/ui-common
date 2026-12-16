@@ -1,0 +1,164 @@
+{
+  "components": {
+    "components-booleantoken": {
+      "id": "components-booleantoken",
+      "path": "./src/components/BooleanToken/BooleanToken.stories.tsx",
+      "name": "BooleanToken",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "BooleanToken",
+        "exportName": "BooleanToken",
+        "filePath": "src/components/BooleanToken/BooleanToken.tsx",
+        "props": {
+          "value": {
+            "name": "value",
+            "required": true,
+            "type": {
+              "name": "boolean | null | undefined"
+            },
+            "description": "The value. Anything but a boolean renders `fallback`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "BooleanTokenProps",
+              "fileName": "src/components/BooleanToken/BooleanToken.tsx"
+            },
+            "declarations": [
+              {
+                "name": "BooleanTokenProps",
+                "fileName": "src/components/BooleanToken/BooleanToken.tsx"
+              }
+            ]
+          },
+          "trueLabel": {
+            "name": "trueLabel",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Label for `true`.",
+            "defaultValue": {
+              "value": "the catalog's uic.BooleanToken.true (\"True\")"
+            },
+            "parent": {
+              "name": "BooleanTokenProps",
+              "fileName": "src/components/BooleanToken/BooleanToken.tsx"
+            },
+            "declarations": [
+              {
+                "name": "BooleanTokenProps",
+                "fileName": "src/components/BooleanToken/BooleanToken.tsx"
+              }
+            ]
+          },
+          "falseLabel": {
+            "name": "falseLabel",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Label for `false`.",
+            "defaultValue": {
+              "value": "the catalog's uic.BooleanToken.false (\"False\")"
+            },
+            "parent": {
+              "name": "BooleanTokenProps",
+              "fileName": "src/components/BooleanToken/BooleanToken.tsx"
+            },
+            "declarations": [
+              {
+                "name": "BooleanTokenProps",
+                "fileName": "src/components/BooleanToken/BooleanToken.tsx"
+              }
+            ]
+          },
+          "fallback": {
+            "name": "fallback",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Rendered when `value` is not a boolean.",
+            "defaultValue": {
+              "value": "\"-\""
+            },
+            "parent": {
+              "name": "BooleanTokenProps",
+              "fileName": "src/components/BooleanToken/BooleanToken.tsx"
+            },
+            "declarations": [
+              {
+                "name": "BooleanTokenProps",
+                "fileName": "src/components/BooleanToken/BooleanToken.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "value": {
+          "name": "value",
+          "description": "The value. Anything but a boolean renders `fallback`.",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "boolean | null | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean | null | undefined"
+            }
+          }
+        },
+        "trueLabel": {
+          "name": "trueLabel",
+          "description": "Label for `true`.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "the catalog's uic.BooleanToken.true (\"True\")"
+            }
+          }
+        },
+        "falseLabel": {
+          "name": "falseLabel",
+          "description": "Label for `false`.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "the catalog's uic.BooleanToken.false (\"False\")"
+            }
+          }
+        },
+        "fallback": {
+          "name": "fallback",
+          "description": "Rendered when `value` is not a boolean.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            },
+            "defaultValue": {
+              "summary": "\"-\""
+            }
+          }
+        }
+      }
+    }
+  }
+}
