@@ -5,6 +5,8 @@ Versioning follows the policy in [CONTRIBUTING.md](CONTRIBUTING.md#versioning).
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-16 (Astryx 0.7.26)
+
 Astryx 0.7.17 → 0.7.26 (`@astryxdesign/lab` 0.7.26-canary.g7dfb1fb), taken inside its first day ahead of the repository's release-age quarantine (`pnpm-workspace.yaml` exempts the four exact versions). Astryx's own release notes: https://github.com/facebook/astryx/releases/tag/v0.7.18 through https://github.com/facebook/astryx/releases/tag/v0.7.26. `ui-common upgrade` across this version runs Astryx's one codemod for the span, `migrate-tablist-full-bleed-to-edge` (0.7.23), and moves the lab pin and its core override. **Breaking:** lab drops names that moved to core or were removed, lab's `Tour` has a new API, rendering defaults change (see Changed), and consumers set the `@astryxdesign/lab` core override to `0.7.26`.
 
 ### Added
@@ -48,14 +50,6 @@ Astryx 0.7.17 → 0.7.26 (`@astryxdesign/lab` 0.7.26-canary.g7dfb1fb), taken ins
 - **Dependencies.** Runtime: `lucide-react` ^1.70.0 to ^1.91.0 (it redraws `CircleHelp`, the `Form.Item` tooltip glyph, and `Inbox`) and `intl-messageformat` ^11.2.15 to ^12.2.1 (ui-common's declarations do not reference its types). Development only: Storybook 11.0.5 (`storybook`, `@storybook/addon-docs`, `@storybook/addon-vitest`, `@storybook/react-vite`, `eslint-plugin-storybook`; `@vueless/storybook-dark-mode` declares Storybook 10 and is allowed 11 in `peerDependencyRules`; the docs' prop tables now come from Storybook's server-side docgen, which reads a component's own props where `react-docgen-typescript` listed some wrong ones, such as `Form`'s instance methods), `playwright` 1.66.0 with the matching CI image and new visual baselines, `jsdom` 31 and `@types/node` 26. The repository's CI runs every job that executes Node on Node 26. `engines` are unchanged.
 - **Dependency refresh (development tooling, #210).** It moved no runtime dependency, peer range or Astryx pin, and left the built CSS and type declarations as 0.2.2's (declarations differ only in import quote style). `@stylexjs/stylex` 0.19.2 is the version the library is built and tested against. The repository uses pnpm 12.29.0 (`packageManager`). Development only: `typescript` 6.0, `eslint` and `@eslint/js` 10, `eslint-plugin-react-hooks` 7.1 (with the same two rules as before; its React Compiler rules are not turned on), `vite-plugin-dts` 5, `@testing-library/jest-dom` 8, `vite` 8.4, `vitest` 5.1.2, `typescript-eslint` 8.76, `prettier` 3.10, `sass`, `globals`, `@vitejs/plugin-react` and `@types/react`; for `@lablup/ui-common-cli`, `jscodeshift`, `postcss` and `postcss-selector-parser` within their ranges. Held back: `typescript` 7 (`typescript-eslint` supports below 6.1).
 
-### Removed
-
-- From `@lablup/ui-common/lab`, because Astryx moved them to core: `InfoTip` (and `InfoTipProps`, `InfoTipSize`), `CommentPin` (`CommentPinParticipant` is now `CommentUser`), `ListInput` and its types, `SelectableCardGroup` (`SelectableCardGroupItem` is gone: a `SelectableCard` with a `value` joins the group, typed `SelectableCardMemberProps`), and `TransferList`, `TransferListSelector`, `transferListVars` and their types. Import them from the root entry or their new subpaths.
-- From `@lablup/ui-common/lab`, because lab removed them: the weighted icon family (`SVGIcon`, `WeightedSVGIcon`, `WeightedIconSprite`, `buildWeightedIcon`, `ICON_WEIGHTS`, `iconVars`, `opticalSize`, `variations`, `parseSVGPaths`, `registerWeightProbe`, `weightedIconSymbolId`, the starter icons `starterIcons` and `weightedStarterIcons` with every `*Icon` and `*WeightedIcon`, and their types). Lab's successor is `IconNext` with the Topoicon set; Lucide icons through `@lablup/ui-common` are unaffected.
-- `TourStepProps`, `TourDismissSource` and `UseTourReturn` (see the lab `Tour` entry under Changed).
-
-## [0.2.2] - 2026-12-08 (Astryx 0.7.17)
-
 ### Fixed
 
 - **`Modal` / `DeleteConfirmModal`: no close while the primary action is
@@ -69,6 +63,20 @@ Astryx 0.7.17 → 0.7.26 (`@astryxdesign/lab` 0.7.26-canary.g7dfb1fb), taken ins
   backend.ai-ui's `BAIModal` does with `okButtonProps.loading`.
   `AlertModal`, which draws its own buttons, does the same while
   `isActionLoading` is set: Escape does nothing and Cancel is disabled.
+  Another `clickAction` pending elsewhere in the app keeps the modal blocked
+  until that one ends too (React ends entangled transitions together; #204,
+  accepted as a known limitation). The fix merged after 0.2.2 was tagged, so
+  it ships here, not in 0.2.2.
+
+### Removed
+
+- From `@lablup/ui-common/lab`, because Astryx moved them to core: `InfoTip` (and `InfoTipProps`, `InfoTipSize`), `CommentPin` (`CommentPinParticipant` is now `CommentUser`), `ListInput` and its types, `SelectableCardGroup` (`SelectableCardGroupItem` is gone: a `SelectableCard` with a `value` joins the group, typed `SelectableCardMemberProps`), and `TransferList`, `TransferListSelector`, `transferListVars` and their types. Import them from the root entry or their new subpaths.
+- From `@lablup/ui-common/lab`, because lab removed them: the weighted icon family (`SVGIcon`, `WeightedSVGIcon`, `WeightedIconSprite`, `buildWeightedIcon`, `ICON_WEIGHTS`, `iconVars`, `opticalSize`, `variations`, `parseSVGPaths`, `registerWeightProbe`, `weightedIconSymbolId`, the starter icons `starterIcons` and `weightedStarterIcons` with every `*Icon` and `*WeightedIcon`, and their types). Lab's successor is `IconNext` with the Topoicon set; Lucide icons through `@lablup/ui-common` are unaffected.
+- `TourStepProps`, `TourDismissSource` and `UseTourReturn` (see the lab `Tour` entry under Changed).
+
+## [0.2.2] - 2026-12-08 (Astryx 0.7.17)
+
+### Fixed
 
 - **A `ChartTooltipSurface` returned from a lab `ChartTooltip` or
   `RadialTooltip` `render` is the only balloon (#199).** Lab's card around it
@@ -2704,7 +2712,10 @@ mid-migration.
   validation, and a clean external React install fixture.
 - Apache-2.0 license and the initial public boundary rules.
 
-[Unreleased]: https://github.com/lablup/ui-common/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/lablup/ui-common/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/lablup/ui-common/compare/v0.2.2...v0.3.0
+[0.2.2]: https://github.com/lablup/ui-common/compare/v0.2.1...v0.2.2
+[0.2.1]: https://github.com/lablup/ui-common/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/lablup/ui-common/compare/v0.2.0-alpha.21...v0.2.0
 [0.2.0-alpha.21]: https://github.com/lablup/ui-common/compare/v0.2.0-alpha.20...v0.2.0-alpha.21
 [0.2.0-alpha.20]: https://github.com/lablup/ui-common/compare/v0.2.0-alpha.19...v0.2.0-alpha.20
