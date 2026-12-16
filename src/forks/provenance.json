@@ -1,14 +1,14 @@
 {
   "ComplexSelector": {
     "package": "@astryxdesign/core",
-    "version": "0.7.17",
+    "version": "0.7.26",
     "upstream": "https://github.com/facebook/astryx/pull/6362",
     "files": {
-      "src/ComplexSelector/ComplexSelector.tsx": "c19553aafc5e7c16a7ffa3ed80823d53456c75cd5afc69224ff49685aa755b61",
+      "src/ComplexSelector/ComplexSelector.tsx": "ba6a69f94c472237f1c35e84cacd6a561b6d01878847519701af176f46322b53",
       "src/ComplexSelector/index.ts": "c9bc2038a5bbd40668905c29ebdf626a0375d51a00fad0ee7a8e0aa084f159bd",
       "src/hooks/useResolvedRequired.ts": "78fae8b7495759f9384a2cd75a3803646787bdf7eb764a1d9da7dc369d47e215",
-      "dist/ComplexSelector/ComplexSelector.js": "d0177dd661e057296cbb0c01e0c74a372b1946fc37613b1e24b7cabb97fa2677",
-      "dist/utils/interactionOverlay.stylex.js": "e198c951ce6ecd01f304c1d67f3ea7493294faed7129db73da2566550f601d8b",
+      "dist/ComplexSelector/ComplexSelector.js": "416f16825f912b61406a4236407634e4294f9b9c642611ab51cd8febec8ac8b3",
+      "dist/utils/interactionOverlay.stylex.js": "9471b2042f704ab7bfec468d109d96540a702fa7a6c109b7106d4bb089a23379",
       "src/Field/fieldParts.ts": "67444f567388150535f53437f686d0c950a5360f2e9f15b0ff941f6f5ac74083",
       "src/hooks/useBusyAnnouncement.ts": "ad49bcccafe13863bbde5c936af92c4eee25d0c13491960bfb713c47d66e4af1"
     },
@@ -25,22 +25,22 @@
   },
   "Drawer": {
     "package": "@astryxdesign/core",
-    "version": "0.7.17",
+    "version": "0.7.26",
     "upstream": null,
-    "notes": "Deliberate divergence beyond a fix: a scrimless drawer opens with show() and a z-index (base 1000, later drawers above) instead of upstream's manual popover (showPopover), because ui-common's Modal and notification stack are z-index surfaces a top-layer drawer would cover; aria-modal passes through; a scrimmed (modal) drawer provides its dialog through ModalPortalContext so ui-common's Modal opened inside renders there, in the top layer. Escape routing is upstream's. On an Astryx bump, keep these until ui-common's Modal and notification stack are top layer and Astryx passes aria-modal through. Since 0.7.7, core's private useModalOutlet (toast viewport hosted in an open modal drawer) and ModalAnnounceProvider (announcements from inside the modal drawer) are left out, as is LayerContentBoundary; the stateless helpers 0.7.7 added are inlined. Since 0.7.12 upstream returns focus to the opener when the drawer is removed while open; the fork does so through src/forks/focusReturn.ts, upstream's prepareFocusReturnOnRemoval less its focus-ring rule (core's private interaction-modality state).",
+    "notes": "Deliberate divergence beyond a fix: a scrimless drawer opens with show() and a z-index (base 1000, later drawers above) instead of upstream's manual popover (showPopover), because ui-common's Modal and notification stack are z-index surfaces a top-layer drawer would cover; aria-modal passes through; a scrimmed (modal) drawer provides its dialog through ModalPortalContext so ui-common's Modal opened inside renders there, in the top layer. Escape routing is upstream's. On an Astryx bump, keep these until ui-common's Modal and notification stack are top layer and Astryx passes aria-modal through. Since 0.7.7, core's private useModalOutlet (toast viewport hosted in an open modal drawer) and ModalAnnounceProvider (announcements from inside the modal drawer) are left out, as is LayerContentBoundary; the stateless helpers 0.7.7 added are inlined. Since 0.7.12 upstream returns focus to the opener when the drawer is removed while open; the fork does so through src/forks/focusReturn.ts, upstream's prepareFocusReturnOnRemoval less its focus-ring rule (core's private interaction-modality state). Since 0.7.26 upstream checks at close whether focus is stranded (trackLayerFocus / isLayerFocusStranded in utils/focusReturn.ts, drawerFrameFocus.ts) before returning it to the opener; those read core's open-layer records, shared module state, so the fork keeps returning focus to the opener on every close.",
     "files": {
-      "src/Drawer/Drawer.tsx": "c472f926679349d833b03682b772d9e4f714524c362b6663d1b4fdab8840ea25",
-      "src/Drawer/useDrawerDialogPresence.ts": "404df1357afdad7403a4aac12468831d587eff7d4f8c86dd4240c5311179475e",
+      "src/Drawer/Drawer.tsx": "59fbc397899bdb058233da4da88ed254107732cf3b724392800713381459aa84",
+      "src/Drawer/useDrawerDialogPresence.ts": "cfdbe6123fd47015fdcd6c5ceb0c81cb6e8e216d3fe554cfa1679b3bf1073b8a",
       "src/Drawer/index.ts": "9361a3abfdb99a10cae6473e3ad1095fb6845c695673d44ec4ac7f104d0533cd",
-      "dist/Drawer/Drawer.js": "8fbe0be85deeca58cfdcc4646de1a51576c8a6195e33c3e02535e45c45b1dd55",
+      "dist/Drawer/Drawer.js": "56d661d53d7b1ed92d3cc82e39bf08b3ad02e7b5c29fc048ab8012d691f85925",
       "dist/Layer/layerStructureReset.stylex.js": "c0699e4e2b709929d205dc171ff5d474b0b95865420f31c327855a993e277844",
       "src/hooks/useIsHydrating.ts": "61c0a3581a6fa2b8a40dc47e4b1343b4d75d54c854df27060e747662af7747c0",
       "src/hooks/useSettledOpen.ts": "d95838c17f12a86bec1090e2cc3cbd2bf8370d02a18a20ad5e49214b77bbf30c",
       "src/Layer/useBackdropPress.ts": "16631bac61a53f9d01eca22f114be09966a86a41a0049dfd7475d9a8c3bb0c2a",
       "src/utils/chainEventHandlers.ts": "12375fe37071db75ab037fe6ed620b79a864553c8e452a3278bd7dfc14e41613",
-      "src/Layer/layerClickBoundary.ts": "4cdce6e435c278b268fdd1870b57ab75d77db2249e0d6820108e5319a5f9ef28",
+      "src/Layer/layerClickBoundary.ts": "e7ea951b60894292188b4ba527be9b29ed0ca7c57a3da16e16d9f22ae94acac7",
       "src/privateAttributes/layerRoot.stylex.ts": "ebe9c6261aabb5e6faf5391d0aa24eafd9cf1ebfd3c760ff90d7beba0fe5e621",
-      "src/utils/focusReturn.ts": "ea0c2ab23b47be146fb3e27159f973b7c17157f99a25b357fd501159424c04a0"
+      "src/utils/focusReturn.ts": "d9a365cb29f7aca8af77f628d3bbd45172d11f40a9705c96528e27e7ca44daae"
     },
     "styles": {
       "file": "src/forks/Drawer/Drawer.styles.ts",
@@ -56,27 +56,9 @@
       ]
     }
   },
-  "Tour": {
-    "package": "@astryxdesign/lab",
-    "version": "0.7.17-canary.g4493a3c",
-    "upstream": null,
-    "notes": "Since 0.7.17-canary.g4493a3c the step's callout is a non-modal useLayer anchored to the highlight box, not a Popover. Lab reads prepareFocusReturnOnRemoval and useInteractionModalityTracking from @astryxdesign/core/internal/touch, core's entry for its own packages: the fork returns focus through src/forks/focusReturn.ts (upstream's helper less its focus-ring rule) and leaves the modality tracking, which only feeds that rule, out. On a bump, re-check whether lab still hides and re-promotes the highlight overlay (Tour.fork.test.tsx).",
-    "files": {
-      "src/Tour/Tour.tsx": "7a4326971058118279e27061e8dea7040fb2482458497b2cc448747526160558",
-      "src/Tour/TourStep.tsx": "be31e806fa87d74db57adac2419ff7831f9cd38c922007c4ab3ca39e4fab9768",
-      "src/Tour/TourContext.ts": "649485eea13fcb7d8467c8cef6781c341fc6f2a640c5b1cc7ec5b3ebf1a41d70",
-      "src/Tour/useTour.ts": "431878830f7c070e7520dd8c402e6c8cfab1e5ececefa289b3058791ec0ac49b",
-      "src/Tour/index.ts": "127c290fb8ed1a977d282e0dd407724c0f133634ec8f38b515dc038f1da2efa8",
-      "dist/Tour/TourStep.js": "df64bd88bf2da0d054450ea525516bf375cb7115677f0720a38ae4c8ace824d8"
-    },
-    "styles": {
-      "file": "src/forks/Tour/TourStep.styles.ts",
-      "from": [{ "file": "dist/Tour/TourStep.js", "consts": ["styles"] }]
-    }
-  },
   "Stat": {
     "package": "@astryxdesign/lab",
-    "version": "0.7.17-canary.g4493a3c",
+    "version": "0.7.26-canary.g7dfb1fb",
     "upstream": null,
     "notes": "An addition, not a fix: deltaTooltip, a tooltip anchored to the delta that the delta takes keyboard focus for, with media outside it. Without deltaTooltip the markup is upstream's. On an Astryx bump, keep it until lab has a way to explain the delta.",
     "files": {
@@ -96,15 +78,15 @@
   },
   "Switch": {
     "package": "@astryxdesign/core",
-    "version": "0.7.17",
+    "version": "0.7.26",
     "upstream": null,
     "wrappedBy": "Switch",
     "files": {
-      "src/Switch/Switch.tsx": "816724ef1fe43542c1cb0bc4a58042fa0627d3f4ffab28ae50ff39dbe2bb4c03",
+      "src/Switch/Switch.tsx": "05caee152bcb14d536456f62b6259fa801dcb082f6ec4d302a39b9fbec03f76c",
       "src/Switch/index.ts": "9f6c578ddda5ded3fb8da92243095ede0a62ffa4e2f0d5e49996153f1f0212d5",
-      "dist/Switch/Switch.js": "a948c68b683915374948882e18be31fa1df4bc679bbc6e5805673b25a8a8841d",
+      "dist/Switch/Switch.js": "a577e3827a87fc17e0515ffac3941219bf24366b07467a3006c55c862798276d",
       "dist/Switch/switch.markers.stylex.js": "46f763479368037c8da5ad3b5ec7fdc17d8e4414626b5d2e16220cd376fe9bba",
-      "dist/utils/interactionOverlay.stylex.js": "e198c951ce6ecd01f304c1d67f3ea7493294faed7129db73da2566550f601d8b",
+      "dist/utils/interactionOverlay.stylex.js": "9471b2042f704ab7bfec468d109d96540a702fa7a6c109b7106d4bb089a23379",
       "src/privateAttributes/pressHoldsDrag.stylex.ts": "7c2cfa1fe06a7f05f4136b1796355ac3bce483e5c7c2d7c7d8e1b3e73fcb5292"
     },
     "styles": {
@@ -136,16 +118,16 @@
   },
   "FileInput": {
     "package": "@astryxdesign/core",
-    "version": "0.7.17",
+    "version": "0.7.26",
     "upstream": null,
     "wrappedBy": "FileInput",
     "files": {
-      "src/FileInput/FileInput.tsx": "07557369c6c07c5c6c87aaa88df4790222330ac08413418649891d025f4ccd38",
+      "src/FileInput/FileInput.tsx": "f2ebf9c4461e52e02f13ca7ea1f7006eb7145c8e3353dcf6098ba01354f366f4",
       "src/FileInput/index.ts": "998d91e1ba729be2d77c038609d41c6f6486298769827ac820890df4be356b5f",
       "src/Field/fieldParts.ts": "67444f567388150535f53437f686d0c950a5360f2e9f15b0ff941f6f5ac74083",
-      "dist/FileInput/FileInput.js": "fe73d0eb430bb948a67edc117db2c8ee8c0f52775632ecdd0ec50e0f1ac23c2a",
+      "dist/FileInput/FileInput.js": "b779f0e4aa3c9d7eb8f6c7cfdefff2d4d9b16e632b59e758aebf9b48de50d9d1",
       "src/hooks/useResolvedRequired.ts": "78fae8b7495759f9384a2cd75a3803646787bdf7eb764a1d9da7dc369d47e215",
-      "src/i18n/useListFormatter.ts": "78003e1209a54105d09e38c1cf420302611da918a0893b5cdfd69fd7f92100cc",
+      "src/i18n/useListFormatter.ts": "95620fe339ab8a55ab06b5c392635f5ec06149d57cc4cdfb1f60a50d97213f9c",
       "src/hooks/useBusyAnnouncement.ts": "ad49bcccafe13863bbde5c936af92c4eee25d0c13491960bfb713c47d66e4af1"
     },
     "styles": {

@@ -781,7 +781,7 @@ export function Board<D = unknown>({
     (operation: BoardOperation, itemId: string) =>
     (event: PointerEvent<HTMLButtonElement>) => {
       if (event.button !== 0 || transitionRef.current?.pointer) return;
-      // jsdom has no pointer capture.
+      // Some test environments have no pointer capture.
       if (typeof event.currentTarget.setPointerCapture === "function") {
         event.currentTarget.setPointerCapture(event.pointerId);
       }

@@ -362,7 +362,9 @@ describe("PagedSelector popup: disabled options", () => {
     const [plain, withReason] = optionRows();
     expect(withReason).toHaveAttribute("aria-disabled", "true");
     expect(
-      within(withReason!).queryByText("No access", { ignore: '[role="tooltip"] *' }),
+      within(withReason!).queryByText("No access", {
+        ignore: '[role="tooltip"] *, [data-astryx-tooltip-description] *',
+      }),
     ).not.toBeNull();
     expect(plain!.querySelector('[role="tooltip"]')).toBeNull();
     await user.click(withReason!);
@@ -379,10 +381,11 @@ describe("PagedSelector popup: disabled options", () => {
     );
     await user.click(trigger());
 
-    const tooltip = screen.getByRole("tooltip", { hidden: true });
-    expect(tooltip).toHaveTextContent("No access");
-    expect(tooltip).not.toHaveAttribute("popover-open");
+    // The bubble mounts on the first show.
+    expect(screen.queryByRole("tooltip", { hidden: true })).toBeNull();
     await user.hover(optionRows()[0]!);
+    const tooltip = await screen.findByRole("tooltip", { hidden: true });
+    expect(tooltip).toHaveTextContent("No access");
     await waitFor(() => expect(tooltip).toHaveAttribute("popover-open"));
   });
 

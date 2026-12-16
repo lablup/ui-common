@@ -110,8 +110,10 @@ describe("OverlayScrollbar", () => {
     const thumb = container.querySelector<HTMLElement>(".uic-overlay-scrollbar__thumb");
     const thumbHeight = (900 / 1727) * 900;
     const maxTop = 900 - thumbHeight;
-    expect(thumb?.style.height).toBe(`${thumbHeight}px`);
-    expect(thumb?.style.transform).toBe(`translateY(${maxTop}px)`);
+    // jsdom, like a browser, serialises lengths to six significant digits.
+    expect(parseFloat(thumb?.style.height ?? "")).toBeCloseTo(thumbHeight, 2);
+    const translateY = /^translateY\((.+)px\)$/.exec(thumb?.style.transform ?? "")?.[1];
+    expect(Number(translateY)).toBeCloseTo(maxTop, 2);
     expect(container.querySelector(".uic-overlay-scrollbar")).toHaveAttribute(
       "data-scrollable",
       "true",

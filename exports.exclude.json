@@ -22,20 +22,6 @@
   {
     "name": "lab",
     "exports": [
-      "Tour",
-      "TourProps",
-      "TourStep",
-      "TourStepProps",
-      "useTour",
-      "UseTourReturn",
-      "TourDismissSource"
-    ],
-    "replacedBy": "Tour",
-    "reason": "A step's highlight is promoted into the top layer once, so under StrictMode the spotlight dim no longer covers the callout."
-  },
-  {
-    "name": "lab",
-    "exports": [
       "Stat",
       "StatProps",
       "StatDelta",
@@ -209,6 +195,16 @@
   },
   {
     "name": "internal/shared-context",
+    "replacedBy": null,
+    "reason": "Astryx's internal entry for its own packages (lab imports it), outside Astryx's public API and compatibility promise; consumers never import it."
+  },
+  {
+    "name": "internal/tour",
+    "replacedBy": null,
+    "reason": "Astryx's internal entry for its own packages (lab's Tour imports it), outside Astryx's public API and compatibility promise; consumers never import it."
+  },
+  {
+    "name": "internal/module-loader",
     "replacedBy": null,
     "reason": "Astryx's internal entry for its own packages (lab imports it), outside Astryx's public API and compatibility promise; consumers never import it."
   }

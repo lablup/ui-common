@@ -188,8 +188,9 @@ describe("SkeletonChart", () => {
     it("should handle rem height", () => {
       const { container } = render(<SkeletonChart height="20rem" />);
 
-      const chart = container.querySelector(".uic-skeleton-chart");
-      expect(chart).toHaveStyle({ height: "20rem" });
+      // The length reaches the element as given; jsdom computes it to 320px.
+      const chart = container.querySelector<HTMLElement>(".uic-skeleton-chart");
+      expect(chart?.style.height).toBe("20rem");
     });
   });
 

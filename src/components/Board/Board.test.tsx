@@ -106,7 +106,7 @@ describe("Board", () => {
     }));
     const { container } = renderBoard({ items });
     const grid = container.querySelector(".uic-board__grid") as HTMLElement;
-    expect(grid.style.gridTemplateColumns).toBe("repeat(8, minmax(0, 1fr))");
+    expect(grid.style.gridTemplateColumns).toBe("repeat(8, minmax(0px, 1fr))");
     expect(items.map((_, i) => placement(`Item ${i}`))).toEqual(
       items.map((_, i) => `${i + 1} / span 1 | 1 / span 2`),
     );
@@ -115,7 +115,7 @@ describe("Board", () => {
   it("lays the items out on the grid for the measured width", () => {
     const { container } = renderBoard();
     const grid = container.querySelector(".uic-board__grid") as HTMLElement;
-    expect(grid.style.gridTemplateColumns).toBe("repeat(4, minmax(0, 1fr))");
+    expect(grid.style.gridTemplateColumns).toBe("repeat(4, minmax(0px, 1fr))");
     expect(placement("Alpha")).toBe("1 / span 2 | 1 / span 2");
     expect(placement("Beta")).toBe("3 / span 2 | 1 / span 2");
     expect(placement("Gamma")).toBe("1 / span 4 | 3 / span 2");
@@ -174,7 +174,7 @@ describe("Board", () => {
     containerWidth = 500;
     const { container } = renderBoard();
     const grid = container.querySelector(".uic-board__grid") as HTMLElement;
-    expect(grid.style.gridTemplateColumns).toBe("repeat(1, minmax(0, 1fr))");
+    expect(grid.style.gridTemplateColumns).toBe("repeat(1, minmax(0px, 1fr))");
     expect(placement("Alpha")).toBe("1 / span 1 | 1 / span 2");
     expect(placement("Beta")).toBe("1 / span 1 | 3 / span 2");
     expect(placement("Gamma")).toBe("1 / span 1 | 5 / span 2");
@@ -405,11 +405,15 @@ describe("Board", () => {
 
   describe("pointer", () => {
     // jsdom has no layout: the grid is 800px wide (four 200px columns, no
-    // gap), a 2x2 item measures 400x200 (100px rows), and the grid's top is
-    // whatever the test says it is.
+    // gap), a 2x2 item measures 400x200, and the grid's top is whatever the
+    // test says it is. Rows are Board.css's default 96px, which jsdom reads
+    // from `grid-auto-rows: var(--board-row-height, 96px)`.
     let gridTop = 300;
     let restore: () => void;
     beforeEach(() => {
+      // jsdom models one mouse (pointer 1) and, like a browser, throws when
+      // asked to capture any other pointer; these tests press with several.
+      vi.spyOn(Element.prototype, "setPointerCapture").mockImplementation(() => {});
       const original = Element.prototype.getBoundingClientRect;
       Element.prototype.getBoundingClientRect = function (this: Element) {
         if (this.classList.contains("uic-board__grid")) {
@@ -438,7 +442,10 @@ describe("Board", () => {
         Element.prototype.getBoundingClientRect = original;
       };
     });
-    afterEach(() => restore());
+    afterEach(() => {
+      restore();
+      vi.restoreAllMocks();
+    });
 
     const press = (handle: HTMLElement, pointerId: number, x: number, y: number) =>
       fireEvent.pointerDown(handle, { pointerId, button: 0, clientX: x, clientY: y });
@@ -552,21 +559,21 @@ describe("Board", () => {
       // Pointer steps are not announced; the cells under the item are tinted.
       expect(liveText()).toBe("Dragging.");
       expect(shell("Alpha")).toHaveClass("uic-board-item--dragging");
-      expect(shell("Alpha").style.transform).toBe("translate(90px, 0px)");
+      expect(shell("Alpha").style.transform).toBe("translate(90px)");
       expect(hoveredCells()).toEqual(["1,1", "2,1", "1,2", "2,2"]);
       expect(directionButtons("Alpha")).toEqual([]);
 
       // Half over Beta: a conflict, nothing else moves.
       fireEvent.pointerMove(handle, { pointerId: 1, clientX: 260, clientY: 350 });
       expect(liveText()).toBe("Dragging.");
-      expect(shell("Alpha").style.transform).toBe("translate(210px, 0px)");
+      expect(shell("Alpha").style.transform).toBe("translate(210px)");
       expect(hoveredCells()).toEqual(["2,1", "3,1", "2,2", "3,2"]);
       expect(shell("Beta").style.transform).toBe("");
 
       // Over Beta: Beta slides into Alpha's place.
       fireEvent.pointerMove(handle, { pointerId: 1, clientX: 450, clientY: 350 });
       expect(hoveredCells()).toEqual(["3,1", "4,1", "3,2", "4,2"]);
-      expect(shell("Beta").style.transform).toBe("translate(-400px, 0px)");
+      expect(shell("Beta").style.transform).toBe("translate(-400px)");
 
       fireEvent.pointerUp(handle, { pointerId: 1 });
       expect(liveText()).toBe("Move committed.");
@@ -659,10 +666,10 @@ describe("Board", () => {
       expect(hoveredCells()).toHaveLength(9);
       expect(hoveredCells()[8]).toBe("3,3");
 
-      // Never under the minimum spans.
+      // Never under the minimum spans: one 200px column, two 96px rows.
       fireEvent.pointerMove(handle, { pointerId: 1, clientX: 100, clientY: 100 });
       expect(shell("Alpha").style.width).toBe("200px");
-      expect(shell("Alpha").style.height).toBe("200px");
+      expect(shell("Alpha").style.height).toBe("192px");
 
       fireEvent.pointerMove(handle, { pointerId: 1, clientX: 545, clientY: 595 });
       fireEvent.pointerUp(handle, { pointerId: 1 });

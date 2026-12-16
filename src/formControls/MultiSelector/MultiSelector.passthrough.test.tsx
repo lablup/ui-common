@@ -40,6 +40,15 @@ vi.mock("@astryxdesign/core/Tooltip", async (importOriginal) => {
 
 import { MultiSelector } from "./MultiSelector";
 
+/**
+ * The tooltip once it has shown, or before then its hidden description: Astryx
+ * mounts the bubble on the first show and describes the trigger with a hidden
+ * copy of the text until then.
+ */
+const tooltip = () =>
+  screen.queryByRole("tooltip", { hidden: true }) ??
+  document.querySelector<HTMLElement>("[data-astryx-tooltip-description]");
+
 beforeEach(() => {
   // jsdom has no Popover API; the selectors' surfaces call it on mount.
   HTMLElement.prototype.showPopover = vi.fn();
@@ -77,7 +86,7 @@ describe("MultiSelector without showSelectedOptionsTooltip", () => {
       expect(props["aria-describedby"]).toBe("hint");
     }
     expect(spies.useTooltip).not.toHaveBeenCalled();
-    expect(screen.queryByRole("tooltip", { hidden: true })).toBeNull();
+    expect(tooltip()).toBeNull();
     expect(trigger.getAttribute("aria-describedby")?.split(" ")).toContain("hint");
     expect(ref.current).toBe(trigger);
   });
@@ -92,6 +101,6 @@ describe("MultiSelector without showSelectedOptionsTooltip", () => {
       />,
     );
     expect(spies.useTooltip).toHaveBeenCalled();
-    expect(screen.getByRole("tooltip", { hidden: true })).toHaveTextContent("North");
+    expect(tooltip()).toHaveTextContent("North");
   });
 });

@@ -59,7 +59,7 @@ export function TriggerTooltip({
   );
   const { describedBy } = tooltip;
   useLayoutEffect(() => {
-    onDescribedBy(isEnabled ? describedBy : undefined);
+    onDescribedBy(isEnabled ? describedBy || undefined : undefined);
     return () => onDescribedBy(undefined);
   }, [onDescribedBy, describedBy, isEnabled]);
   return isEnabled ? tooltip.renderTooltip(renderContent()) : null;
