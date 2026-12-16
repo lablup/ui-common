@@ -1,1 +1,0 @@
-import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{hr as t}from"./iframe-COAEo7Fc.js";import{n,t as r}from"./Stack-DLQgMxKE.js";function i({ref:e,justify:t,align:n,hAlign:i,vAlign:o,...s}){return(0,a.jsx)(r,{...s,direction:`vertical`,hAlign:i??n,vAlign:o??t,ref:e})}var a;function o(){return(o=e((()=>{n(),a=t(),i.displayName=`VStack`})))()}export{o as n,i as t};
