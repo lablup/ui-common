@@ -22,7 +22,9 @@
  * - **The caller's key handlers run first.** A key the caller prevents in
  *   `onKeyDownCapture` stops there: neither this component nor lab acts on it.
  * - **Language values.** With no `tokenizer`, a language Astryx ships only as
- *   a value (TOML, GraphQL, Dockerfile, ...) is highlighted by name.
+ *   a value (TOML, GraphQL, Dockerfile, ...) is highlighted by name, below
+ *   2,000 characters: from there lab tokenizes by name only and ignores
+ *   `tokenizer`.
  * - **Layout.** `isWrapped` wraps long lines; the text box fills a height
  *   the caller gives the editor, so a click below the last line lands in it.
  */
@@ -115,6 +117,23 @@ function placeCaretIn(textbox: HTMLElement, offset: number) {
   selection.addRange(range);
 }
 
+/**
+ * Makes the text box read `to` instead of `from` by changing the end of its
+ * last text node: a new node would drop the CSS Highlight ranges lab set on
+ * the old one, and lab does not set them again for an unchanged value.
+ */
+function replaceTextEnd(textbox: HTMLElement, from: string, to: string) {
+  const walker = document.createTreeWalker(textbox, NodeFilter.SHOW_TEXT);
+  let last: Text | null = null;
+  for (let node = walker.nextNode(); node; node = walker.nextNode())
+    last = node as Text;
+  const removed = from.length - to.length;
+  if (last && to.startsWith(from)) last.appendData(to.slice(from.length));
+  else if (last && from.startsWith(to) && last.length >= removed)
+    last.deleteData(last.length - removed, removed);
+  else textbox.textContent = to;
+}
+
 export function CodeEditor({
   value,
   onChange,
@@ -180,6 +199,18 @@ export function CodeEditor({
   // it is the extra one: this component's, or one the browser added itself.
   const handleShownChange = (shown: string) => {
     const textbox = textboxOf(rootRef.current);
+    if (
+      hasExtraNewline &&
+      shown.length > shownText.length &&
+      shown.startsWith(shownText)
+    ) {
+      // Typed after the extra newline, where the caret shows on the empty last
+      // line: the text goes before that newline.
+      const next = value + shown.slice(shownText.length);
+      pendingCaretRef.current = next.length;
+      commit(next);
+      return;
+    }
     const caret = (textbox && selectionOffsetsIn(textbox)?.[1]) ?? null;
     const keepsExtraNewline =
       shown.endsWith("\n") && (caret === null ? hasExtraNewline : caret < shown.length);
@@ -188,7 +219,7 @@ export function CodeEditor({
     if (next === value) {
       // Only the extra newline was deleted: no render follows to restore it.
       if (textbox && shown !== shownText) {
-        textbox.textContent = shownText;
+        replaceTextEnd(textbox, shown, shownText);
         placeCaretIn(textbox, nextCaret);
       }
       return;
@@ -201,24 +232,16 @@ export function CodeEditor({
   const handleKeyDownCapture = (event: KeyboardEvent<HTMLDivElement>) => {
     if (event.nativeEvent === nudgeRef.current) return;
     onKeyDownCapture?.(event);
-    // A key the caller prevented is the caller's: lab does not see it either.
-    if (event.defaultPrevented) {
-      event.stopPropagation();
-      return;
-    }
-    if (!isEditable) return;
     const wasEscapeArmed = isEscapeArmedRef.current;
     if (event.key !== "Escape" && !MODIFIER_KEYS.has(event.key)) {
       isEscapeArmedRef.current = false;
     }
-    if (event.nativeEvent.isComposing || event.keyCode === 229) {
-      event.stopPropagation();
-      return;
-    }
     const textbox = textboxOf(rootRef.current);
-    // Lab ends its "Escape, then Tab" mode on the next key it sees, so a key
-    // stopped here is followed by one it does see.
+    // Stopping the key here also keeps it from the caller's `onKeyDown`, so
+    // that runs first; true when it prevented the key. Lab ends its "Escape,
+    // then Tab" mode on the next key it sees, so it is sent one.
     const stopBeforeLab = () => {
+      onKeyDown?.(event);
       event.stopPropagation();
       if (wasEscapeArmed && textbox) {
         const nudge = new globalThis.KeyboardEvent("keydown", {
@@ -229,15 +252,26 @@ export function CodeEditor({
         textbox.dispatchEvent(nudge);
         nudgeRef.current = null;
       }
+      return event.defaultPrevented;
     };
+    // A key the caller prevented is the caller's: lab does not see it either.
+    if (event.defaultPrevented) {
+      stopBeforeLab();
+      return;
+    }
+    if (!isEditable) return;
+    if (event.nativeEvent.isComposing || event.keyCode === 229) {
+      stopBeforeLab();
+      return;
+    }
     // AltGr arrives as Ctrl+Alt on Windows and types brackets on many layouts.
     if ((event.metaKey || event.ctrlKey) && !event.altKey) {
       const key = event.key.toLowerCase();
       const isUndo = key === "z" && !event.shiftKey;
       const isRedo = (key === "z" && event.shiftKey) || key === "y";
       if (!isUndo && !isRedo) return;
+      if (stopBeforeLab()) return;
       event.preventDefault();
-      stopBeforeLab();
       travel(isUndo ? -1 : 1);
       return;
     }
@@ -248,8 +282,8 @@ export function CodeEditor({
     const end = Math.min(offsets[1], value.length);
 
     if (event.key === "Enter" && !event.altKey) {
+      if (stopBeforeLab()) return;
       event.preventDefault();
-      stopBeforeLab();
       const before = value.slice(0, start);
       const indent =
         before.slice(before.lastIndexOf("\n") + 1).match(/^\s*/)?.[0] ?? "";
@@ -266,12 +300,10 @@ export function CodeEditor({
     if (CLOSING_CHARACTERS.has(event.key) && value[start] === event.key) {
       // A quote in front of the same quote is typed over only inside a pair;
       // at the start of a word it opens a new one, without auto-closing.
+      if (stopBeforeLab()) return;
       if (!isQuote || /\S/.test(previous)) {
         event.preventDefault();
-        stopBeforeLab();
         placeCaretIn(textbox, start + 1);
-      } else {
-        stopBeforeLab();
       }
       return;
     }
@@ -316,8 +348,6 @@ export function CodeEditor({
       textbox.removeEventListener("beforeinput", onBeforeInput);
       textbox.removeEventListener("blur", onBlur);
     };
-    // An effect event is not a dependency; this plugin version predates it.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isEditable]);
 
   return (

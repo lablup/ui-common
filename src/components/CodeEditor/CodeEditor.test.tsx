@@ -281,6 +281,27 @@ describe("CodeEditor: final newline", () => {
     expect(caretOf(editor)).toBe(2);
   });
 
+  it("puts text typed after the extra newline before it", () => {
+    const { editor, onChange } = renderEditor("a\n");
+    setCaret(editor, 3);
+    typeText(editor, "b");
+    expect(onChange).toHaveBeenLastCalledWith("a\nb");
+    expect(editor.textContent).toBe("a\nb");
+    expect(caretOf(editor)).toBe(3);
+  });
+
+  it("puts the extra newline back into the same text node, keeping lab's highlights", () => {
+    const { editor, onChange } = renderEditor("x = 1\n");
+    const text = editor.firstChild as Text;
+    expect(text.data).toBe("x = 1\n\n");
+    text.deleteData(6, 1);
+    setCaret(editor, 6);
+    fireEvent.input(editor);
+    expect(onChange).not.toHaveBeenCalled();
+    expect(editor.firstChild).toBe(text);
+    expect(text.data).toBe("x = 1\n\n");
+  });
+
   it("adds no newline when read-only, but still hides the number past the last line", () => {
     const { editor, container } = renderEditor("a\n", { isReadOnly: true });
     expect(editor.textContent).toBe("a\n");
@@ -369,6 +390,15 @@ describe("CodeEditor: keys before lab's", () => {
     expect(fireEvent.keyDown(editor, { key: "Enter", isComposing: true })).toBe(true);
     expect(fireEvent.keyDown(editor, { key: "(", keyCode: 229 })).toBe(true);
     expect(onChange).not.toHaveBeenCalled();
+  });
+
+  it("ends lab's Escape mode on a key during IME composition", async () => {
+    const { editor, onChange, user } = renderEditor("a");
+    await user.keyboard("{Escape}");
+    fireEvent.keyDown(editor, { key: "Process", keyCode: 229 });
+    await user.keyboard("{Tab}");
+    expect(document.activeElement).toBe(editor);
+    expect(onChange).toHaveBeenLastCalledWith("a  ");
   });
 
   it("keeps the first Escape in the editor and lets the second through", async () => {
@@ -466,6 +496,32 @@ describe("CodeEditor: the caller's key handlers", () => {
       ["capture", false],
       ["bubble", false],
     ]);
+  });
+
+  it("runs the caller's onKeyDown for the keys it handles itself", async () => {
+    const onKeyDown = vi.fn();
+    const { editor, user } = renderEditor("f(", {
+      onKeyDown: (event) => onKeyDown(event.key),
+    });
+    await user.keyboard("{Enter}");
+    await user.keyboard("{Control>}z{/Control}");
+    fireEvent.keyDown(editor, { key: "Process", keyCode: 229 });
+    expect(onKeyDown.mock.calls.map(([key]) => key)).toEqual([
+      "Enter",
+      "Control",
+      "z",
+      "Process",
+    ]);
+  });
+
+  it("leaves a key the caller prevents in onKeyDown to the caller", async () => {
+    const { onChange, user } = renderEditor("run()", {
+      onKeyDown: (event) => {
+        if (event.key === "Enter") event.preventDefault();
+      },
+    });
+    await user.keyboard("{Enter}");
+    expect(onChange).not.toHaveBeenCalled();
   });
 
   it("leaves a key the caller prevented to the caller", async () => {

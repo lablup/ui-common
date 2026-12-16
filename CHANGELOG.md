@@ -27,7 +27,8 @@ Versioning follows the policy in [CONTRIBUTING.md](CONTRIBUTING.md#versioning).
     caller prevents in the capture phase goes no further;
   - with no `tokenizer`, the languages Astryx ships as values (TOML, GraphQL,
     Dockerfile, Java, Lua, Objective-C, PowerShell, Ruby, Thrift) highlight
-    by `language` name;
+    by `language` name, in text under 2,000 characters (from there lab
+    tokenizes by name only and ignores `tokenizer`);
   - `isWrapped` wraps long lines (and hides the line numbers, which cannot
     follow a wrapped line), and the text box fills a height the editor is
     given, so a click below the last line lands in it;
