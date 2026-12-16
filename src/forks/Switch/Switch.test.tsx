@@ -1,7 +1,7 @@
 // Copyright (c) Meta Platforms, Inc. and affiliates.
 // Modifications copyright (c) Lablup Inc.
 //
-// Forked from @astryxdesign/core 0.7.17, src/Switch/Switch.test.tsx
+// Forked from @astryxdesign/core 0.7.26, src/Switch/Switch.test.tsx
 // (MIT; see NOTICE). Upstream's tests, run against the fork; ui-common's own tests are
 // in the *.fork.test.tsx beside it.
 // Left out: the blocks that read the CSS the StyleX dev runtime injects (pressed
@@ -41,6 +41,7 @@ import { act, render, screen, fireEvent, waitFor } from "@testing-library/react"
 import userEvent from "@testing-library/user-event";
 import { Switch } from "./Switch";
 import { InternationalizationProvider } from "@astryxdesign/core/i18n";
+import { getTooltip } from "../../test/tooltipDescription";
 
 // Mock showPopover/hidePopover (not implemented in jsdom) so the tooltip layer
 // reflects its open state via a `popover-open` attribute the tests can assert.
@@ -628,12 +629,17 @@ describe("Switch", () => {
           disabledMessage="Notifications are turned off org-wide"
         />,
       );
-      const tooltip = screen.getByRole("tooltip", h);
+      const tooltip = getTooltip();
       expect(tooltip).toHaveTextContent("Notifications are turned off org-wide");
       fireEvent.mouseEnter(getRow());
-      await waitFor(() => expect(tooltip).toHaveAttribute("popover-open"));
+      fireEvent.pointerMove(getRow());
+      await waitFor(() =>
+        expect(screen.getByRole("tooltip", h)).toHaveAttribute("popover-open"),
+      );
       fireEvent.mouseLeave(getRow());
-      await waitFor(() => expect(tooltip).not.toHaveAttribute("popover-open"));
+      await waitFor(() =>
+        expect(screen.getByRole("tooltip", h)).not.toHaveAttribute("popover-open"),
+      );
     });
 
     it("shows the reason tooltip on keyboard focus", async () => {
@@ -647,10 +653,11 @@ describe("Switch", () => {
           disabledMessage="Notifications are turned off org-wide"
         />,
       );
-      const tooltip = screen.getByRole("tooltip", h);
       await user.tab();
       expect(screen.getByRole("switch", h)).toHaveFocus();
-      await waitFor(() => expect(tooltip).toHaveAttribute("popover-open"));
+      await waitFor(() =>
+        expect(screen.getByRole("tooltip", h)).toHaveAttribute("popover-open"),
+      );
     });
 
     it("does not render a tooltip when not disabled", () => {
@@ -703,7 +710,7 @@ describe("Switch", () => {
         />,
       );
       const control = screen.getByRole("switch", h);
-      const tooltip = screen.getByRole("tooltip", h);
+      const tooltip = getTooltip();
       expect(control.getAttribute("aria-describedby")).toContain(tooltip.id);
     });
 
@@ -945,7 +952,7 @@ describe("Switch", () => {
         </>,
       );
       const control = screen.getByRole("switch");
-      const description = screen.getByText("Sends a daily digest");
+      const description = screen.getByText("Sends a daily digest").parentElement!;
       expect(control.getAttribute("aria-describedby")?.split(" ")).toEqual([
         "external-hint",
         description.id,

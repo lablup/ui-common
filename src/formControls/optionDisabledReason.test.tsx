@@ -44,9 +44,14 @@ const OPTIONS = [
   { value: "b", label: "bravo", disabled: { reason: "No access" } },
   { value: "c", label: "charlie", disabled: true },
 ];
-/** The reason as read with the option, not the tooltip's copy of it. */
+/**
+ * The reason as read with the option, not the tooltip's copy of it: the bubble
+ * once shown, or before then the hidden description Astryx renders in its place.
+ */
 const hiddenReason = (row: HTMLElement, reason: string) =>
-  within(row).queryByText(reason, { ignore: '[role="tooltip"] *' });
+  within(row).queryByText(reason, {
+    ignore: '[role="tooltip"] *, [data-astryx-tooltip-description] *',
+  });
 
 describe("withOptionDisabledReason", () => {
   const renderDefault = (option: { value: string }) => `default ${option.value}`;
@@ -75,6 +80,7 @@ describe("withOptionDisabledReason", () => {
     expect(hiddenReason(withReason, "Why")).not.toBeNull();
     const { container: silent } = render(<>{renderOption!({ value: "y" })}</>);
     expect(silent.querySelector('[role="tooltip"]')).toBeNull();
+    expect(silent.querySelector("[data-astryx-tooltip-description]")).toBeNull();
   });
 
   it("hands options and renderOption back as given when no option has a reason", () => {
@@ -110,6 +116,7 @@ describe.each([
     // A bare `true` disables silently.
     expect(charlie).toHaveAttribute("aria-disabled", "true");
     expect(charlie.querySelector('[role="tooltip"]')).toBeNull();
+    expect(charlie).not.toHaveAttribute("aria-describedby");
 
     await user.click(bravo);
     expect(onChange).not.toHaveBeenCalled();
@@ -120,13 +127,19 @@ describe.each([
     render(<Control aria-label="Targets" options={OPTIONS} />);
     await user.click(screen.getByRole("combobox"));
 
-    // The one tooltip in the panel: a bare `true` has none.
-    const tooltip = screen.getByRole("tooltip", h);
-    expect(tooltip).toHaveTextContent("No access");
-    expect(tooltip).not.toHaveAttribute("popover-open");
-
+    // The bubble mounts on the first show; until then the row is described
+    // by a hidden copy of the reason. A bare `true` has neither.
+    expect(screen.queryByRole("tooltip", h)).toBeNull();
     const rows = screen.getAllByRole("option", h);
-    await user.hover(rows.find((row) => row.textContent?.includes("bravo"))!);
+    const bravo = rows.find((row) => row.textContent?.includes("bravo"))!;
+    const describedBy = bravo.getAttribute("aria-describedby");
+    expect(describedBy && document.getElementById(describedBy)).toHaveTextContent(
+      "No access",
+    );
+
+    await user.hover(bravo);
+    const tooltip = await screen.findByRole("tooltip", h);
+    expect(tooltip).toHaveTextContent("No access");
     await waitFor(() => expect(tooltip).toHaveAttribute("popover-open"));
 
     await user.hover(rows.find((row) => row.textContent?.includes("alpha"))!);

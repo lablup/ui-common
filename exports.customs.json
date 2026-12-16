@@ -208,11 +208,6 @@
     "fork": "@astryxdesign/lab"
   },
   {
-    "name": "Tour",
-    "source": "forks/Tour/index.ts",
-    "fork": "@astryxdesign/lab"
-  },
-  {
     "name": "Typeahead",
     "source": "formControls/Typeahead/index.ts",
     "subpath": "Typeahead",

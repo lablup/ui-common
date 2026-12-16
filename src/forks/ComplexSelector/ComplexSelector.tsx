@@ -1,7 +1,7 @@
 // Copyright (c) Meta Platforms, Inc. and affiliates.
 // Modifications copyright (c) Lablup Inc.
 //
-// Forked from @astryxdesign/core 0.7.17, src/ComplexSelector/ComplexSelector.tsx
+// Forked from @astryxdesign/core 0.7.26, src/ComplexSelector/ComplexSelector.tsx
 // (MIT; see NOTICE). Provenance and the drift guard: src/forks/provenance.json.
 
 "use client";
@@ -86,7 +86,7 @@ import { useBusyAnnouncement } from "../useBusyAnnouncement";
 const styles = compiledStyles(compiled.styles);
 const interactionOverlayStyles = compiledStyles(compiled.interactionOverlayStyles);
 
-// @astryxdesign/core 0.7.17 src/utils/focusReturn.ts `isFocusLost`, which core
+// @astryxdesign/core 0.7.26 src/utils/focusReturn.ts `isFocusLost`, which core
 // does not export (`isFocusDetached`, which it uses, is public).
 function isFocusLost(surface: Element | null, doc?: Document): boolean {
   const ownerDocument = doc ?? surface?.ownerDocument ?? document;
@@ -96,7 +96,7 @@ function isFocusLost(surface: Element | null, doc?: Document): boolean {
   );
 }
 
-// @astryxdesign/core 0.7.17 src/hooks/useResolvedRequired.ts, which core does
+// @astryxdesign/core 0.7.26 src/hooks/useResolvedRequired.ts, which core does
 // not export: a field under `FormLayout defaultOptionality="required"` is
 // required unless it opts out.
 function useResolvedRequired({
@@ -119,7 +119,7 @@ const CONTAINER_WITHOUT_FIELD_MESSAGE =
   "`containerXstyle`/`containerClassName`/`containerStyle` have no effect here because no Field box renders " +
   "(inside InputGroup or a `horizontal-labels` FormLayout). Inside InputGroup, style the InputGroup.";
 
-// @astryxdesign/core 0.7.17 src/Field/fieldParts.ts `useFieldInputStyling`,
+// @astryxdesign/core 0.7.26 src/Field/fieldParts.ts `useFieldInputStyling`,
 // which core does not export.
 function useFieldInputStyling<R extends object>(
   component: string,

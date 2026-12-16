@@ -1,0 +1,19 @@
+{
+  "$comment": "Written by `ui-common sync-astryx`. Astryx codemods consumers need when they upgrade across this ui-common version; `ui-common upgrade` runs them with @lablup/ui-common specifiers swapped for Astryx's, and moves the consumer's lab pin and core override.",
+  "astryx": {
+    "from": "0.7.17",
+    "to": "0.7.26"
+  },
+  "lab": {
+    "from": "0.7.17-canary.g4493a3c",
+    "to": "0.7.26-canary.g7dfb1fb"
+  },
+  "codemods": [
+    {
+      "id": "migrate-tablist-full-bleed-to-edge",
+      "version": "0.7.23",
+      "title": "Migrate TabList isFullBleed to edge"
+    }
+  ],
+  "optional": []
+}

@@ -14,6 +14,7 @@ import {
 
 import { comparableMarkup } from "../../test/forkParity";
 import { Stat } from "./Stat";
+import { getTooltip, getTooltipDescription } from "../../test/tooltipDescription";
 
 const delta = { value: "-918", direction: "down" } as const;
 const explanation = "Previous 7 days: 2,122";
@@ -53,12 +54,17 @@ describe("Stat fork: deltaTooltip", () => {
     render(
       <Stat label="Sessions" value="1,204" delta={delta} deltaTooltip={explanation} />,
     );
-    const tooltip = screen.getByRole("tooltip", h);
+    // Until it first shows, the tooltip is its hidden description (Astryx
+    // mounts the layer on the first show).
+    const tooltip = getTooltip();
     expect(tooltip).toHaveTextContent(explanation);
     expect(tooltip).not.toHaveAttribute("popover-open");
 
     await user.hover(screen.getByText("-918"));
-    await waitFor(() => expect(tooltip).toHaveAttribute("popover-open"));
+    await waitFor(() =>
+      expect(screen.getByRole("tooltip", h)).toHaveAttribute("popover-open"),
+    );
+    expect(screen.getByRole("tooltip", h)).toHaveTextContent(explanation);
   });
 
   it("makes the delta reachable by keyboard and describes it by the tooltip", async () => {
@@ -67,15 +73,18 @@ describe("Stat fork: deltaTooltip", () => {
       <Stat label="Sessions" value="1,204" delta={delta} deltaTooltip={explanation} />,
     );
     const deltaElement = screen.getByText("-918");
-    const tooltip = screen.getByRole("tooltip", h);
+    const description = getTooltipDescription();
+    expect(description).toHaveTextContent(explanation);
     expect(deltaElement).toHaveAttribute("tabindex", "0");
     expect(deltaElement.getAttribute("aria-describedby")?.split(" ")).toContain(
-      tooltip.id,
+      description.id,
     );
 
     await user.tab();
     expect(deltaElement).toHaveFocus();
-    await waitFor(() => expect(tooltip).toHaveAttribute("popover-open"));
+    await waitFor(() =>
+      expect(screen.getByRole("tooltip", h)).toHaveAttribute("popover-open"),
+    );
   });
 
   it("anchors to the delta, leaving the value and media outside it", async () => {
@@ -89,12 +98,11 @@ describe("Stat fork: deltaTooltip", () => {
         media={<svg data-testid="sparkline" />}
       />,
     );
-    const tooltip = screen.getByRole("tooltip", h);
     await user.hover(screen.getByTestId("sparkline"));
     await user.hover(screen.getByText("1,204"));
     // Longer than the tooltip's 200ms hover delay.
     await new Promise((resolve) => setTimeout(resolve, 300));
-    expect(tooltip).not.toHaveAttribute("popover-open");
+    expect(screen.queryByRole("tooltip", h)).toBeNull();
     expect(screen.getByTestId("sparkline").closest("[aria-describedby]")).toBeNull();
     expect(screen.getByText("1,204").closest("[aria-describedby]")).toBeNull();
   });
