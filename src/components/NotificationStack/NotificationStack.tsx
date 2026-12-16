@@ -165,8 +165,6 @@ function NotificationStackItemView({
       window.clearTimeout(timer);
       remainingMsRef.current = Math.max(0, budget - (Date.now() - startedAt));
     };
-    // An effect event is not a dependency; this plugin version predates it.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [autoCloseMs, isExiting, isPaused]);
 
   const hasProgress =

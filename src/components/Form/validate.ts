@@ -365,7 +365,7 @@ async function validateRule(
   messages: ValidateMessages,
   messageVariables?: Record<string, string>,
 ): Promise<any[]> {
-  let rawErrors: any[] = [];
+  let rawErrors: any[];
   // Kept in sync with the declarative branch so `${type}` interpolates the
   // normalised type, not `undefined`, when the rule's type was inferred.
   let effectiveRule: NormalizedRule = rule;

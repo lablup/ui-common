@@ -416,7 +416,7 @@ const FormItem = <Values,>(props: FormItemProps<Values>) => {
         const isRequired =
           required !== undefined ? required : isRuleRequired(rules, context);
 
-        let childNode: React.ReactNode = null;
+        let childNode: React.ReactNode;
 
         if (isRenderProps && (shouldUpdate || dependencies) && !hasName) {
           childNode = (children as (form: InternalFormInstance) => React.ReactNode)(

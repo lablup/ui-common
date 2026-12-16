@@ -30,7 +30,12 @@ export default tseslint.config(
     },
     plugins: { "react-hooks": reactHooks },
     rules: {
-      ...reactHooks.configs.recommended.rules,
+      // The two classic hook rules, as eslint-plugin-react-hooks 6 recommended
+      // them. Its 7.x `recommended` also turns on the React Compiler rules
+      // (refs, set-state-in-effect, immutability, ...); adopting those is a
+      // separate change, since they flag code here and in the Astryx forks.
+      "react-hooks/rules-of-hooks": "error",
+      "react-hooks/exhaustive-deps": "warn",
       "@typescript-eslint/no-unused-vars": [
         "error",
         { argsIgnorePattern: "^_", varsIgnorePattern: "^_" },

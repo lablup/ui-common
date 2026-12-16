@@ -35,7 +35,7 @@ beforeEach(() => {
   Element.prototype.matches = function (this: Element, selector: string) {
     if (selector === ":popover-open") return this.hasAttribute("data-popover-open");
     return originalMatches.call(this, selector);
-  };
+  } as typeof originalMatches;
 });
 
 afterEach(() => {
