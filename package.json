@@ -776,7 +776,7 @@
     "@dnd-kit/sortable": "10.0.0",
     "@dnd-kit/utilities": "3.2.2",
     "intl-messageformat": "^11.2.15",
-    "lucide-react": "^1.91.0"
+    "lucide-react": "^1.70.0"
   },
   "peerDependencies": {
     "@astryxdesign/cli": ">=0.6.7",

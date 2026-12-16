@@ -5,6 +5,10 @@ Versioning follows the policy in [CONTRIBUTING.md](CONTRIBUTING.md#versioning).
 
 ## [Unreleased]
 
+### Changed
+
+- **Dependency refresh (development tooling).** No runtime dependency, peer range or Astryx pin moved, and the built CSS and type declarations are the same as 0.2.2's (declarations differ only in import quote style). `@stylexjs/stylex` 0.19.2 is the version the library is built and tested against. The repository uses pnpm 12.29.0 (`packageManager`). Development only: `typescript` 6.0, `eslint` and `@eslint/js` 10, `eslint-plugin-react-hooks` 7.1 (with the same two rules as before; its React Compiler rules are not turned on), `vite-plugin-dts` 5, `@testing-library/jest-dom` 8, `vite` 8.4, `vitest` 5.1.2, `typescript-eslint` 8.76, `prettier` 3.10, `sass`, `globals`, `@vitejs/plugin-react` and `@types/react`; for `@lablup/ui-common-cli`, `jscodeshift`, `postcss` and `postcss-selector-parser` within their ranges. Held back: Astryx 0.7.25 (it re-takes every fork and drops lab's `TourStepProps`, so it gets its own release), `lucide-react` 1.91 (it redraws `CircleHelp`, the `Form.Item` tooltip glyph), `typescript` 7 (`typescript-eslint` supports below 6.1), `jsdom` 30 and 31 (their event and CSS serialisation changes fail Board, PagedSelector and fork tests), Storybook 11 (`@vueless/storybook-dark-mode` supports Storybook 10 only), `playwright` 1.66 (needs new visual baselines), `@types/node` 26 and `intl-messageformat` 12 (it needs TypeScript 5.4 in the consumer).
+
 ## [0.2.2] - 2026-12-08 (Astryx 0.7.17)
 
 ### Fixed
