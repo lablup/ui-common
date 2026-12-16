@@ -5,6 +5,36 @@ Versioning follows the policy in [CONTRIBUTING.md](CONTRIBUTING.md#versioning).
 
 ## [Unreleased]
 
+### Added
+
+- **`CodeEditor` (`@lablup/ui-common/lab`) edits like a code editor (#208).**
+  ui-common's own `CodeEditor` now stands in for lab's, at the same import
+  path and with lab's props, so callers need no change. Moved from
+  backend.ai-ui's `BAICodeEditor`:
+  - its own undo and redo (Cmd/Ctrl+Z, Shift+Cmd/Ctrl+Z, Ctrl+Y, and the
+    browser's Edit menu), which also covers the Tab, Enter and auto-closed
+    brackets lab writes past the browser's undo stack. A step holds the text
+    it changed, not a copy of the document; a `value` the editor did not
+    produce starts a new history;
+  - an editable editor shows the empty line after a final newline, so the
+    caret can reach it; `onChange` never carries that extra newline. The
+    gutter no longer numbers a line the browser does not draw;
+  - Enter keeps the line's indentation, a typed closing bracket or quote
+    moves over the one already there, keys during IME composition are left
+    to the browser, and the first Escape stays in the editor, so Escape then
+    Tab leaves it without closing the modal around it;
+  - the caller's `onKeyDownCapture` and `onKeyDown` run first, and a key the
+    caller prevents in the capture phase goes no further;
+  - with no `tokenizer`, the languages Astryx ships as values (TOML, GraphQL,
+    Dockerfile, Java, Lua, Objective-C, PowerShell, Ruby, Thrift) highlight
+    by `language` name, in text under 2,000 characters (from there lab
+    tokenizes by name only and ignores `tokenizer`);
+  - `isWrapped` wraps long lines (and hides the line numbers, which cannot
+    follow a wrapped line), and the text box fills a height the editor is
+    given, so a click below the last line lands in it;
+  - `escapeHint` defaults to the catalog's `uic.CodeEditor.escapeHint`
+    (English, Korean and Japanese).
+
 ### Changed
 
 - **Dependency refresh (development tooling).** No runtime dependency, peer range or Astryx pin moved, and the built CSS and type declarations are the same as 0.2.2's (declarations differ only in import quote style). `@stylexjs/stylex` 0.19.2 is the version the library is built and tested against. The repository uses pnpm 12.29.0 (`packageManager`). Development only: `typescript` 6.0, `eslint` and `@eslint/js` 10, `eslint-plugin-react-hooks` 7.1 (with the same two rules as before; its React Compiler rules are not turned on), `vite-plugin-dts` 5, `@testing-library/jest-dom` 8, `vite` 8.4, `vitest` 5.1.2, `typescript-eslint` 8.76, `prettier` 3.10, `sass`, `globals`, `@vitejs/plugin-react` and `@types/react`; for `@lablup/ui-common-cli`, `jscodeshift`, `postcss` and `postcss-selector-parser` within their ranges. Held back: Astryx 0.7.25 (it re-takes every fork and drops lab's `TourStepProps`, so it gets its own release), `lucide-react` 1.91 (it redraws `CircleHelp`, the `Form.Item` tooltip glyph), `typescript` 7 (`typescript-eslint` supports below 6.1), `jsdom` 30 and 31 (their event and CSS serialisation changes fail Board, PagedSelector and fork tests), Storybook 11 (`@vueless/storybook-dark-mode` supports Storybook 10 only), `playwright` 1.66 (needs new visual baselines), `@types/node` 26 and `intl-messageformat` 12 (it needs TypeScript 5.4 in the consumer).

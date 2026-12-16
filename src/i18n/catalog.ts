@@ -29,6 +29,7 @@ import { boardMessages } from "../components/Board/Board.messages";
 import { booleanTokenMessages } from "../components/BooleanToken/BooleanToken.messages";
 import { bulkEditFormItemMessages } from "../components/BulkEditFormItem/BulkEditFormItem.messages";
 import { bulkErrorModalMessages } from "../components/BulkErrorModal/BulkErrorModal.messages";
+import { codeEditorMessages } from "../components/CodeEditor/CodeEditor.messages";
 import { colorPickerMessages } from "../components/ColorPicker/ColorPicker.messages";
 import { dataGridMessages } from "../components/DataGrid/DataGrid.messages";
 import { dateTimeRangeInputMessages } from "../components/DateTimeRangeInput/DateTimeRangeInput.messages";
@@ -56,6 +57,7 @@ export const uiCommonCatalog: Catalog = {
   ...booleanTokenMessages,
   ...bulkEditFormItemMessages,
   ...bulkErrorModalMessages,
+  ...codeEditorMessages,
   ...colorPickerMessages,
   ...dataGridMessages,
   ...dateTimeRangeInputMessages,

@@ -1,0 +1,34 @@
+/*
+ * CodeEditor: Astryx lab's, with wrapping, a text box that fills the editor,
+ * and no number for a line the browser does not draw.
+ *
+ * Lab gives its parts no class: they are found from the `uic-` root by
+ * structure, `[dir="ltr"]` being the scroll container lab keeps left to
+ * right, its `[aria-hidden]` child the gutter, and `[role="textbox"]` the
+ * text.
+ */
+@layer ui-common {
+  /* The text box grows to the height the caller gives the editor (`style`,
+     a class, a flex layout), so a click below the last line still lands in
+     it. Lab's own minimum height still holds when the editor sizes to its
+     text. */
+  .uic-code-editor > [dir="ltr"] > :has(> [role="textbox"]) {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .uic-code-editor [role="textbox"] {
+    flex-grow: 1;
+  }
+
+  .uic-code-editor--wrapped [role="textbox"] {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  /* The text ends with a newline, after which the browser draws no line, but
+     lab's gutter still numbers one there (CodeEditor.tsx). */
+  .uic-code-editor--final-newline > [dir="ltr"] > [aria-hidden="true"] > :last-child {
+    display: none;
+  }
+}
