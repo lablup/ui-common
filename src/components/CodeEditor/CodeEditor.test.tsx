@@ -290,6 +290,13 @@ describe("CodeEditor: final newline", () => {
     expect(caretOf(editor)).toBe(3);
   });
 
+  it("keeps text pasted before the extra newline there, even when it starts with a newline", () => {
+    const { editor, onChange } = renderEditor("a\n");
+    setCaret(editor, 2);
+    typeText(editor, "\nfoo");
+    expect(onChange).toHaveBeenLastCalledWith("a\n\nfoo");
+  });
+
   it("puts the extra newline back into the same text node, keeping lab's highlights", () => {
     const { editor, onChange } = renderEditor("x = 1\n");
     const text = editor.firstChild as Text;
@@ -399,6 +406,28 @@ describe("CodeEditor: keys before lab's", () => {
     await user.keyboard("{Tab}");
     expect(document.activeElement).toBe(editor);
     expect(onChange).toHaveBeenLastCalledWith("a  ");
+  });
+
+  it("keeps the next Escape in the editor after the caller prevented one", async () => {
+    const onParentKeyDown = vi.fn();
+    const user = userEvent.setup();
+    let isPreventing = false;
+    render(
+      <div onKeyDown={(event) => onParentKeyDown(event.key)}>
+        <Harness
+          onKeyDownCapture={(event) => {
+            if (isPreventing && event.key === "Escape") event.preventDefault();
+          }}
+        />
+      </div>,
+    );
+    screen.getByRole("textbox", { name: "Code" }).focus();
+    await user.keyboard("{Escape}");
+    isPreventing = true;
+    await user.keyboard("{Escape}");
+    isPreventing = false;
+    await user.keyboard("{Escape}");
+    expect(onParentKeyDown).not.toHaveBeenCalledWith("Escape");
   });
 
   it("keeps the first Escape in the editor and lets the second through", async () => {

@@ -199,8 +199,10 @@ export function CodeEditor({
   // it is the extra one: this component's, or one the browser added itself.
   const handleShownChange = (shown: string) => {
     const textbox = textboxOf(rootRef.current);
+    const caret = (textbox && selectionOffsetsIn(textbox)?.[1]) ?? null;
     if (
       hasExtraNewline &&
+      caret === shown.length &&
       shown.length > shownText.length &&
       shown.startsWith(shownText)
     ) {
@@ -211,7 +213,6 @@ export function CodeEditor({
       commit(next);
       return;
     }
-    const caret = (textbox && selectionOffsetsIn(textbox)?.[1]) ?? null;
     const keepsExtraNewline =
       shown.endsWith("\n") && (caret === null ? hasExtraNewline : caret < shown.length);
     const next = keepsExtraNewline ? shown.slice(0, -1) : shown;
@@ -244,6 +245,7 @@ export function CodeEditor({
       onKeyDown?.(event);
       event.stopPropagation();
       if (wasEscapeArmed && textbox) {
+        isEscapeArmedRef.current = false;
         const nudge = new globalThis.KeyboardEvent("keydown", {
           key: "Unidentified",
           bubbles: true,
