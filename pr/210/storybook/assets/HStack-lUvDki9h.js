@@ -1,0 +1,1 @@
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{pr as t}from"./iframe-BclwYRMk.js";import{n,t as r}from"./Stack-CpWsI6nj.js";function i({ref:e,justify:t,align:n,hAlign:i,vAlign:o,...s}){return(0,a.jsx)(r,{...s,direction:`horizontal`,hAlign:i??t,vAlign:o??n,ref:e})}var a;function o(){return(o=e((()=>{n(),a=t(),i.displayName=`HStack`})))()}export{o as n,i as t};
