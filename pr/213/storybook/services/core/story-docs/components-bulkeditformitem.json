@@ -1,0 +1,94 @@
+{
+  "components": {
+    "components-bulkeditformitem": {
+      "id": "components-bulkeditformitem",
+      "name": "BulkEditFormItem",
+      "path": "./src/components/BulkEditFormItem/BulkEditFormItem.stories.tsx",
+      "import": "import { BulkEditFormItem, Button, Form, Selector, Text, VStack } from '@lablup/ui-common';",
+      "stories": {
+        "components-bulkeditformitem--default": {
+          "id": "components-bulkeditformitem--default",
+          "name": "Default",
+          "snippet": "const Default = () => <BulkEditForm onFinish={fn()}>\n  <BulkEditFormItem name=\"status\" label=\"Status\">\n    <Selector options={STATUSES} />\n  </BulkEditFormItem>\n</BulkEditForm>;",
+          "template": [
+            "const Default = () => <BulkEditForm onFinish={fn()}>\n  <BulkEditFormItem",
+            {
+              "kind": "attr",
+              "arg": "name",
+              "text": " name=\"status\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Status\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "name",
+                "label",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n    <Selector options={STATUSES} />\n  </BulkEditFormItem>\n</BulkEditForm>;"
+          ]
+        },
+        "components-bulkeditformitem--with-extra": {
+          "id": "components-bulkeditformitem--with-extra",
+          "name": "With Extra",
+          "snippet": "const WithExtra = () => <BulkEditForm onFinish={fn()}>\n  <BulkEditFormItem\n    name=\"status\"\n    label=\"Status\"\n    extra=\"Applies to every selected item.\"\n  >\n    <Selector options={STATUSES} />\n  </BulkEditFormItem>\n</BulkEditForm>;",
+          "template": [
+            "const WithExtra = () => <BulkEditForm onFinish={fn()}>\n  <BulkEditFormItem",
+            {
+              "kind": "attr",
+              "arg": "name",
+              "text": "\n    name=\"status\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Status\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "extra",
+              "text": "\n    extra=\"Applies to every selected item.\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "name",
+                "label",
+                "extra",
+                "children"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  >\n    <Selector options={STATUSES} />\n  </BulkEditFormItem>\n</BulkEditForm>;"
+          ]
+        },
+        "components-bulkeditformitem--several-fields": {
+          "id": "components-bulkeditformitem--several-fields",
+          "name": "Several Fields",
+          "snippet": "const SeveralFields = () => (\n  <BulkEditForm onFinish={fn()}>\n    <BulkEditFormItem name=\"status\" label=\"Status\">\n      <Selector options={STATUSES} />\n    </BulkEditFormItem>\n    <BulkEditFormItem name=\"owner\" label=\"Owner\" hasClear clearValueLabel=\"No owner\">\n      <Selector options={OWNERS} />\n    </BulkEditFormItem>\n  </BulkEditForm>\n);",
+          "template": [
+            "const SeveralFields = () => (\n  <BulkEditForm onFinish={fn()}>\n    <BulkEditFormItem name=\"status\" label=\"Status\">\n      <Selector options={STATUSES} />\n    </BulkEditFormItem>\n    <BulkEditFormItem name=\"owner\" label=\"Owner\" hasClear clearValueLabel=\"No owner\">\n      <Selector options={OWNERS} />\n    </BulkEditFormItem>\n  </BulkEditForm>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

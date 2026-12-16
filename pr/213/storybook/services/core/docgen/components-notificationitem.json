@@ -1,0 +1,183 @@
+{
+  "components": {
+    "components-notificationitem": {
+      "id": "components-notificationitem",
+      "path": "./src/components/NotificationItem/NotificationItem.stories.tsx",
+      "name": "NotificationItem",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "NotificationItem",
+        "exportName": "NotificationItem",
+        "filePath": "src/components/NotificationItem/NotificationItem.tsx",
+        "props": {
+          "title": {
+            "name": "title",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "NotificationItemProps",
+              "fileName": "src/components/NotificationItem/NotificationItem.tsx"
+            },
+            "declarations": [
+              {
+                "name": "NotificationItemProps",
+                "fileName": "src/components/NotificationItem/NotificationItem.tsx"
+              }
+            ]
+          },
+          "description": {
+            "name": "description",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "NotificationItemProps",
+              "fileName": "src/components/NotificationItem/NotificationItem.tsx"
+            },
+            "declarations": [
+              {
+                "name": "NotificationItemProps",
+                "fileName": "src/components/NotificationItem/NotificationItem.tsx"
+              }
+            ]
+          },
+          "action": {
+            "name": "action",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Actions, at the end of their own row.",
+            "defaultValue": null,
+            "parent": {
+              "name": "NotificationItemProps",
+              "fileName": "src/components/NotificationItem/NotificationItem.tsx"
+            },
+            "declarations": [
+              {
+                "name": "NotificationItemProps",
+                "fileName": "src/components/NotificationItem/NotificationItem.tsx"
+              }
+            ]
+          },
+          "footer": {
+            "name": "footer",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "A quiet note at the end, such as when the notice arrived.",
+            "defaultValue": null,
+            "parent": {
+              "name": "NotificationItemProps",
+              "fileName": "src/components/NotificationItem/NotificationItem.tsx"
+            },
+            "declarations": [
+              {
+                "name": "NotificationItemProps",
+                "fileName": "src/components/NotificationItem/NotificationItem.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "NotificationItemProps",
+              "fileName": "src/components/NotificationItem/NotificationItem.tsx"
+            },
+            "declarations": [
+              {
+                "name": "NotificationItemProps",
+                "fileName": "src/components/NotificationItem/NotificationItem.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "title": {
+          "name": "title",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "description": {
+          "name": "description",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "action": {
+          "name": "action",
+          "description": "Actions, at the end of their own row.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "footer": {
+          "name": "footer",
+          "description": "A quiet note at the end, such as when the notice arrived.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

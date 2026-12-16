@@ -1,0 +1,116 @@
+{
+  "components": {
+    "components-imagewithfallback": {
+      "id": "components-imagewithfallback",
+      "path": "./src/components/ImageWithFallback/ImageWithFallback.stories.tsx",
+      "name": "ImageWithFallback",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "ImageWithFallback",
+        "exportName": "ImageWithFallback",
+        "filePath": "src/components/ImageWithFallback/ImageWithFallback.tsx",
+        "props": {
+          "src": {
+            "name": "src",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ImageWithFallbackProps",
+              "fileName": "src/components/ImageWithFallback/ImageWithFallback.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ImageWithFallbackProps",
+                "fileName": "src/components/ImageWithFallback/ImageWithFallback.tsx"
+              }
+            ]
+          },
+          "fallbackIcon": {
+            "name": "fallbackIcon",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Rendered instead of the image once it fails to load.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ImageWithFallbackProps",
+              "fileName": "src/components/ImageWithFallback/ImageWithFallback.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ImageWithFallbackProps",
+                "fileName": "src/components/ImageWithFallback/ImageWithFallback.tsx"
+              }
+            ]
+          },
+          "alt": {
+            "name": "alt",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ImageWithFallbackProps",
+              "fileName": "src/components/ImageWithFallback/ImageWithFallback.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ImageWithFallbackProps",
+                "fileName": "src/components/ImageWithFallback/ImageWithFallback.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "src": {
+          "name": "src",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "fallbackIcon": {
+          "name": "fallbackIcon",
+          "description": "Rendered instead of the image once it fails to load.",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "alt": {
+          "name": "alt",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

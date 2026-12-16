@@ -1,0 +1,18 @@
+{
+  "components": {
+    "docs-overview-introduction--documentation": {
+      "id": "docs-overview-introduction--documentation",
+      "name": "docs-overview-introduction--documentation",
+      "docs": {
+        "docs-overview-introduction--documentation": {
+          "id": "docs-overview-introduction--documentation",
+          "name": "Documentation",
+          "path": "./src/Introduction.mdx",
+          "title": "Docs Overview/Introduction",
+          "content": "import { Meta } from \"@storybook/addon-docs/blocks\";\n\n<Meta title=\"Introduction\" />\n\n# @lablup/ui-common\n\nLablup's UI layer on top of [Astryx](https://github.com/facebook/astryx): the\nAstryx surface re-exported 1:1, the Lablup brand theme, and the components\nLablup products share.\n\nThe stories here cover ui-common's own components. Astryx's components are\ndocumented by Astryx.\n\n## Toolbar\n\n- **Theme**: the Lablup brand theme, or Astryx's neutral baseline. A component\n  that only looks right under Lablup is assuming the brand.\n- **Locale**: the locale handed to Astryx's `InternationalizationProvider`,\n  with Astryx's and ui-common's catalogs. Built-in strings follow it.\n- **Dark mode**: the moon icon. It switches the `mode` of `<Theme>`.\n\n## Writing a story\n\nSee [docs/storybook.md](https://github.com/lablup/ui-common/blob/main/docs/storybook.md).\n\nSee the [README](https://github.com/lablup/ui-common#readme) for installing\nand setting up the package in an app.\n",
+          "summary": "# @lablup/ui-common Lablup's UI layer on top of [Astryx](https://github.com/facebook/astry..."
+        }
+      }
+    }
+  }
+}

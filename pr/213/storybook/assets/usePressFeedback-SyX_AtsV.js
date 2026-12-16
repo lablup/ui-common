@@ -1,0 +1,1 @@
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{si as t}from"./iframe-TV42CoU4.js";import{_ as n,h as r,p as i}from"./useClickableContainer-D-DKOgdm.js";function a(){return(0,o.useEffect)(()=>r(),[]),n}var o;function s(){return(s=e((()=>{o=t(),i()})))()}export{a as n,s as t};
