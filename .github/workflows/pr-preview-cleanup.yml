@@ -62,6 +62,12 @@ jobs:
         with:
           sparse-checkout: .github/scripts/pr-preview
 
+      # The scripts need nothing installed, but run on the Node the rest of
+      # CI uses, not whichever one the runner image ships.
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+
       - name: Remove previews for closed PRs
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

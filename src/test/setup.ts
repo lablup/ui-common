@@ -18,6 +18,15 @@ if (!window.matchMedia) {
     }) as MediaQueryList;
 }
 
+// jsdom 30+ applies the UA rule `[popover]:not(:popover-open) { display: none }`
+// but has no Popover API, so `:popover-open` never matches and every popover
+// counts as not rendered: focus() inside an open panel does nothing. The tests'
+// Popover API mocks mark a shown popover with a `popover-open` attribute; an
+// author rule (which outranks the UA one) shows what they mark.
+const popoverMockStyle = document.createElement("style");
+popoverMockStyle.textContent = "[popover][popover-open] { display: block; }";
+document.head.append(popoverMockStyle);
+
 if (!globalThis.ResizeObserver) {
   globalThis.ResizeObserver = class {
     observe() {}

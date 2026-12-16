@@ -460,6 +460,8 @@ describe("ComplexSelector", () => {
   // (`useLayer__styles.alignInlineEnd`); this copy renders the compiled dist
   // class names, so it checks the inline alignment the layer writes and that
   // end alignment changes the layer's classes.
+  // ui-common: changed. Reads `style.justifySelf`, not the style attribute:
+  // jsdom 31 serialises align-self and justify-self as the `place-self` shorthand.
   it("supports end-aligned popup positioning", () => {
     const start = render(
       <ComplexSelector label="View options" value={[]}>
@@ -469,7 +471,7 @@ describe("ComplexSelector", () => {
     const startLayer = document.querySelector("[popover]");
     const startAligned = startLayer?.className;
     expect(startAligned).toBeTruthy();
-    expect(startLayer?.getAttribute("style")).toMatch(/justify-self:\s*self-start/);
+    expect((startLayer as HTMLElement | null)?.style.justifySelf).toBe("self-start");
     start.unmount();
 
     render(
@@ -482,7 +484,7 @@ describe("ComplexSelector", () => {
     const popover = document.querySelector("[popover]");
     expect(popover?.className).toBeTruthy();
     expect(popover?.className).not.toBe(startAligned);
-    expect(popover?.getAttribute("style")).toMatch(/justify-self:\s*self-end/);
+    expect((popover as HTMLElement | null)?.style.justifySelf).toBe("self-end");
   });
 
   it("exposes imperative open, close, toggle, and isOpen via handleRef", async () => {

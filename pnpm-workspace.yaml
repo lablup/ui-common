@@ -26,6 +26,10 @@ peerDependencyRules:
   # This only silences the mismatch warning in this repository's dev install.
   allowedVersions:
     "@astryxdesign/lab>@astryxdesign/core": "0.7.26"
+    # The dark-mode addon declares Storybook ^10 and has no release for 11. It
+    # uses only APIs Storybook 11 keeps (Button with ariaLabel, the theming
+    # `themes`, @storybook/global), and build-storybook runs it on 11.
+    "@vueless/storybook-dark-mode>storybook": "11"
 
 allowBuilds:
   # Each postinstall only prints an `astryx init` nudge; no build output is
