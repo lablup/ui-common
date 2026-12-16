@@ -1,0 +1,143 @@
+{
+  "components": {
+    "form-controls-switch": {
+      "id": "form-controls-switch",
+      "name": "Switch",
+      "path": "./src/formControls/Switch/Switch.stories.tsx",
+      "import": "import { FormItemDemo, Switch, ValueReadout } from '@lablup/ui-common';\nimport { fn } from 'storybook/test';",
+      "stories": {
+        "form-controls-switch--default": {
+          "id": "form-controls-switch--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <Switch onChange={fn()}>\n    Email me when a session ends\n  </Switch>\n);",
+          "template": [
+            "const Default = () => (\n  <Switch",
+            {
+              "kind": "attr",
+              "arg": "onChange",
+              "text": " onChange={fn()}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "onChange",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    Email me when a session ends",
+              "space": "\n    "
+            },
+            "\n  </Switch>\n);"
+          ],
+          "description": "On its own and uncontrolled: no `checked`, so it keeps what the user enters."
+        },
+        "form-controls-switch--controlled": {
+          "id": "form-controls-switch--controlled",
+          "name": "Controlled",
+          "snippet": "const Controlled = () => {\n  const [value, setValue] = useState<boolean | undefined>(true);\n  return (\n    <>\n      <Switch checked={value} onChange={(next) => setValue(next)}>Email me when a session ends</Switch>\n      <ValueReadout value={value} />\n    </>\n  );\n};",
+          "template": [
+            "const Controlled = () => {\n  const [value, setValue] = useState<boolean | undefined>(true);\n  return (\n    <>\n      <Switch",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "checked",
+                "onChange",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " checked={value} onChange={(next) => setValue(next)}>",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "Email me when a session ends"
+            },
+            "</Switch>\n      <ValueReadout value={value} />\n    </>\n  );\n};"
+          ],
+          "description": "On its own and controlled, through `checked` and `onChange`."
+        },
+        "form-controls-switch--disabled": {
+          "id": "form-controls-switch--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = () => (\n  <Switch onChange={fn()} disabled>\n    Email me when a session ends\n  </Switch>\n);",
+          "template": [
+            "const Disabled = () => (\n  <Switch",
+            {
+              "kind": "attr",
+              "arg": "onChange",
+              "text": " onChange={fn()}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": " disabled",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "onChange",
+                "disabled",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    Email me when a session ends",
+              "space": "\n    "
+            },
+            "\n  </Switch>\n);"
+          ],
+          "description": "On its own, disabled."
+        },
+        "form-controls-switch--in-form-item": {
+          "id": "form-controls-switch--in-form-item",
+          "name": "In Form Item",
+          "snippet": "const InFormItem = () => (\n  <FormItemDemo\n    label=\"Notifications\"\n    valuePropName=\"checked\"\n    rules={MUST_BE_ON}\n    required\n  >\n    <Switch>Email me when a session ends</Switch>\n  </FormItemDemo>\n);",
+          "template": [
+            "const InFormItem = () => (\n  <FormItemDemo\n    label=\"Notifications\"\n    valuePropName=\"checked\"\n    rules={MUST_BE_ON}\n    required\n  >\n    <Switch>Email me when a session ends</Switch>\n  </FormItemDemo>\n);"
+          ],
+          "description": "Inside a `Form.Item`: the item's label names the control, and a rule that\nneeds it on shows its one message when the form is submitted with it off."
+        },
+        "form-controls-switch--in-form-item-with-value": {
+          "id": "form-controls-switch--in-form-item-with-value",
+          "name": "In Form Item With Value",
+          "snippet": "const InFormItemWithValue = () => (\n  <FormItemDemo\n    label=\"Notifications\"\n    valuePropName=\"checked\"\n    rules={MUST_BE_ON}\n    required\n    initialValue={true}\n  >\n    <Switch>Email me when a session ends</Switch>\n  </FormItemDemo>\n);",
+          "template": [
+            "const InFormItemWithValue = () => (\n  <FormItemDemo\n    label=\"Notifications\"\n    valuePropName=\"checked\"\n    rules={MUST_BE_ON}\n    required\n    initialValue={true}\n  >\n    <Switch>Email me when a session ends</Switch>\n  </FormItemDemo>\n);"
+          ],
+          "description": "Inside a `Form.Item`, starting from the form's `initialValues`. Reset puts\nthe value back."
+        },
+        "form-controls-switch--form-disabled": {
+          "id": "form-controls-switch--form-disabled",
+          "name": "Form Disabled",
+          "snippet": "const FormDisabled = () => (\n  <FormItemDemo\n    label=\"Notifications\"\n    valuePropName=\"checked\"\n    rules={MUST_BE_ON}\n    required\n    disabled\n    initialValue={true}\n  >\n    <Switch>Email me when a session ends</Switch>\n  </FormItemDemo>\n);",
+          "template": [
+            "const FormDisabled = () => (\n  <FormItemDemo\n    label=\"Notifications\"\n    valuePropName=\"checked\"\n    rules={MUST_BE_ON}\n    required\n    disabled\n    initialValue={true}\n  >\n    <Switch>Email me when a session ends</Switch>\n  </FormItemDemo>\n);"
+          ],
+          "description": "Inside a disabled form: `<Form disabled>` disables the control."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

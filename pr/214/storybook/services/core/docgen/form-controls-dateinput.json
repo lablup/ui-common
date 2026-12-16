@@ -1,0 +1,1297 @@
+{
+  "components": {
+    "form-controls-dateinput": {
+      "id": "form-controls-dateinput",
+      "path": "./src/formControls/DateInput/DateInput.stories.tsx",
+      "name": "DateInput",
+      "description": "DateInput on its own and inside `Form.Item`. On its own it is named by\n`aria-label` and, without `value`, keeps its own state, as antd's\ncontrols do. Inside an item, the item owns the label, the help text and the\nmessage, and supplies the value (src/formControls).",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "DateInput",
+        "exportName": "DateInput",
+        "filePath": "src/formControls/DateInput/index.ts",
+        "props": {
+          "ref": {
+            "name": "ref",
+            "required": false,
+            "type": {
+              "name": "Ref<HTMLInputElement> | undefined"
+            },
+            "description": "Ref forwarded to the date input (the field's semantic control)",
+            "defaultValue": null,
+            "parent": {
+              "name": "DateInputProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/DateInput/DateInput.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "DateInputProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/DateInput/DateInput.d.ts"
+              }
+            ]
+          },
+          "disabledMessage": {
+            "name": "disabledMessage",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Explains why the input is disabled. When set together with\n`isDisabled`, the field shows a tooltip with this text on hover and\nkeyboard focus, and the field's focusable controls are described by it,\nso the reason is discoverable by keyboard and assistive technology.\nTyping and calendar activation stay blocked.\n\nUse this instead of wrapping a disabled input in `Tooltip`, so the\nreason is tied to the field.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DateInputProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/DateInput/DateInput.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "DateInputProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/DateInput/DateInput.d.ts"
+              }
+            ]
+          },
+          "changeAction": {
+            "name": "changeAction",
+            "required": false,
+            "type": {
+              "name": "(value: `${number}${number}${number}${number}-${number}${number}-${number}${number}` | undefined) => void | Promise<void>"
+            },
+            "description": "Async action on change. Fires after onChange.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DateInputProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/DateInput/DateInput.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "DateInputProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/DateInput/DateInput.d.ts"
+              }
+            ]
+          },
+          "isLoading": {
+            "name": "isLoading",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the input is in a loading state. The field stays focusable and\nexposes `aria-busy` with a Spinner; typing, picking, and clearing are\nblocked until loading ends.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "DateInputProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/DateInput/DateInput.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "DateInputProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/DateInput/DateInput.d.ts"
+              }
+            ]
+          },
+          "min": {
+            "name": "min",
+            "required": false,
+            "type": {
+              "name": "`${number}${number}${number}${number}-${number}${number}-${number}${number}`"
+            },
+            "description": "Minimum selectable date in ISO format.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DateInputProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/DateInput/DateInput.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "DateInputProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/DateInput/DateInput.d.ts"
+              }
+            ]
+          },
+          "max": {
+            "name": "max",
+            "required": false,
+            "type": {
+              "name": "`${number}${number}${number}${number}-${number}${number}-${number}${number}`"
+            },
+            "description": "Maximum selectable date in ISO format.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DateInputProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/DateInput/DateInput.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "DateInputProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/DateInput/DateInput.d.ts"
+              }
+            ]
+          },
+          "dateConstraints": {
+            "name": "dateConstraints",
+            "required": false,
+            "type": {
+              "name": "readonly ((date: Date) => boolean)[]",
+              "element": {
+                "name": "(date: Date) => boolean"
+              }
+            },
+            "description": "Custom date constraint functions. Date is disabled if ANY function returns false.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DateInputProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/DateInput/DateInput.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "DateInputProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/DateInput/DateInput.d.ts"
+              }
+            ]
+          },
+          "placeholder": {
+            "name": "placeholder",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Placeholder text shown when no date is selected. A caller placeholder\nreplaces the calendar format hint.",
+            "defaultValue": {
+              "value": "\"Select a date\""
+            },
+            "parent": {
+              "name": "DateInputProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/DateInput/DateInput.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "DateInputProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/DateInput/DateInput.d.ts"
+              }
+            ]
+          },
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"lg\" | \"md\" | \"sm\"",
+              "value": [
+                {
+                  "value": "\"lg\""
+                },
+                {
+                  "value": "\"md\""
+                },
+                {
+                  "value": "\"sm\""
+                }
+              ]
+            },
+            "description": "The size of the input. The field height follows the theme's element-size\ntoken for the chosen size (`--size-element-sm`, `--size-element-md`, or\n`--size-element-lg`).",
+            "defaultValue": {
+              "value": "'md'"
+            },
+            "parent": {
+              "name": "DateInputProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/DateInput/DateInput.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "DateInputProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/DateInput/DateInput.d.ts"
+              }
+            ]
+          },
+          "onEntryErrorChange": {
+            "name": "onEntryErrorChange",
+            "required": false,
+            "type": {
+              "name": "(error: DateInputEntryError | null) => void"
+            },
+            "description": "Called each time the field's rejection of typed text changes, with `null`\nwhen the rejection ends. `kind` is `'unreadable'`, `'incomplete'`,\n`'nonexistent'` (a date the calendar does not have), `'outOfRange'` (before\n`min` or after `max`), or `'unavailable'` (a day `dateConstraints` rules\nout). `text` is the typed text, and `date` is the Gregorian ISO date the\ntext names, for `'outOfRange'` and `'unavailable'`.\n\nIt also runs when a new `min`, `max`, `dateConstraints`, or `value`, a\ncalendar pick, disabling the field, or Enter or blur changes the\nrejection, and never twice for the same rejection. It reports `null` when\nthe typed field leaves while its rejection stands, as when a presentation\nor pointer change shows the native or touch picker. Passing it lets an\n`error` `status` word the rejection (see `status`). A rejection that\nstarts under an unchanged error message announces that message once. The\nnative and touch pickers take no typed text, so they report no rejection.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DateInputProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/DateInput/DateInput.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "DateInputProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/DateInput/DateInput.d.ts"
+              }
+            ]
+          },
+          "entryErrorBehavior": {
+            "name": "entryErrorBehavior",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"complete\" | \"blur-or-enter\"",
+              "value": [
+                {
+                  "value": "\"complete\""
+                },
+                {
+                  "value": "\"blur-or-enter\""
+                }
+              ]
+            },
+            "description": "When the field shows its own entry error: a typed date that it rejects,\nwhich `onEntryErrorChange` reports. It sets when the error shows, not when\nvalidation runs, so it is not React Aria's `validationBehavior` (native\nversus ARIA validation). It does not change a caller's `status`.\n\n- `'complete'` — a date the calendar does not have, or one outside `min`,\n  `max`, or `dateConstraints`, shows as soon as the typed date is\n  complete. Unreadable or unfinished text shows at Enter or blur.\n- `'blur-or-enter'` — every rejection waits for Enter or blur. The\n  message, `aria-invalid`, the invalid styling, the announcement, and the\n  `onEntryErrorChange` report then appear together. An edit that makes\n  the text a date or empties it clears the error at once. An edit that\n  leaves the text wrong keeps the shown error until the next Enter or\n  blur.\n\nA date that the native control refuses shows at Enter or blur under both\nvalues.",
+            "defaultValue": {
+              "value": "the nearest FormLayout's `defaultEntryErrorBehavior`, else `'complete'`"
+            },
+            "parent": {
+              "name": "DateInputProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/DateInput/DateInput.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "DateInputProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/DateInput/DateInput.d.ts"
+              }
+            ]
+          },
+          "width": {
+            "name": "width",
+            "required": false,
+            "type": {
+              "name": "SizeValue | undefined"
+            },
+            "description": "Width of the field. Numbers are treated as pixels, strings are used as-is\n(e.g. `'100%'`). Sizes the whole field (label, control, and status) so they\nstay aligned, unlike setting width via `containerXstyle` or `controlXstyle`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DateInputProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/DateInput/DateInput.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "DateInputProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/DateInput/DateInput.d.ts"
+              }
+            ]
+          },
+          "hasClear": {
+            "name": "hasClear",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to show a clear button when a date is set.\nWhen clicked, resets the value to undefined and returns focus to the input.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "DateInputProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/DateInput/DateInput.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "DateInputProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/DateInput/DateInput.d.ts"
+              }
+            ]
+          },
+          "numberOfMonths": {
+            "name": "numberOfMonths",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "1 | 2",
+              "value": [
+                {
+                  "value": "1"
+                },
+                {
+                  "value": "2"
+                }
+              ]
+            },
+            "description": "Number of months to display in the calendar popover.",
+            "defaultValue": {
+              "value": "1"
+            },
+            "parent": {
+              "name": "DateInputProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/DateInput/DateInput.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "DateInputProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/DateInput/DateInput.d.ts"
+              }
+            ]
+          },
+          "weekStartsOn": {
+            "name": "weekStartsOn",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "0 | 1 | 2 | 3 | 4 | 5 | 6 | \"sun\" | \"mon\" | \"tue\" | \"wed\" | \"thu\" | \"fri\" | \"sat\"",
+              "value": [
+                {
+                  "value": "0"
+                },
+                {
+                  "value": "1"
+                },
+                {
+                  "value": "2"
+                },
+                {
+                  "value": "3"
+                },
+                {
+                  "value": "4"
+                },
+                {
+                  "value": "5"
+                },
+                {
+                  "value": "6"
+                },
+                {
+                  "value": "\"sun\""
+                },
+                {
+                  "value": "\"mon\""
+                },
+                {
+                  "value": "\"tue\""
+                },
+                {
+                  "value": "\"wed\""
+                },
+                {
+                  "value": "\"thu\""
+                },
+                {
+                  "value": "\"fri\""
+                },
+                {
+                  "value": "\"sat\""
+                }
+              ]
+            },
+            "description": "First day of week in the calendar popover. Accepts a number\n(0 = Sunday … 6 = Saturday) or a three-letter day name ('sun'–'sat',\ncase-insensitive).",
+            "defaultValue": {
+              "value": "0"
+            },
+            "parent": {
+              "name": "DateInputProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/DateInput/DateInput.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "DateInputProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/DateInput/DateInput.d.ts"
+              }
+            ]
+          },
+          "format": {
+            "name": "format",
+            "required": false,
+            "type": {
+              "name": "DateInputFormat | ((value: `${number}${number}${number}${number}-${number}${number}-${number}${number}`) => string) | undefined"
+            },
+            "description": "How the committed date value is displayed in the text field. Accepts a\nnamed format reused from `Timestamp`'s `format` vocabulary (so the same\nliteral renders the same date shape in both components) or a function that\nmaps the ISO value to a custom display string.\n\n- `'date_long'` (default): long-month date, e.g. \"March 21, 2026\"\n- `'date'`: short-month date, e.g. \"Mar 21, 2026\"\n- `'date_weekday'`: short weekday + date, e.g. \"Wed, Mar 21, 2026\"\n- `'system_date'`: ISO 8601 calendar date, e.g. \"2026-03-21\"\n- `(value: ISODateString) => string`: fully custom display string\n\nFormatting applies only to the committed value — never to text the user is\nactively typing. Named formats write the date in the field's `calendar`;\n`'system_date'` stays the Gregorian ISO date. A custom function's output\nthat the field cannot read back can't be re-committed after an edit;\nexternal `value` changes always recompute the display from the ISO value.",
+            "defaultValue": {
+              "value": "'date_long'"
+            },
+            "parent": {
+              "name": "DateInputProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/DateInput/DateInput.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "DateInputProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/DateInput/DateInput.d.ts"
+              }
+            ]
+          },
+          "calendar": {
+            "name": "calendar",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"gregory\" | \"iso8601\" | \"buddhist\" | \"roc\" | \"japanese\" | \"persian\" | \"indian\" | \"hebrew\" | \"chinese\" | \"dangi\" | \"coptic\" | \"ethiopic\" | \"ethioaa\" | \"islamic-civil\" | \"islamic-tbla\" | \"islamic-umalqura\"",
+              "value": [
+                {
+                  "value": "\"gregory\""
+                },
+                {
+                  "value": "\"iso8601\""
+                },
+                {
+                  "value": "\"buddhist\""
+                },
+                {
+                  "value": "\"roc\""
+                },
+                {
+                  "value": "\"japanese\""
+                },
+                {
+                  "value": "\"persian\""
+                },
+                {
+                  "value": "\"indian\""
+                },
+                {
+                  "value": "\"hebrew\""
+                },
+                {
+                  "value": "\"chinese\""
+                },
+                {
+                  "value": "\"dangi\""
+                },
+                {
+                  "value": "\"coptic\""
+                },
+                {
+                  "value": "\"ethiopic\""
+                },
+                {
+                  "value": "\"ethioaa\""
+                },
+                {
+                  "value": "\"islamic-civil\""
+                },
+                {
+                  "value": "\"islamic-tbla\""
+                },
+                {
+                  "value": "\"islamic-umalqura\""
+                }
+              ]
+            },
+            "description": "The calendar the field shows dates in, such as `'persian'`, `'hebrew'`, or\n`'buddhist'`: the text field, its calendar popover, and the bottom sheet's\nmonths and wheels. `value`, `onChange`, `min`, and `max` stay Gregorian\nISO dates in every calendar. People type a date the way the locale writes\nit in this calendar, and the committed text uses it.\nYears are years of this calendar, so a Buddhist field reads `2026` as\nBuddhist year 2026; set `min` and `max` to catch a year typed in the\nwrong calendar. Calendars other than `gregory`, `iso8601`, `buddhist`,\n`roc`, and `japanese` need `Temporal`, native or a polyfill the\napplication loads; without it the field uses the Gregorian calendar.\nThe native date control is Gregorian, so with a calendar other than\n`gregory` or `iso8601` every presentation that would show it uses the\npopover on a fine pointer and the bottom sheet on a coarse pointer.",
+            "defaultValue": {
+              "value": "the InternationalizationProvider's calendar, else `'gregory'`"
+            },
+            "parent": {
+              "name": "DateInputProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/DateInput/DateInput.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "DateInputProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/DateInput/DateInput.d.ts"
+              }
+            ]
+          },
+          "nativePicker": {
+            "name": "nativePicker",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"touch\" | \"always\" | \"never\"",
+              "value": [
+                {
+                  "value": "\"touch\""
+                },
+                {
+                  "value": "\"always\""
+                },
+                {
+                  "value": "\"never\""
+                }
+              ]
+            },
+            "description": "When date picking is handed to the browser/OS instead of Astryx's own\nsurfaces: the field becomes an `<input type=\"date\">` and the platform\ndraws the picker — the iOS wheel, the Android calendar dialog — with the\nOS's own hit areas, momentum scrolling, locale and accessibility\nsettings.\n\n- `'touch'` (default): native on touch devices (coarse pointer), the text\n  field and calendar popover on mouse-driven ones\n- `'always'`: native wherever the browser supports `<input type=\"date\">`\n- `'never'`: Astryx's own pickers everywhere — the touch picker on a\n  finger, the calendar popover on a mouse\n\n`format` and `placeholder` still apply in native mode: DateInput paints\nthe closed field's text itself, over the control. `numberOfMonths` and\n`weekStartsOn` do not — they describe a calendar grid the native picker\ndoes not have — so a field that needs either should pass `'never'`.\n\n`min` and `max` are forwarded, but note that a native picker may not\n*show* them: on iOS they are constraint-validation flags rather than\nclamps, so an out-of-range date can be selected and is refused on commit\n(announced to assistive technology) rather than being greyed out in the\npicker. `dateConstraints` is enforced the same way, on commit, and is\nreason enough to prefer `'never'` on a field that uses it.\n\nIn a calendar other than `gregory` or `iso8601`, `'touch'` and `'always'`\nuse the calendar popover on a mouse and the touch picker on a finger.",
+            "defaultValue": {
+              "value": "'touch'"
+            },
+            "parent": {
+              "name": "DateInputProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/DateInput/DateInput.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "DateInputProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/DateInput/DateInput.d.ts"
+              }
+            ]
+          },
+          "presentation": {
+            "name": "presentation",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"adaptive-bottom-sheet\" | \"adaptive-native\" | \"bottom-sheet\" | \"native\" | \"popover\"",
+              "value": [
+                {
+                  "value": "\"adaptive-bottom-sheet\""
+                },
+                {
+                  "value": "\"adaptive-native\""
+                },
+                {
+                  "value": "\"bottom-sheet\""
+                },
+                {
+                  "value": "\"native\""
+                },
+                {
+                  "value": "\"popover\""
+                }
+              ]
+            },
+            "description": "Which surface collects the date (`spec:AST-043` FR1). Every value opens\na picker; the typed-field-only `'text-input'` belongs to `TimeInput`.\n\n- `'popover'`: Astryx's typed field + calendar popover on every pointer\n- `'bottom-sheet'`: Astryx's bottom-sheet calendar on every pointer\n- `'native'`: the browser/OS picker on every pointer, with no Astryx\n  fallback (FR2), except in a calendar other than `gregory` or\n  `iso8601`, where it is `'adaptive-bottom-sheet'` and warns in\n  development\n- `'adaptive-bottom-sheet'`: popover on a fine pointer, bottom sheet on\n  a coarse pointer\n- `'adaptive-native'` (default): popover on a fine pointer, browser/OS\n  picker on a coarse pointer, keeping the released Astryx fallbacks\n  where a native control cannot express the value (FR2), and the bottom\n  sheet in a calendar other than `gregory` or `iso8601`",
+            "defaultValue": {
+              "value": "'adaptive-native'"
+            },
+            "parent": {
+              "name": "DateInputProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/DateInput/DateInput.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "DateInputProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/DateInput/DateInput.d.ts"
+              }
+            ]
+          },
+          "containerXstyle": {
+            "name": "containerXstyle",
+            "required": false,
+            "type": {
+              "name": "StyleXStyles"
+            },
+            "description": "StyleX styles for the field container (the Field box around the label,\ncontrol, and status). Has no effect where no Field box renders: inside\nInputGroup (style the InputGroup instead) and in a `horizontal-labels`\nFormLayout.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FieldContainerStyleProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "FieldContainerStyleProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
+              }
+            ]
+          },
+          "containerClassName": {
+            "name": "containerClassName",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Class name for the field container. Same targeting as `containerXstyle`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FieldContainerStyleProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "FieldContainerStyleProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
+              }
+            ]
+          },
+          "containerStyle": {
+            "name": "containerStyle",
+            "required": false,
+            "type": {
+              "name": "CSSProperties"
+            },
+            "description": "Inline styles for the field container. Same targeting as `containerXstyle`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FieldContainerStyleProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "FieldContainerStyleProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
+              }
+            ]
+          },
+          "controlXstyle": {
+            "name": "controlXstyle",
+            "required": false,
+            "type": {
+              "name": "StyleXStyles"
+            },
+            "description": "StyleX styles for the visual control box: the element that paints the\nfield border and background and holds its icons and end controls. Never\nthe native input.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FieldControlStyleProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "FieldControlStyleProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
+              }
+            ]
+          },
+          "controlClassName": {
+            "name": "controlClassName",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Class name for the visual control box.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FieldControlStyleProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "FieldControlStyleProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
+              }
+            ]
+          },
+          "controlStyle": {
+            "name": "controlStyle",
+            "required": false,
+            "type": {
+              "name": "CSSProperties"
+            },
+            "description": "Inline styles for the visual control box.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FieldControlStyleProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "FieldControlStyleProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
+              }
+            ]
+          },
+          "status": {
+            "name": "status",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"error\" | \"warning\" | \"\"",
+              "value": [
+                {
+                  "value": "\"error\""
+                },
+                {
+                  "value": "\"warning\""
+                },
+                {
+                  "value": "\"\""
+                }
+              ]
+            },
+            "description": "The border state. Inside a `Form.Item` it follows the item's validation\nunless set here.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormControlProps",
+              "fileName": "src/formControls/formControl.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FormControlProps",
+                "fileName": "src/formControls/formControl.tsx"
+              }
+            ]
+          },
+          "disabled": {
+            "name": "disabled",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Set by `<Form disabled>` through `Form.Item`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormControlProps",
+              "fileName": "src/formControls/formControl.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FormControlProps",
+                "fileName": "src/formControls/formControl.tsx"
+              }
+            ]
+          },
+          "value": {
+            "name": "value",
+            "required": false,
+            "type": {
+              "name": "`${number}${number}${number}${number}-${number}${number}-${number}${number}`"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DateInputProps",
+              "fileName": "src/formControls/DateInput/DateInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/formControls/DateInput/DateInput.tsx"
+              }
+            ]
+          },
+          "defaultValue": {
+            "name": "defaultValue",
+            "required": false,
+            "type": {
+              "name": "`${number}${number}${number}${number}-${number}${number}-${number}${number}`"
+            },
+            "description": "The starting value when `value` is not set (uncontrolled), as in antd.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DateInputProps",
+              "fileName": "src/formControls/DateInput/DateInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/formControls/DateInput/DateInput.tsx"
+              }
+            ]
+          },
+          "onChange": {
+            "name": "onChange",
+            "required": false,
+            "type": {
+              "name": "(value: `${number}${number}${number}${number}-${number}${number}-${number}${number}` | undefined) => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DateInputProps",
+              "fileName": "src/formControls/DateInput/DateInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/formControls/DateInput/DateInput.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "ref": {
+          "name": "ref",
+          "description": "Ref forwarded to the date input (the field's semantic control)",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "Ref<HTMLInputElement> | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "Ref<HTMLInputElement> | undefined"
+            }
+          }
+        },
+        "disabledMessage": {
+          "name": "disabledMessage",
+          "description": "Explains why the input is disabled. When set together with\n`isDisabled`, the field shows a tooltip with this text on hover and\nkeyboard focus, and the field's focusable controls are described by it,\nso the reason is discoverable by keyboard and assistive technology.\nTyping and calendar activation stay blocked.\n\nUse this instead of wrapping a disabled input in `Tooltip`, so the\nreason is tied to the field.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "changeAction": {
+          "name": "changeAction",
+          "description": "Async action on change. Fires after onChange.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(value: `${number}${number}${number}${number}-${number}${number}-${number}${number}` | undefined) => void | Promise<void>"
+          },
+          "table": {
+            "type": {
+              "summary": "(value: `${number}${number}${number}${number}-${number}${number}-${number}${number}` | undefined) => void | Promise<void>"
+            }
+          }
+        },
+        "isLoading": {
+          "name": "isLoading",
+          "description": "Whether the input is in a loading state. The field stays focusable and\nexposes `aria-busy` with a Spinner; typing, picking, and clearing are\nblocked until loading ends.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "min": {
+          "name": "min",
+          "description": "Minimum selectable date in ISO format.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "`${number}${number}${number}${number}-${number}${number}-${number}${number}`"
+          },
+          "table": {
+            "type": {
+              "summary": "`${number}${number}${number}${number}-${number}${number}-${number}${number}`"
+            }
+          }
+        },
+        "max": {
+          "name": "max",
+          "description": "Maximum selectable date in ISO format.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "`${number}${number}${number}${number}-${number}${number}-${number}${number}`"
+          },
+          "table": {
+            "type": {
+              "summary": "`${number}${number}${number}${number}-${number}${number}-${number}${number}`"
+            }
+          }
+        },
+        "dateConstraints": {
+          "name": "dateConstraints",
+          "description": "Custom date constraint functions. Date is disabled if ANY function returns false.",
+          "type": {
+            "required": false,
+            "raw": "readonly ((date: Date) => boolean)[]",
+            "name": "array",
+            "value": {
+              "name": "function",
+              "value": "(date: Date) => boolean"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "readonly ((date: Date) => boolean)[]"
+            }
+          }
+        },
+        "placeholder": {
+          "name": "placeholder",
+          "description": "Placeholder text shown when no date is selected. A caller placeholder\nreplaces the calendar format hint.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"Select a date\""
+            }
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "The size of the input. The field height follows the theme's element-size\ntoken for the chosen size (`--size-element-sm`, `--size-element-md`, or\n`--size-element-lg`).",
+          "type": {
+            "required": false,
+            "raw": "\"lg\" | \"md\" | \"sm\"",
+            "name": "enum",
+            "value": [
+              "lg",
+              "md",
+              "sm"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"lg\" | \"md\" | \"sm\""
+            },
+            "defaultValue": {
+              "summary": "'md'"
+            }
+          }
+        },
+        "onEntryErrorChange": {
+          "name": "onEntryErrorChange",
+          "description": "Called each time the field's rejection of typed text changes, with `null`\nwhen the rejection ends. `kind` is `'unreadable'`, `'incomplete'`,\n`'nonexistent'` (a date the calendar does not have), `'outOfRange'` (before\n`min` or after `max`), or `'unavailable'` (a day `dateConstraints` rules\nout). `text` is the typed text, and `date` is the Gregorian ISO date the\ntext names, for `'outOfRange'` and `'unavailable'`.\n\nIt also runs when a new `min`, `max`, `dateConstraints`, or `value`, a\ncalendar pick, disabling the field, or Enter or blur changes the\nrejection, and never twice for the same rejection. It reports `null` when\nthe typed field leaves while its rejection stands, as when a presentation\nor pointer change shows the native or touch picker. Passing it lets an\n`error` `status` word the rejection (see `status`). A rejection that\nstarts under an unchanged error message announces that message once. The\nnative and touch pickers take no typed text, so they report no rejection.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(error: DateInputEntryError | null) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(error: DateInputEntryError | null) => void"
+            }
+          }
+        },
+        "entryErrorBehavior": {
+          "name": "entryErrorBehavior",
+          "description": "When the field shows its own entry error: a typed date that it rejects,\nwhich `onEntryErrorChange` reports. It sets when the error shows, not when\nvalidation runs, so it is not React Aria's `validationBehavior` (native\nversus ARIA validation). It does not change a caller's `status`.\n\n- `'complete'` — a date the calendar does not have, or one outside `min`,\n  `max`, or `dateConstraints`, shows as soon as the typed date is\n  complete. Unreadable or unfinished text shows at Enter or blur.\n- `'blur-or-enter'` — every rejection waits for Enter or blur. The\n  message, `aria-invalid`, the invalid styling, the announcement, and the\n  `onEntryErrorChange` report then appear together. An edit that makes\n  the text a date or empties it clears the error at once. An edit that\n  leaves the text wrong keeps the shown error until the next Enter or\n  blur.\n\nA date that the native control refuses shows at Enter or blur under both\nvalues.",
+          "type": {
+            "required": false,
+            "raw": "\"complete\" | \"blur-or-enter\"",
+            "name": "enum",
+            "value": [
+              "complete",
+              "blur-or-enter"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"complete\" | \"blur-or-enter\""
+            },
+            "defaultValue": {
+              "summary": "the nearest FormLayout's `defaultEntryErrorBehavior`, else `'complete'`"
+            }
+          }
+        },
+        "width": {
+          "name": "width",
+          "description": "Width of the field. Numbers are treated as pixels, strings are used as-is\n(e.g. `'100%'`). Sizes the whole field (label, control, and status) so they\nstay aligned, unlike setting width via `containerXstyle` or `controlXstyle`.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "SizeValue | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "SizeValue | undefined"
+            }
+          }
+        },
+        "hasClear": {
+          "name": "hasClear",
+          "description": "Whether to show a clear button when a date is set.\nWhen clicked, resets the value to undefined and returns focus to the input.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "numberOfMonths": {
+          "name": "numberOfMonths",
+          "description": "Number of months to display in the calendar popover.",
+          "type": {
+            "required": false,
+            "raw": "1 | 2",
+            "name": "enum",
+            "value": [
+              1,
+              2
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "1 | 2"
+            },
+            "defaultValue": {
+              "summary": "1"
+            }
+          }
+        },
+        "weekStartsOn": {
+          "name": "weekStartsOn",
+          "description": "First day of week in the calendar popover. Accepts a number\n(0 = Sunday … 6 = Saturday) or a three-letter day name ('sun'–'sat',\ncase-insensitive).",
+          "type": {
+            "required": false,
+            "raw": "0 | 1 | 2 | 3 | 4 | 5 | 6 | \"sun\" | \"mon\" | \"tue\" | \"wed\" | \"thu\" | \"fri\" | \"sat\"",
+            "name": "enum",
+            "value": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              "sun",
+              "mon",
+              "tue",
+              "wed",
+              "thu",
+              "fri",
+              "sat"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "0 | 1 | 2 | 3 | 4 | 5 | 6 | \"sun\" | \"mon\" | \"tue\" | \"wed\" | \"thu\" | \"fri\" | \"sat\""
+            },
+            "defaultValue": {
+              "summary": "0"
+            }
+          }
+        },
+        "format": {
+          "name": "format",
+          "description": "How the committed date value is displayed in the text field. Accepts a\nnamed format reused from `Timestamp`'s `format` vocabulary (so the same\nliteral renders the same date shape in both components) or a function that\nmaps the ISO value to a custom display string.\n\n- `'date_long'` (default): long-month date, e.g. \"March 21, 2026\"\n- `'date'`: short-month date, e.g. \"Mar 21, 2026\"\n- `'date_weekday'`: short weekday + date, e.g. \"Wed, Mar 21, 2026\"\n- `'system_date'`: ISO 8601 calendar date, e.g. \"2026-03-21\"\n- `(value: ISODateString) => string`: fully custom display string\n\nFormatting applies only to the committed value — never to text the user is\nactively typing. Named formats write the date in the field's `calendar`;\n`'system_date'` stays the Gregorian ISO date. A custom function's output\nthat the field cannot read back can't be re-committed after an edit;\nexternal `value` changes always recompute the display from the ISO value.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "DateInputFormat | ((value: `${number}${number}${number}${number}-${number}${number}-${number}${number}`) => string) | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "DateInputFormat | ((value: `${number}${number}${number}${number}-${number}${number}-${number}${number}`) => string) | undefined"
+            },
+            "defaultValue": {
+              "summary": "'date_long'"
+            }
+          }
+        },
+        "calendar": {
+          "name": "calendar",
+          "description": "The calendar the field shows dates in, such as `'persian'`, `'hebrew'`, or\n`'buddhist'`: the text field, its calendar popover, and the bottom sheet's\nmonths and wheels. `value`, `onChange`, `min`, and `max` stay Gregorian\nISO dates in every calendar. People type a date the way the locale writes\nit in this calendar, and the committed text uses it.\nYears are years of this calendar, so a Buddhist field reads `2026` as\nBuddhist year 2026; set `min` and `max` to catch a year typed in the\nwrong calendar. Calendars other than `gregory`, `iso8601`, `buddhist`,\n`roc`, and `japanese` need `Temporal`, native or a polyfill the\napplication loads; without it the field uses the Gregorian calendar.\nThe native date control is Gregorian, so with a calendar other than\n`gregory` or `iso8601` every presentation that would show it uses the\npopover on a fine pointer and the bottom sheet on a coarse pointer.",
+          "type": {
+            "required": false,
+            "raw": "\"gregory\" | \"iso8601\" | \"buddhist\" | \"roc\" | \"japanese\" | \"persian\" | \"indian\" | \"hebrew\" | \"chinese\" | \"dangi\" | \"coptic\" | \"ethiopic\" | \"ethioaa\" | \"islamic-civil\" | \"islamic-tbla\" | \"islamic-umalqura\"",
+            "name": "enum",
+            "value": [
+              "gregory",
+              "iso8601",
+              "buddhist",
+              "roc",
+              "japanese",
+              "persian",
+              "indian",
+              "hebrew",
+              "chinese",
+              "dangi",
+              "coptic",
+              "ethiopic",
+              "ethioaa",
+              "islamic-civil",
+              "islamic-tbla",
+              "islamic-umalqura"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"gregory\" | \"iso8601\" | \"buddhist\" | \"roc\" | \"japanese\" | \"persian\" | \"indian\" | \"hebrew\" | \"chinese\" | \"dangi\" | \"coptic\" | \"ethiopic\" | \"ethioaa\" | \"islamic-civil\" | \"islamic-tbla\" | \"islamic-umalqura\""
+            },
+            "defaultValue": {
+              "summary": "the InternationalizationProvider's calendar, else `'gregory'`"
+            }
+          }
+        },
+        "nativePicker": {
+          "name": "nativePicker",
+          "description": "When date picking is handed to the browser/OS instead of Astryx's own\nsurfaces: the field becomes an `<input type=\"date\">` and the platform\ndraws the picker — the iOS wheel, the Android calendar dialog — with the\nOS's own hit areas, momentum scrolling, locale and accessibility\nsettings.\n\n- `'touch'` (default): native on touch devices (coarse pointer), the text\n  field and calendar popover on mouse-driven ones\n- `'always'`: native wherever the browser supports `<input type=\"date\">`\n- `'never'`: Astryx's own pickers everywhere — the touch picker on a\n  finger, the calendar popover on a mouse\n\n`format` and `placeholder` still apply in native mode: DateInput paints\nthe closed field's text itself, over the control. `numberOfMonths` and\n`weekStartsOn` do not — they describe a calendar grid the native picker\ndoes not have — so a field that needs either should pass `'never'`.\n\n`min` and `max` are forwarded, but note that a native picker may not\n*show* them: on iOS they are constraint-validation flags rather than\nclamps, so an out-of-range date can be selected and is refused on commit\n(announced to assistive technology) rather than being greyed out in the\npicker. `dateConstraints` is enforced the same way, on commit, and is\nreason enough to prefer `'never'` on a field that uses it.\n\nIn a calendar other than `gregory` or `iso8601`, `'touch'` and `'always'`\nuse the calendar popover on a mouse and the touch picker on a finger.",
+          "type": {
+            "required": false,
+            "raw": "\"touch\" | \"always\" | \"never\"",
+            "name": "enum",
+            "value": [
+              "touch",
+              "always",
+              "never"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"touch\" | \"always\" | \"never\""
+            },
+            "defaultValue": {
+              "summary": "'touch'"
+            }
+          }
+        },
+        "presentation": {
+          "name": "presentation",
+          "description": "Which surface collects the date (`spec:AST-043` FR1). Every value opens\na picker; the typed-field-only `'text-input'` belongs to `TimeInput`.\n\n- `'popover'`: Astryx's typed field + calendar popover on every pointer\n- `'bottom-sheet'`: Astryx's bottom-sheet calendar on every pointer\n- `'native'`: the browser/OS picker on every pointer, with no Astryx\n  fallback (FR2), except in a calendar other than `gregory` or\n  `iso8601`, where it is `'adaptive-bottom-sheet'` and warns in\n  development\n- `'adaptive-bottom-sheet'`: popover on a fine pointer, bottom sheet on\n  a coarse pointer\n- `'adaptive-native'` (default): popover on a fine pointer, browser/OS\n  picker on a coarse pointer, keeping the released Astryx fallbacks\n  where a native control cannot express the value (FR2), and the bottom\n  sheet in a calendar other than `gregory` or `iso8601`",
+          "type": {
+            "required": false,
+            "raw": "\"adaptive-bottom-sheet\" | \"adaptive-native\" | \"bottom-sheet\" | \"native\" | \"popover\"",
+            "name": "enum",
+            "value": [
+              "adaptive-bottom-sheet",
+              "adaptive-native",
+              "bottom-sheet",
+              "native",
+              "popover"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"adaptive-bottom-sheet\" | \"adaptive-native\" | \"bottom-sheet\" | \"native\" | \"popover\""
+            },
+            "defaultValue": {
+              "summary": "'adaptive-native'"
+            }
+          }
+        },
+        "containerXstyle": {
+          "name": "containerXstyle",
+          "description": "StyleX styles for the field container (the Field box around the label,\ncontrol, and status). Has no effect where no Field box renders: inside\nInputGroup (style the InputGroup instead) and in a `horizontal-labels`\nFormLayout.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "StyleXStyles"
+          },
+          "table": {
+            "type": {
+              "summary": "StyleXStyles"
+            }
+          }
+        },
+        "containerClassName": {
+          "name": "containerClassName",
+          "description": "Class name for the field container. Same targeting as `containerXstyle`.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "containerStyle": {
+          "name": "containerStyle",
+          "description": "Inline styles for the field container. Same targeting as `containerXstyle`.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "CSSProperties"
+          },
+          "table": {
+            "type": {
+              "summary": "CSSProperties"
+            }
+          }
+        },
+        "controlXstyle": {
+          "name": "controlXstyle",
+          "description": "StyleX styles for the visual control box: the element that paints the\nfield border and background and holds its icons and end controls. Never\nthe native input.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "StyleXStyles"
+          },
+          "table": {
+            "type": {
+              "summary": "StyleXStyles"
+            }
+          }
+        },
+        "controlClassName": {
+          "name": "controlClassName",
+          "description": "Class name for the visual control box.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "controlStyle": {
+          "name": "controlStyle",
+          "description": "Inline styles for the visual control box.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "CSSProperties"
+          },
+          "table": {
+            "type": {
+              "summary": "CSSProperties"
+            }
+          }
+        },
+        "status": {
+          "name": "status",
+          "description": "The border state. Inside a `Form.Item` it follows the item's validation\nunless set here.",
+          "type": {
+            "required": false,
+            "raw": "\"error\" | \"warning\" | \"\"",
+            "name": "enum",
+            "value": [
+              "error",
+              "warning",
+              ""
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"error\" | \"warning\" | \"\""
+            }
+          }
+        },
+        "disabled": {
+          "name": "disabled",
+          "description": "Set by `<Form disabled>` through `Form.Item`.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "value": {
+          "name": "value",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "`${number}${number}${number}${number}-${number}${number}-${number}${number}`"
+          },
+          "table": {
+            "type": {
+              "summary": "`${number}${number}${number}${number}-${number}${number}-${number}${number}`"
+            }
+          }
+        },
+        "defaultValue": {
+          "name": "defaultValue",
+          "description": "The starting value when `value` is not set (uncontrolled), as in antd.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "`${number}${number}${number}${number}-${number}${number}-${number}${number}`"
+          },
+          "table": {
+            "type": {
+              "summary": "`${number}${number}${number}${number}-${number}${number}-${number}${number}`"
+            }
+          }
+        },
+        "onChange": {
+          "name": "onChange",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(value: `${number}${number}${number}${number}-${number}${number}-${number}${number}` | undefined) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(value: `${number}${number}${number}${number}-${number}${number}-${number}${number}` | undefined) => void"
+            }
+          }
+        }
+      }
+    }
+  }
+}

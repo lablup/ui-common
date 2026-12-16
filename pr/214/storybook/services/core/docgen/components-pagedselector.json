@@ -1,0 +1,1870 @@
+{
+  "components": {
+    "components-pagedselector": {
+      "id": "components-pagedselector",
+      "path": "./src/components/PagedSelector/PagedSelector.stories.tsx",
+      "name": "PagedSelector",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "PagedSelector",
+        "exportName": "PagedSelector",
+        "filePath": "src/components/PagedSelector/PagedSelector.tsx",
+        "props": {
+          "isMultiple": {
+            "name": "isMultiple",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "PagedSelectorSingleProps",
+              "fileName": "src/components/PagedSelector/PagedSelector.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PagedSelectorSingleProps",
+                "fileName": "src/components/PagedSelector/PagedSelector.tsx"
+              }
+            ]
+          },
+          "value": {
+            "name": "value",
+            "required": false,
+            "type": {
+              "name": "string | readonly string[] | null | undefined"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "PagedSelectorSingleProps",
+              "fileName": "src/components/PagedSelector/PagedSelector.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PagedSelectorSingleProps",
+                "fileName": "src/components/PagedSelector/PagedSelector.tsx"
+              }
+            ]
+          },
+          "onChange": {
+            "name": "onChange",
+            "required": false,
+            "type": {
+              "name": "((value: string | null, item: PagedSelectorSelectedItem | null) => void) | ((value: string[], items: PagedSelectorSelectedItem[]) => void) | undefined"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "PagedSelectorSingleProps",
+              "fileName": "src/components/PagedSelector/PagedSelector.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PagedSelectorSingleProps",
+                "fileName": "src/components/PagedSelector/PagedSelector.tsx"
+              }
+            ]
+          },
+          "options": {
+            "name": "options",
+            "required": true,
+            "type": {
+              "name": "readonly PagedSelectorOption[]",
+              "element": {
+                "name": "PagedSelectorOption"
+              }
+            },
+            "description": "The loaded options, every page so far, in order.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PagedSelectorBaseProps",
+              "fileName": "src/components/PagedSelector/PagedSelector.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PagedSelectorBaseProps",
+                "fileName": "src/components/PagedSelector/PagedSelector.tsx"
+              }
+            ]
+          },
+          "labels": {
+            "name": "labels",
+            "required": false,
+            "type": {
+              "name": "Readonly<Record<string, string>>"
+            },
+            "description": "Labels for selected values that may not be among `options`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PagedSelectorBaseProps",
+              "fileName": "src/components/PagedSelector/PagedSelector.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PagedSelectorBaseProps",
+                "fileName": "src/components/PagedSelector/PagedSelector.tsx"
+              }
+            ]
+          },
+          "placeholder": {
+            "name": "placeholder",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Placeholder while nothing is selected.",
+            "defaultValue": {
+              "value": "the catalog's uic.PagedSelector.placeholder (\"Select {label}\")"
+            },
+            "parent": {
+              "name": "PagedSelectorBaseProps",
+              "fileName": "src/components/PagedSelector/PagedSelector.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PagedSelectorBaseProps",
+                "fileName": "src/components/PagedSelector/PagedSelector.tsx"
+              }
+            ]
+          },
+          "hasSearch": {
+            "name": "hasSearch",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Show the search box at the top of the panel.",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "PagedSelectorBaseProps",
+              "fileName": "src/components/PagedSelector/PagedSelector.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PagedSelectorBaseProps",
+                "fileName": "src/components/PagedSelector/PagedSelector.tsx"
+              }
+            ]
+          },
+          "searchValue": {
+            "name": "searchValue",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Controlled search text; uncontrolled without it.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PagedSelectorBaseProps",
+              "fileName": "src/components/PagedSelector/PagedSelector.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PagedSelectorBaseProps",
+                "fileName": "src/components/PagedSelector/PagedSelector.tsx"
+              }
+            ]
+          },
+          "onSearchChange": {
+            "name": "onSearchChange",
+            "required": false,
+            "type": {
+              "name": "(searchValue: string) => void"
+            },
+            "description": "Called on every keystroke in the search box; debounce it yourself.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PagedSelectorBaseProps",
+              "fileName": "src/components/PagedSelector/PagedSelector.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PagedSelectorBaseProps",
+                "fileName": "src/components/PagedSelector/PagedSelector.tsx"
+              }
+            ]
+          },
+          "searchPlaceholder": {
+            "name": "searchPlaceholder",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "the catalog's uic.PagedSelector.searchPlaceholder (\"Search\")"
+            },
+            "parent": {
+              "name": "PagedSelectorBaseProps",
+              "fileName": "src/components/PagedSelector/PagedSelector.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PagedSelectorBaseProps",
+                "fileName": "src/components/PagedSelector/PagedSelector.tsx"
+              }
+            ]
+          },
+          "searchLabel": {
+            "name": "searchLabel",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "the catalog's uic.PagedSelector.searchOptions (\"Search options\")"
+            },
+            "parent": {
+              "name": "PagedSelectorBaseProps",
+              "fileName": "src/components/PagedSelector/PagedSelector.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PagedSelectorBaseProps",
+                "fileName": "src/components/PagedSelector/PagedSelector.tsx"
+              }
+            ]
+          },
+          "clearSearchLabel": {
+            "name": "clearSearchLabel",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "the catalog's uic.PagedSelector.clearSearch (\"Clear search options\")"
+            },
+            "parent": {
+              "name": "PagedSelectorBaseProps",
+              "fileName": "src/components/PagedSelector/PagedSelector.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PagedSelectorBaseProps",
+                "fileName": "src/components/PagedSelector/PagedSelector.tsx"
+              }
+            ]
+          },
+          "onEndReached": {
+            "name": "onEndReached",
+            "required": false,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "Called once each time the list is scrolled to within\n`endReachedThreshold` px of its end. Load the next page here.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PagedSelectorBaseProps",
+              "fileName": "src/components/PagedSelector/PagedSelector.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PagedSelectorBaseProps",
+                "fileName": "src/components/PagedSelector/PagedSelector.tsx"
+              }
+            ]
+          },
+          "endReachedThreshold": {
+            "name": "endReachedThreshold",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Distance from the end, in px, that counts as reaching it.",
+            "defaultValue": {
+              "value": "30"
+            },
+            "parent": {
+              "name": "PagedSelectorBaseProps",
+              "fileName": "src/components/PagedSelector/PagedSelector.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PagedSelectorBaseProps",
+                "fileName": "src/components/PagedSelector/PagedSelector.tsx"
+              }
+            ]
+          },
+          "onAtEndChange": {
+            "name": "onAtEndChange",
+            "required": false,
+            "type": {
+              "name": "(isAtEnd: boolean) => void"
+            },
+            "description": "Called when the list arrives at, or leaves, its end.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PagedSelectorBaseProps",
+              "fileName": "src/components/PagedSelector/PagedSelector.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PagedSelectorBaseProps",
+                "fileName": "src/components/PagedSelector/PagedSelector.tsx"
+              }
+            ]
+          },
+          "isLoadingMore": {
+            "name": "isLoadingMore",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "A spinner in the foot while the next page loads.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PagedSelectorBaseProps",
+              "fileName": "src/components/PagedSelector/PagedSelector.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PagedSelectorBaseProps",
+                "fileName": "src/components/PagedSelector/PagedSelector.tsx"
+              }
+            ]
+          },
+          "totalCount": {
+            "name": "totalCount",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Options in all pages; shows the \"Total N items\" foot when positive.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PagedSelectorBaseProps",
+              "fileName": "src/components/PagedSelector/PagedSelector.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PagedSelectorBaseProps",
+                "fileName": "src/components/PagedSelector/PagedSelector.tsx"
+              }
+            ]
+          },
+          "formatTotalCount": {
+            "name": "formatTotalCount",
+            "required": false,
+            "type": {
+              "name": "(total: number) => string"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "the catalog's uic.PagedSelector.totalItems (\"Total {total} items\")"
+            },
+            "parent": {
+              "name": "PagedSelectorBaseProps",
+              "fileName": "src/components/PagedSelector/PagedSelector.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PagedSelectorBaseProps",
+                "fileName": "src/components/PagedSelector/PagedSelector.tsx"
+              }
+            ]
+          },
+          "emptyText": {
+            "name": "emptyText",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Replaces the empty list's content, the loading row included.",
+            "defaultValue": {
+              "value": "the catalog's uic.PagedSelector.loading while `isLoading`, else\nuic.PagedSelector.noResults (\"No results\")"
+            },
+            "parent": {
+              "name": "PagedSelectorBaseProps",
+              "fileName": "src/components/PagedSelector/PagedSelector.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PagedSelectorBaseProps",
+                "fileName": "src/components/PagedSelector/PagedSelector.tsx"
+              }
+            ]
+          },
+          "header": {
+            "name": "header",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Above the option list, under the search box.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PagedSelectorBaseProps",
+              "fileName": "src/components/PagedSelector/PagedSelector.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PagedSelectorBaseProps",
+                "fileName": "src/components/PagedSelector/PagedSelector.tsx"
+              }
+            ]
+          },
+          "footer": {
+            "name": "footer",
+            "required": false,
+            "type": {
+              "name": "ReactNode | ((close: () => void) => ReactNode)"
+            },
+            "description": "Below the option list, in place of the total count. A function gets `close`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PagedSelectorBaseProps",
+              "fileName": "src/components/PagedSelector/PagedSelector.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PagedSelectorBaseProps",
+                "fileName": "src/components/PagedSelector/PagedSelector.tsx"
+              }
+            ]
+          },
+          "listMaxHeight": {
+            "name": "listMaxHeight",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Height the option list scrolls within, in px.",
+            "defaultValue": {
+              "value": "260"
+            },
+            "parent": {
+              "name": "PagedSelectorBaseProps",
+              "fileName": "src/components/PagedSelector/PagedSelector.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PagedSelectorBaseProps",
+                "fileName": "src/components/PagedSelector/PagedSelector.tsx"
+              }
+            ]
+          },
+          "triggerDisplay": {
+            "name": "triggerDisplay",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"labels\" | \"badges\"",
+              "value": [
+                {
+                  "value": "\"labels\""
+                },
+                {
+                  "value": "\"badges\""
+                }
+              ]
+            },
+            "description": "How a multiple selection shows in the trigger: `labels` (\"A, B, C, +2\",\nas `MultiSelector`) or `badges` (tokens).",
+            "defaultValue": {
+              "value": "\"labels\""
+            },
+            "parent": {
+              "name": "PagedSelectorBaseProps",
+              "fileName": "src/components/PagedSelector/PagedSelector.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PagedSelectorBaseProps",
+                "fileName": "src/components/PagedSelector/PagedSelector.tsx"
+              }
+            ]
+          },
+          "maxTriggerItems": {
+            "name": "maxTriggerItems",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Selected items the trigger names before \"+N\".",
+            "defaultValue": {
+              "value": "3"
+            },
+            "parent": {
+              "name": "PagedSelectorBaseProps",
+              "fileName": "src/components/PagedSelector/PagedSelector.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PagedSelectorBaseProps",
+                "fileName": "src/components/PagedSelector/PagedSelector.tsx"
+              }
+            ]
+          },
+          "selectionIndicator": {
+            "name": "selectionIndicator",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"check\" | \"checkbox\"",
+              "value": [
+                {
+                  "value": "\"check\""
+                },
+                {
+                  "value": "\"checkbox\""
+                }
+              ]
+            },
+            "description": "How a selected row is marked: the theme's check at its end, or a checkbox at its start.",
+            "defaultValue": {
+              "value": "\"check\""
+            },
+            "parent": {
+              "name": "PagedSelectorBaseProps",
+              "fileName": "src/components/PagedSelector/PagedSelector.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PagedSelectorBaseProps",
+                "fileName": "src/components/PagedSelector/PagedSelector.tsx"
+              }
+            ]
+          },
+          "hasClear": {
+            "name": "hasClear",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "A clear button in the trigger while something is selected.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PagedSelectorBaseProps",
+              "fileName": "src/components/PagedSelector/PagedSelector.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PagedSelectorBaseProps",
+                "fileName": "src/components/PagedSelector/PagedSelector.tsx"
+              }
+            ]
+          },
+          "onClear": {
+            "name": "onClear",
+            "required": false,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "Runs on clear.",
+            "defaultValue": {
+              "value": "onChange(null) alone, onChange([]) with isMultiple"
+            },
+            "parent": {
+              "name": "PagedSelectorBaseProps",
+              "fileName": "src/components/PagedSelector/PagedSelector.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PagedSelectorBaseProps",
+                "fileName": "src/components/PagedSelector/PagedSelector.tsx"
+              }
+            ]
+          },
+          "label": {
+            "name": "label",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "Label text for accessibility and the field label.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ComplexSelectorProps",
+              "fileName": "src/forks/ComplexSelector/ComplexSelector.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ComplexSelectorProps",
+                "fileName": "src/forks/ComplexSelector/ComplexSelector.tsx"
+              }
+            ]
+          },
+          "isLabelHidden": {
+            "name": "isLabelHidden",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to visually hide the field label.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ComplexSelectorProps",
+              "fileName": "src/forks/ComplexSelector/ComplexSelector.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ComplexSelectorProps",
+                "fileName": "src/forks/ComplexSelector/ComplexSelector.tsx"
+              }
+            ]
+          },
+          "description": {
+            "name": "description",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Helper text displayed below the label.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ComplexSelectorProps",
+              "fileName": "src/forks/ComplexSelector/ComplexSelector.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ComplexSelectorProps",
+                "fileName": "src/forks/ComplexSelector/ComplexSelector.tsx"
+              }
+            ]
+          },
+          "isOptional": {
+            "name": "isOptional",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Marks the field optional.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ComplexSelectorProps",
+              "fileName": "src/forks/ComplexSelector/ComplexSelector.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ComplexSelectorProps",
+                "fileName": "src/forks/ComplexSelector/ComplexSelector.tsx"
+              }
+            ]
+          },
+          "isRequired": {
+            "name": "isRequired",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Marks the field required.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ComplexSelectorProps",
+              "fileName": "src/forks/ComplexSelector/ComplexSelector.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ComplexSelectorProps",
+                "fileName": "src/forks/ComplexSelector/ComplexSelector.tsx"
+              }
+            ]
+          },
+          "isDisabled": {
+            "name": "isDisabled",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Blocks opening and value commits, including from an already-open popup.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ComplexSelectorProps",
+              "fileName": "src/forks/ComplexSelector/ComplexSelector.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ComplexSelectorProps",
+                "fileName": "src/forks/ComplexSelector/ComplexSelector.tsx"
+              }
+            ]
+          },
+          "isLoading": {
+            "name": "isLoading",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Shows loading state on the trigger.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ComplexSelectorProps",
+              "fileName": "src/forks/ComplexSelector/ComplexSelector.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ComplexSelectorProps",
+                "fileName": "src/forks/ComplexSelector/ComplexSelector.tsx"
+              }
+            ]
+          },
+          "status": {
+            "name": "status",
+            "required": false,
+            "type": {
+              "name": "ComplexSelectorStatus"
+            },
+            "description": "Validation status.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ComplexSelectorProps",
+              "fileName": "src/forks/ComplexSelector/ComplexSelector.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ComplexSelectorProps",
+                "fileName": "src/forks/ComplexSelector/ComplexSelector.tsx"
+              }
+            ]
+          },
+          "statusVariant": {
+            "name": "statusVariant",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"tooltip\" | \"attached\" | \"detached\"",
+              "value": [
+                {
+                  "value": "\"tooltip\""
+                },
+                {
+                  "value": "\"attached\""
+                },
+                {
+                  "value": "\"detached\""
+                }
+              ]
+            },
+            "description": "How the status message is placed relative to the input.\n- 'attached': message overlaps directly below the input (bordered treatment; detached when variant is secondary or ghost)\n- 'detached': message floats below as a separate element with spacing\n- 'tooltip': no message box; the status icon becomes a focusable info-tip button that reveals the message on hover, keyboard focus, or tap",
+            "defaultValue": {
+              "value": "'attached' for input selectors; 'detached' for secondary and ghost selectors"
+            },
+            "parent": {
+              "name": "ComplexSelectorProps",
+              "fileName": "src/forks/ComplexSelector/ComplexSelector.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ComplexSelectorProps",
+                "fileName": "src/forks/ComplexSelector/ComplexSelector.tsx"
+              }
+            ]
+          },
+          "labelTooltip": {
+            "name": "labelTooltip",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Tooltip text displayed next to the label.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ComplexSelectorProps",
+              "fileName": "src/forks/ComplexSelector/ComplexSelector.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ComplexSelectorProps",
+                "fileName": "src/forks/ComplexSelector/ComplexSelector.tsx"
+              }
+            ]
+          },
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"sm\" | \"md\" | \"lg\"",
+              "value": [
+                {
+                  "value": "\"sm\""
+                },
+                {
+                  "value": "\"md\""
+                },
+                {
+                  "value": "\"lg\""
+                }
+              ]
+            },
+            "description": "Trigger and field size.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ComplexSelectorProps",
+              "fileName": "src/forks/ComplexSelector/ComplexSelector.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ComplexSelectorProps",
+                "fileName": "src/forks/ComplexSelector/ComplexSelector.tsx"
+              }
+            ]
+          },
+          "variant": {
+            "name": "variant",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"input\" | \"secondary\" | \"ghost\"",
+              "value": [
+                {
+                  "value": "\"input\""
+                },
+                {
+                  "value": "\"secondary\""
+                },
+                {
+                  "value": "\"ghost\""
+                }
+              ]
+            },
+            "description": "Visual trigger style. Secondary matches secondary buttons; ghost matches\nghost buttons.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ComplexSelectorProps",
+              "fileName": "src/forks/ComplexSelector/ComplexSelector.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ComplexSelectorProps",
+                "fileName": "src/forks/ComplexSelector/ComplexSelector.tsx"
+              }
+            ]
+          },
+          "startIcon": {
+            "name": "startIcon",
+            "required": false,
+            "type": {
+              "name": "ReactNode | IconType"
+            },
+            "description": "Icon displayed at the start of the trigger.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ComplexSelectorProps",
+              "fileName": "src/forks/ComplexSelector/ComplexSelector.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ComplexSelectorProps",
+                "fileName": "src/forks/ComplexSelector/ComplexSelector.tsx"
+              }
+            ]
+          },
+          "width": {
+            "name": "width",
+            "required": false,
+            "type": {
+              "name": "SizeValue | undefined"
+            },
+            "description": "Width of the field.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ComplexSelectorProps",
+              "fileName": "src/forks/ComplexSelector/ComplexSelector.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ComplexSelectorProps",
+                "fileName": "src/forks/ComplexSelector/ComplexSelector.tsx"
+              }
+            ]
+          },
+          "placement": {
+            "name": "placement",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"above\" | \"below\" | \"start\" | \"end\"",
+              "value": [
+                {
+                  "value": "\"above\""
+                },
+                {
+                  "value": "\"below\""
+                },
+                {
+                  "value": "\"start\""
+                },
+                {
+                  "value": "\"end\""
+                }
+              ]
+            },
+            "description": "Popup placement.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ComplexSelectorProps",
+              "fileName": "src/forks/ComplexSelector/ComplexSelector.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ComplexSelectorProps",
+                "fileName": "src/forks/ComplexSelector/ComplexSelector.tsx"
+              }
+            ]
+          },
+          "alignment": {
+            "name": "alignment",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"start\" | \"center\" | \"end\"",
+              "value": [
+                {
+                  "value": "\"start\""
+                },
+                {
+                  "value": "\"center\""
+                },
+                {
+                  "value": "\"end\""
+                }
+              ]
+            },
+            "description": "Popup alignment along the placement axis.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ComplexSelectorProps",
+              "fileName": "src/forks/ComplexSelector/ComplexSelector.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ComplexSelectorProps",
+                "fileName": "src/forks/ComplexSelector/ComplexSelector.tsx"
+              }
+            ]
+          },
+          "onOpenChange": {
+            "name": "onOpenChange",
+            "required": false,
+            "type": {
+              "name": "(isOpen: boolean) => void"
+            },
+            "description": "Called whenever the selector surface opens or closes, however it happened\n— the trigger, the keyboard, a light dismiss, Escape, content that calls\n`close()`, or the imperative handle. Pair it with `handleRef` to drive the\nsurface from outside without mirroring its state.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ComplexSelectorProps",
+              "fileName": "src/forks/ComplexSelector/ComplexSelector.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ComplexSelectorProps",
+                "fileName": "src/forks/ComplexSelector/ComplexSelector.tsx"
+              }
+            ]
+          },
+          "data-testid": {
+            "name": "data-testid",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Test ID for the trigger button.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ComplexSelectorProps",
+              "fileName": "src/forks/ComplexSelector/ComplexSelector.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ComplexSelectorProps",
+                "fileName": "src/forks/ComplexSelector/ComplexSelector.tsx"
+              }
+            ]
+          },
+          "containerXstyle": {
+            "name": "containerXstyle",
+            "required": false,
+            "type": {
+              "name": "StyleXStyles"
+            },
+            "description": "StyleX styles for the field container (the Field box around the label,\ncontrol, and status). Has no effect where no Field box renders: inside\nInputGroup (style the InputGroup instead) and in a `horizontal-labels`\nFormLayout.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FieldContainerStyleProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "FieldContainerStyleProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
+              }
+            ]
+          },
+          "containerClassName": {
+            "name": "containerClassName",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Class name for the field container. Same targeting as `containerXstyle`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FieldContainerStyleProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "FieldContainerStyleProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
+              }
+            ]
+          },
+          "containerStyle": {
+            "name": "containerStyle",
+            "required": false,
+            "type": {
+              "name": "CSSProperties"
+            },
+            "description": "Inline styles for the field container. Same targeting as `containerXstyle`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FieldContainerStyleProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "FieldContainerStyleProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
+              }
+            ]
+          },
+          "controlXstyle": {
+            "name": "controlXstyle",
+            "required": false,
+            "type": {
+              "name": "StyleXStyles"
+            },
+            "description": "StyleX styles for the visual control box: the element that paints the\nfield border and background and holds its icons and end controls. Never\nthe native input.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FieldControlStyleProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "FieldControlStyleProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
+              }
+            ]
+          },
+          "controlClassName": {
+            "name": "controlClassName",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Class name for the visual control box.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FieldControlStyleProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "FieldControlStyleProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
+              }
+            ]
+          },
+          "controlStyle": {
+            "name": "controlStyle",
+            "required": false,
+            "type": {
+              "name": "CSSProperties"
+            },
+            "description": "Inline styles for the visual control box.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FieldControlStyleProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "FieldControlStyleProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "isMultiple": {
+          "name": "isMultiple",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "value": {
+          "name": "value",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | readonly string[] | null | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | readonly string[] | null | undefined"
+            }
+          }
+        },
+        "onChange": {
+          "name": "onChange",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "((value: string | null, item: PagedSelectorSelectedItem | null) => void) | ((value: string[], items: PagedSelectorSelectedItem[]) => void) | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "((value: string | null, item: PagedSelectorSelectedItem | null) => void) | ((value: string[], items: PagedSelectorSelectedItem[]) => void) | undefined"
+            }
+          }
+        },
+        "options": {
+          "name": "options",
+          "description": "The loaded options, every page so far, in order.",
+          "type": {
+            "required": true,
+            "raw": "readonly PagedSelectorOption[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "PagedSelectorOption"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "readonly PagedSelectorOption[]"
+            }
+          }
+        },
+        "labels": {
+          "name": "labels",
+          "description": "Labels for selected values that may not be among `options`.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "Readonly<Record<string, string>>"
+          },
+          "table": {
+            "type": {
+              "summary": "Readonly<Record<string, string>>"
+            }
+          }
+        },
+        "placeholder": {
+          "name": "placeholder",
+          "description": "Placeholder while nothing is selected.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "the catalog's uic.PagedSelector.placeholder (\"Select {label}\")"
+            }
+          }
+        },
+        "hasSearch": {
+          "name": "hasSearch",
+          "description": "Show the search box at the top of the panel.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        },
+        "searchValue": {
+          "name": "searchValue",
+          "description": "Controlled search text; uncontrolled without it.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "onSearchChange": {
+          "name": "onSearchChange",
+          "description": "Called on every keystroke in the search box; debounce it yourself.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(searchValue: string) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(searchValue: string) => void"
+            }
+          }
+        },
+        "searchPlaceholder": {
+          "name": "searchPlaceholder",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "the catalog's uic.PagedSelector.searchPlaceholder (\"Search\")"
+            }
+          }
+        },
+        "searchLabel": {
+          "name": "searchLabel",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "the catalog's uic.PagedSelector.searchOptions (\"Search options\")"
+            }
+          }
+        },
+        "clearSearchLabel": {
+          "name": "clearSearchLabel",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "the catalog's uic.PagedSelector.clearSearch (\"Clear search options\")"
+            }
+          }
+        },
+        "onEndReached": {
+          "name": "onEndReached",
+          "description": "Called once each time the list is scrolled to within\n`endReachedThreshold` px of its end. Load the next page here.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        },
+        "endReachedThreshold": {
+          "name": "endReachedThreshold",
+          "description": "Distance from the end, in px, that counts as reaching it.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "30"
+            }
+          }
+        },
+        "onAtEndChange": {
+          "name": "onAtEndChange",
+          "description": "Called when the list arrives at, or leaves, its end.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(isAtEnd: boolean) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(isAtEnd: boolean) => void"
+            }
+          }
+        },
+        "isLoadingMore": {
+          "name": "isLoadingMore",
+          "description": "A spinner in the foot while the next page loads.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "totalCount": {
+          "name": "totalCount",
+          "description": "Options in all pages; shows the \"Total N items\" foot when positive.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "formatTotalCount": {
+          "name": "formatTotalCount",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(total: number) => string"
+          },
+          "table": {
+            "type": {
+              "summary": "(total: number) => string"
+            },
+            "defaultValue": {
+              "summary": "the catalog's uic.PagedSelector.totalItems (\"Total {total} items\")"
+            }
+          }
+        },
+        "emptyText": {
+          "name": "emptyText",
+          "description": "Replaces the empty list's content, the loading row included.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            },
+            "defaultValue": {
+              "summary": "the catalog's uic.PagedSelector.loading while `isLoading`, else\nuic.PagedSelector.noResults (\"No results\")"
+            }
+          }
+        },
+        "header": {
+          "name": "header",
+          "description": "Above the option list, under the search box.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "footer": {
+          "name": "footer",
+          "description": "Below the option list, in place of the total count. A function gets `close`.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode | ((close: () => void) => ReactNode)"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode | ((close: () => void) => ReactNode)"
+            }
+          }
+        },
+        "listMaxHeight": {
+          "name": "listMaxHeight",
+          "description": "Height the option list scrolls within, in px.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "260"
+            }
+          }
+        },
+        "triggerDisplay": {
+          "name": "triggerDisplay",
+          "description": "How a multiple selection shows in the trigger: `labels` (\"A, B, C, +2\",\nas `MultiSelector`) or `badges` (tokens).",
+          "type": {
+            "required": false,
+            "raw": "\"labels\" | \"badges\"",
+            "name": "enum",
+            "value": [
+              "labels",
+              "badges"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"labels\" | \"badges\""
+            },
+            "defaultValue": {
+              "summary": "\"labels\""
+            }
+          }
+        },
+        "maxTriggerItems": {
+          "name": "maxTriggerItems",
+          "description": "Selected items the trigger names before \"+N\".",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "3"
+            }
+          }
+        },
+        "selectionIndicator": {
+          "name": "selectionIndicator",
+          "description": "How a selected row is marked: the theme's check at its end, or a checkbox at its start.",
+          "type": {
+            "required": false,
+            "raw": "\"check\" | \"checkbox\"",
+            "name": "enum",
+            "value": [
+              "check",
+              "checkbox"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"check\" | \"checkbox\""
+            },
+            "defaultValue": {
+              "summary": "\"check\""
+            }
+          }
+        },
+        "hasClear": {
+          "name": "hasClear",
+          "description": "A clear button in the trigger while something is selected.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "onClear": {
+          "name": "onClear",
+          "description": "Runs on clear.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            },
+            "defaultValue": {
+              "summary": "onChange(null) alone, onChange([]) with isMultiple"
+            }
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "Label text for accessibility and the field label.",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "isLabelHidden": {
+          "name": "isLabelHidden",
+          "description": "Whether to visually hide the field label.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "description": {
+          "name": "description",
+          "description": "Helper text displayed below the label.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "isOptional": {
+          "name": "isOptional",
+          "description": "Marks the field optional.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "isRequired": {
+          "name": "isRequired",
+          "description": "Marks the field required.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "isDisabled": {
+          "name": "isDisabled",
+          "description": "Blocks opening and value commits, including from an already-open popup.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "isLoading": {
+          "name": "isLoading",
+          "description": "Shows loading state on the trigger.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "status": {
+          "name": "status",
+          "description": "Validation status.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ComplexSelectorStatus"
+          },
+          "table": {
+            "type": {
+              "summary": "ComplexSelectorStatus"
+            }
+          }
+        },
+        "statusVariant": {
+          "name": "statusVariant",
+          "description": "How the status message is placed relative to the input.\n- 'attached': message overlaps directly below the input (bordered treatment; detached when variant is secondary or ghost)\n- 'detached': message floats below as a separate element with spacing\n- 'tooltip': no message box; the status icon becomes a focusable info-tip button that reveals the message on hover, keyboard focus, or tap",
+          "type": {
+            "required": false,
+            "raw": "\"tooltip\" | \"attached\" | \"detached\"",
+            "name": "enum",
+            "value": [
+              "tooltip",
+              "attached",
+              "detached"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"tooltip\" | \"attached\" | \"detached\""
+            },
+            "defaultValue": {
+              "summary": "'attached' for input selectors; 'detached' for secondary and ghost selectors"
+            }
+          }
+        },
+        "labelTooltip": {
+          "name": "labelTooltip",
+          "description": "Tooltip text displayed next to the label.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "Trigger and field size.",
+          "type": {
+            "required": false,
+            "raw": "\"sm\" | \"md\" | \"lg\"",
+            "name": "enum",
+            "value": [
+              "sm",
+              "md",
+              "lg"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"sm\" | \"md\" | \"lg\""
+            }
+          }
+        },
+        "variant": {
+          "name": "variant",
+          "description": "Visual trigger style. Secondary matches secondary buttons; ghost matches\nghost buttons.",
+          "type": {
+            "required": false,
+            "raw": "\"input\" | \"secondary\" | \"ghost\"",
+            "name": "enum",
+            "value": [
+              "input",
+              "secondary",
+              "ghost"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"input\" | \"secondary\" | \"ghost\""
+            }
+          }
+        },
+        "startIcon": {
+          "name": "startIcon",
+          "description": "Icon displayed at the start of the trigger.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode | IconType"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode | IconType"
+            }
+          }
+        },
+        "width": {
+          "name": "width",
+          "description": "Width of the field.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "SizeValue | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "SizeValue | undefined"
+            }
+          }
+        },
+        "placement": {
+          "name": "placement",
+          "description": "Popup placement.",
+          "type": {
+            "required": false,
+            "raw": "\"above\" | \"below\" | \"start\" | \"end\"",
+            "name": "enum",
+            "value": [
+              "above",
+              "below",
+              "start",
+              "end"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"above\" | \"below\" | \"start\" | \"end\""
+            }
+          }
+        },
+        "alignment": {
+          "name": "alignment",
+          "description": "Popup alignment along the placement axis.",
+          "type": {
+            "required": false,
+            "raw": "\"start\" | \"center\" | \"end\"",
+            "name": "enum",
+            "value": [
+              "start",
+              "center",
+              "end"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"start\" | \"center\" | \"end\""
+            }
+          }
+        },
+        "onOpenChange": {
+          "name": "onOpenChange",
+          "description": "Called whenever the selector surface opens or closes, however it happened\n— the trigger, the keyboard, a light dismiss, Escape, content that calls\n`close()`, or the imperative handle. Pair it with `handleRef` to drive the\nsurface from outside without mirroring its state.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(isOpen: boolean) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(isOpen: boolean) => void"
+            }
+          }
+        },
+        "data-testid": {
+          "name": "data-testid",
+          "description": "Test ID for the trigger button.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "containerXstyle": {
+          "name": "containerXstyle",
+          "description": "StyleX styles for the field container (the Field box around the label,\ncontrol, and status). Has no effect where no Field box renders: inside\nInputGroup (style the InputGroup instead) and in a `horizontal-labels`\nFormLayout.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "StyleXStyles"
+          },
+          "table": {
+            "type": {
+              "summary": "StyleXStyles"
+            }
+          }
+        },
+        "containerClassName": {
+          "name": "containerClassName",
+          "description": "Class name for the field container. Same targeting as `containerXstyle`.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "containerStyle": {
+          "name": "containerStyle",
+          "description": "Inline styles for the field container. Same targeting as `containerXstyle`.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "CSSProperties"
+          },
+          "table": {
+            "type": {
+              "summary": "CSSProperties"
+            }
+          }
+        },
+        "controlXstyle": {
+          "name": "controlXstyle",
+          "description": "StyleX styles for the visual control box: the element that paints the\nfield border and background and holds its icons and end controls. Never\nthe native input.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "StyleXStyles"
+          },
+          "table": {
+            "type": {
+              "summary": "StyleXStyles"
+            }
+          }
+        },
+        "controlClassName": {
+          "name": "controlClassName",
+          "description": "Class name for the visual control box.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "controlStyle": {
+          "name": "controlStyle",
+          "description": "Inline styles for the visual control box.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "CSSProperties"
+          },
+          "table": {
+            "type": {
+              "summary": "CSSProperties"
+            }
+          }
+        }
+      }
+    }
+  }
+}

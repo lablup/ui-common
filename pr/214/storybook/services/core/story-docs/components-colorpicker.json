@@ -1,0 +1,271 @@
+{
+  "components": {
+    "components-colorpicker": {
+      "id": "components-colorpicker",
+      "name": "ColorPicker",
+      "path": "./src/components/ColorPicker/ColorPicker.stories.tsx",
+      "import": "import { ColorPicker } from '@lablup/ui-common';\nimport { fn } from 'storybook/test';",
+      "stories": {
+        "components-colorpicker--default": {
+          "id": "components-colorpicker--default",
+          "name": "Default",
+          "snippet": "const Default = () => <ControlledColorPicker\n  value=\"#3b82f6\"\n  onChange={fn()}\n  onClear={fn()}\n/>;",
+          "template": [
+            "const Default = () => <ControlledColorPicker",
+            {
+              "kind": "attr",
+              "arg": "value",
+              "text": "\n  value=\"#3b82f6\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "onChange",
+              "text": "\n  onChange={fn()}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "onClear",
+              "text": "\n  onClear={fn()}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "value",
+                "onChange",
+                "onClear"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n/>;"
+          ]
+        },
+        "components-colorpicker--with-clear": {
+          "id": "components-colorpicker--with-clear",
+          "name": "With Clear",
+          "snippet": "const WithClear = () => <ControlledColorPicker\n  value=\"#3b82f6\"\n  onChange={fn()}\n  onClear={fn()}\n  hasValueLabel\n  hasClear\n/>;",
+          "template": [
+            "const WithClear = () => <ControlledColorPicker",
+            {
+              "kind": "attr",
+              "arg": "value",
+              "text": "\n  value=\"#3b82f6\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "onChange",
+              "text": "\n  onChange={fn()}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "onClear",
+              "text": "\n  onClear={fn()}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "hasValueLabel",
+              "text": "\n  hasValueLabel",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "hasClear",
+              "text": "\n  hasClear",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "value",
+                "onChange",
+                "onClear",
+                "hasValueLabel",
+                "hasClear"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n/>;"
+          ]
+        },
+        "components-colorpicker--no-color": {
+          "id": "components-colorpicker--no-color",
+          "name": "No Color",
+          "snippet": "const NoColor = () => <ControlledColorPicker\n  value={null}\n  onChange={fn()}\n  onClear={fn()}\n  hasValueLabel\n  hasClear\n/>;",
+          "template": [
+            "const NoColor = () => <ControlledColorPicker",
+            {
+              "kind": "attr",
+              "arg": "value",
+              "text": "\n  value={null}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "onChange",
+              "text": "\n  onChange={fn()}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "onClear",
+              "text": "\n  onClear={fn()}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "hasValueLabel",
+              "text": "\n  hasValueLabel",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "hasClear",
+              "text": "\n  hasClear",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "value",
+                "onChange",
+                "onClear",
+                "hasValueLabel",
+                "hasClear"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n/>;"
+          ]
+        },
+        "components-colorpicker--short-hex-and-rgb": {
+          "id": "components-colorpicker--short-hex-and-rgb",
+          "name": "Short Hex And Rgb",
+          "snippet": "const ShortHexAndRgb = () => <div style={{ display: \"flex\", gap: 12 }}>\n  <ControlledColorPicker\n    onChange={fn()}\n    onClear={fn()}\n    value=\"#f80\"\n    hasValueLabel\n  />\n  <ControlledColorPicker\n    onChange={fn()}\n    onClear={fn()}\n    value=\"rgb(16, 185, 129)\"\n    hasValueLabel\n  />\n</div>;",
+          "template": [
+            "const ShortHexAndRgb = () => <div style={{ display: \"flex\", gap: 12 }}>\n  <ControlledColorPicker",
+            {
+              "kind": "attr",
+              "arg": "onChange",
+              "text": "\n    onChange={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onClear",
+              "text": "\n    onClear={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "value",
+                "hasValueLabel",
+                "onChange",
+                "onClear"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n    value=\"#f80\"\n    hasValueLabel\n  />\n  <ControlledColorPicker",
+            {
+              "kind": "attr",
+              "arg": "onChange",
+              "text": "\n    onChange={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onClear",
+              "text": "\n    onClear={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "value",
+                "hasValueLabel",
+                "onChange",
+                "onClear"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n    value=\"rgb(16, 185, 129)\"\n    hasValueLabel\n  />\n</div>;"
+          ]
+        },
+        "components-colorpicker--disabled": {
+          "id": "components-colorpicker--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = () => <ControlledColorPicker\n  value=\"#3b82f6\"\n  onChange={fn()}\n  onClear={fn()}\n  hasValueLabel\n  isDisabled\n/>;",
+          "template": [
+            "const Disabled = () => <ControlledColorPicker",
+            {
+              "kind": "attr",
+              "arg": "value",
+              "text": "\n  value=\"#3b82f6\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "onChange",
+              "text": "\n  onChange={fn()}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "onClear",
+              "text": "\n  onClear={fn()}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "hasValueLabel",
+              "text": "\n  hasValueLabel",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "isDisabled",
+              "text": "\n  isDisabled",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "value",
+                "onChange",
+                "onClear",
+                "hasValueLabel",
+                "isDisabled"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n/>;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

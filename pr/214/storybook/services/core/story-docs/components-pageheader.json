@@ -1,0 +1,144 @@
+{
+  "components": {
+    "components-pageheader": {
+      "id": "components-pageheader",
+      "name": "PageHeader",
+      "path": "./src/components/PageHeader/PageHeader.stories.tsx",
+      "import": "import { Button, PageHeader } from '@lablup/ui-common';\nimport { fn } from 'storybook/test';",
+      "stories": {
+        "components-pageheader--default": {
+          "id": "components-pageheader--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <PageHeader\n    title=\"Sessions\"\n    description=\"Compute sessions running in this project.\"\n  />\n);",
+          "template": [
+            "const Default = () => (\n  <PageHeader",
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": "\n    title=\"Sessions\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "description",
+              "text": "\n    description=\"Compute sessions running in this project.\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "title",
+                "description"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "components-pageheader--with-actions": {
+          "id": "components-pageheader--with-actions",
+          "name": "With Actions",
+          "snippet": "const WithActions = () => (\n  <PageHeader\n    title=\"Sessions\"\n    description=\"Compute sessions running in this project.\"\n    actions={<Button variant=\"primary\" label=\"Start session\" />}\n  />\n);",
+          "template": [
+            "const WithActions = () => (\n  <PageHeader",
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": "\n    title=\"Sessions\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "description",
+              "text": "\n    description=\"Compute sessions running in this project.\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "actions",
+              "text": "\n    actions={<Button variant=\"primary\" label=\"Start session\" />}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "title",
+                "description",
+                "actions"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "components-pageheader--with-error": {
+          "id": "components-pageheader--with-error",
+          "name": "With Error",
+          "snippet": "const WithError = () => (\n  <PageHeader\n    title=\"Sessions\"\n    description=\"Compute sessions running in this project.\"\n    error=\"Could not load the session list.\"\n    errorDetail=\"502 Bad Gateway\"\n    onRetry={fn()}\n    onErrorDismiss={fn()}\n  />\n);",
+          "template": [
+            "const WithError = () => (\n  <PageHeader",
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": "\n    title=\"Sessions\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "description",
+              "text": "\n    description=\"Compute sessions running in this project.\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "error",
+              "text": "\n    error=\"Could not load the session list.\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "errorDetail",
+              "text": "\n    errorDetail=\"502 Bad Gateway\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onRetry",
+              "text": "\n    onRetry={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onErrorDismiss",
+              "text": "\n    onErrorDismiss={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "title",
+                "description",
+                "error",
+                "errorDetail",
+                "onRetry",
+                "onErrorDismiss"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}
