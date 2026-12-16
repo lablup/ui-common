@@ -36,7 +36,7 @@ beforeEach(() => {
     if (selector === ":popover-open") return this.hasAttribute("popover-open");
     if (selector === ":focus-visible") return this === document.activeElement;
     return originalMatches.call(this, selector);
-  };
+  } as typeof originalMatches;
 });
 
 afterEach(() => {

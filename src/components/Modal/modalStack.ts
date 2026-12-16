@@ -264,8 +264,6 @@ export function useModalLevel(
       root?.style.removeProperty(LEVEL_CSS_VAR);
       root?.style.removeProperty(Z_INDEX_CSS_VAR);
     };
-    // An effect event is not a dependency; this plugin version predates it.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isOpen, rootRef]);
 
   return isTopmost;

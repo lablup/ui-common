@@ -336,7 +336,7 @@ export function scanPatches(installDir, projectDir, options = {}) {
   for (const dir of ["patches", ".patches"]) {
     const full = join(installDir, dir);
     if (!existsSync(full)) continue;
-    let entries = [];
+    let entries;
     try {
       entries = readdirSync(full);
     } catch {

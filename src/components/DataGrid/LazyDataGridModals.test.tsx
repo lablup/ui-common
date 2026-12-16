@@ -242,14 +242,14 @@ describe("useDataGridSettingsModal with LazyDataGridSettingsModal", () => {
     control.gate = undefined;
     render(<Page />);
     fireEvent.click(trigger());
-    let dialog = await vi.waitFor(() => screen.getByRole("dialog"));
+    const dialog = await vi.waitFor(() => screen.getByRole("dialog"));
     fireEvent.click(within(dialog).getByRole("button", { name: "Cancel" }));
     await vi.waitFor(() =>
       expect(screen.queryByRole("dialog")).not.toBeInTheDocument(),
     );
 
     fireEvent.click(trigger());
-    dialog = await vi.waitFor(() => screen.getByRole("dialog"));
+    await vi.waitFor(() => screen.getByRole("dialog"));
     expect(control.mounts).toBe(1);
     expect(control.loads).toBe(1);
   });
