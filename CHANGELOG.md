@@ -11,6 +11,34 @@ Astryx 0.7.17 → 0.7.26 (`@astryxdesign/lab` 0.7.26-canary.g7dfb1fb), taken ins
 
 - New mirrored subpaths for the components Astryx moved from lab to core: `CommentPin`, `ListInput`, `SelectableCardGroup` and `TransferList` (with `TransferListSelector` and `transferListVars`), also on the root entry with their types (`CommentPinProps`, `CommentUser`, `ListInput*`, `SelectableCardGroupProps`, `SelectableCardMemberProps`, `TransferList*`), plus `TabListEdge`, `ReorderHandleOptions` and `DateRangeInputPresentation`. `internal/reorderHandle.stylex` is mirrored; the new `internal/tour` and `internal/module-loader` entries are not (`exports.exclude.json`). New in `@lablup/ui-common/lab`: `IconNext`, the Topoicon set (`defineTopoiconSet`, `topoiconGlyphs`, `topoiconMonoSet`, `topoiconStandardSet`, `topoiconStarterGlyphs`, `isTopoiconGlyph`, `withTopoiconAxis`), the table data hooks (`useTableServerPagination`, `useTablePrefetch`, `useTableTreeDataSource`, `useTableRowExpansionDataSource`, `useTableInfinityVirtualization`, `useTableInfinityMeasuredRows`) and their types.
 
+- **`CodeEditor` (`@lablup/ui-common/lab`) edits like a code editor (#208).**
+  ui-common's own `CodeEditor` now stands in for lab's, at the same import
+  path and with lab's props, so callers need no change. Moved from
+  backend.ai-ui's `BAICodeEditor`:
+  - its own undo and redo (Cmd/Ctrl+Z, Shift+Cmd/Ctrl+Z, Ctrl+Y, and the
+    browser's Edit menu), which also covers the Tab, Enter and auto-closed
+    brackets lab writes past the browser's undo stack. A step holds the text
+    it changed, not a copy of the document; a `value` the editor did not
+    produce starts a new history;
+  - an editable editor shows the empty line after a final newline, so the
+    caret can reach it; `onChange` never carries that extra newline. The
+    gutter no longer numbers a line the browser does not draw;
+  - Enter keeps the line's indentation, a typed closing bracket or quote
+    moves over the one already there, keys during IME composition are left
+    to the browser, and the first Escape stays in the editor, so Escape then
+    Tab leaves it without closing the modal around it;
+  - the caller's `onKeyDownCapture` and `onKeyDown` run first, and a key the
+    caller prevents in the capture phase goes no further;
+  - with no `tokenizer`, the languages Astryx ships as values (TOML, GraphQL,
+    Dockerfile, Java, Lua, Objective-C, PowerShell, Ruby, Thrift) highlight
+    by `language` name, in text under 2,000 characters (from there lab
+    tokenizes by name only and ignores `tokenizer`);
+  - `isWrapped` wraps long lines (and hides the line numbers, which cannot
+    follow a wrapped line), and the text box fills a height the editor is
+    given, so a click below the last line lands in it;
+  - `escapeHint` defaults to the catalog's `uic.CodeEditor.escapeHint`
+    (English, Korean and Japanese).
+
 ### Changed
 
 - **Astryx 0.7.18 to 0.7.26** (see the heading above for the notes). What a consumer can see: text fields, checkboxes and radios draw their edge in the new `--color-border-control` role (the Lablup theme sets it); controls grow with enlarged text; single-line `Text` and `Heading` truncation breaks at words (`wordBreak="break-all"` for the old behaviour); `DateRangeInput` opens a bottom sheet under a coarse pointer (`presentation="popover"` keeps the popover); field labels draw in the medium weight and, when enabled, the secondary text colour; `TabList` draws focus rings inside the tab, takes `edge` (`isFullBleed` is now `edge="bleed"`), and in a theme that pads tabs its selected line spans the label; an `InputGroup` around a `DateInput`, `TimeInput` or `NumberInput` shows a rejected entry as an error message below the group; `Toast` loads its viewport with the first toast.

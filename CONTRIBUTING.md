@@ -101,6 +101,13 @@ styles tooltip content through `onDark`. ui-common's own
 components import ui-common's `Tooltip`; the forks keep upstream's import,
 and Astryx's components that open a tooltip of their own (`IconButton`'s
 `tooltip`, a disabled control's message, a truncated label) keep Astryx's.
+Lab's `CodeEditor` (src/components/CodeEditor, served from `lab`) is wrapped
+the same way: it keeps its own undo history, since lab writes Tab, Enter and
+auto-closed brackets past the browser's; shows the empty line after a final
+newline; handles Enter, a typed closing bracket or quote, IME keys and the
+first Escape before lab does, after the caller's own key handlers; highlights
+Astryx's language values (`CodeBlock/languages/*`) by name; and adds one
+prop, `isWrapped`, in Astryx's naming (`CodeBlock`, `DiffViewer`).
 Each has an `exports.exclude.json` entry and an `exports.customs.json` entry
 with `"wraps"`, and exports exactly Astryx's names.
 

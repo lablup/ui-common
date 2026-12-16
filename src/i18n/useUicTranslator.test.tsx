@@ -132,6 +132,8 @@ const UNTRANSLATED: Record<string, readonly string[]> = {
   // Mongolian products used "БОЛЖ БАЙНА УУ" ("is it OK?"), not a button label.
   "uic.common.ok": ["mn-MN"],
   "uic.BooleanToken.true": OTHER_LOCALES,
+  // Lab ships the hint in English only; no product translated it.
+  "uic.CodeEditor.escapeHint": OTHER_LOCALES,
   "uic.BooleanToken.false": OTHER_LOCALES,
   "uic.NotificationStack.progress": OTHER_LOCALES,
   "uic.PageHeader.dismissError": OTHER_LOCALES,

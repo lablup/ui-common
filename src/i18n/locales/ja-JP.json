@@ -454,5 +454,9 @@
   "uic.PasswordInput.hidePassword": {
     "defaultMessage": "パスワードを隠す",
     "description": "Accessible name of the button in a password field that masks the shown password again"
+  },
+  "uic.CodeEditor.escapeHint": {
+    "defaultMessage": "エディターの外にフォーカスを移動するには、Esc キーを押してから Tab キーを押してください。",
+    "description": "Screen-reader-only hint on an editable code editor. Tab indents the code, so this tells keyboard users the two-key sequence that moves focus out of the editor."
   }
 }

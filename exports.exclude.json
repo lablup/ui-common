@@ -33,6 +33,12 @@
     "reason": "Adds deltaTooltip, a tooltip that explains the delta, anchored to it and reachable by keyboard, with media outside it."
   },
   {
+    "name": "lab",
+    "exports": ["CodeEditor", "CodeEditorProps"],
+    "replacedBy": "CodeEditor",
+    "reason": "Keeps its own undo history (lab writes Tab, Enter and auto-closed brackets past the browser's), shows the empty line after a final newline, keeps indentation on Enter, types over a closing bracket or quote, leaves IME keys to the browser, keeps the first Escape in the editor, runs the caller's key handlers first, highlights Astryx's language values (TOML, GraphQL, Dockerfile, ...) by name, fills the height it is given, and adds isWrapped. Otherwise the API is lab's."
+  },
+  {
     "name": "Dialog",
     "replacedBy": "Modal",
     "reason": "ui-common ships Modal as the one dialog surface. Hiding Dialog keeps consumers from building a second, differently behaved dialog."
