@@ -361,8 +361,6 @@ export function UnitGrid({
   }, []);
   useLayoutEffect(() => {
     refreshResolved();
-    // refreshResolved is an effect event: it is never a dependency.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [colorsKey, themeEpoch]);
 
   // Hover card: hiding is delayed so the pointer can travel onto it.

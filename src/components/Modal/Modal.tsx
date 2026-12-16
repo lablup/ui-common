@@ -383,8 +383,6 @@ function ModalSurface({
     if (wasOpenRef.current === isOpen) return;
     wasOpenRef.current = isOpen;
     notifyOpenChange(isOpen);
-    // An effect event is not a dependency; this plugin version predates it.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isOpen]);
 
   // Theme CSS is scoped to `[data-astryx-theme]`, and the portal leaves the
