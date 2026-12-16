@@ -1,0 +1,1 @@
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{Ln as t,Lr as n,Rn as r}from"./iframe-COAEo7Fc.js";function i(){return(0,a.use)(o)}var a,o;function s(){return(s=e((()=>{a=n(),r(),o=t(`InteractiveRoleContext`,1,null),o.displayName=`InteractiveRoleContext`})))()}export{s as n,i as r,o as t};
