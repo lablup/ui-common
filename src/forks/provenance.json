@@ -1,7 +1,7 @@
 {
   "ComplexSelector": {
     "package": "@astryxdesign/core",
-    "version": "0.7.26",
+    "version": "0.7.27",
     "upstream": "https://github.com/facebook/astryx/pull/6362",
     "files": {
       "src/ComplexSelector/ComplexSelector.tsx": "ba6a69f94c472237f1c35e84cacd6a561b6d01878847519701af176f46322b53",
@@ -25,7 +25,7 @@
   },
   "Drawer": {
     "package": "@astryxdesign/core",
-    "version": "0.7.26",
+    "version": "0.7.27",
     "upstream": null,
     "notes": "Deliberate divergence beyond a fix: a scrimless drawer opens with show() and a z-index (base 1000, later drawers above) instead of upstream's manual popover (showPopover), because ui-common's Modal and notification stack are z-index surfaces a top-layer drawer would cover; aria-modal passes through; a scrimmed (modal) drawer provides its dialog through ModalPortalContext so ui-common's Modal opened inside renders there, in the top layer. Escape routing is upstream's. On an Astryx bump, keep these until ui-common's Modal and notification stack are top layer and Astryx passes aria-modal through. Since 0.7.7, core's private useModalOutlet (toast viewport hosted in an open modal drawer) and ModalAnnounceProvider (announcements from inside the modal drawer) are left out, as is LayerContentBoundary; the stateless helpers 0.7.7 added are inlined. Since 0.7.12 upstream returns focus to the opener when the drawer is removed while open; the fork does so through src/forks/focusReturn.ts, upstream's prepareFocusReturnOnRemoval less its focus-ring rule (core's private interaction-modality state). Since 0.7.26 upstream checks at close whether focus is stranded (trackLayerFocus / isLayerFocusStranded in utils/focusReturn.ts, drawerFrameFocus.ts) before returning it to the opener; those read core's open-layer records, shared module state, so the fork keeps returning focus to the opener on every close.",
     "files": {
@@ -58,7 +58,7 @@
   },
   "Stat": {
     "package": "@astryxdesign/lab",
-    "version": "0.7.26-canary.g7dfb1fb",
+    "version": "0.7.27-canary.g6276357",
     "upstream": null,
     "notes": "An addition, not a fix: deltaTooltip, a tooltip anchored to the delta that the delta takes keyboard focus for, with media outside it. Without deltaTooltip the markup is upstream's. On an Astryx bump, keep it until lab has a way to explain the delta.",
     "files": {
@@ -78,7 +78,7 @@
   },
   "Switch": {
     "package": "@astryxdesign/core",
-    "version": "0.7.26",
+    "version": "0.7.27",
     "upstream": null,
     "wrappedBy": "Switch",
     "files": {
@@ -118,7 +118,7 @@
   },
   "FileInput": {
     "package": "@astryxdesign/core",
-    "version": "0.7.26",
+    "version": "0.7.27",
     "upstream": null,
     "wrappedBy": "FileInput",
     "files": {

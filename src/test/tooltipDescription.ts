@@ -1,6 +1,6 @@
 // Copyright (c) Meta Platforms, Inc. and affiliates.
 //
-// From @astryxdesign/core 0.7.26, src/__tests__/tooltipDescription.ts (MIT;
+// From @astryxdesign/core 0.7.27, src/__tests__/tooltipDescription.ts (MIT;
 // see NOTICE): the helper the forks' upstream tests read a tooltip with.
 
 /**

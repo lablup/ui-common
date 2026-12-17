@@ -1,0 +1,13 @@
+{
+  "$comment": "Written by `ui-common sync-astryx`. Astryx codemods consumers need when they upgrade across this ui-common version; `ui-common upgrade` runs them with @lablup/ui-common specifiers swapped for Astryx's, and moves the consumer's lab pin and core override.",
+  "astryx": {
+    "from": "0.7.26",
+    "to": "0.7.27"
+  },
+  "lab": {
+    "from": "0.7.26-canary.g7dfb1fb",
+    "to": "0.7.27-canary.g6276357"
+  },
+  "codemods": [],
+  "optional": []
+}

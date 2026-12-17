@@ -113,14 +113,14 @@ there):
 
 ```yaml
 overrides:
-  "@astryxdesign/lab>@astryxdesign/core": "0.7.26"
+  "@astryxdesign/lab>@astryxdesign/core": "0.7.27"
 ```
 
 npm, in the root `package.json`:
 
 ```json
 "overrides": {
-  "@astryxdesign/lab": { "@astryxdesign/core": "0.7.26" }
+  "@astryxdesign/lab": { "@astryxdesign/core": "0.7.27" }
 }
 ```
 

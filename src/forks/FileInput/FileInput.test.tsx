@@ -1,7 +1,7 @@
 // Copyright (c) Meta Platforms, Inc. and affiliates.
 // Modifications copyright (c) Lablup Inc.
 //
-// Forked from @astryxdesign/core 0.7.26, src/FileInput/FileInput.test.tsx
+// Forked from @astryxdesign/core 0.7.27, src/FileInput/FileInput.test.tsx
 // (MIT; see NOTICE). Upstream's tests, run against the fork; ui-common's own
 // tests are in the *.fork.test.tsx beside it.
 // Left out: "does not announce a selection when validation rejects all files",
