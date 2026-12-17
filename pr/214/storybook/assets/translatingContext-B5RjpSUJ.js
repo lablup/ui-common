@@ -1,1 +1,0 @@
-import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{Gt as t,Kt as n,ar as r,ir as i,or as a,rr as o}from"./iframe-TV42CoU4.js";var s;function c(){return(c=e((()=>{i(),a(),n(),r.translate??=t(`en`,{}),s=o})))()}export{c as n,s as t};
