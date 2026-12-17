@@ -1,0 +1,660 @@
+{
+  "components": {
+    "form-controls-radiolist": {
+      "id": "form-controls-radiolist",
+      "path": "./src/formControls/RadioList/RadioList.stories.tsx",
+      "name": "RadioList",
+      "description": "RadioList on its own and inside `Form.Item`. On its own it is named by\n`aria-label` and, without `value`, keeps its own state, as antd's\ncontrols do. Inside an item, the item owns the label, the help text and the\nmessage, and supplies the value (src/formControls).\n\nIt draws no border for `status`, as antd's checkbox, radio and switch draw\nnone: an error shows as the item's message, and as `aria-invalid`.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "RadioList",
+        "exportName": "RadioList",
+        "filePath": "src/formControls/RadioList/index.ts",
+        "props": {
+          "ref": {
+            "name": "ref",
+            "required": false,
+            "type": {
+              "name": "Ref<HTMLDivElement> | undefined"
+            },
+            "description": "Ref forwarded to the `role=\"radiogroup\"` element.",
+            "defaultValue": null,
+            "parent": {
+              "name": "RadioListProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/RadioList/RadioList.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "RadioListProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/RadioList/RadioList.d.ts"
+              }
+            ]
+          },
+          "orientation": {
+            "name": "orientation",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"vertical\" | \"horizontal\"",
+              "value": [
+                {
+                  "value": "\"vertical\""
+                },
+                {
+                  "value": "\"horizontal\""
+                }
+              ]
+            },
+            "description": "Layout direction of the radio items.",
+            "defaultValue": {
+              "value": "\"vertical\""
+            },
+            "parent": {
+              "name": "RadioListProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/RadioList/RadioList.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "RadioListProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/RadioList/RadioList.d.ts"
+              }
+            ]
+          },
+          "htmlName": {
+            "name": "htmlName",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "The HTML name attribute shared by the radio inputs in the group.\nUseful for form submissions; when omitted, a unique internal name is\ngenerated so the group still roves correctly.",
+            "defaultValue": null,
+            "parent": {
+              "name": "RadioListProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/RadioList/RadioList.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "RadioListProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/RadioList/RadioList.d.ts"
+              }
+            ]
+          },
+          "disabledMessage": {
+            "name": "disabledMessage",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Explains why the radio group is disabled. Applies to the whole-group\ndisabled state (`isDisabled`), not individual items. When set together with\n`isDisabled`, the group shows a tooltip with this text on hover and keyboard\nfocus, and each radio is described by it.\n\nUse this instead of wrapping a disabled group in `Tooltip` — disabled\ncontrols don't emit the pointer events an external tooltip needs.",
+            "defaultValue": null,
+            "parent": {
+              "name": "RadioListProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/RadioList/RadioList.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "RadioListProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/RadioList/RadioList.d.ts"
+              }
+            ]
+          },
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"sm\" | \"md\"",
+              "value": [
+                {
+                  "value": "\"sm\""
+                },
+                {
+                  "value": "\"md\""
+                }
+              ]
+            },
+            "description": "The size of the radio controls.\n- 'sm': Compact size (20px radio)\n- 'md': Default size (24px radio)",
+            "defaultValue": {
+              "value": "'md'"
+            },
+            "parent": {
+              "name": "RadioListProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/RadioList/RadioList.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "RadioListProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/RadioList/RadioList.d.ts"
+              }
+            ]
+          },
+          "width": {
+            "name": "width",
+            "required": false,
+            "type": {
+              "name": "SizeValue | undefined"
+            },
+            "description": "Width of the field. Numbers are treated as pixels, strings are used as-is\n(e.g. `'100%'`). Sizes the whole field (label, control, and status) so they\nstay aligned, unlike setting width via `xstyle`/`className`/`style`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "RadioListProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/RadioList/RadioList.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "RadioListProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/RadioList/RadioList.d.ts"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Radio list items to render.",
+            "defaultValue": null,
+            "parent": {
+              "name": "RadioListProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/RadioList/RadioList.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "RadioListProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/RadioList/RadioList.d.ts"
+              }
+            ]
+          },
+          "containerXstyle": {
+            "name": "containerXstyle",
+            "required": false,
+            "type": {
+              "name": "StyleXStyles"
+            },
+            "description": "StyleX styles for the field container (the Field box around the label,\ncontrol, and status). Has no effect where no Field box renders: inside\nInputGroup (style the InputGroup instead) and in a `horizontal-labels`\nFormLayout.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FieldContainerStyleProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "FieldContainerStyleProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
+              }
+            ]
+          },
+          "containerClassName": {
+            "name": "containerClassName",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Class name for the field container. Same targeting as `containerXstyle`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FieldContainerStyleProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "FieldContainerStyleProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
+              }
+            ]
+          },
+          "containerStyle": {
+            "name": "containerStyle",
+            "required": false,
+            "type": {
+              "name": "CSSProperties"
+            },
+            "description": "Inline styles for the field container. Same targeting as `containerXstyle`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FieldContainerStyleProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "FieldContainerStyleProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
+              }
+            ]
+          },
+          "controlXstyle": {
+            "name": "controlXstyle",
+            "required": false,
+            "type": {
+              "name": "StyleXStyles"
+            },
+            "description": "StyleX styles for the visual control box: the element that paints the\nfield border and background and holds its icons and end controls. Never\nthe native input.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FieldControlStyleProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "FieldControlStyleProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
+              }
+            ]
+          },
+          "controlClassName": {
+            "name": "controlClassName",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Class name for the visual control box.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FieldControlStyleProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "FieldControlStyleProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
+              }
+            ]
+          },
+          "controlStyle": {
+            "name": "controlStyle",
+            "required": false,
+            "type": {
+              "name": "CSSProperties"
+            },
+            "description": "Inline styles for the visual control box.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FieldControlStyleProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "FieldControlStyleProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
+              }
+            ]
+          },
+          "status": {
+            "name": "status",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"error\" | \"warning\" | \"\"",
+              "value": [
+                {
+                  "value": "\"error\""
+                },
+                {
+                  "value": "\"warning\""
+                },
+                {
+                  "value": "\"\""
+                }
+              ]
+            },
+            "description": "The border state. Inside a `Form.Item` it follows the item's validation\nunless set here.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormControlProps",
+              "fileName": "src/formControls/formControl.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FormControlProps",
+                "fileName": "src/formControls/formControl.tsx"
+              }
+            ]
+          },
+          "disabled": {
+            "name": "disabled",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Set by `<Form disabled>` through `Form.Item`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormControlProps",
+              "fileName": "src/formControls/formControl.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FormControlProps",
+                "fileName": "src/formControls/formControl.tsx"
+              }
+            ]
+          },
+          "value": {
+            "name": "value",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "RadioListProps",
+              "fileName": "src/formControls/RadioList/RadioList.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/formControls/RadioList/RadioList.tsx"
+              }
+            ]
+          },
+          "defaultValue": {
+            "name": "defaultValue",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "The starting value when `value` is not set (uncontrolled), as in antd.",
+            "defaultValue": null,
+            "parent": {
+              "name": "RadioListProps",
+              "fileName": "src/formControls/RadioList/RadioList.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/formControls/RadioList/RadioList.tsx"
+              }
+            ]
+          },
+          "onChange": {
+            "name": "onChange",
+            "required": false,
+            "type": {
+              "name": "(value: string) => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "RadioListProps",
+              "fileName": "src/formControls/RadioList/RadioList.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/formControls/RadioList/RadioList.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "ref": {
+          "name": "ref",
+          "description": "Ref forwarded to the `role=\"radiogroup\"` element.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "Ref<HTMLDivElement> | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "Ref<HTMLDivElement> | undefined"
+            }
+          }
+        },
+        "orientation": {
+          "name": "orientation",
+          "description": "Layout direction of the radio items.",
+          "type": {
+            "required": false,
+            "raw": "\"vertical\" | \"horizontal\"",
+            "name": "enum",
+            "value": [
+              "vertical",
+              "horizontal"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"vertical\" | \"horizontal\""
+            },
+            "defaultValue": {
+              "summary": "\"vertical\""
+            }
+          }
+        },
+        "htmlName": {
+          "name": "htmlName",
+          "description": "The HTML name attribute shared by the radio inputs in the group.\nUseful for form submissions; when omitted, a unique internal name is\ngenerated so the group still roves correctly.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "disabledMessage": {
+          "name": "disabledMessage",
+          "description": "Explains why the radio group is disabled. Applies to the whole-group\ndisabled state (`isDisabled`), not individual items. When set together with\n`isDisabled`, the group shows a tooltip with this text on hover and keyboard\nfocus, and each radio is described by it.\n\nUse this instead of wrapping a disabled group in `Tooltip` — disabled\ncontrols don't emit the pointer events an external tooltip needs.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "The size of the radio controls.\n- 'sm': Compact size (20px radio)\n- 'md': Default size (24px radio)",
+          "type": {
+            "required": false,
+            "raw": "\"sm\" | \"md\"",
+            "name": "enum",
+            "value": [
+              "sm",
+              "md"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"sm\" | \"md\""
+            },
+            "defaultValue": {
+              "summary": "'md'"
+            }
+          }
+        },
+        "width": {
+          "name": "width",
+          "description": "Width of the field. Numbers are treated as pixels, strings are used as-is\n(e.g. `'100%'`). Sizes the whole field (label, control, and status) so they\nstay aligned, unlike setting width via `xstyle`/`className`/`style`.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "SizeValue | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "SizeValue | undefined"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "Radio list items to render.",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "containerXstyle": {
+          "name": "containerXstyle",
+          "description": "StyleX styles for the field container (the Field box around the label,\ncontrol, and status). Has no effect where no Field box renders: inside\nInputGroup (style the InputGroup instead) and in a `horizontal-labels`\nFormLayout.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "StyleXStyles"
+          },
+          "table": {
+            "type": {
+              "summary": "StyleXStyles"
+            }
+          }
+        },
+        "containerClassName": {
+          "name": "containerClassName",
+          "description": "Class name for the field container. Same targeting as `containerXstyle`.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "containerStyle": {
+          "name": "containerStyle",
+          "description": "Inline styles for the field container. Same targeting as `containerXstyle`.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "CSSProperties"
+          },
+          "table": {
+            "type": {
+              "summary": "CSSProperties"
+            }
+          }
+        },
+        "controlXstyle": {
+          "name": "controlXstyle",
+          "description": "StyleX styles for the visual control box: the element that paints the\nfield border and background and holds its icons and end controls. Never\nthe native input.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "StyleXStyles"
+          },
+          "table": {
+            "type": {
+              "summary": "StyleXStyles"
+            }
+          }
+        },
+        "controlClassName": {
+          "name": "controlClassName",
+          "description": "Class name for the visual control box.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "controlStyle": {
+          "name": "controlStyle",
+          "description": "Inline styles for the visual control box.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "CSSProperties"
+          },
+          "table": {
+            "type": {
+              "summary": "CSSProperties"
+            }
+          }
+        },
+        "status": {
+          "name": "status",
+          "description": "The border state. Inside a `Form.Item` it follows the item's validation\nunless set here.",
+          "type": {
+            "required": false,
+            "raw": "\"error\" | \"warning\" | \"\"",
+            "name": "enum",
+            "value": [
+              "error",
+              "warning",
+              ""
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"error\" | \"warning\" | \"\""
+            }
+          }
+        },
+        "disabled": {
+          "name": "disabled",
+          "description": "Set by `<Form disabled>` through `Form.Item`.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "value": {
+          "name": "value",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "defaultValue": {
+          "name": "defaultValue",
+          "description": "The starting value when `value` is not set (uncontrolled), as in antd.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "onChange": {
+          "name": "onChange",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(value: string) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(value: string) => void"
+            }
+          }
+        }
+      }
+    }
+  }
+}

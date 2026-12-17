@@ -1,0 +1,1483 @@
+{
+  "components": {
+    "components-deleteconfirmmodal": {
+      "id": "components-deleteconfirmmodal",
+      "path": "./src/components/DeleteConfirmModal/DeleteConfirmModal.stories.tsx",
+      "name": "DeleteConfirmModal",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "DeleteConfirmModal",
+        "exportName": "DeleteConfirmModal",
+        "filePath": "src/components/DeleteConfirmModal/DeleteConfirmModal.tsx",
+        "props": {
+          "items": {
+            "name": "items",
+            "required": true,
+            "type": {
+              "name": "DeleteConfirmModalItem[]",
+              "element": {
+                "name": "DeleteConfirmModalItem"
+              }
+            },
+            "description": "The items about to be deleted.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DeleteConfirmModalProps",
+              "fileName": "src/components/DeleteConfirmModal/DeleteConfirmModal.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DeleteConfirmModalProps",
+                "fileName": "src/components/DeleteConfirmModal/DeleteConfirmModal.tsx"
+              }
+            ]
+          },
+          "title": {
+            "name": "title",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Title. Default: the catalog's `uic.DeleteConfirmModal.title` (\"Delete\"),\nor `uic.DeleteConfirmModal.titleMany` (\"Delete 3 items\") for several.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DeleteConfirmModalProps",
+              "fileName": "src/components/DeleteConfirmModal/DeleteConfirmModal.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DeleteConfirmModalProps",
+                "fileName": "src/components/DeleteConfirmModal/DeleteConfirmModal.tsx"
+              }
+            ]
+          },
+          "titleIcon": {
+            "name": "titleIcon",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Glyph before the title. Default: the theme's `warning` icon",
+            "defaultValue": null,
+            "parent": {
+              "name": "DeleteConfirmModalProps",
+              "fileName": "src/components/DeleteConfirmModal/DeleteConfirmModal.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DeleteConfirmModalProps",
+                "fileName": "src/components/DeleteConfirmModal/DeleteConfirmModal.tsx"
+              }
+            ]
+          },
+          "description": {
+            "name": "description",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "The question above the list. Default: the catalog's\n`uic.DeleteConfirmModal.targetDescription` when `target` is set, else\n`uic.DeleteConfirmModal.description`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DeleteConfirmModalProps",
+              "fileName": "src/components/DeleteConfirmModal/DeleteConfirmModal.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DeleteConfirmModalProps",
+                "fileName": "src/components/DeleteConfirmModal/DeleteConfirmModal.tsx"
+              }
+            ]
+          },
+          "target": {
+            "name": "target",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "What kind of thing is deleted (\"Project\"), named in the default question.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DeleteConfirmModalProps",
+              "fileName": "src/components/DeleteConfirmModal/DeleteConfirmModal.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DeleteConfirmModalProps",
+                "fileName": "src/components/DeleteConfirmModal/DeleteConfirmModal.tsx"
+              }
+            ]
+          },
+          "isReversible": {
+            "name": "isReversible",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "The action can be undone: no typed confirmation, no \"cannot be undone\"\nwarning. Default: false",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "DeleteConfirmModalProps",
+              "fileName": "src/components/DeleteConfirmModal/DeleteConfirmModal.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DeleteConfirmModalProps",
+                "fileName": "src/components/DeleteConfirmModal/DeleteConfirmModal.tsx"
+              }
+            ]
+          },
+          "isConfirmInputRequired": {
+            "name": "isConfirmInputRequired",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Asks for the typed confirmation for a single item too. Default: false",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "DeleteConfirmModalProps",
+              "fileName": "src/components/DeleteConfirmModal/DeleteConfirmModal.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DeleteConfirmModalProps",
+                "fileName": "src/components/DeleteConfirmModal/DeleteConfirmModal.tsx"
+              }
+            ]
+          },
+          "confirmText": {
+            "name": "confirmText",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "What the user types. Default: the item's label when there is one item and\nit is plain text, else the catalog's `uic.DeleteConfirmModal.confirmText`\n(\"Delete\"). Pass it when a single item's label is a node. An empty string\nkeeps the action disabled and shows no field.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DeleteConfirmModalProps",
+              "fileName": "src/components/DeleteConfirmModal/DeleteConfirmModal.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DeleteConfirmModalProps",
+                "fileName": "src/components/DeleteConfirmModal/DeleteConfirmModal.tsx"
+              }
+            ]
+          },
+          "inputLabel": {
+            "name": "inputLabel",
+            "required": false,
+            "type": {
+              "name": "ReactNode | ((confirmText: ReactNode) => ReactNode)"
+            },
+            "description": "Label above the field. A function receives the confirm text, drawn as a\ntoken, and places it. Default: the catalog's\n`uic.DeleteConfirmModal.typeToConfirm` (\"Type {confirmText} to confirm.\")",
+            "defaultValue": null,
+            "parent": {
+              "name": "DeleteConfirmModalProps",
+              "fileName": "src/components/DeleteConfirmModal/DeleteConfirmModal.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DeleteConfirmModalProps",
+                "fileName": "src/components/DeleteConfirmModal/DeleteConfirmModal.tsx"
+              }
+            ]
+          },
+          "inputPlaceholder": {
+            "name": "inputPlaceholder",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Placeholder of the field.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DeleteConfirmModalProps",
+              "fileName": "src/components/DeleteConfirmModal/DeleteConfirmModal.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DeleteConfirmModalProps",
+                "fileName": "src/components/DeleteConfirmModal/DeleteConfirmModal.tsx"
+              }
+            ]
+          },
+          "isInputDisabled": {
+            "name": "isInputDisabled",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Disables the field, e.g. while the deletion runs.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DeleteConfirmModalProps",
+              "fileName": "src/components/DeleteConfirmModal/DeleteConfirmModal.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DeleteConfirmModalProps",
+                "fileName": "src/components/DeleteConfirmModal/DeleteConfirmModal.tsx"
+              }
+            ]
+          },
+          "extraContent": {
+            "name": "extraContent",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Content after the field, e.g. options that change what is deleted.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DeleteConfirmModalProps",
+              "fileName": "src/components/DeleteConfirmModal/DeleteConfirmModal.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DeleteConfirmModalProps",
+                "fileName": "src/components/DeleteConfirmModal/DeleteConfirmModal.tsx"
+              }
+            ]
+          },
+          "warningText": {
+            "name": "warningText",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "The irreversibility warning. Default: the catalog's\n`uic.DeleteConfirmModal.cannotBeUndone` (\"This action cannot be undone.\")",
+            "defaultValue": null,
+            "parent": {
+              "name": "DeleteConfirmModalProps",
+              "fileName": "src/components/DeleteConfirmModal/DeleteConfirmModal.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DeleteConfirmModalProps",
+                "fileName": "src/components/DeleteConfirmModal/DeleteConfirmModal.tsx"
+              }
+            ]
+          },
+          "itemListMaxHeight": {
+            "name": "itemListMaxHeight",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Maximum height of the item list, in pixels; 0 for none. Default: 200",
+            "defaultValue": {
+              "value": "200"
+            },
+            "parent": {
+              "name": "DeleteConfirmModalProps",
+              "fileName": "src/components/DeleteConfirmModal/DeleteConfirmModal.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DeleteConfirmModalProps",
+                "fileName": "src/components/DeleteConfirmModal/DeleteConfirmModal.tsx"
+              }
+            ]
+          },
+          "hasPlainItems": {
+            "name": "hasPlainItems",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Lists the items without the boxed, scrolling surface. Default: false",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "DeleteConfirmModalProps",
+              "fileName": "src/components/DeleteConfirmModal/DeleteConfirmModal.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DeleteConfirmModalProps",
+                "fileName": "src/components/DeleteConfirmModal/DeleteConfirmModal.tsx"
+              }
+            ]
+          },
+          "onAction": {
+            "name": "onAction",
+            "required": true,
+            "type": {
+              "name": "() => unknown"
+            },
+            "description": "The deletion. Returning a promise shows the action pending until it\nsettles, and a rejection clears the pending state (a caller's own\n`isActionLoading` or `actionButtonProps.isLoading` still keeps it\npending); either way the modal stays open, since closing is the caller's\nto do. While the promise is pending, Escape, the backdrop, the header\nclose button and Cancel do not close the modal. The rejection itself is\nleft unhandled (an `unhandledrejection`, as antd's `Modal.confirm` does):\ncatch it in `onAction` to show the failure in your own UI. (The return\ntype stays `unknown` so a handler returning a value still type-checks;\nonly a promise changes the button's state.)",
+            "defaultValue": null,
+            "parent": {
+              "name": "DeleteConfirmModalProps",
+              "fileName": "src/components/DeleteConfirmModal/DeleteConfirmModal.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DeleteConfirmModalProps",
+                "fileName": "src/components/DeleteConfirmModal/DeleteConfirmModal.tsx"
+              }
+            ]
+          },
+          "actionLabel": {
+            "name": "actionLabel",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Action label. Default: the catalog's `uic.common.delete` (\"Delete\")",
+            "defaultValue": null,
+            "parent": {
+              "name": "DeleteConfirmModalProps",
+              "fileName": "src/components/DeleteConfirmModal/DeleteConfirmModal.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DeleteConfirmModalProps",
+                "fileName": "src/components/DeleteConfirmModal/DeleteConfirmModal.tsx"
+              }
+            ]
+          },
+          "isActionDisabled": {
+            "name": "isActionDisabled",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Disables the action. It only adds to the typed-confirmation gate, which it\ncannot open.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DeleteConfirmModalProps",
+              "fileName": "src/components/DeleteConfirmModal/DeleteConfirmModal.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DeleteConfirmModalProps",
+                "fileName": "src/components/DeleteConfirmModal/DeleteConfirmModal.tsx"
+              }
+            ]
+          },
+          "isOpen": {
+            "name": "isOpen",
+            "required": true,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the dialog is open.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DialogProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Dialog/Dialog.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "DialogProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Dialog/Dialog.d.ts"
+              }
+            ]
+          },
+          "isInline": {
+            "name": "isInline",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Renders dialog content inline without the <dialog> element, backdrop,\nmodal behavior, or dialog-managed autofocus. Intended for documentation\npreviews and showcases only — not for production UIs. The dialog will not\ntrap focus or respond to Escape.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "DialogProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Dialog/Dialog.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "DialogProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Dialog/Dialog.d.ts"
+              }
+            ]
+          },
+          "onOpenChange": {
+            "name": "onOpenChange",
+            "required": true,
+            "type": {
+              "name": "(isOpen: boolean) => unknown"
+            },
+            "description": "Callback fired when the dialog visibility changes.\nCalled with `false` when the dialog requests to be hidden.\nBehavior depends on the `purpose` prop:\n- required: Never called automatically\n- form: Called on Escape key only\n- info: Called on Escape key and backdrop click",
+            "defaultValue": null,
+            "parent": {
+              "name": "DialogProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Dialog/Dialog.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "DialogProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Dialog/Dialog.d.ts"
+              }
+            ]
+          },
+          "width": {
+            "name": "width",
+            "required": false,
+            "type": {
+              "name": "string | number | undefined"
+            },
+            "description": "The width of the dialog.\nNumbers are treated as pixels, strings are used as-is.\nIgnored when variant is 'fullscreen'.",
+            "defaultValue": {
+              "value": "400"
+            },
+            "parent": {
+              "name": "DialogProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Dialog/Dialog.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "DialogProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Dialog/Dialog.d.ts"
+              }
+            ]
+          },
+          "maxHeight": {
+            "name": "maxHeight",
+            "required": false,
+            "type": {
+              "name": "string | number | undefined"
+            },
+            "description": "The maximum height of the dialog.\nThe actual height will be the height of its content.\nNumbers are treated as pixels, strings are used as-is.\nIgnored when variant is 'fullscreen'.",
+            "defaultValue": {
+              "value": "'75dvh'"
+            },
+            "parent": {
+              "name": "DialogProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Dialog/Dialog.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "DialogProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Dialog/Dialog.d.ts"
+              }
+            ]
+          },
+          "position": {
+            "name": "position",
+            "required": false,
+            "type": {
+              "name": "Readonly<DialogPosition>"
+            },
+            "description": "Static position for the dialog on screen.\nBy default, the dialog will be centered.\nIgnored when variant is 'fullscreen'.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DialogProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Dialog/Dialog.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "DialogProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Dialog/Dialog.d.ts"
+              }
+            ]
+          },
+          "variant": {
+            "name": "variant",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"fullscreen\" | \"standard\"",
+              "value": [
+                {
+                  "value": "\"fullscreen\""
+                },
+                {
+                  "value": "\"standard\""
+                }
+              ]
+            },
+            "description": "The variant of the dialog.\n- standard: Normal dialog with configurable dimensions\n- fullscreen: Takes up the entire viewport",
+            "defaultValue": {
+              "value": "'standard'"
+            },
+            "parent": {
+              "name": "DialogProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Dialog/Dialog.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "DialogProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Dialog/Dialog.d.ts"
+              }
+            ]
+          },
+          "purpose": {
+            "name": "purpose",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"required\" | \"form\" | \"info\"",
+              "value": [
+                {
+                  "value": "\"required\""
+                },
+                {
+                  "value": "\"form\""
+                },
+                {
+                  "value": "\"info\""
+                }
+              ]
+            },
+            "description": "Configures how the dialog enables dismissals.\n- required: Disables all exit methods (for mandatory flows)\n- form: Prevents backdrop click, allows Escape key\n- info: Allows all exit methods (Escape and backdrop click)",
+            "defaultValue": {
+              "value": "'info'"
+            },
+            "parent": {
+              "name": "DialogProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Dialog/Dialog.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "DialogProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Dialog/Dialog.d.ts"
+              }
+            ]
+          },
+          "padding": {
+            "name": "padding",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "0 | 0.5 | 1 | 1.5 | 2 | 3 | 4 | 5 | 6 | 8 | 10",
+              "value": [
+                {
+                  "value": "0"
+                },
+                {
+                  "value": "0.5"
+                },
+                {
+                  "value": "1"
+                },
+                {
+                  "value": "1.5"
+                },
+                {
+                  "value": "2"
+                },
+                {
+                  "value": "3"
+                },
+                {
+                  "value": "4"
+                },
+                {
+                  "value": "5"
+                },
+                {
+                  "value": "6"
+                },
+                {
+                  "value": "8"
+                },
+                {
+                  "value": "10"
+                }
+              ]
+            },
+            "description": "Internal padding of the dialog using the spacing scale.\nAccepts numeric spacing steps: 0, 0.5, 1, 1.5, 2, 3, 4, 5, 6, 8, 10.\nWhen omitted, uses the theme default for dialogs.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DialogProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Dialog/Dialog.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "DialogProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Dialog/Dialog.d.ts"
+              }
+            ]
+          },
+          "ref": {
+            "name": "ref",
+            "required": false,
+            "type": {
+              "name": "Ref<HTMLDivElement> | undefined"
+            },
+            "description": "Ref to the element carrying `role=\"dialog\"`: a `div`, not a `<dialog>`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ModalProps",
+              "fileName": "src/components/Modal/Modal.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ModalProps",
+                "fileName": "src/components/Modal/Modal.tsx"
+              }
+            ]
+          },
+          "zIndex": {
+            "name": "zIndex",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Asks for a z-index inside the modal band. The stack still places a modal\nopened later above this one, and a value outside the band is ignored.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ModalProps",
+              "fileName": "src/components/Modal/Modal.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ModalProps",
+                "fileName": "src/components/Modal/Modal.tsx"
+              }
+            ]
+          },
+          "afterOpenChange": {
+            "name": "afterOpenChange",
+            "required": false,
+            "type": {
+              "name": "(isOpen: boolean) => void"
+            },
+            "description": "Called with the new visibility right after `isOpen` changes, never on\nmount. There is no exit animation, so a close edge is the end of the\nclose.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ModalProps",
+              "fileName": "src/components/Modal/Modal.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ModalProps",
+                "fileName": "src/components/Modal/Modal.tsx"
+              }
+            ]
+          },
+          "unmountOnClose": {
+            "name": "unmountOnClose",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Unmount the content, and drop its state, when the modal closes.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ModalProps",
+              "fileName": "src/components/Modal/Modal.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ModalProps",
+                "fileName": "src/components/Modal/Modal.tsx"
+              }
+            ]
+          },
+          "subtitle": {
+            "name": "subtitle",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Secondary line under the title.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ModalProps",
+              "fileName": "src/components/Modal/Modal.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ModalProps",
+                "fileName": "src/components/Modal/Modal.tsx"
+              }
+            ]
+          },
+          "headerStartContent": {
+            "name": "headerStartContent",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Content before the title, e.g. a back button.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ModalProps",
+              "fileName": "src/components/Modal/Modal.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ModalProps",
+                "fileName": "src/components/Modal/Modal.tsx"
+              }
+            ]
+          },
+          "headerEndContent": {
+            "name": "headerEndContent",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Content after the title, before the close button.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ModalProps",
+              "fileName": "src/components/Modal/Modal.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ModalProps",
+                "fileName": "src/components/Modal/Modal.tsx"
+              }
+            ]
+          },
+          "hasCloseButton": {
+            "name": "hasCloseButton",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the header shows a close button. Default: true",
+            "defaultValue": null,
+            "parent": {
+              "name": "ModalProps",
+              "fileName": "src/components/Modal/Modal.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ModalProps",
+                "fileName": "src/components/Modal/Modal.tsx"
+              }
+            ]
+          },
+          "headerClassName": {
+            "name": "headerClassName",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Class name on the generated header, for a product's own header geometry.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ModalProps",
+              "fileName": "src/components/Modal/Modal.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ModalProps",
+                "fileName": "src/components/Modal/Modal.tsx"
+              }
+            ]
+          },
+          "isActionLoading": {
+            "name": "isActionLoading",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Shows the primary action as pending, for work the modal does not await,\nand blocks closing meanwhile, with a custom `footer` too, as antd's\n`confirmLoading` does in backend.ai-ui's BAIModal.\n`actionButtonProps.isLoading` shows the spinner without blocking.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ModalProps",
+              "fileName": "src/components/Modal/Modal.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ModalProps",
+                "fileName": "src/components/Modal/Modal.tsx"
+              }
+            ]
+          },
+          "actionButtonProps": {
+            "name": "actionButtonProps",
+            "required": false,
+            "type": {
+              "name": "Partial<Omit<ButtonProps, \"ref\" | \"onClick\" | \"variant\" | \"label\" | \"clickAction\">>"
+            },
+            "description": "More props for the primary action button (`type`, `form`, `icon`, ...).",
+            "defaultValue": null,
+            "parent": {
+              "name": "ModalProps",
+              "fileName": "src/components/Modal/Modal.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ModalProps",
+                "fileName": "src/components/Modal/Modal.tsx"
+              }
+            ]
+          },
+          "cancelLabel": {
+            "name": "cancelLabel",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Cancel label. Default: the catalog's `uic.common.cancel` (\"Cancel\")",
+            "defaultValue": null,
+            "parent": {
+              "name": "ModalProps",
+              "fileName": "src/components/Modal/Modal.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ModalProps",
+                "fileName": "src/components/Modal/Modal.tsx"
+              }
+            ]
+          },
+          "footerClassName": {
+            "name": "footerClassName",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Class name on the generated footer.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ModalProps",
+              "fileName": "src/components/Modal/Modal.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ModalProps",
+                "fileName": "src/components/Modal/Modal.tsx"
+              }
+            ]
+          },
+          "xstyle": {
+            "name": "xstyle",
+            "required": false,
+            "type": {
+              "name": "StyleXStyles"
+            },
+            "description": "StyleX styles created via `stylex.create()`. Merged with the component's\nbase styles inside a single `stylex.props()` call for optimal deduplication.",
+            "defaultValue": null,
+            "parent": {
+              "name": "BaseProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/BaseProps.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "BaseProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/BaseProps.d.ts"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "items": {
+          "name": "items",
+          "description": "The items about to be deleted.",
+          "type": {
+            "required": true,
+            "raw": "DeleteConfirmModalItem[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "DeleteConfirmModalItem"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "DeleteConfirmModalItem[]"
+            }
+          }
+        },
+        "title": {
+          "name": "title",
+          "description": "Title. Default: the catalog's `uic.DeleteConfirmModal.title` (\"Delete\"),\nor `uic.DeleteConfirmModal.titleMany` (\"Delete 3 items\") for several.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "titleIcon": {
+          "name": "titleIcon",
+          "description": "Glyph before the title. Default: the theme's `warning` icon",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "description": {
+          "name": "description",
+          "description": "The question above the list. Default: the catalog's\n`uic.DeleteConfirmModal.targetDescription` when `target` is set, else\n`uic.DeleteConfirmModal.description`.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "target": {
+          "name": "target",
+          "description": "What kind of thing is deleted (\"Project\"), named in the default question.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "isReversible": {
+          "name": "isReversible",
+          "description": "The action can be undone: no typed confirmation, no \"cannot be undone\"\nwarning. Default: false",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "isConfirmInputRequired": {
+          "name": "isConfirmInputRequired",
+          "description": "Asks for the typed confirmation for a single item too. Default: false",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "confirmText": {
+          "name": "confirmText",
+          "description": "What the user types. Default: the item's label when there is one item and\nit is plain text, else the catalog's `uic.DeleteConfirmModal.confirmText`\n(\"Delete\"). Pass it when a single item's label is a node. An empty string\nkeeps the action disabled and shows no field.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "inputLabel": {
+          "name": "inputLabel",
+          "description": "Label above the field. A function receives the confirm text, drawn as a\ntoken, and places it. Default: the catalog's\n`uic.DeleteConfirmModal.typeToConfirm` (\"Type {confirmText} to confirm.\")",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode | ((confirmText: ReactNode) => ReactNode)"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode | ((confirmText: ReactNode) => ReactNode)"
+            }
+          }
+        },
+        "inputPlaceholder": {
+          "name": "inputPlaceholder",
+          "description": "Placeholder of the field.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "isInputDisabled": {
+          "name": "isInputDisabled",
+          "description": "Disables the field, e.g. while the deletion runs.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "extraContent": {
+          "name": "extraContent",
+          "description": "Content after the field, e.g. options that change what is deleted.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "warningText": {
+          "name": "warningText",
+          "description": "The irreversibility warning. Default: the catalog's\n`uic.DeleteConfirmModal.cannotBeUndone` (\"This action cannot be undone.\")",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "itemListMaxHeight": {
+          "name": "itemListMaxHeight",
+          "description": "Maximum height of the item list, in pixels; 0 for none. Default: 200",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "200"
+            }
+          }
+        },
+        "hasPlainItems": {
+          "name": "hasPlainItems",
+          "description": "Lists the items without the boxed, scrolling surface. Default: false",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "onAction": {
+          "name": "onAction",
+          "description": "The deletion. Returning a promise shows the action pending until it\nsettles, and a rejection clears the pending state (a caller's own\n`isActionLoading` or `actionButtonProps.isLoading` still keeps it\npending); either way the modal stays open, since closing is the caller's\nto do. While the promise is pending, Escape, the backdrop, the header\nclose button and Cancel do not close the modal. The rejection itself is\nleft unhandled (an `unhandledrejection`, as antd's `Modal.confirm` does):\ncatch it in `onAction` to show the failure in your own UI. (The return\ntype stays `unknown` so a handler returning a value still type-checks;\nonly a promise changes the button's state.)",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "() => unknown"
+          },
+          "table": {
+            "type": {
+              "summary": "() => unknown"
+            }
+          }
+        },
+        "actionLabel": {
+          "name": "actionLabel",
+          "description": "Action label. Default: the catalog's `uic.common.delete` (\"Delete\")",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "isActionDisabled": {
+          "name": "isActionDisabled",
+          "description": "Disables the action. It only adds to the typed-confirmation gate, which it\ncannot open.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "isOpen": {
+          "name": "isOpen",
+          "description": "Whether the dialog is open.",
+          "type": {
+            "required": true,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "isInline": {
+          "name": "isInline",
+          "description": "Renders dialog content inline without the <dialog> element, backdrop,\nmodal behavior, or dialog-managed autofocus. Intended for documentation\npreviews and showcases only — not for production UIs. The dialog will not\ntrap focus or respond to Escape.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "onOpenChange": {
+          "name": "onOpenChange",
+          "description": "Callback fired when the dialog visibility changes.\nCalled with `false` when the dialog requests to be hidden.\nBehavior depends on the `purpose` prop:\n- required: Never called automatically\n- form: Called on Escape key only\n- info: Called on Escape key and backdrop click",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "(isOpen: boolean) => unknown"
+          },
+          "table": {
+            "type": {
+              "summary": "(isOpen: boolean) => unknown"
+            }
+          }
+        },
+        "width": {
+          "name": "width",
+          "description": "The width of the dialog.\nNumbers are treated as pixels, strings are used as-is.\nIgnored when variant is 'fullscreen'.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | number | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | number | undefined"
+            },
+            "defaultValue": {
+              "summary": "400"
+            }
+          }
+        },
+        "maxHeight": {
+          "name": "maxHeight",
+          "description": "The maximum height of the dialog.\nThe actual height will be the height of its content.\nNumbers are treated as pixels, strings are used as-is.\nIgnored when variant is 'fullscreen'.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | number | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | number | undefined"
+            },
+            "defaultValue": {
+              "summary": "'75dvh'"
+            }
+          }
+        },
+        "position": {
+          "name": "position",
+          "description": "Static position for the dialog on screen.\nBy default, the dialog will be centered.\nIgnored when variant is 'fullscreen'.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "Readonly<DialogPosition>"
+          },
+          "table": {
+            "type": {
+              "summary": "Readonly<DialogPosition>"
+            }
+          }
+        },
+        "variant": {
+          "name": "variant",
+          "description": "The variant of the dialog.\n- standard: Normal dialog with configurable dimensions\n- fullscreen: Takes up the entire viewport",
+          "type": {
+            "required": false,
+            "raw": "\"fullscreen\" | \"standard\"",
+            "name": "enum",
+            "value": [
+              "fullscreen",
+              "standard"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"fullscreen\" | \"standard\""
+            },
+            "defaultValue": {
+              "summary": "'standard'"
+            }
+          }
+        },
+        "purpose": {
+          "name": "purpose",
+          "description": "Configures how the dialog enables dismissals.\n- required: Disables all exit methods (for mandatory flows)\n- form: Prevents backdrop click, allows Escape key\n- info: Allows all exit methods (Escape and backdrop click)",
+          "type": {
+            "required": false,
+            "raw": "\"required\" | \"form\" | \"info\"",
+            "name": "enum",
+            "value": [
+              "required",
+              "form",
+              "info"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"required\" | \"form\" | \"info\""
+            },
+            "defaultValue": {
+              "summary": "'info'"
+            }
+          }
+        },
+        "padding": {
+          "name": "padding",
+          "description": "Internal padding of the dialog using the spacing scale.\nAccepts numeric spacing steps: 0, 0.5, 1, 1.5, 2, 3, 4, 5, 6, 8, 10.\nWhen omitted, uses the theme default for dialogs.",
+          "type": {
+            "required": false,
+            "raw": "0 | 0.5 | 1 | 1.5 | 2 | 3 | 4 | 5 | 6 | 8 | 10",
+            "name": "enum",
+            "value": [
+              0,
+              0.5,
+              1,
+              1.5,
+              2,
+              3,
+              4,
+              5,
+              6,
+              8,
+              10
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "0 | 0.5 | 1 | 1.5 | 2 | 3 | 4 | 5 | 6 | 8 | 10"
+            }
+          }
+        },
+        "ref": {
+          "name": "ref",
+          "description": "Ref to the element carrying `role=\"dialog\"`: a `div`, not a `<dialog>`.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "Ref<HTMLDivElement> | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "Ref<HTMLDivElement> | undefined"
+            }
+          }
+        },
+        "zIndex": {
+          "name": "zIndex",
+          "description": "Asks for a z-index inside the modal band. The stack still places a modal\nopened later above this one, and a value outside the band is ignored.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "afterOpenChange": {
+          "name": "afterOpenChange",
+          "description": "Called with the new visibility right after `isOpen` changes, never on\nmount. There is no exit animation, so a close edge is the end of the\nclose.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(isOpen: boolean) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(isOpen: boolean) => void"
+            }
+          }
+        },
+        "unmountOnClose": {
+          "name": "unmountOnClose",
+          "description": "Unmount the content, and drop its state, when the modal closes.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "subtitle": {
+          "name": "subtitle",
+          "description": "Secondary line under the title.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "headerStartContent": {
+          "name": "headerStartContent",
+          "description": "Content before the title, e.g. a back button.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "headerEndContent": {
+          "name": "headerEndContent",
+          "description": "Content after the title, before the close button.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "hasCloseButton": {
+          "name": "hasCloseButton",
+          "description": "Whether the header shows a close button. Default: true",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "headerClassName": {
+          "name": "headerClassName",
+          "description": "Class name on the generated header, for a product's own header geometry.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "isActionLoading": {
+          "name": "isActionLoading",
+          "description": "Shows the primary action as pending, for work the modal does not await,\nand blocks closing meanwhile, with a custom `footer` too, as antd's\n`confirmLoading` does in backend.ai-ui's BAIModal.\n`actionButtonProps.isLoading` shows the spinner without blocking.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "actionButtonProps": {
+          "name": "actionButtonProps",
+          "description": "More props for the primary action button (`type`, `form`, `icon`, ...).",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "Partial<Omit<ButtonProps, \"ref\" | \"onClick\" | \"variant\" | \"label\" | \"clickAction\">>"
+          },
+          "table": {
+            "type": {
+              "summary": "Partial<Omit<ButtonProps, \"ref\" | \"onClick\" | \"variant\" | \"label\" | \"clickAction\">>"
+            }
+          }
+        },
+        "cancelLabel": {
+          "name": "cancelLabel",
+          "description": "Cancel label. Default: the catalog's `uic.common.cancel` (\"Cancel\")",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "footerClassName": {
+          "name": "footerClassName",
+          "description": "Class name on the generated footer.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "xstyle": {
+          "name": "xstyle",
+          "description": "StyleX styles created via `stylex.create()`. Merged with the component's\nbase styles inside a single `stylex.props()` call for optimal deduplication.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "StyleXStyles"
+          },
+          "table": {
+            "type": {
+              "summary": "StyleXStyles"
+            }
+          }
+        }
+      }
+    }
+  }
+}

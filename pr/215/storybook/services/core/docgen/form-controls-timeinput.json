@@ -1,0 +1,1128 @@
+{
+  "components": {
+    "form-controls-timeinput": {
+      "id": "form-controls-timeinput",
+      "path": "./src/formControls/TimeInput/TimeInput.stories.tsx",
+      "name": "TimeInput",
+      "description": "TimeInput on its own and inside `Form.Item`. On its own it is named by\n`aria-label` and, without `value`, keeps its own state, as antd's\ncontrols do. Inside an item, the item owns the label, the help text and the\nmessage, and supplies the value (src/formControls).",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "TimeInput",
+        "exportName": "TimeInput",
+        "filePath": "src/formControls/TimeInput/index.ts",
+        "props": {
+          "ref": {
+            "name": "ref",
+            "required": false,
+            "type": {
+              "name": "Ref<HTMLInputElement> | undefined"
+            },
+            "description": "Ref forwarded to the time input (the field's semantic control)",
+            "defaultValue": null,
+            "parent": {
+              "name": "TimeInputProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/TimeInput/TimeInput.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TimeInputProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/TimeInput/TimeInput.d.ts"
+              }
+            ]
+          },
+          "disabledMessage": {
+            "name": "disabledMessage",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Explains why the input is disabled. When set together with\n`isDisabled`, the input shows a tooltip with this text on hover and\nkeyboard focus, and the input is described by it, so the reason is\ndiscoverable by keyboard and assistive technology. Typing and arrow-key\nadjustment stay blocked.\n\nUse this instead of wrapping a disabled input in `Tooltip`, so the\nreason is tied to the field.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TimeInputProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/TimeInput/TimeInput.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TimeInputProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/TimeInput/TimeInput.d.ts"
+              }
+            ]
+          },
+          "changeAction": {
+            "name": "changeAction",
+            "required": false,
+            "type": {
+              "name": "(value: ISOTimeString | undefined) => void | Promise<void>"
+            },
+            "description": "Async action on change. Fires after onChange.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TimeInputProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/TimeInput/TimeInput.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TimeInputProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/TimeInput/TimeInput.d.ts"
+              }
+            ]
+          },
+          "isLoading": {
+            "name": "isLoading",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the input is in a loading state.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "TimeInputProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/TimeInput/TimeInput.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TimeInputProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/TimeInput/TimeInput.d.ts"
+              }
+            ]
+          },
+          "min": {
+            "name": "min",
+            "required": false,
+            "type": {
+              "name": "ISOTimeString"
+            },
+            "description": "Minimum selectable time in ISO format.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TimeInputProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/TimeInput/TimeInput.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TimeInputProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/TimeInput/TimeInput.d.ts"
+              }
+            ]
+          },
+          "max": {
+            "name": "max",
+            "required": false,
+            "type": {
+              "name": "ISOTimeString"
+            },
+            "description": "Maximum selectable time in ISO format.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TimeInputProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/TimeInput/TimeInput.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TimeInputProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/TimeInput/TimeInput.d.ts"
+              }
+            ]
+          },
+          "hasSeconds": {
+            "name": "hasSeconds",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to include seconds in the time input. `presentation=\"native\"`\nkeeps the browser/OS time control, which takes no seconds, so seconds\ncannot be entered there.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "TimeInputProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/TimeInput/TimeInput.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TimeInputProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/TimeInput/TimeInput.d.ts"
+              }
+            ]
+          },
+          "hasClear": {
+            "name": "hasClear",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to show a clear button when a value is set.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "TimeInputProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/TimeInput/TimeInput.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TimeInputProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/TimeInput/TimeInput.d.ts"
+              }
+            ]
+          },
+          "hasAutoFocus": {
+            "name": "hasAutoFocus",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to automatically focus the input on mount.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "TimeInputProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/TimeInput/TimeInput.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TimeInputProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/TimeInput/TimeInput.d.ts"
+              }
+            ]
+          },
+          "hourFormat": {
+            "name": "hourFormat",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"12h\" | \"24h\"",
+              "value": [
+                {
+                  "value": "\"12h\""
+                },
+                {
+                  "value": "\"24h\""
+                }
+              ]
+            },
+            "description": "Hour format for display.\n- '12h': Display as 12-hour with the locale's day period (e.g., \"2:30 PM\")\n- '24h': Display as 24-hour (e.g., \"14:30\")\n\nWhen unset, follows the `InternationalizationProvider` locale's hour\ncycle: `en-US` reads 12-hour, `en-GB` and `de-DE` read 24-hour. A\nper-user preference rides on the locale tag (`en-US-u-hc-h23`).",
+            "defaultValue": {
+              "value": "the locale's hour cycle"
+            },
+            "parent": {
+              "name": "TimeInputProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/TimeInput/TimeInput.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TimeInputProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/TimeInput/TimeInput.d.ts"
+              }
+            ]
+          },
+          "increment": {
+            "name": "increment",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Increment in minutes when using arrow keys. Steps are whole minutes: a\nfractional value leaves the time unchanged.",
+            "defaultValue": {
+              "value": "1"
+            },
+            "parent": {
+              "name": "TimeInputProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/TimeInput/TimeInput.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TimeInputProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/TimeInput/TimeInput.d.ts"
+              }
+            ]
+          },
+          "nativePicker": {
+            "name": "nativePicker",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"touch\" | \"always\" | \"never\"",
+              "value": [
+                {
+                  "value": "\"touch\""
+                },
+                {
+                  "value": "\"always\""
+                },
+                {
+                  "value": "\"never\""
+                }
+              ]
+            },
+            "description": "Which time-selection surface to use.\n\n- `'touch'`: browser/OS picker on coarse pointers, Astryx's typed field on\n  fine pointers\n- `'always'`: browser/OS picker wherever `<input type=\"time\">` is supported\n- `'never'`: Astryx's typed field everywhere\n\nNative time pickers cannot preserve seconds or Astryx's arrow-key cadence,\nso `hasSeconds` or `increment !== 1` keeps the typed field.",
+            "defaultValue": {
+              "value": "'touch'"
+            },
+            "parent": {
+              "name": "TimeInputProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/TimeInput/TimeInput.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TimeInputProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/TimeInput/TimeInput.d.ts"
+              }
+            ]
+          },
+          "presentation": {
+            "name": "presentation",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"text-input\" | \"popover\" | \"bottom-sheet\" | \"native\" | \"adaptive-bottom-sheet\" | \"adaptive-native\"",
+              "value": [
+                {
+                  "value": "\"text-input\""
+                },
+                {
+                  "value": "\"popover\""
+                },
+                {
+                  "value": "\"bottom-sheet\""
+                },
+                {
+                  "value": "\"native\""
+                },
+                {
+                  "value": "\"adaptive-bottom-sheet\""
+                },
+                {
+                  "value": "\"adaptive-native\""
+                }
+              ]
+            },
+            "description": "Which surface selects the time (`spec:AST-043` FR1).\n\n- `'text-input'`: Astryx's typed field only (today's `nativePicker=\"never\"`)\n- `'popover'`: no distinct popover exists for TimeInput; resolves to the\n  typed field (FR1 surface table)\n- `'bottom-sheet'`: Astryx's bottom-sheet time wheels on every pointer\n- `'native'`: the browser/OS `<input type=\"time\">` on every pointer, with\n  no Astryx fallback (FR2)\n- `'adaptive-bottom-sheet'`: typed field on a fine pointer, bottom sheet\n  on a coarse pointer\n- `'adaptive-native'` (default): typed field on a fine pointer, browser/OS\n  picker on a coarse pointer, keeping the released Astryx fallback\n  (`hasSeconds` or `increment !== 1`) where native cannot express it (FR2)",
+            "defaultValue": {
+              "value": "'adaptive-native'"
+            },
+            "parent": {
+              "name": "TimeInputProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/TimeInput/TimeInput.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TimeInputProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/TimeInput/TimeInput.d.ts"
+              }
+            ]
+          },
+          "placeholder": {
+            "name": "placeholder",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Placeholder text shown when no time is selected.",
+            "defaultValue": {
+              "value": "\"Select a time\""
+            },
+            "parent": {
+              "name": "TimeInputProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/TimeInput/TimeInput.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TimeInputProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/TimeInput/TimeInput.d.ts"
+              }
+            ]
+          },
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"lg\" | \"md\" | \"sm\"",
+              "value": [
+                {
+                  "value": "\"lg\""
+                },
+                {
+                  "value": "\"md\""
+                },
+                {
+                  "value": "\"sm\""
+                }
+              ]
+            },
+            "description": "The size of the input.\n- 'sm': Compact size (18px height)\n- 'md': Default size (26px height)",
+            "defaultValue": {
+              "value": "'md'"
+            },
+            "parent": {
+              "name": "TimeInputProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/TimeInput/TimeInput.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TimeInputProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/TimeInput/TimeInput.d.ts"
+              }
+            ]
+          },
+          "onEntryErrorChange": {
+            "name": "onEntryErrorChange",
+            "required": false,
+            "type": {
+              "name": "(error: TimeInputEntryError | null) => void"
+            },
+            "description": "Called each time the field's rejection of typed text changes, with `null`\nwhen the rejection ends. `kind` is `'unreadable'` (text that is not a\ntime) or `'outOfRange'` (a time before `min` or after `max`). `text` is\nthe typed text, and `value` is the ISO time the text names, for\n`'outOfRange'`.\n\nA rejection shows when `entryErrorBehavior` shows it. The callback also\nruns when a new `min`, `max`, or `value`, or disabling the field, changes\nthe rejection, and never twice for the same rejection. It reports `null` when the field unmounts while its rejection\nstands. The native and bottom-sheet surfaces take no typed text, so they\nreport no rejection.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TimeInputProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/TimeInput/TimeInput.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TimeInputProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/TimeInput/TimeInput.d.ts"
+              }
+            ]
+          },
+          "entryErrorBehavior": {
+            "name": "entryErrorBehavior",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"complete\" | \"blur-or-enter\"",
+              "value": [
+                {
+                  "value": "\"complete\""
+                },
+                {
+                  "value": "\"blur-or-enter\""
+                }
+              ]
+            },
+            "description": "When the field shows its own entry error: a typed time that it rejects,\nwhich `onEntryErrorChange` reports, or a native edit outside `min` or\n`max`. It sets when the error shows, not when validation runs, so it is\nnot React Aria's `validationBehavior` (native versus ARIA validation). It\ndoes not change a caller's `status`.\n\n- `'complete'` — a complete typed time outside `min` or `max` shows at\n  once, as does a native edit outside them. Other rejected text shows at\n  Enter or blur.\n- `'blur-or-enter'` — every rejection waits for Enter or blur. The\n  message, `aria-invalid`, the invalid styling, the announcement, and the\n  `onEntryErrorChange` report then appear together. An edit that the\n  field accepts or empties clears the error at once. An edit that leaves\n  the entry wrong keeps the shown error until the next Enter or blur.",
+            "defaultValue": {
+              "value": "the nearest FormLayout's `defaultEntryErrorBehavior`, else `'complete'`"
+            },
+            "parent": {
+              "name": "TimeInputProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/TimeInput/TimeInput.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TimeInputProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/TimeInput/TimeInput.d.ts"
+              }
+            ]
+          },
+          "width": {
+            "name": "width",
+            "required": false,
+            "type": {
+              "name": "SizeValue | undefined"
+            },
+            "description": "Width of the field. Numbers are treated as pixels, strings are used as-is\n(e.g. `'100%'`). Sizes the whole field (label, control, and status) so they\nstay aligned, unlike setting width via `containerXstyle` or `controlXstyle`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TimeInputProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/TimeInput/TimeInput.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TimeInputProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/TimeInput/TimeInput.d.ts"
+              }
+            ]
+          },
+          "containerXstyle": {
+            "name": "containerXstyle",
+            "required": false,
+            "type": {
+              "name": "StyleXStyles"
+            },
+            "description": "StyleX styles for the field container (the Field box around the label,\ncontrol, and status). Has no effect where no Field box renders: inside\nInputGroup (style the InputGroup instead) and in a `horizontal-labels`\nFormLayout.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FieldContainerStyleProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "FieldContainerStyleProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
+              }
+            ]
+          },
+          "containerClassName": {
+            "name": "containerClassName",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Class name for the field container. Same targeting as `containerXstyle`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FieldContainerStyleProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "FieldContainerStyleProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
+              }
+            ]
+          },
+          "containerStyle": {
+            "name": "containerStyle",
+            "required": false,
+            "type": {
+              "name": "CSSProperties"
+            },
+            "description": "Inline styles for the field container. Same targeting as `containerXstyle`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FieldContainerStyleProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "FieldContainerStyleProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
+              }
+            ]
+          },
+          "controlXstyle": {
+            "name": "controlXstyle",
+            "required": false,
+            "type": {
+              "name": "StyleXStyles"
+            },
+            "description": "StyleX styles for the visual control box: the element that paints the\nfield border and background and holds its icons and end controls. Never\nthe native input.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FieldControlStyleProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "FieldControlStyleProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
+              }
+            ]
+          },
+          "controlClassName": {
+            "name": "controlClassName",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Class name for the visual control box.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FieldControlStyleProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "FieldControlStyleProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
+              }
+            ]
+          },
+          "controlStyle": {
+            "name": "controlStyle",
+            "required": false,
+            "type": {
+              "name": "CSSProperties"
+            },
+            "description": "Inline styles for the visual control box.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FieldControlStyleProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "FieldControlStyleProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
+              }
+            ]
+          },
+          "status": {
+            "name": "status",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"error\" | \"warning\" | \"\"",
+              "value": [
+                {
+                  "value": "\"error\""
+                },
+                {
+                  "value": "\"warning\""
+                },
+                {
+                  "value": "\"\""
+                }
+              ]
+            },
+            "description": "The border state. Inside a `Form.Item` it follows the item's validation\nunless set here.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormControlProps",
+              "fileName": "src/formControls/formControl.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FormControlProps",
+                "fileName": "src/formControls/formControl.tsx"
+              }
+            ]
+          },
+          "disabled": {
+            "name": "disabled",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Set by `<Form disabled>` through `Form.Item`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormControlProps",
+              "fileName": "src/formControls/formControl.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FormControlProps",
+                "fileName": "src/formControls/formControl.tsx"
+              }
+            ]
+          },
+          "value": {
+            "name": "value",
+            "required": false,
+            "type": {
+              "name": "ISOTimeString"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "TimeInputProps",
+              "fileName": "src/formControls/TimeInput/TimeInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/formControls/TimeInput/TimeInput.tsx"
+              }
+            ]
+          },
+          "defaultValue": {
+            "name": "defaultValue",
+            "required": false,
+            "type": {
+              "name": "ISOTimeString"
+            },
+            "description": "The starting value when `value` is not set (uncontrolled), as in antd.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TimeInputProps",
+              "fileName": "src/formControls/TimeInput/TimeInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/formControls/TimeInput/TimeInput.tsx"
+              }
+            ]
+          },
+          "onChange": {
+            "name": "onChange",
+            "required": false,
+            "type": {
+              "name": "(value: ISOTimeString | undefined) => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "TimeInputProps",
+              "fileName": "src/formControls/TimeInput/TimeInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/formControls/TimeInput/TimeInput.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "ref": {
+          "name": "ref",
+          "description": "Ref forwarded to the time input (the field's semantic control)",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "Ref<HTMLInputElement> | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "Ref<HTMLInputElement> | undefined"
+            }
+          }
+        },
+        "disabledMessage": {
+          "name": "disabledMessage",
+          "description": "Explains why the input is disabled. When set together with\n`isDisabled`, the input shows a tooltip with this text on hover and\nkeyboard focus, and the input is described by it, so the reason is\ndiscoverable by keyboard and assistive technology. Typing and arrow-key\nadjustment stay blocked.\n\nUse this instead of wrapping a disabled input in `Tooltip`, so the\nreason is tied to the field.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "changeAction": {
+          "name": "changeAction",
+          "description": "Async action on change. Fires after onChange.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(value: ISOTimeString | undefined) => void | Promise<void>"
+          },
+          "table": {
+            "type": {
+              "summary": "(value: ISOTimeString | undefined) => void | Promise<void>"
+            }
+          }
+        },
+        "isLoading": {
+          "name": "isLoading",
+          "description": "Whether the input is in a loading state.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "min": {
+          "name": "min",
+          "description": "Minimum selectable time in ISO format.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ISOTimeString"
+          },
+          "table": {
+            "type": {
+              "summary": "ISOTimeString"
+            }
+          }
+        },
+        "max": {
+          "name": "max",
+          "description": "Maximum selectable time in ISO format.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ISOTimeString"
+          },
+          "table": {
+            "type": {
+              "summary": "ISOTimeString"
+            }
+          }
+        },
+        "hasSeconds": {
+          "name": "hasSeconds",
+          "description": "Whether to include seconds in the time input. `presentation=\"native\"`\nkeeps the browser/OS time control, which takes no seconds, so seconds\ncannot be entered there.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "hasClear": {
+          "name": "hasClear",
+          "description": "Whether to show a clear button when a value is set.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "hasAutoFocus": {
+          "name": "hasAutoFocus",
+          "description": "Whether to automatically focus the input on mount.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "hourFormat": {
+          "name": "hourFormat",
+          "description": "Hour format for display.\n- '12h': Display as 12-hour with the locale's day period (e.g., \"2:30 PM\")\n- '24h': Display as 24-hour (e.g., \"14:30\")\n\nWhen unset, follows the `InternationalizationProvider` locale's hour\ncycle: `en-US` reads 12-hour, `en-GB` and `de-DE` read 24-hour. A\nper-user preference rides on the locale tag (`en-US-u-hc-h23`).",
+          "type": {
+            "required": false,
+            "raw": "\"12h\" | \"24h\"",
+            "name": "enum",
+            "value": [
+              "12h",
+              "24h"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"12h\" | \"24h\""
+            },
+            "defaultValue": {
+              "summary": "the locale's hour cycle"
+            }
+          }
+        },
+        "increment": {
+          "name": "increment",
+          "description": "Increment in minutes when using arrow keys. Steps are whole minutes: a\nfractional value leaves the time unchanged.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "1"
+            }
+          }
+        },
+        "nativePicker": {
+          "name": "nativePicker",
+          "description": "Which time-selection surface to use.\n\n- `'touch'`: browser/OS picker on coarse pointers, Astryx's typed field on\n  fine pointers\n- `'always'`: browser/OS picker wherever `<input type=\"time\">` is supported\n- `'never'`: Astryx's typed field everywhere\n\nNative time pickers cannot preserve seconds or Astryx's arrow-key cadence,\nso `hasSeconds` or `increment !== 1` keeps the typed field.",
+          "type": {
+            "required": false,
+            "raw": "\"touch\" | \"always\" | \"never\"",
+            "name": "enum",
+            "value": [
+              "touch",
+              "always",
+              "never"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"touch\" | \"always\" | \"never\""
+            },
+            "defaultValue": {
+              "summary": "'touch'"
+            }
+          }
+        },
+        "presentation": {
+          "name": "presentation",
+          "description": "Which surface selects the time (`spec:AST-043` FR1).\n\n- `'text-input'`: Astryx's typed field only (today's `nativePicker=\"never\"`)\n- `'popover'`: no distinct popover exists for TimeInput; resolves to the\n  typed field (FR1 surface table)\n- `'bottom-sheet'`: Astryx's bottom-sheet time wheels on every pointer\n- `'native'`: the browser/OS `<input type=\"time\">` on every pointer, with\n  no Astryx fallback (FR2)\n- `'adaptive-bottom-sheet'`: typed field on a fine pointer, bottom sheet\n  on a coarse pointer\n- `'adaptive-native'` (default): typed field on a fine pointer, browser/OS\n  picker on a coarse pointer, keeping the released Astryx fallback\n  (`hasSeconds` or `increment !== 1`) where native cannot express it (FR2)",
+          "type": {
+            "required": false,
+            "raw": "\"text-input\" | \"popover\" | \"bottom-sheet\" | \"native\" | \"adaptive-bottom-sheet\" | \"adaptive-native\"",
+            "name": "enum",
+            "value": [
+              "text-input",
+              "popover",
+              "bottom-sheet",
+              "native",
+              "adaptive-bottom-sheet",
+              "adaptive-native"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"text-input\" | \"popover\" | \"bottom-sheet\" | \"native\" | \"adaptive-bottom-sheet\" | \"adaptive-native\""
+            },
+            "defaultValue": {
+              "summary": "'adaptive-native'"
+            }
+          }
+        },
+        "placeholder": {
+          "name": "placeholder",
+          "description": "Placeholder text shown when no time is selected.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"Select a time\""
+            }
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "The size of the input.\n- 'sm': Compact size (18px height)\n- 'md': Default size (26px height)",
+          "type": {
+            "required": false,
+            "raw": "\"lg\" | \"md\" | \"sm\"",
+            "name": "enum",
+            "value": [
+              "lg",
+              "md",
+              "sm"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"lg\" | \"md\" | \"sm\""
+            },
+            "defaultValue": {
+              "summary": "'md'"
+            }
+          }
+        },
+        "onEntryErrorChange": {
+          "name": "onEntryErrorChange",
+          "description": "Called each time the field's rejection of typed text changes, with `null`\nwhen the rejection ends. `kind` is `'unreadable'` (text that is not a\ntime) or `'outOfRange'` (a time before `min` or after `max`). `text` is\nthe typed text, and `value` is the ISO time the text names, for\n`'outOfRange'`.\n\nA rejection shows when `entryErrorBehavior` shows it. The callback also\nruns when a new `min`, `max`, or `value`, or disabling the field, changes\nthe rejection, and never twice for the same rejection. It reports `null` when the field unmounts while its rejection\nstands. The native and bottom-sheet surfaces take no typed text, so they\nreport no rejection.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(error: TimeInputEntryError | null) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(error: TimeInputEntryError | null) => void"
+            }
+          }
+        },
+        "entryErrorBehavior": {
+          "name": "entryErrorBehavior",
+          "description": "When the field shows its own entry error: a typed time that it rejects,\nwhich `onEntryErrorChange` reports, or a native edit outside `min` or\n`max`. It sets when the error shows, not when validation runs, so it is\nnot React Aria's `validationBehavior` (native versus ARIA validation). It\ndoes not change a caller's `status`.\n\n- `'complete'` — a complete typed time outside `min` or `max` shows at\n  once, as does a native edit outside them. Other rejected text shows at\n  Enter or blur.\n- `'blur-or-enter'` — every rejection waits for Enter or blur. The\n  message, `aria-invalid`, the invalid styling, the announcement, and the\n  `onEntryErrorChange` report then appear together. An edit that the\n  field accepts or empties clears the error at once. An edit that leaves\n  the entry wrong keeps the shown error until the next Enter or blur.",
+          "type": {
+            "required": false,
+            "raw": "\"complete\" | \"blur-or-enter\"",
+            "name": "enum",
+            "value": [
+              "complete",
+              "blur-or-enter"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"complete\" | \"blur-or-enter\""
+            },
+            "defaultValue": {
+              "summary": "the nearest FormLayout's `defaultEntryErrorBehavior`, else `'complete'`"
+            }
+          }
+        },
+        "width": {
+          "name": "width",
+          "description": "Width of the field. Numbers are treated as pixels, strings are used as-is\n(e.g. `'100%'`). Sizes the whole field (label, control, and status) so they\nstay aligned, unlike setting width via `containerXstyle` or `controlXstyle`.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "SizeValue | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "SizeValue | undefined"
+            }
+          }
+        },
+        "containerXstyle": {
+          "name": "containerXstyle",
+          "description": "StyleX styles for the field container (the Field box around the label,\ncontrol, and status). Has no effect where no Field box renders: inside\nInputGroup (style the InputGroup instead) and in a `horizontal-labels`\nFormLayout.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "StyleXStyles"
+          },
+          "table": {
+            "type": {
+              "summary": "StyleXStyles"
+            }
+          }
+        },
+        "containerClassName": {
+          "name": "containerClassName",
+          "description": "Class name for the field container. Same targeting as `containerXstyle`.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "containerStyle": {
+          "name": "containerStyle",
+          "description": "Inline styles for the field container. Same targeting as `containerXstyle`.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "CSSProperties"
+          },
+          "table": {
+            "type": {
+              "summary": "CSSProperties"
+            }
+          }
+        },
+        "controlXstyle": {
+          "name": "controlXstyle",
+          "description": "StyleX styles for the visual control box: the element that paints the\nfield border and background and holds its icons and end controls. Never\nthe native input.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "StyleXStyles"
+          },
+          "table": {
+            "type": {
+              "summary": "StyleXStyles"
+            }
+          }
+        },
+        "controlClassName": {
+          "name": "controlClassName",
+          "description": "Class name for the visual control box.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "controlStyle": {
+          "name": "controlStyle",
+          "description": "Inline styles for the visual control box.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "CSSProperties"
+          },
+          "table": {
+            "type": {
+              "summary": "CSSProperties"
+            }
+          }
+        },
+        "status": {
+          "name": "status",
+          "description": "The border state. Inside a `Form.Item` it follows the item's validation\nunless set here.",
+          "type": {
+            "required": false,
+            "raw": "\"error\" | \"warning\" | \"\"",
+            "name": "enum",
+            "value": [
+              "error",
+              "warning",
+              ""
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"error\" | \"warning\" | \"\""
+            }
+          }
+        },
+        "disabled": {
+          "name": "disabled",
+          "description": "Set by `<Form disabled>` through `Form.Item`.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "value": {
+          "name": "value",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ISOTimeString"
+          },
+          "table": {
+            "type": {
+              "summary": "ISOTimeString"
+            }
+          }
+        },
+        "defaultValue": {
+          "name": "defaultValue",
+          "description": "The starting value when `value` is not set (uncontrolled), as in antd.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ISOTimeString"
+          },
+          "table": {
+            "type": {
+              "summary": "ISOTimeString"
+            }
+          }
+        },
+        "onChange": {
+          "name": "onChange",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(value: ISOTimeString | undefined) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(value: ISOTimeString | undefined) => void"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,584 @@
+{
+  "components": {
+    "components-commandpalette": {
+      "id": "components-commandpalette",
+      "path": "./src/components/CommandPalette/CommandPalette.stories.tsx",
+      "name": "CommandPalette",
+      "description": "Astryx's CommandPalette with one difference: it sits at a fixed offset from\nthe top of the viewport instead of centred. Type in `Default` until the list\nnarrows: the input stays where it is and the surface shrinks from the\nbottom.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "CommandPalette",
+        "exportName": "CommandPalette",
+        "filePath": "src/components/CommandPalette/CommandPalette.tsx",
+        "props": {
+          "ref": {
+            "name": "ref",
+            "required": false,
+            "type": {
+              "name": "Ref<HTMLDialogElement> | undefined"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "CommandPaletteProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/CommandPalette/CommandPalette.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "CommandPaletteProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/CommandPalette/CommandPalette.d.ts"
+              }
+            ]
+          },
+          "isOpen": {
+            "name": "isOpen",
+            "required": true,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the command palette is open.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CommandPaletteProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/CommandPalette/CommandPalette.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "CommandPaletteProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/CommandPalette/CommandPalette.d.ts"
+              }
+            ]
+          },
+          "isInline": {
+            "name": "isInline",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Renders command palette content inline without modal behavior.\nSuppresses input auto-focus and initial highlighted-item auto-scroll.\nFor documentation previews and showcases only.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "CommandPaletteProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/CommandPalette/CommandPalette.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "CommandPaletteProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/CommandPalette/CommandPalette.d.ts"
+              }
+            ]
+          },
+          "onOpenChange": {
+            "name": "onOpenChange",
+            "required": true,
+            "type": {
+              "name": "(isOpen: boolean) => void"
+            },
+            "description": "Called when the command palette visibility changes.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CommandPaletteProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/CommandPalette/CommandPalette.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "CommandPaletteProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/CommandPalette/CommandPalette.d.ts"
+              }
+            ]
+          },
+          "searchSource": {
+            "name": "searchSource",
+            "required": true,
+            "type": {
+              "name": "SearchSource<SearchableItem<unknown>>"
+            },
+            "description": "Search source providing items. Implements `search(query)` and `bootstrap()`.\nSame interface as Typeahead's searchSource.\nUse `createStaticSource` for simple static lists.\nA new source while the palette is open runs the shown query again, so\nkeep the source stable (for example with `useMemo`).",
+            "defaultValue": null,
+            "parent": {
+              "name": "CommandPaletteProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/CommandPalette/CommandPalette.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "CommandPaletteProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/CommandPalette/CommandPalette.d.ts"
+              }
+            ]
+          },
+          "input": {
+            "name": "input",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "The search input slot.",
+            "defaultValue": {
+              "value": "<CommandPaletteInput />"
+            },
+            "parent": {
+              "name": "CommandPaletteProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/CommandPalette/CommandPalette.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "CommandPaletteProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/CommandPalette/CommandPalette.d.ts"
+              }
+            ]
+          },
+          "footer": {
+            "name": "footer",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "The footer slot.",
+            "defaultValue": {
+              "value": "<CommandPaletteFooter />"
+            },
+            "parent": {
+              "name": "CommandPaletteProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/CommandPalette/CommandPalette.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "CommandPaletteProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/CommandPalette/CommandPalette.d.ts"
+              }
+            ]
+          },
+          "renderItem": {
+            "name": "renderItem",
+            "required": false,
+            "type": {
+              "name": "(item: SearchableItem<unknown>, isSelected: boolean) => ReactNode"
+            },
+            "description": "Per-item render function. Receives the item and whether it is currently selected.\nReturn non-interactive presentation content; buttons and links cannot be\nnested inside the rendered option. Auto-grouping by `auxiliaryData.group`\nis preserved.\nWhen omitted, renders each item's `label` text.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CommandPaletteProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/CommandPalette/CommandPalette.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "CommandPaletteProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/CommandPalette/CommandPalette.d.ts"
+              }
+            ]
+          },
+          "emptySearchText": {
+            "name": "emptySearchText",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Content shown when a search query returns no results.",
+            "defaultValue": {
+              "value": "'No results'"
+            },
+            "parent": {
+              "name": "CommandPaletteProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/CommandPalette/CommandPalette.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "CommandPaletteProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/CommandPalette/CommandPalette.d.ts"
+              }
+            ]
+          },
+          "emptyBootstrapText": {
+            "name": "emptyBootstrapText",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Content shown when there is no search query and bootstrap() returns nothing.",
+            "defaultValue": {
+              "value": "'Type to search'"
+            },
+            "parent": {
+              "name": "CommandPaletteProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/CommandPalette/CommandPalette.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "CommandPaletteProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/CommandPalette/CommandPalette.d.ts"
+              }
+            ]
+          },
+          "value": {
+            "name": "value",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Controlled selected value (for picker mode).",
+            "defaultValue": null,
+            "parent": {
+              "name": "CommandPaletteProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/CommandPalette/CommandPalette.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "CommandPaletteProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/CommandPalette/CommandPalette.d.ts"
+              }
+            ]
+          },
+          "onValueChange": {
+            "name": "onValueChange",
+            "required": false,
+            "type": {
+              "name": "(value: string) => void"
+            },
+            "description": "Called when the selected value changes.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CommandPaletteProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/CommandPalette/CommandPalette.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "CommandPaletteProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/CommandPalette/CommandPalette.d.ts"
+              }
+            ]
+          },
+          "label": {
+            "name": "label",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Accessible label for the command palette dialog.",
+            "defaultValue": {
+              "value": "'Command palette'"
+            },
+            "parent": {
+              "name": "CommandPaletteProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/CommandPalette/CommandPalette.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "CommandPaletteProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/CommandPalette/CommandPalette.d.ts"
+              }
+            ]
+          },
+          "width": {
+            "name": "width",
+            "required": false,
+            "type": {
+              "name": "string | number | undefined"
+            },
+            "description": "Width of the command palette dialog.",
+            "defaultValue": {
+              "value": "640"
+            },
+            "parent": {
+              "name": "CommandPaletteProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/CommandPalette/CommandPalette.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "CommandPaletteProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/CommandPalette/CommandPalette.d.ts"
+              }
+            ]
+          },
+          "maxHeight": {
+            "name": "maxHeight",
+            "required": false,
+            "type": {
+              "name": "string | number | undefined"
+            },
+            "description": "Maximum height of the command palette dialog.",
+            "defaultValue": {
+              "value": "480"
+            },
+            "parent": {
+              "name": "CommandPaletteProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/CommandPalette/CommandPalette.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "CommandPaletteProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/CommandPalette/CommandPalette.d.ts"
+              }
+            ]
+          },
+          "xstyle": {
+            "name": "xstyle",
+            "required": false,
+            "type": {
+              "name": "StyleXStyles"
+            },
+            "description": "StyleX styles created via `stylex.create()`. Merged with the component's\nbase styles inside a single `stylex.props()` call for optimal deduplication.",
+            "defaultValue": null,
+            "parent": {
+              "name": "BaseProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/BaseProps.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "BaseProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/BaseProps.d.ts"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "ref": {
+          "name": "ref",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "Ref<HTMLDialogElement> | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "Ref<HTMLDialogElement> | undefined"
+            }
+          }
+        },
+        "isOpen": {
+          "name": "isOpen",
+          "description": "Whether the command palette is open.",
+          "type": {
+            "required": true,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "isInline": {
+          "name": "isInline",
+          "description": "Renders command palette content inline without modal behavior.\nSuppresses input auto-focus and initial highlighted-item auto-scroll.\nFor documentation previews and showcases only.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "onOpenChange": {
+          "name": "onOpenChange",
+          "description": "Called when the command palette visibility changes.",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "(isOpen: boolean) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(isOpen: boolean) => void"
+            }
+          }
+        },
+        "searchSource": {
+          "name": "searchSource",
+          "description": "Search source providing items. Implements `search(query)` and `bootstrap()`.\nSame interface as Typeahead's searchSource.\nUse `createStaticSource` for simple static lists.\nA new source while the palette is open runs the shown query again, so\nkeep the source stable (for example with `useMemo`).",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "SearchSource<SearchableItem<unknown>>"
+          },
+          "table": {
+            "type": {
+              "summary": "SearchSource<SearchableItem<unknown>>"
+            }
+          }
+        },
+        "input": {
+          "name": "input",
+          "description": "The search input slot.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            },
+            "defaultValue": {
+              "summary": "<CommandPaletteInput />"
+            }
+          }
+        },
+        "footer": {
+          "name": "footer",
+          "description": "The footer slot.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            },
+            "defaultValue": {
+              "summary": "<CommandPaletteFooter />"
+            }
+          }
+        },
+        "renderItem": {
+          "name": "renderItem",
+          "description": "Per-item render function. Receives the item and whether it is currently selected.\nReturn non-interactive presentation content; buttons and links cannot be\nnested inside the rendered option. Auto-grouping by `auxiliaryData.group`\nis preserved.\nWhen omitted, renders each item's `label` text.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(item: SearchableItem<unknown>, isSelected: boolean) => ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "(item: SearchableItem<unknown>, isSelected: boolean) => ReactNode"
+            }
+          }
+        },
+        "emptySearchText": {
+          "name": "emptySearchText",
+          "description": "Content shown when a search query returns no results.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            },
+            "defaultValue": {
+              "summary": "'No results'"
+            }
+          }
+        },
+        "emptyBootstrapText": {
+          "name": "emptyBootstrapText",
+          "description": "Content shown when there is no search query and bootstrap() returns nothing.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            },
+            "defaultValue": {
+              "summary": "'Type to search'"
+            }
+          }
+        },
+        "value": {
+          "name": "value",
+          "description": "Controlled selected value (for picker mode).",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "onValueChange": {
+          "name": "onValueChange",
+          "description": "Called when the selected value changes.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(value: string) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(value: string) => void"
+            }
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "Accessible label for the command palette dialog.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "'Command palette'"
+            }
+          }
+        },
+        "width": {
+          "name": "width",
+          "description": "Width of the command palette dialog.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | number | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | number | undefined"
+            },
+            "defaultValue": {
+              "summary": "640"
+            }
+          }
+        },
+        "maxHeight": {
+          "name": "maxHeight",
+          "description": "Maximum height of the command palette dialog.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | number | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | number | undefined"
+            },
+            "defaultValue": {
+              "summary": "480"
+            }
+          }
+        },
+        "xstyle": {
+          "name": "xstyle",
+          "description": "StyleX styles created via `stylex.create()`. Merged with the component's\nbase styles inside a single `stylex.props()` call for optimal deduplication.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "StyleXStyles"
+          },
+          "table": {
+            "type": {
+              "summary": "StyleXStyles"
+            }
+          }
+        }
+      }
+    }
+  }
+}

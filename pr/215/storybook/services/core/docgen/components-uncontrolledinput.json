@@ -1,0 +1,482 @@
+{
+  "components": {
+    "components-uncontrolledinput": {
+      "id": "components-uncontrolledinput",
+      "path": "./src/components/UncontrolledInput/UncontrolledInput.stories.tsx",
+      "name": "UncontrolledInput",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "UncontrolledInput",
+        "exportName": "UncontrolledInput",
+        "filePath": "src/components/UncontrolledInput/UncontrolledInput.tsx",
+        "props": {
+          "defaultValue": {
+            "name": "defaultValue",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Initial value. A new value resets the field and drops an uncommitted edit.",
+            "defaultValue": null,
+            "parent": {
+              "name": "UncontrolledInputProps",
+              "fileName": "src/components/UncontrolledInput/UncontrolledInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "UncontrolledInputProps",
+                "fileName": "src/components/UncontrolledInput/UncontrolledInput.tsx"
+              }
+            ]
+          },
+          "onCommit": {
+            "name": "onCommit",
+            "required": false,
+            "type": {
+              "name": "(value: string) => void"
+            },
+            "description": "Called with the value when the user presses Enter or leaves the field.",
+            "defaultValue": null,
+            "parent": {
+              "name": "UncontrolledInputProps",
+              "fileName": "src/components/UncontrolledInput/UncontrolledInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "UncontrolledInputProps",
+                "fileName": "src/components/UncontrolledInput/UncontrolledInput.tsx"
+              }
+            ]
+          },
+          "type": {
+            "name": "type",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"text\" | \"number\" | \"password\" | \"email\"",
+              "value": [
+                {
+                  "value": "\"text\""
+                },
+                {
+                  "value": "\"number\""
+                },
+                {
+                  "value": "\"password\""
+                },
+                {
+                  "value": "\"email\""
+                }
+              ]
+            },
+            "description": "`number` renders `NumberInput`.",
+            "defaultValue": {
+              "value": "\"text\""
+            },
+            "parent": {
+              "name": "UncontrolledInputProps",
+              "fileName": "src/components/UncontrolledInput/UncontrolledInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "UncontrolledInputProps",
+                "fileName": "src/components/UncontrolledInput/UncontrolledInput.tsx"
+              }
+            ]
+          },
+          "placeholder": {
+            "name": "placeholder",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "UncontrolledInputProps",
+              "fileName": "src/components/UncontrolledInput/UncontrolledInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "UncontrolledInputProps",
+                "fileName": "src/components/UncontrolledInput/UncontrolledInput.tsx"
+              }
+            ]
+          },
+          "isDisabled": {
+            "name": "isDisabled",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "UncontrolledInputProps",
+              "fileName": "src/components/UncontrolledInput/UncontrolledInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "UncontrolledInputProps",
+                "fileName": "src/components/UncontrolledInput/UncontrolledInput.tsx"
+              }
+            ]
+          },
+          "status": {
+            "name": "status",
+            "required": false,
+            "type": {
+              "name": "InputStatus"
+            },
+            "description": "Validation state, as on `TextInput`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "UncontrolledInputProps",
+              "fileName": "src/components/UncontrolledInput/UncontrolledInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "UncontrolledInputProps",
+                "fileName": "src/components/UncontrolledInput/UncontrolledInput.tsx"
+              }
+            ]
+          },
+          "label": {
+            "name": "label",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Accessible name.",
+            "defaultValue": {
+              "value": "the catalog's uic.UncontrolledInput.label\n(\"Select\"), hidden"
+            },
+            "parent": {
+              "name": "UncontrolledInputProps",
+              "fileName": "src/components/UncontrolledInput/UncontrolledInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "UncontrolledInputProps",
+                "fileName": "src/components/UncontrolledInput/UncontrolledInput.tsx"
+              }
+            ]
+          },
+          "isLabelHidden": {
+            "name": "isLabelHidden",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "true when `label` is not given, else false"
+            },
+            "parent": {
+              "name": "UncontrolledInputProps",
+              "fileName": "src/components/UncontrolledInput/UncontrolledInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "UncontrolledInputProps",
+                "fileName": "src/components/UncontrolledInput/UncontrolledInput.tsx"
+              }
+            ]
+          },
+          "width": {
+            "name": "width",
+            "required": false,
+            "type": {
+              "name": "SizeValue | undefined"
+            },
+            "description": "Width of the whole field (label, control and status). Numbers are pixels.",
+            "defaultValue": {
+              "value": "Astryx's: fills the container"
+            },
+            "parent": {
+              "name": "UncontrolledInputProps",
+              "fileName": "src/components/UncontrolledInput/UncontrolledInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "UncontrolledInputProps",
+                "fileName": "src/components/UncontrolledInput/UncontrolledInput.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Class name for the field box (label, control and status together).",
+            "defaultValue": null,
+            "parent": {
+              "name": "UncontrolledInputProps",
+              "fileName": "src/components/UncontrolledInput/UncontrolledInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "UncontrolledInputProps",
+                "fileName": "src/components/UncontrolledInput/UncontrolledInput.tsx"
+              }
+            ]
+          },
+          "style": {
+            "name": "style",
+            "required": false,
+            "type": {
+              "name": "CSSProperties"
+            },
+            "description": "Inline styles for the field box (label, control and status together), as\n`style={{ maxWidth: 150 }}`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "UncontrolledInputProps",
+              "fileName": "src/components/UncontrolledInput/UncontrolledInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "UncontrolledInputProps",
+                "fileName": "src/components/UncontrolledInput/UncontrolledInput.tsx"
+              }
+            ]
+          },
+          "controlClassName": {
+            "name": "controlClassName",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Class name for the bordered control box, never the native input.",
+            "defaultValue": null,
+            "parent": {
+              "name": "UncontrolledInputProps",
+              "fileName": "src/components/UncontrolledInput/UncontrolledInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "UncontrolledInputProps",
+                "fileName": "src/components/UncontrolledInput/UncontrolledInput.tsx"
+              }
+            ]
+          },
+          "controlStyle": {
+            "name": "controlStyle",
+            "required": false,
+            "type": {
+              "name": "CSSProperties"
+            },
+            "description": "Inline styles for the bordered control box, never the native input.",
+            "defaultValue": null,
+            "parent": {
+              "name": "UncontrolledInputProps",
+              "fileName": "src/components/UncontrolledInput/UncontrolledInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "UncontrolledInputProps",
+                "fileName": "src/components/UncontrolledInput/UncontrolledInput.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "defaultValue": {
+          "name": "defaultValue",
+          "description": "Initial value. A new value resets the field and drops an uncommitted edit.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "onCommit": {
+          "name": "onCommit",
+          "description": "Called with the value when the user presses Enter or leaves the field.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(value: string) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(value: string) => void"
+            }
+          }
+        },
+        "type": {
+          "name": "type",
+          "description": "`number` renders `NumberInput`.",
+          "type": {
+            "required": false,
+            "raw": "\"text\" | \"number\" | \"password\" | \"email\"",
+            "name": "enum",
+            "value": [
+              "text",
+              "number",
+              "password",
+              "email"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"text\" | \"number\" | \"password\" | \"email\""
+            },
+            "defaultValue": {
+              "summary": "\"text\""
+            }
+          }
+        },
+        "placeholder": {
+          "name": "placeholder",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "isDisabled": {
+          "name": "isDisabled",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "status": {
+          "name": "status",
+          "description": "Validation state, as on `TextInput`.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "InputStatus"
+          },
+          "table": {
+            "type": {
+              "summary": "InputStatus"
+            }
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "Accessible name.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "the catalog's uic.UncontrolledInput.label\n(\"Select\"), hidden"
+            }
+          }
+        },
+        "isLabelHidden": {
+          "name": "isLabelHidden",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true when `label` is not given, else false"
+            }
+          }
+        },
+        "width": {
+          "name": "width",
+          "description": "Width of the whole field (label, control and status). Numbers are pixels.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "SizeValue | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "SizeValue | undefined"
+            },
+            "defaultValue": {
+              "summary": "Astryx's: fills the container"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "Class name for the field box (label, control and status together).",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "style": {
+          "name": "style",
+          "description": "Inline styles for the field box (label, control and status together), as\n`style={{ maxWidth: 150 }}`.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "CSSProperties"
+          },
+          "table": {
+            "type": {
+              "summary": "CSSProperties"
+            }
+          }
+        },
+        "controlClassName": {
+          "name": "controlClassName",
+          "description": "Class name for the bordered control box, never the native input.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "controlStyle": {
+          "name": "controlStyle",
+          "description": "Inline styles for the bordered control box, never the native input.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "CSSProperties"
+          },
+          "table": {
+            "type": {
+              "summary": "CSSProperties"
+            }
+          }
+        }
+      }
+    }
+  }
+}
