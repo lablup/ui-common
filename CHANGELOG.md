@@ -5,6 +5,17 @@ Versioning follows the policy in [CONTRIBUTING.md](CONTRIBUTING.md#versioning).
 
 ## [Unreleased]
 
+Astryx 0.7.26 → 0.7.27 (`@astryxdesign/lab` 0.7.27-canary.g6276357). Astryx's own release notes: https://github.com/facebook/astryx/releases/tag/v0.7.27. Astryx ships no codemod for this span; `ui-common upgrade` across it moves the lab pin and its core override. **Breaking:** rendering changes (see Changed), and consumers set the `@astryxdesign/lab` core override to `0.7.27`. No subpath or exported name is added or removed.
+
+### Changed
+
+- **The Lablup theme takes Neutral's own palette** for chart (data) colors, inverted backgrounds and tracks, since the theme builds on Neutral and Neutral no longer inherits Core's values there (facebook/astryx#14948). The token names stay the same.
+- **`DropdownMenu` checkbox and radio rows are as tall as action and sub-menu rows** (28, 32 and 36 px for `sm`, `md` and `lg` with a fine pointer), so menus with such rows change height (facebook/astryx#14189).
+- `Tooltip` and `useTooltip` take Astryx's new `maxWidth` (default 300 px); ui-common's wrappers pass it through unchanged (facebook/astryx#11452).
+- `Slider` reaches its explicit `max` when dragged or pressed at the end of the track, even when step rounding would land lower (facebook/astryx#7516).
+- `SideNavHeading`'s suite link takes the pointer across a taller area in the expanded rail (facebook/astryx#14080).
+- The `ComplexSelector`, `Drawer`, `Switch`, `FileInput` and `Stat` forks are re-taken on 0.7.27; the upstream files they use are unchanged, so only their recorded versions move.
+
 ## [0.3.0] - 2026-12-16 (Astryx 0.7.26)
 
 Astryx 0.7.17 → 0.7.26 (`@astryxdesign/lab` 0.7.26-canary.g7dfb1fb), taken inside its first day ahead of the repository's release-age quarantine (`pnpm-workspace.yaml` exempts the four exact versions). Astryx's own release notes: https://github.com/facebook/astryx/releases/tag/v0.7.18 through https://github.com/facebook/astryx/releases/tag/v0.7.26. `ui-common upgrade` across this version runs Astryx's one codemod for the span, `migrate-tablist-full-bleed-to-edge` (0.7.23), and moves the lab pin and its core override. **Breaking:** lab drops names that moved to core or were removed, lab's `Tour` has a new API, rendering defaults change (see Changed), and consumers set the `@astryxdesign/lab` core override to `0.7.26`.

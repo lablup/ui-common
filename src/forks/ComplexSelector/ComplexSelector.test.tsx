@@ -1,7 +1,7 @@
 // Copyright (c) Meta Platforms, Inc. and affiliates.
 // Modifications copyright (c) Lablup Inc.
 //
-// Forked from @astryxdesign/core 0.7.26, src/ComplexSelector/ComplexSelector.test.tsx
+// Forked from @astryxdesign/core 0.7.27, src/ComplexSelector/ComplexSelector.test.tsx
 // (MIT; see NOTICE). Upstream's tests, run against the fork; ui-common's own tests are
 // in the *.fork.test.tsx beside it.
 // Provenance and the drift guard: src/forks/provenance.json.
@@ -31,7 +31,7 @@ import * as stylex from "@stylexjs/stylex";
 import { focusVars } from "@astryxdesign/core/theme/tokens.stylex";
 import { ComplexSelector, type ComplexSelectorHandle } from "./ComplexSelector";
 
-// ui-common: @astryxdesign/core 0.7.26 src/Layer/anchorName.ts `readAnchorNames`,
+// ui-common: @astryxdesign/core 0.7.27 src/Layer/anchorName.ts `readAnchorNames`,
 // which core does not export.
 function readAnchorNames(el: HTMLElement): string[] {
   const value = (el.style as unknown as Record<string, string>).anchorName ?? "";

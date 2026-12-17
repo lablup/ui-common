@@ -37,7 +37,7 @@
     "./package.json": "./package.json"
   },
   "dependencies": {
-    "@astryxdesign/cli": "0.7.26",
+    "@astryxdesign/cli": "0.7.27",
     "jscodeshift": "^17.4.1",
     "postcss": "^8.5.35",
     "postcss-selector-parser": "^7.2.1"

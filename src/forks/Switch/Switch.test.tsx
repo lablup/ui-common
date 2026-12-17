@@ -1,7 +1,7 @@
 // Copyright (c) Meta Platforms, Inc. and affiliates.
 // Modifications copyright (c) Lablup Inc.
 //
-// Forked from @astryxdesign/core 0.7.26, src/Switch/Switch.test.tsx
+// Forked from @astryxdesign/core 0.7.27, src/Switch/Switch.test.tsx
 // (MIT; see NOTICE). Upstream's tests, run against the fork; ui-common's own tests are
 // in the *.fork.test.tsx beside it.
 // Left out: the blocks that read the CSS the StyleX dev runtime injects (pressed

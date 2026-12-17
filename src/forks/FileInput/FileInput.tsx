@@ -1,7 +1,7 @@
 // Copyright (c) Meta Platforms, Inc. and affiliates.
 // Modifications copyright (c) Lablup Inc.
 //
-// Forked from @astryxdesign/core 0.7.26, src/FileInput/FileInput.tsx
+// Forked from @astryxdesign/core 0.7.27, src/FileInput/FileInput.tsx
 // (MIT; see NOTICE). Provenance and the drift guard: src/forks/provenance.json.
 
 "use client";
@@ -82,7 +82,7 @@ import { compiledStyles } from "../compiled";
 import * as compiled from "./FileInput.styles";
 import { useBusyAnnouncement } from "../useBusyAnnouncement";
 
-// @astryxdesign/core 0.7.26 src/i18n/useListFormatter.ts, which core does not
+// @astryxdesign/core 0.7.27 src/i18n/useListFormatter.ts, which core does not
 // export: joins items as a narrow conjunction in the active locale.
 function useListFormatter(): (items: ReadonlyArray<string>) => string {
   const ctx = use(InternationalizationContext);
@@ -95,7 +95,7 @@ function useListFormatter(): (items: ReadonlyArray<string>) => string {
   }, [ctx.locale]);
 }
 
-// @astryxdesign/core 0.7.26 src/hooks/useResolvedRequired.ts, which core does
+// @astryxdesign/core 0.7.27 src/hooks/useResolvedRequired.ts, which core does
 // not export: a field under `FormLayout defaultOptionality="required"` is
 // required unless it opts out.
 function useResolvedRequired({
@@ -208,7 +208,7 @@ const folded = {
   },
 };
 
-// @astryxdesign/core 0.7.26 src/Field/fieldParts.ts, which core does not
+// @astryxdesign/core 0.7.27 src/Field/fieldParts.ts, which core does not
 // export: drops root styling a Field-composed input does not accept, and
 // styles the Field box only where one renders.
 const ROOT_STYLING_MESSAGE =
