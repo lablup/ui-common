@@ -1,0 +1,188 @@
+{
+  "components": {
+    "components-notificationstack": {
+      "id": "components-notificationstack",
+      "path": "./src/components/NotificationStack/NotificationStack.stories.tsx",
+      "name": "NotificationStack",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "NotificationStack",
+        "exportName": "NotificationStack",
+        "filePath": "src/components/NotificationStack/NotificationStack.tsx",
+        "props": {
+          "notifications": {
+            "name": "notifications",
+            "required": true,
+            "type": {
+              "name": "NotificationStackItem[]",
+              "element": {
+                "name": "NotificationStackItem"
+              }
+            },
+            "description": "Oldest first; the last entry renders nearest the corner.",
+            "defaultValue": null,
+            "parent": {
+              "name": "NotificationStackProps",
+              "fileName": "src/components/NotificationStack/NotificationStack.tsx"
+            },
+            "declarations": [
+              {
+                "name": "NotificationStackProps",
+                "fileName": "src/components/NotificationStack/NotificationStack.tsx"
+              }
+            ]
+          },
+          "onClose": {
+            "name": "onClose",
+            "required": false,
+            "type": {
+              "name": "(key: Key) => void"
+            },
+            "description": "Fired by the close button and by the auto-close timer.",
+            "defaultValue": null,
+            "parent": {
+              "name": "NotificationStackProps",
+              "fileName": "src/components/NotificationStack/NotificationStack.tsx"
+            },
+            "declarations": [
+              {
+                "name": "NotificationStackProps",
+                "fileName": "src/components/NotificationStack/NotificationStack.tsx"
+              }
+            ]
+          },
+          "maxVisible": {
+            "name": "maxVisible",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Cap on simultaneously visible notices; the newest win. Unlimited when unset.",
+            "defaultValue": null,
+            "parent": {
+              "name": "NotificationStackProps",
+              "fileName": "src/components/NotificationStack/NotificationStack.tsx"
+            },
+            "declarations": [
+              {
+                "name": "NotificationStackProps",
+                "fileName": "src/components/NotificationStack/NotificationStack.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Extra class names on the stack.",
+            "defaultValue": null,
+            "parent": {
+              "name": "NotificationStackProps",
+              "fileName": "src/components/NotificationStack/NotificationStack.tsx"
+            },
+            "declarations": [
+              {
+                "name": "NotificationStackProps",
+                "fileName": "src/components/NotificationStack/NotificationStack.tsx"
+              }
+            ]
+          },
+          "data-testid": {
+            "name": "data-testid",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "NotificationStackProps",
+              "fileName": "src/components/NotificationStack/NotificationStack.tsx"
+            },
+            "declarations": [
+              {
+                "name": "NotificationStackProps",
+                "fileName": "src/components/NotificationStack/NotificationStack.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "notifications": {
+          "name": "notifications",
+          "description": "Oldest first; the last entry renders nearest the corner.",
+          "type": {
+            "required": true,
+            "raw": "NotificationStackItem[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "NotificationStackItem"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "NotificationStackItem[]"
+            }
+          }
+        },
+        "onClose": {
+          "name": "onClose",
+          "description": "Fired by the close button and by the auto-close timer.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(key: Key) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(key: Key) => void"
+            }
+          }
+        },
+        "maxVisible": {
+          "name": "maxVisible",
+          "description": "Cap on simultaneously visible notices; the newest win. Unlimited when unset.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "Extra class names on the stack.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "data-testid": {
+          "name": "data-testid",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

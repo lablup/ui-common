@@ -1,0 +1,950 @@
+{
+  "components": {
+    "components-popover": {
+      "id": "components-popover",
+      "path": "./src/components/Popover/Popover.stories.tsx",
+      "name": "Popover",
+      "description": "Astryx's Popover with one difference: its content is not part of the\n`Form.Item` it opens from. In `InFormItem`, submit the form empty: the item\nshows its error, and the search field inside the popover stays clean.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Popover",
+        "exportName": "Popover",
+        "filePath": "src/components/Popover/Popover.tsx",
+        "props": {
+          "children": {
+            "name": "children",
+            "required": false,
+            "type": {
+              "name": "ReactNode | ((props: PopoverTriggerRenderProps) => ReactNode)"
+            },
+            "description": "The trigger element. Accepts either:\n\n**ReactNode (automatic mode):** Must contain a `<button>` or\n`[role=\"button\"]` element — the popover locates it and applies\nclick/keydown handlers and ARIA attributes automatically.\nComponents that consume `InteractiveRoleContext` (e.g., Token)\nwill render as a button automatically when placed here.\n\n**Render function (explicit mode):** Receives `PopoverTriggerRenderProps`\nwith ref, onClick, and ARIA attributes. The consumer is responsible\nfor attaching these to their trigger element. Use this for custom\ntriggers or third-party components.\n\nThe trigger is rendered inside an anchor wrapper used for CSS anchor\npositioning. The wrapper is stable (no pressed-state transforms),\npreventing popover position jitter.\n\nWhen `anchorRef` is provided, children can be omitted and the popover\nattaches to the external ref element as a sibling.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PopoverProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Popover/Popover.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "PopoverProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Popover/Popover.d.ts"
+              }
+            ]
+          },
+          "anchorRef": {
+            "name": "anchorRef",
+            "required": false,
+            "type": {
+              "name": "RefObject<HTMLElement>"
+            },
+            "description": "External ref to use as the popover anchor.\nWhen provided (and no children), the popover attaches to this element\ninstead of wrapping children. The referenced element must be a\n`<button>` or `[role=\"button\"]` — the popover applies click/keydown\nhandlers and ARIA attributes to it directly.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PopoverProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Popover/Popover.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "PopoverProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Popover/Popover.d.ts"
+              }
+            ]
+          },
+          "content": {
+            "name": "content",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Content to display inside the popover.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PopoverProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Popover/Popover.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "PopoverProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Popover/Popover.d.ts"
+              }
+            ]
+          },
+          "placement": {
+            "name": "placement",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"above\" | \"below\" | \"start\" | \"end\"",
+              "value": [
+                {
+                  "value": "\"above\""
+                },
+                {
+                  "value": "\"below\""
+                },
+                {
+                  "value": "\"start\""
+                },
+                {
+                  "value": "\"end\""
+                }
+              ]
+            },
+            "description": "Position placement relative to the trigger.\nUses CSS anchor positioning via useLayer.",
+            "defaultValue": {
+              "value": "'below'"
+            },
+            "parent": {
+              "name": "PopoverProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Popover/Popover.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "PopoverProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Popover/Popover.d.ts"
+              }
+            ]
+          },
+          "alignment": {
+            "name": "alignment",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"start\" | \"center\" | \"end\"",
+              "value": [
+                {
+                  "value": "\"start\""
+                },
+                {
+                  "value": "\"center\""
+                },
+                {
+                  "value": "\"end\""
+                }
+              ]
+            },
+            "description": "Alignment along the placement axis.",
+            "defaultValue": {
+              "value": "'start'"
+            },
+            "parent": {
+              "name": "PopoverProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Popover/Popover.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "PopoverProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Popover/Popover.d.ts"
+              }
+            ]
+          },
+          "isOpen": {
+            "name": "isOpen",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the popover is open (controlled mode).\nOmit for uncontrolled behavior.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PopoverProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Popover/Popover.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "PopoverProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Popover/Popover.d.ts"
+              }
+            ]
+          },
+          "onOpenChange": {
+            "name": "onOpenChange",
+            "required": false,
+            "type": {
+              "name": "(isOpen: boolean) => void"
+            },
+            "description": "Callback fired when the popover visibility changes.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PopoverProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Popover/Popover.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "PopoverProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Popover/Popover.d.ts"
+              }
+            ]
+          },
+          "isEnabled": {
+            "name": "isEnabled",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the popover is enabled.\nWhen false, trigger interactions are ignored.",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "PopoverProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Popover/Popover.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "PopoverProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Popover/Popover.d.ts"
+              }
+            ]
+          },
+          "width": {
+            "name": "width",
+            "required": false,
+            "type": {
+              "name": "string | number | undefined"
+            },
+            "description": "Width of the popover container.\nNumbers are px, strings are CSS widths. The popover renders at this width\nup to the viewport minus its gutters — it is never shrunk to the room\nbeside the trigger; when it does not fit there it flips or slides.",
+            "defaultValue": {
+              "value": "'auto'"
+            },
+            "parent": {
+              "name": "PopoverProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Popover/Popover.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "PopoverProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Popover/Popover.d.ts"
+              }
+            ]
+          },
+          "padding": {
+            "name": "padding",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "0 | 0.5 | 1 | 1.5 | 2 | 3 | 4 | 5 | 6 | 8 | 10",
+              "value": [
+                {
+                  "value": "0"
+                },
+                {
+                  "value": "0.5"
+                },
+                {
+                  "value": "1"
+                },
+                {
+                  "value": "1.5"
+                },
+                {
+                  "value": "2"
+                },
+                {
+                  "value": "3"
+                },
+                {
+                  "value": "4"
+                },
+                {
+                  "value": "5"
+                },
+                {
+                  "value": "6"
+                },
+                {
+                  "value": "8"
+                },
+                {
+                  "value": "10"
+                }
+              ]
+            },
+            "description": "Inner padding of the popover surface, using the spacing scale.\nAccepts numeric spacing steps: 0, 0.5, 1, 1.5, 2, 3, 4, 5, 6, 8, 10.\nMatches the `padding` prop on `Card` and `Stack`.\n\nPass `0` for a flush surface when the content owns its own edges — a\nlist of rows whose hover paint reaches the edge, or a header row with a\nbottom rule — and pad the content itself.\n\nThe padding sits on the painted surface (the `popover` theme target), so\na theme's `padding` on that target replaces it rather than nesting.",
+            "defaultValue": {
+              "value": "3"
+            },
+            "parent": {
+              "name": "PopoverProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Popover/Popover.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "PopoverProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Popover/Popover.d.ts"
+              }
+            ]
+          },
+          "label": {
+            "name": "label",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Accessible label for the popover dialog.\nRecommended for accessibility when `role` is `'dialog'`. A sheet\n(`presentation`) without one is named by the trigger's text, so it is\nnever an unnamed dialog.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PopoverProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Popover/Popover.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "PopoverProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Popover/Popover.d.ts"
+              }
+            ]
+          },
+          "role": {
+            "name": "role",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"dialog\" | \"none\"",
+              "value": [
+                {
+                  "value": "\"dialog\""
+                },
+                {
+                  "value": "\"none\""
+                }
+              ]
+            },
+            "description": "ARIA role stamped on the popover content wrapper.\n\nUse `'dialog'` for dialog-style popovers. Use `'none'` when the popup\ncontent owns its own role, such as a child `role=\"menu\"` or\n`role=\"listbox\"`.",
+            "defaultValue": {
+              "value": "'dialog'"
+            },
+            "parent": {
+              "name": "PopoverProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Popover/Popover.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "PopoverProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Popover/Popover.d.ts"
+              }
+            ]
+          },
+          "isModal": {
+            "name": "isModal",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether a dialog-style popover is modal (`aria-modal`). Only applies when\n`role` is `'dialog'`.",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "PopoverProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Popover/Popover.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "PopoverProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Popover/Popover.d.ts"
+              }
+            ]
+          },
+          "hasCloseButton": {
+            "name": "hasCloseButton",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to include a hidden close button for accessibility.\nThe button appears when keyboard users tab past the last element.",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "PopoverProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Popover/Popover.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "PopoverProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Popover/Popover.d.ts"
+              }
+            ]
+          },
+          "closeButtonLabel": {
+            "name": "closeButtonLabel",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Label for the hidden close button.",
+            "defaultValue": {
+              "value": "\"Close popover\""
+            },
+            "parent": {
+              "name": "PopoverProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Popover/Popover.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "PopoverProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Popover/Popover.d.ts"
+              }
+            ]
+          },
+          "hasAutoFocus": {
+            "name": "hasAutoFocus",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to move focus into the popover when it opens. Focus enters the\nfirst genuine caller content control; dialogs with none fall back to the\nlabeled surface. The generated fallback close control is excluded from\ninitial focus and reveals only when reached through keyboard navigation.\nSet to `false` for input-owned focus, inline showcases, or documentation\npreviews.",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "PopoverProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Popover/Popover.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "PopoverProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Popover/Popover.d.ts"
+              }
+            ]
+          },
+          "hasLightDismiss": {
+            "name": "hasLightDismiss",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether clicking outside dismisses the popover.\nSet to `false` for surfaces that should stay open until explicitly\ndismissed, like onboarding coachmarks or multi-step flows.",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "PopoverProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Popover/Popover.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "PopoverProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Popover/Popover.d.ts"
+              }
+            ]
+          },
+          "hasEscapeDismiss": {
+            "name": "hasEscapeDismiss",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether pressing Escape dismisses the popover.\n\nOnly takes full effect together with `hasLightDismiss={false}`: with\nlight dismiss on, the browser's native light dismiss also closes on\nEscape. Set both to `false` for explicit-dismiss-only surfaces.",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "PopoverProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Popover/Popover.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "PopoverProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Popover/Popover.d.ts"
+              }
+            ]
+          },
+          "presentation": {
+            "name": "presentation",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"popover\" | \"bottom-sheet\" | \"adaptive\"",
+              "value": [
+                {
+                  "value": "\"popover\""
+                },
+                {
+                  "value": "\"bottom-sheet\""
+                },
+                {
+                  "value": "\"adaptive\""
+                }
+              ]
+            },
+            "description": "The surface that holds the content. `'popover'` anchors it to the\ntrigger. `'bottom-sheet'` presents it in a modal BottomSheet, labeled\nby `label`. `'adaptive'` presents the BottomSheet on a compact touch\nscreen (a coarse pointer on a screen the theme counts as compact:\nnarrower than its `md` width point or shorter than 500px, so a phone in\neither orientation) and the anchored popover elsewhere, which is what iOS\ndoes with a popover by default.\n\nIn a sheet, `placement`, `alignment`, `width`, `role`, `isModal` and\n`hasAutoFocus` do not apply (the sheet is a modal dialog with its own\nfocus handling); `xstyle`, `className` and `style` style the sheet's\npanel, as they style the anchored surface; `padding` insets the\nsheet's content. The sheet always light-dismisses (a tap outside it or a\nswipe down closes it, whatever `hasLightDismiss` says), Escape follows\n`hasEscapeDismiss`, and the fallback close stays hidden as on the\nanchored surface. The surface is\nchosen when the popover opens and kept until it closes.",
+            "defaultValue": {
+              "value": "'popover'"
+            },
+            "parent": {
+              "name": "PopoverProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Popover/Popover.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "PopoverProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Popover/Popover.d.ts"
+              }
+            ]
+          },
+          "data-testid": {
+            "name": "data-testid",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Test ID for the popover container.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PopoverProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Popover/Popover.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "PopoverProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Popover/Popover.d.ts"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "HTMLAttributes",
+              "fileName": "node_modules/.pnpm/@types+react@19.3.4/node_modules/@types/react/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "HTMLAttributes",
+                "fileName": "node_modules/.pnpm/@types+react@19.3.4/node_modules/@types/react/index.d.ts"
+              }
+            ]
+          },
+          "style": {
+            "name": "style",
+            "required": false,
+            "type": {
+              "name": "CSSProperties"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "HTMLAttributes",
+              "fileName": "node_modules/.pnpm/@types+react@19.3.4/node_modules/@types/react/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "HTMLAttributes",
+                "fileName": "node_modules/.pnpm/@types+react@19.3.4/node_modules/@types/react/index.d.ts"
+              }
+            ]
+          },
+          "xstyle": {
+            "name": "xstyle",
+            "required": false,
+            "type": {
+              "name": "StyleXStyles"
+            },
+            "description": "StyleX styles created via `stylex.create()`. Merged with the component's\nbase styles inside a single `stylex.props()` call for optimal deduplication.",
+            "defaultValue": null,
+            "parent": {
+              "name": "BaseProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/BaseProps.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "BaseProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/BaseProps.d.ts"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "children": {
+          "name": "children",
+          "description": "The trigger element. Accepts either:\n\n**ReactNode (automatic mode):** Must contain a `<button>` or\n`[role=\"button\"]` element — the popover locates it and applies\nclick/keydown handlers and ARIA attributes automatically.\nComponents that consume `InteractiveRoleContext` (e.g., Token)\nwill render as a button automatically when placed here.\n\n**Render function (explicit mode):** Receives `PopoverTriggerRenderProps`\nwith ref, onClick, and ARIA attributes. The consumer is responsible\nfor attaching these to their trigger element. Use this for custom\ntriggers or third-party components.\n\nThe trigger is rendered inside an anchor wrapper used for CSS anchor\npositioning. The wrapper is stable (no pressed-state transforms),\npreventing popover position jitter.\n\nWhen `anchorRef` is provided, children can be omitted and the popover\nattaches to the external ref element as a sibling.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode | ((props: PopoverTriggerRenderProps) => ReactNode)"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode | ((props: PopoverTriggerRenderProps) => ReactNode)"
+            }
+          }
+        },
+        "anchorRef": {
+          "name": "anchorRef",
+          "description": "External ref to use as the popover anchor.\nWhen provided (and no children), the popover attaches to this element\ninstead of wrapping children. The referenced element must be a\n`<button>` or `[role=\"button\"]` — the popover applies click/keydown\nhandlers and ARIA attributes to it directly.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "RefObject<HTMLElement>"
+          },
+          "table": {
+            "type": {
+              "summary": "RefObject<HTMLElement>"
+            }
+          }
+        },
+        "content": {
+          "name": "content",
+          "description": "Content to display inside the popover.",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "placement": {
+          "name": "placement",
+          "description": "Position placement relative to the trigger.\nUses CSS anchor positioning via useLayer.",
+          "type": {
+            "required": false,
+            "raw": "\"above\" | \"below\" | \"start\" | \"end\"",
+            "name": "enum",
+            "value": [
+              "above",
+              "below",
+              "start",
+              "end"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"above\" | \"below\" | \"start\" | \"end\""
+            },
+            "defaultValue": {
+              "summary": "'below'"
+            }
+          }
+        },
+        "alignment": {
+          "name": "alignment",
+          "description": "Alignment along the placement axis.",
+          "type": {
+            "required": false,
+            "raw": "\"start\" | \"center\" | \"end\"",
+            "name": "enum",
+            "value": [
+              "start",
+              "center",
+              "end"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"start\" | \"center\" | \"end\""
+            },
+            "defaultValue": {
+              "summary": "'start'"
+            }
+          }
+        },
+        "isOpen": {
+          "name": "isOpen",
+          "description": "Whether the popover is open (controlled mode).\nOmit for uncontrolled behavior.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "onOpenChange": {
+          "name": "onOpenChange",
+          "description": "Callback fired when the popover visibility changes.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(isOpen: boolean) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(isOpen: boolean) => void"
+            }
+          }
+        },
+        "isEnabled": {
+          "name": "isEnabled",
+          "description": "Whether the popover is enabled.\nWhen false, trigger interactions are ignored.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        },
+        "width": {
+          "name": "width",
+          "description": "Width of the popover container.\nNumbers are px, strings are CSS widths. The popover renders at this width\nup to the viewport minus its gutters — it is never shrunk to the room\nbeside the trigger; when it does not fit there it flips or slides.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | number | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | number | undefined"
+            },
+            "defaultValue": {
+              "summary": "'auto'"
+            }
+          }
+        },
+        "padding": {
+          "name": "padding",
+          "description": "Inner padding of the popover surface, using the spacing scale.\nAccepts numeric spacing steps: 0, 0.5, 1, 1.5, 2, 3, 4, 5, 6, 8, 10.\nMatches the `padding` prop on `Card` and `Stack`.\n\nPass `0` for a flush surface when the content owns its own edges — a\nlist of rows whose hover paint reaches the edge, or a header row with a\nbottom rule — and pad the content itself.\n\nThe padding sits on the painted surface (the `popover` theme target), so\na theme's `padding` on that target replaces it rather than nesting.",
+          "type": {
+            "required": false,
+            "raw": "0 | 0.5 | 1 | 1.5 | 2 | 3 | 4 | 5 | 6 | 8 | 10",
+            "name": "enum",
+            "value": [
+              0,
+              0.5,
+              1,
+              1.5,
+              2,
+              3,
+              4,
+              5,
+              6,
+              8,
+              10
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "0 | 0.5 | 1 | 1.5 | 2 | 3 | 4 | 5 | 6 | 8 | 10"
+            },
+            "defaultValue": {
+              "summary": "3"
+            }
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "Accessible label for the popover dialog.\nRecommended for accessibility when `role` is `'dialog'`. A sheet\n(`presentation`) without one is named by the trigger's text, so it is\nnever an unnamed dialog.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "role": {
+          "name": "role",
+          "description": "ARIA role stamped on the popover content wrapper.\n\nUse `'dialog'` for dialog-style popovers. Use `'none'` when the popup\ncontent owns its own role, such as a child `role=\"menu\"` or\n`role=\"listbox\"`.",
+          "type": {
+            "required": false,
+            "raw": "\"dialog\" | \"none\"",
+            "name": "enum",
+            "value": [
+              "dialog",
+              "none"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"dialog\" | \"none\""
+            },
+            "defaultValue": {
+              "summary": "'dialog'"
+            }
+          }
+        },
+        "isModal": {
+          "name": "isModal",
+          "description": "Whether a dialog-style popover is modal (`aria-modal`). Only applies when\n`role` is `'dialog'`.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        },
+        "hasCloseButton": {
+          "name": "hasCloseButton",
+          "description": "Whether to include a hidden close button for accessibility.\nThe button appears when keyboard users tab past the last element.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        },
+        "closeButtonLabel": {
+          "name": "closeButtonLabel",
+          "description": "Label for the hidden close button.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"Close popover\""
+            }
+          }
+        },
+        "hasAutoFocus": {
+          "name": "hasAutoFocus",
+          "description": "Whether to move focus into the popover when it opens. Focus enters the\nfirst genuine caller content control; dialogs with none fall back to the\nlabeled surface. The generated fallback close control is excluded from\ninitial focus and reveals only when reached through keyboard navigation.\nSet to `false` for input-owned focus, inline showcases, or documentation\npreviews.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        },
+        "hasLightDismiss": {
+          "name": "hasLightDismiss",
+          "description": "Whether clicking outside dismisses the popover.\nSet to `false` for surfaces that should stay open until explicitly\ndismissed, like onboarding coachmarks or multi-step flows.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        },
+        "hasEscapeDismiss": {
+          "name": "hasEscapeDismiss",
+          "description": "Whether pressing Escape dismisses the popover.\n\nOnly takes full effect together with `hasLightDismiss={false}`: with\nlight dismiss on, the browser's native light dismiss also closes on\nEscape. Set both to `false` for explicit-dismiss-only surfaces.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        },
+        "presentation": {
+          "name": "presentation",
+          "description": "The surface that holds the content. `'popover'` anchors it to the\ntrigger. `'bottom-sheet'` presents it in a modal BottomSheet, labeled\nby `label`. `'adaptive'` presents the BottomSheet on a compact touch\nscreen (a coarse pointer on a screen the theme counts as compact:\nnarrower than its `md` width point or shorter than 500px, so a phone in\neither orientation) and the anchored popover elsewhere, which is what iOS\ndoes with a popover by default.\n\nIn a sheet, `placement`, `alignment`, `width`, `role`, `isModal` and\n`hasAutoFocus` do not apply (the sheet is a modal dialog with its own\nfocus handling); `xstyle`, `className` and `style` style the sheet's\npanel, as they style the anchored surface; `padding` insets the\nsheet's content. The sheet always light-dismisses (a tap outside it or a\nswipe down closes it, whatever `hasLightDismiss` says), Escape follows\n`hasEscapeDismiss`, and the fallback close stays hidden as on the\nanchored surface. The surface is\nchosen when the popover opens and kept until it closes.",
+          "type": {
+            "required": false,
+            "raw": "\"popover\" | \"bottom-sheet\" | \"adaptive\"",
+            "name": "enum",
+            "value": [
+              "popover",
+              "bottom-sheet",
+              "adaptive"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"popover\" | \"bottom-sheet\" | \"adaptive\""
+            },
+            "defaultValue": {
+              "summary": "'popover'"
+            }
+          }
+        },
+        "data-testid": {
+          "name": "data-testid",
+          "description": "Test ID for the popover container.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "style": {
+          "name": "style",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "CSSProperties"
+          },
+          "table": {
+            "type": {
+              "summary": "CSSProperties"
+            }
+          }
+        },
+        "xstyle": {
+          "name": "xstyle",
+          "description": "StyleX styles created via `stylex.create()`. Merged with the component's\nbase styles inside a single `stylex.props()` call for optimal deduplication.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "StyleXStyles"
+          },
+          "table": {
+            "type": {
+              "summary": "StyleXStyles"
+            }
+          }
+        }
+      }
+    }
+  }
+}

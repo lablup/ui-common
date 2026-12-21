@@ -1,0 +1,848 @@
+{
+  "components": {
+    "form-controls-slider": {
+      "id": "form-controls-slider",
+      "path": "./src/formControls/Slider/Slider.stories.tsx",
+      "name": "Slider",
+      "description": "Slider on its own and inside `Form.Item`. On its own it is named by\n`aria-label` and, without `value`, keeps its own state, as antd's\ncontrols do. Inside an item, the item owns the label, the help text and the\nmessage, and supplies the value (src/formControls).\n\nIt draws no border for `status`, as antd's checkbox, radio and switch draw\nnone: an error shows as the item's message, and as `aria-invalid`.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Slider",
+        "exportName": "Slider",
+        "filePath": "src/formControls/Slider/index.ts",
+        "props": {
+          "ref": {
+            "name": "ref",
+            "required": false,
+            "type": {
+              "name": "Ref<HTMLDivElement> | undefined"
+            },
+            "description": "Ref forwarded to the slider control element.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SliderBaseProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Slider/Slider.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "SliderBaseProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Slider/Slider.d.ts"
+              }
+            ]
+          },
+          "disabledMessage": {
+            "name": "disabledMessage",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Explains why the slider is disabled. When set together with `isDisabled`,\nthe slider shows a tooltip with this text on hover and keyboard focus, and\nthe thumb is described by it, so the reason is discoverable by keyboard\nand assistive technology. A disabled thumb stays focusable with\n`aria-disabled` either way. Value changes stay blocked.\n\nUse this instead of wrapping a disabled slider in `Tooltip` — disabled\ncontrols don't emit the pointer events an external tooltip needs.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SliderBaseProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Slider/Slider.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "SliderBaseProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Slider/Slider.d.ts"
+              }
+            ]
+          },
+          "width": {
+            "name": "width",
+            "required": false,
+            "type": {
+              "name": "SizeValue | undefined"
+            },
+            "description": "Width of the field. Numbers are treated as pixels, strings are used as-is\n(e.g. `'100%'`). Sizes the whole field (label, control, and status) so they\nstay aligned, unlike setting width via `xstyle`/`className`/`style`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SliderBaseProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Slider/Slider.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "SliderBaseProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Slider/Slider.d.ts"
+              }
+            ]
+          },
+          "min": {
+            "name": "min",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Minimum value.",
+            "defaultValue": {
+              "value": "0"
+            },
+            "parent": {
+              "name": "SliderBaseProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Slider/Slider.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "SliderBaseProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Slider/Slider.d.ts"
+              }
+            ]
+          },
+          "max": {
+            "name": "max",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Maximum value.",
+            "defaultValue": {
+              "value": "100"
+            },
+            "parent": {
+              "name": "SliderBaseProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Slider/Slider.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "SliderBaseProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Slider/Slider.d.ts"
+              }
+            ]
+          },
+          "step": {
+            "name": "step",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Step increment.",
+            "defaultValue": {
+              "value": "1"
+            },
+            "parent": {
+              "name": "SliderBaseProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Slider/Slider.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "SliderBaseProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Slider/Slider.d.ts"
+              }
+            ]
+          },
+          "orientation": {
+            "name": "orientation",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"horizontal\" | \"vertical\"",
+              "value": [
+                {
+                  "value": "\"horizontal\""
+                },
+                {
+                  "value": "\"vertical\""
+                }
+              ]
+            },
+            "description": "Orientation of the slider.",
+            "defaultValue": {
+              "value": "\"horizontal\""
+            },
+            "parent": {
+              "name": "SliderBaseProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Slider/Slider.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "SliderBaseProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Slider/Slider.d.ts"
+              }
+            ]
+          },
+          "formatValue": {
+            "name": "formatValue",
+            "required": false,
+            "type": {
+              "name": "(value: number) => string"
+            },
+            "description": "Custom value formatting function for display and aria-valuetext.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SliderBaseProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Slider/Slider.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "SliderBaseProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Slider/Slider.d.ts"
+              }
+            ]
+          },
+          "valueDisplay": {
+            "name": "valueDisplay",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"tooltip\" | \"text\" | \"none\"",
+              "value": [
+                {
+                  "value": "\"tooltip\""
+                },
+                {
+                  "value": "\"text\""
+                },
+                {
+                  "value": "\"none\""
+                }
+              ]
+            },
+            "description": "How the current value is displayed.",
+            "defaultValue": {
+              "value": "\"tooltip\""
+            },
+            "parent": {
+              "name": "SliderBaseProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Slider/Slider.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "SliderBaseProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Slider/Slider.d.ts"
+              }
+            ]
+          },
+          "marks": {
+            "name": "marks",
+            "required": false,
+            "type": {
+              "name": "{ value: number; label?: string | undefined; }[]",
+              "element": {
+                "name": "{ value: number; label?: string | undefined; }"
+              }
+            },
+            "description": "Tick marks at specified positions with optional labels.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SliderBaseProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Slider/Slider.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "SliderBaseProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Slider/Slider.d.ts"
+              }
+            ]
+          },
+          "htmlName": {
+            "name": "htmlName",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "The HTML name attribute for form submissions. When set, the slider\nrenders hidden inputs carrying the current value (two in range mode,\nmatching how paired native range inputs submit).",
+            "defaultValue": null,
+            "parent": {
+              "name": "SliderBaseProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Slider/Slider.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "SliderBaseProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Slider/Slider.d.ts"
+              }
+            ]
+          },
+          "onChange": {
+            "name": "onChange",
+            "required": false,
+            "type": {
+              "name": "(value: number) => void"
+            },
+            "description": "Callback fired on each value step: through a pointer drag and a finger's\ncoast, at once on a mouse press on the track, from the lift of a finger's\nor a pen's tap on the track, and on each keyboard step.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SliderSingleProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Slider/Slider.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "SliderSingleProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Slider/Slider.d.ts"
+              }
+            ]
+          },
+          "onChangeEnd": {
+            "name": "onChangeEnd",
+            "required": false,
+            "type": {
+              "name": "(value: number) => void"
+            },
+            "description": "Callback fired at most once when an interaction ends, usually at a\npointer release (after a finger's coast or a track tap's spring settles)\nor a completed keyboard step. An interaction that ends without setting a\nvalue, or that a prop change interrupts, may report nothing.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SliderSingleProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Slider/Slider.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "SliderSingleProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Slider/Slider.d.ts"
+              }
+            ]
+          },
+          "containerXstyle": {
+            "name": "containerXstyle",
+            "required": false,
+            "type": {
+              "name": "StyleXStyles"
+            },
+            "description": "StyleX styles for the field container (the Field box around the label,\ncontrol, and status). Has no effect where no Field box renders: inside\nInputGroup (style the InputGroup instead) and in a `horizontal-labels`\nFormLayout.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FieldContainerStyleProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "FieldContainerStyleProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
+              }
+            ]
+          },
+          "containerClassName": {
+            "name": "containerClassName",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Class name for the field container. Same targeting as `containerXstyle`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FieldContainerStyleProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "FieldContainerStyleProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
+              }
+            ]
+          },
+          "containerStyle": {
+            "name": "containerStyle",
+            "required": false,
+            "type": {
+              "name": "CSSProperties"
+            },
+            "description": "Inline styles for the field container. Same targeting as `containerXstyle`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FieldContainerStyleProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "FieldContainerStyleProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
+              }
+            ]
+          },
+          "controlXstyle": {
+            "name": "controlXstyle",
+            "required": false,
+            "type": {
+              "name": "StyleXStyles"
+            },
+            "description": "StyleX styles for the visual control box: the element that paints the\nfield border and background and holds its icons and end controls. Never\nthe native input.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FieldControlStyleProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "FieldControlStyleProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
+              }
+            ]
+          },
+          "controlClassName": {
+            "name": "controlClassName",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Class name for the visual control box.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FieldControlStyleProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "FieldControlStyleProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
+              }
+            ]
+          },
+          "controlStyle": {
+            "name": "controlStyle",
+            "required": false,
+            "type": {
+              "name": "CSSProperties"
+            },
+            "description": "Inline styles for the visual control box.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FieldControlStyleProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "FieldControlStyleProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
+              }
+            ]
+          },
+          "status": {
+            "name": "status",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"error\" | \"warning\" | \"\"",
+              "value": [
+                {
+                  "value": "\"error\""
+                },
+                {
+                  "value": "\"warning\""
+                },
+                {
+                  "value": "\"\""
+                }
+              ]
+            },
+            "description": "The border state. Inside a `Form.Item` it follows the item's validation\nunless set here.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormControlProps",
+              "fileName": "src/formControls/formControl.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FormControlProps",
+                "fileName": "src/formControls/formControl.tsx"
+              }
+            ]
+          },
+          "disabled": {
+            "name": "disabled",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Set by `<Form disabled>` through `Form.Item`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormControlProps",
+              "fileName": "src/formControls/formControl.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FormControlProps",
+                "fileName": "src/formControls/formControl.tsx"
+              }
+            ]
+          },
+          "value": {
+            "name": "value",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormControlValueProps",
+              "fileName": "src/formControls/formControl.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/formControls/formControl.tsx"
+              }
+            ]
+          },
+          "defaultValue": {
+            "name": "defaultValue",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "The starting value when `value` is not set (uncontrolled), as in antd.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormControlValueProps",
+              "fileName": "src/formControls/formControl.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/formControls/formControl.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "ref": {
+          "name": "ref",
+          "description": "Ref forwarded to the slider control element.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "Ref<HTMLDivElement> | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "Ref<HTMLDivElement> | undefined"
+            }
+          }
+        },
+        "disabledMessage": {
+          "name": "disabledMessage",
+          "description": "Explains why the slider is disabled. When set together with `isDisabled`,\nthe slider shows a tooltip with this text on hover and keyboard focus, and\nthe thumb is described by it, so the reason is discoverable by keyboard\nand assistive technology. A disabled thumb stays focusable with\n`aria-disabled` either way. Value changes stay blocked.\n\nUse this instead of wrapping a disabled slider in `Tooltip` — disabled\ncontrols don't emit the pointer events an external tooltip needs.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "width": {
+          "name": "width",
+          "description": "Width of the field. Numbers are treated as pixels, strings are used as-is\n(e.g. `'100%'`). Sizes the whole field (label, control, and status) so they\nstay aligned, unlike setting width via `xstyle`/`className`/`style`.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "SizeValue | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "SizeValue | undefined"
+            }
+          }
+        },
+        "min": {
+          "name": "min",
+          "description": "Minimum value.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "0"
+            }
+          }
+        },
+        "max": {
+          "name": "max",
+          "description": "Maximum value.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "100"
+            }
+          }
+        },
+        "step": {
+          "name": "step",
+          "description": "Step increment.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "1"
+            }
+          }
+        },
+        "orientation": {
+          "name": "orientation",
+          "description": "Orientation of the slider.",
+          "type": {
+            "required": false,
+            "raw": "\"horizontal\" | \"vertical\"",
+            "name": "enum",
+            "value": [
+              "horizontal",
+              "vertical"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"horizontal\" | \"vertical\""
+            },
+            "defaultValue": {
+              "summary": "\"horizontal\""
+            }
+          }
+        },
+        "formatValue": {
+          "name": "formatValue",
+          "description": "Custom value formatting function for display and aria-valuetext.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(value: number) => string"
+          },
+          "table": {
+            "type": {
+              "summary": "(value: number) => string"
+            }
+          }
+        },
+        "valueDisplay": {
+          "name": "valueDisplay",
+          "description": "How the current value is displayed.",
+          "type": {
+            "required": false,
+            "raw": "\"tooltip\" | \"text\" | \"none\"",
+            "name": "enum",
+            "value": [
+              "tooltip",
+              "text",
+              "none"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"tooltip\" | \"text\" | \"none\""
+            },
+            "defaultValue": {
+              "summary": "\"tooltip\""
+            }
+          }
+        },
+        "marks": {
+          "name": "marks",
+          "description": "Tick marks at specified positions with optional labels.",
+          "type": {
+            "required": false,
+            "raw": "{ value: number; label?: string | undefined; }[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "{ value: number; label?: string | undefined; }"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "{ value: number; label?: string | undefined; }[]"
+            }
+          }
+        },
+        "htmlName": {
+          "name": "htmlName",
+          "description": "The HTML name attribute for form submissions. When set, the slider\nrenders hidden inputs carrying the current value (two in range mode,\nmatching how paired native range inputs submit).",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "onChange": {
+          "name": "onChange",
+          "description": "Callback fired on each value step: through a pointer drag and a finger's\ncoast, at once on a mouse press on the track, from the lift of a finger's\nor a pen's tap on the track, and on each keyboard step.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(value: number) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(value: number) => void"
+            }
+          }
+        },
+        "onChangeEnd": {
+          "name": "onChangeEnd",
+          "description": "Callback fired at most once when an interaction ends, usually at a\npointer release (after a finger's coast or a track tap's spring settles)\nor a completed keyboard step. An interaction that ends without setting a\nvalue, or that a prop change interrupts, may report nothing.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(value: number) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(value: number) => void"
+            }
+          }
+        },
+        "containerXstyle": {
+          "name": "containerXstyle",
+          "description": "StyleX styles for the field container (the Field box around the label,\ncontrol, and status). Has no effect where no Field box renders: inside\nInputGroup (style the InputGroup instead) and in a `horizontal-labels`\nFormLayout.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "StyleXStyles"
+          },
+          "table": {
+            "type": {
+              "summary": "StyleXStyles"
+            }
+          }
+        },
+        "containerClassName": {
+          "name": "containerClassName",
+          "description": "Class name for the field container. Same targeting as `containerXstyle`.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "containerStyle": {
+          "name": "containerStyle",
+          "description": "Inline styles for the field container. Same targeting as `containerXstyle`.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "CSSProperties"
+          },
+          "table": {
+            "type": {
+              "summary": "CSSProperties"
+            }
+          }
+        },
+        "controlXstyle": {
+          "name": "controlXstyle",
+          "description": "StyleX styles for the visual control box: the element that paints the\nfield border and background and holds its icons and end controls. Never\nthe native input.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "StyleXStyles"
+          },
+          "table": {
+            "type": {
+              "summary": "StyleXStyles"
+            }
+          }
+        },
+        "controlClassName": {
+          "name": "controlClassName",
+          "description": "Class name for the visual control box.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "controlStyle": {
+          "name": "controlStyle",
+          "description": "Inline styles for the visual control box.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "CSSProperties"
+          },
+          "table": {
+            "type": {
+              "summary": "CSSProperties"
+            }
+          }
+        },
+        "status": {
+          "name": "status",
+          "description": "The border state. Inside a `Form.Item` it follows the item's validation\nunless set here.",
+          "type": {
+            "required": false,
+            "raw": "\"error\" | \"warning\" | \"\"",
+            "name": "enum",
+            "value": [
+              "error",
+              "warning",
+              ""
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"error\" | \"warning\" | \"\""
+            }
+          }
+        },
+        "disabled": {
+          "name": "disabled",
+          "description": "Set by `<Form disabled>` through `Form.Item`.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "value": {
+          "name": "value",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "defaultValue": {
+          "name": "defaultValue",
+          "description": "The starting value when `value` is not set (uncontrolled), as in antd.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,1 @@
+@layer ui-common{.uic-code-editor>[dir=ltr]>:has(>[role=textbox]){flex-direction:column;display:flex}.uic-code-editor [role=textbox]{flex-grow:1}.uic-code-editor--wrapped [role=textbox]{white-space:pre-wrap;overflow-wrap:anywhere}.uic-code-editor--final-newline>[dir=ltr]>[aria-hidden=true]>:last-child{display:none}}

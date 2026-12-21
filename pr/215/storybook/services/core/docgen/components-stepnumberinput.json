@@ -1,0 +1,669 @@
+{
+  "components": {
+    "components-stepnumberinput": {
+      "id": "components-stepnumberinput",
+      "path": "./src/components/StepNumberInput/StepNumberInput.stories.tsx",
+      "name": "StepNumberInput",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "StepNumberInput",
+        "exportName": "StepNumberInput",
+        "filePath": "src/components/StepNumberInput/StepNumberInput.tsx",
+        "props": {
+          "steps": {
+            "name": "steps",
+            "required": true,
+            "type": {
+              "name": "readonly number[]",
+              "element": {
+                "name": "number"
+              }
+            },
+            "description": "The values the stepper moves between.",
+            "defaultValue": null,
+            "parent": {
+              "name": "StepNumberInputProps",
+              "fileName": "src/components/StepNumberInput/StepNumberInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StepNumberInputProps",
+                "fileName": "src/components/StepNumberInput/StepNumberInput.tsx"
+              }
+            ]
+          },
+          "value": {
+            "name": "value",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "The value, when controlled.",
+            "defaultValue": null,
+            "parent": {
+              "name": "StepNumberInputProps",
+              "fileName": "src/components/StepNumberInput/StepNumberInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StepNumberInputProps",
+                "fileName": "src/components/StepNumberInput/StepNumberInput.tsx"
+              }
+            ]
+          },
+          "defaultValue": {
+            "name": "defaultValue",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "The first value when uncontrolled. Default: `steps[0]`",
+            "defaultValue": null,
+            "parent": {
+              "name": "StepNumberInputProps",
+              "fileName": "src/components/StepNumberInput/StepNumberInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StepNumberInputProps",
+                "fileName": "src/components/StepNumberInput/StepNumberInput.tsx"
+              }
+            ]
+          },
+          "onChange": {
+            "name": "onChange",
+            "required": false,
+            "type": {
+              "name": "(value: number) => void"
+            },
+            "description": "Called with the new value. A cleared field reports 0.",
+            "defaultValue": null,
+            "parent": {
+              "name": "StepNumberInputProps",
+              "fileName": "src/components/StepNumberInput/StepNumberInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StepNumberInputProps",
+                "fileName": "src/components/StepNumberInput/StepNumberInput.tsx"
+              }
+            ]
+          },
+          "min": {
+            "name": "min",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Lower bound for typing and stepping.",
+            "defaultValue": null,
+            "parent": {
+              "name": "StepNumberInputProps",
+              "fileName": "src/components/StepNumberInput/StepNumberInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StepNumberInputProps",
+                "fileName": "src/components/StepNumberInput/StepNumberInput.tsx"
+              }
+            ]
+          },
+          "max": {
+            "name": "max",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Upper bound for typing and stepping.",
+            "defaultValue": null,
+            "parent": {
+              "name": "StepNumberInputProps",
+              "fileName": "src/components/StepNumberInput/StepNumberInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StepNumberInputProps",
+                "fileName": "src/components/StepNumberInput/StepNumberInput.tsx"
+              }
+            ]
+          },
+          "units": {
+            "name": "units",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Unit shown in the field (\"GiB\").",
+            "defaultValue": null,
+            "parent": {
+              "name": "StepNumberInputProps",
+              "fileName": "src/components/StepNumberInput/StepNumberInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StepNumberInputProps",
+                "fileName": "src/components/StepNumberInput/StepNumberInput.tsx"
+              }
+            ]
+          },
+          "label": {
+            "name": "label",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "Accessible name.",
+            "defaultValue": null,
+            "parent": {
+              "name": "StepNumberInputProps",
+              "fileName": "src/components/StepNumberInput/StepNumberInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StepNumberInputProps",
+                "fileName": "src/components/StepNumberInput/StepNumberInput.tsx"
+              }
+            ]
+          },
+          "isLabelHidden": {
+            "name": "isLabelHidden",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Hides the label visually; it stays the accessible name. Default: false",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "StepNumberInputProps",
+              "fileName": "src/components/StepNumberInput/StepNumberInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StepNumberInputProps",
+                "fileName": "src/components/StepNumberInput/StepNumberInput.tsx"
+              }
+            ]
+          },
+          "placeholder": {
+            "name": "placeholder",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "StepNumberInputProps",
+              "fileName": "src/components/StepNumberInput/StepNumberInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StepNumberInputProps",
+                "fileName": "src/components/StepNumberInput/StepNumberInput.tsx"
+              }
+            ]
+          },
+          "isDisabled": {
+            "name": "isDisabled",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "StepNumberInputProps",
+              "fileName": "src/components/StepNumberInput/StepNumberInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StepNumberInputProps",
+                "fileName": "src/components/StepNumberInput/StepNumberInput.tsx"
+              }
+            ]
+          },
+          "increaseLabel": {
+            "name": "increaseLabel",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Accessible name of the step-up button. Default: NumberStepper's",
+            "defaultValue": null,
+            "parent": {
+              "name": "StepNumberInputProps",
+              "fileName": "src/components/StepNumberInput/StepNumberInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StepNumberInputProps",
+                "fileName": "src/components/StepNumberInput/StepNumberInput.tsx"
+              }
+            ]
+          },
+          "decreaseLabel": {
+            "name": "decreaseLabel",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Accessible name of the step-down button. Default: NumberStepper's",
+            "defaultValue": null,
+            "parent": {
+              "name": "StepNumberInputProps",
+              "fileName": "src/components/StepNumberInput/StepNumberInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StepNumberInputProps",
+                "fileName": "src/components/StepNumberInput/StepNumberInput.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "StepNumberInputProps",
+              "fileName": "src/components/StepNumberInput/StepNumberInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StepNumberInputProps",
+                "fileName": "src/components/StepNumberInput/StepNumberInput.tsx"
+              }
+            ]
+          },
+          "style": {
+            "name": "style",
+            "required": false,
+            "type": {
+              "name": "CSSProperties"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "StepNumberInputProps",
+              "fileName": "src/components/StepNumberInput/StepNumberInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StepNumberInputProps",
+                "fileName": "src/components/StepNumberInput/StepNumberInput.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "subcomponents": {
+        "NumberStepper": {
+          "name": "NumberStepper",
+          "path": "./src/components/StepNumberInput/NumberStepper.tsx",
+          "import": "import { NumberStepper } from '@lablup/ui-common';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "NumberStepper",
+            "exportName": "NumberStepper",
+            "filePath": "src/components/StepNumberInput/NumberStepper.tsx",
+            "props": {
+              "onStep": {
+                "name": "onStep",
+                "required": true,
+                "type": {
+                  "name": "(direction: StepDirection) => void"
+                },
+                "description": "Called with the direction of the half that was pressed.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "NumberStepperProps",
+                  "fileName": "src/components/StepNumberInput/NumberStepper.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "NumberStepperProps",
+                    "fileName": "src/components/StepNumberInput/NumberStepper.tsx"
+                  }
+                ]
+              },
+              "isDisabled": {
+                "name": "isDisabled",
+                "required": false,
+                "type": {
+                  "name": "boolean"
+                },
+                "description": "Disables both halves.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "NumberStepperProps",
+                  "fileName": "src/components/StepNumberInput/NumberStepper.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "NumberStepperProps",
+                    "fileName": "src/components/StepNumberInput/NumberStepper.tsx"
+                  }
+                ]
+              },
+              "increaseLabel": {
+                "name": "increaseLabel",
+                "required": false,
+                "type": {
+                  "name": "string"
+                },
+                "description": "Accessible name of the upper half.",
+                "defaultValue": {
+                  "value": "the catalog's uic.NumberStepper.increase (\"Increase\")"
+                },
+                "parent": {
+                  "name": "NumberStepperProps",
+                  "fileName": "src/components/StepNumberInput/NumberStepper.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "NumberStepperProps",
+                    "fileName": "src/components/StepNumberInput/NumberStepper.tsx"
+                  }
+                ]
+              },
+              "decreaseLabel": {
+                "name": "decreaseLabel",
+                "required": false,
+                "type": {
+                  "name": "string"
+                },
+                "description": "Accessible name of the lower half.",
+                "defaultValue": {
+                  "value": "the catalog's uic.NumberStepper.decrease (\"Decrease\")"
+                },
+                "parent": {
+                  "name": "NumberStepperProps",
+                  "fileName": "src/components/StepNumberInput/NumberStepper.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "NumberStepperProps",
+                    "fileName": "src/components/StepNumberInput/NumberStepper.tsx"
+                  }
+                ]
+              }
+            }
+          },
+          "argTypes": {
+            "onStep": {
+              "name": "onStep",
+              "description": "Called with the direction of the half that was pressed.",
+              "type": {
+                "required": true,
+                "name": "function",
+                "value": "(direction: StepDirection) => void"
+              },
+              "table": {
+                "type": {
+                  "summary": "(direction: StepDirection) => void"
+                }
+              }
+            },
+            "isDisabled": {
+              "name": "isDisabled",
+              "description": "Disables both halves.",
+              "type": {
+                "required": false,
+                "name": "boolean"
+              },
+              "table": {
+                "type": {
+                  "summary": "boolean"
+                }
+              }
+            },
+            "increaseLabel": {
+              "name": "increaseLabel",
+              "description": "Accessible name of the upper half.",
+              "type": {
+                "required": false,
+                "name": "string"
+              },
+              "table": {
+                "type": {
+                  "summary": "string"
+                },
+                "defaultValue": {
+                  "summary": "the catalog's uic.NumberStepper.increase (\"Increase\")"
+                }
+              }
+            },
+            "decreaseLabel": {
+              "name": "decreaseLabel",
+              "description": "Accessible name of the lower half.",
+              "type": {
+                "required": false,
+                "name": "string"
+              },
+              "table": {
+                "type": {
+                  "summary": "string"
+                },
+                "defaultValue": {
+                  "summary": "the catalog's uic.NumberStepper.decrease (\"Decrease\")"
+                }
+              }
+            }
+          }
+        }
+      },
+      "argTypes": {
+        "steps": {
+          "name": "steps",
+          "description": "The values the stepper moves between.",
+          "type": {
+            "required": true,
+            "raw": "readonly number[]",
+            "name": "array",
+            "value": {
+              "name": "number"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "readonly number[]"
+            }
+          }
+        },
+        "value": {
+          "name": "value",
+          "description": "The value, when controlled.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "defaultValue": {
+          "name": "defaultValue",
+          "description": "The first value when uncontrolled. Default: `steps[0]`",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "onChange": {
+          "name": "onChange",
+          "description": "Called with the new value. A cleared field reports 0.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(value: number) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(value: number) => void"
+            }
+          }
+        },
+        "min": {
+          "name": "min",
+          "description": "Lower bound for typing and stepping.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "max": {
+          "name": "max",
+          "description": "Upper bound for typing and stepping.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "units": {
+          "name": "units",
+          "description": "Unit shown in the field (\"GiB\").",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "Accessible name.",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "isLabelHidden": {
+          "name": "isLabelHidden",
+          "description": "Hides the label visually; it stays the accessible name. Default: false",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "placeholder": {
+          "name": "placeholder",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "isDisabled": {
+          "name": "isDisabled",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "increaseLabel": {
+          "name": "increaseLabel",
+          "description": "Accessible name of the step-up button. Default: NumberStepper's",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "decreaseLabel": {
+          "name": "decreaseLabel",
+          "description": "Accessible name of the step-down button. Default: NumberStepper's",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "style": {
+          "name": "style",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "CSSProperties"
+          },
+          "table": {
+            "type": {
+              "summary": "CSSProperties"
+            }
+          }
+        }
+      }
+    }
+  }
+}

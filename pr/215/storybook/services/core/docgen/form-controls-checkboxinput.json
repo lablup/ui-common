@@ -1,0 +1,686 @@
+{
+  "components": {
+    "form-controls-checkboxinput": {
+      "id": "form-controls-checkboxinput",
+      "path": "./src/formControls/CheckboxInput/CheckboxInput.stories.tsx",
+      "name": "CheckboxInput",
+      "description": "CheckboxInput on its own and inside `Form.Item`. On its own it is named by\nits text and, without `checked`, keeps its own state, as antd's\ncontrols do. Inside an item, the item owns the label, the help text and the\nmessage, and supplies the value (src/formControls).\n\nIt draws no border for `status`, as antd's checkbox, radio and switch draw\nnone: an error shows as the item's message, and as `aria-invalid`.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "CheckboxInput",
+        "exportName": "CheckboxInput",
+        "filePath": "src/formControls/CheckboxInput/index.ts",
+        "props": {
+          "ref": {
+            "name": "ref",
+            "required": false,
+            "type": {
+              "name": "Ref<HTMLInputElement> | undefined"
+            },
+            "description": "Ref forwarded to the underlying `<input>` element",
+            "defaultValue": null,
+            "parent": {
+              "name": "CheckboxInputProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/CheckboxInput/CheckboxInput.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "CheckboxInputProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/CheckboxInput/CheckboxInput.d.ts"
+              }
+            ]
+          },
+          "changeAction": {
+            "name": "changeAction",
+            "required": false,
+            "type": {
+              "name": "(checked: boolean, e: ChangeEvent<HTMLInputElement, Element>) => void | Promise<void>"
+            },
+            "description": "Async action on change. Fires after onChange if not prevented.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CheckboxInputProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/CheckboxInput/CheckboxInput.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "CheckboxInputProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/CheckboxInput/CheckboxInput.d.ts"
+              }
+            ]
+          },
+          "isLoading": {
+            "name": "isLoading",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the checkbox is in a loading state.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "CheckboxInputProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/CheckboxInput/CheckboxInput.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "CheckboxInputProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/CheckboxInput/CheckboxInput.d.ts"
+              }
+            ]
+          },
+          "htmlName": {
+            "name": "htmlName",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "The HTML name attribute for the underlying checkbox input.\nUseful for form submissions.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CheckboxInputProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/CheckboxInput/CheckboxInput.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "CheckboxInputProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/CheckboxInput/CheckboxInput.d.ts"
+              }
+            ]
+          },
+          "disabledMessage": {
+            "name": "disabledMessage",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Explains why the checkbox is disabled. When set together with\n`isDisabled`, the checkbox shows a tooltip with this text on hover and\nkeyboard focus, and the control stays focusable (via `aria-disabled`) so\nthe reason is discoverable by keyboard and assistive technology.\nActivation stays blocked.\n\nUse this instead of wrapping a disabled checkbox in `Tooltip` — disabled\ncontrols don't emit the pointer events an external tooltip needs.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CheckboxInputProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/CheckboxInput/CheckboxInput.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "CheckboxInputProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/CheckboxInput/CheckboxInput.d.ts"
+              }
+            ]
+          },
+          "isReadOnly": {
+            "name": "isReadOnly",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the checkbox is read-only.\nDisplays the current state at full opacity but prevents interaction.\nUnlike `isDisabled`, read-only checkboxes are not visually dimmed.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "CheckboxInputProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/CheckboxInput/CheckboxInput.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "CheckboxInputProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/CheckboxInput/CheckboxInput.d.ts"
+              }
+            ]
+          },
+          "width": {
+            "name": "width",
+            "required": false,
+            "type": {
+              "name": "SizeValue | undefined"
+            },
+            "description": "Width of the field. Numbers are treated as pixels, strings are used as-is\n(e.g. `'100%'`). Sizes the whole field (label, control, and status) so they\nstay aligned, unlike setting width via `xstyle`/`className`/`style`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CheckboxInputProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/CheckboxInput/CheckboxInput.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "CheckboxInputProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/CheckboxInput/CheckboxInput.d.ts"
+              }
+            ]
+          },
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"md\" | \"sm\"",
+              "value": [
+                {
+                  "value": "\"md\""
+                },
+                {
+                  "value": "\"sm\""
+                }
+              ]
+            },
+            "description": "The size of the checkbox.\n- 'sm': Compact size (28px row height)\n- 'md': Default size (36px row height)",
+            "defaultValue": {
+              "value": "'md'"
+            },
+            "parent": {
+              "name": "CheckboxInputProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/CheckboxInput/CheckboxInput.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "CheckboxInputProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/CheckboxInput/CheckboxInput.d.ts"
+              }
+            ]
+          },
+          "onFocus": {
+            "name": "onFocus",
+            "required": false,
+            "type": {
+              "name": "(e: FocusEvent<HTMLInputElement, Element>) => void"
+            },
+            "description": "Callback fired when the checkbox receives focus.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CheckboxInputProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/CheckboxInput/CheckboxInput.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "CheckboxInputProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/CheckboxInput/CheckboxInput.d.ts"
+              }
+            ]
+          },
+          "onBlur": {
+            "name": "onBlur",
+            "required": false,
+            "type": {
+              "name": "(e: FocusEvent<HTMLInputElement, Element>) => void"
+            },
+            "description": "Callback fired when the checkbox loses focus.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CheckboxInputProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/CheckboxInput/CheckboxInput.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "CheckboxInputProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/CheckboxInput/CheckboxInput.d.ts"
+              }
+            ]
+          },
+          "xstyle": {
+            "name": "xstyle",
+            "required": false,
+            "type": {
+              "name": "StyleXStyles"
+            },
+            "description": "StyleX styles created via `stylex.create()`. Merged with the component's\nbase styles inside a single `stylex.props()` call for optimal deduplication.",
+            "defaultValue": null,
+            "parent": {
+              "name": "BaseProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/BaseProps.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "BaseProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/BaseProps.d.ts"
+              }
+            ]
+          },
+          "status": {
+            "name": "status",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"error\" | \"warning\" | \"\"",
+              "value": [
+                {
+                  "value": "\"error\""
+                },
+                {
+                  "value": "\"warning\""
+                },
+                {
+                  "value": "\"\""
+                }
+              ]
+            },
+            "description": "The border state. Inside a `Form.Item` it follows the item's validation\nunless set here.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormControlProps",
+              "fileName": "src/formControls/formControl.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FormControlProps",
+                "fileName": "src/formControls/formControl.tsx"
+              }
+            ]
+          },
+          "disabled": {
+            "name": "disabled",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Set by `<Form disabled>` through `Form.Item`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormControlProps",
+              "fileName": "src/formControls/formControl.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FormControlProps",
+                "fileName": "src/formControls/formControl.tsx"
+              }
+            ]
+          },
+          "value": {
+            "name": "value",
+            "required": false,
+            "type": {
+              "name": "boolean | \"indeterminate\" | undefined"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "CheckboxInputProps",
+              "fileName": "src/formControls/CheckboxInput/CheckboxInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/formControls/CheckboxInput/CheckboxInput.tsx"
+              }
+            ]
+          },
+          "defaultValue": {
+            "name": "defaultValue",
+            "required": false,
+            "type": {
+              "name": "boolean | \"indeterminate\" | undefined"
+            },
+            "description": "The starting value when `value` is not set (uncontrolled), as in antd.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CheckboxInputProps",
+              "fileName": "src/formControls/CheckboxInput/CheckboxInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/formControls/CheckboxInput/CheckboxInput.tsx"
+              }
+            ]
+          },
+          "defaultChecked": {
+            "name": "defaultChecked",
+            "required": false,
+            "type": {
+              "name": "boolean | \"indeterminate\" | undefined"
+            },
+            "description": "antd's name for `defaultValue`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CheckboxInputProps",
+              "fileName": "src/formControls/CheckboxInput/CheckboxInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/formControls/CheckboxInput/CheckboxInput.tsx"
+              }
+            ]
+          },
+          "checked": {
+            "name": "checked",
+            "required": false,
+            "type": {
+              "name": "boolean | \"indeterminate\" | undefined"
+            },
+            "description": "antd's name for the value, for `valuePropName=\"checked\"`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CheckboxInputProps",
+              "fileName": "src/formControls/CheckboxInput/CheckboxInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/formControls/CheckboxInput/CheckboxInput.tsx"
+              }
+            ]
+          },
+          "onChange": {
+            "name": "onChange",
+            "required": false,
+            "type": {
+              "name": "(checked: boolean, e: ChangeEvent<HTMLInputElement, Element>) => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "CheckboxInputProps",
+              "fileName": "src/formControls/CheckboxInput/CheckboxInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/formControls/CheckboxInput/CheckboxInput.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "The text beside the control.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CheckboxInputProps",
+              "fileName": "src/formControls/CheckboxInput/CheckboxInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/formControls/CheckboxInput/CheckboxInput.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "ref": {
+          "name": "ref",
+          "description": "Ref forwarded to the underlying `<input>` element",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "Ref<HTMLInputElement> | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "Ref<HTMLInputElement> | undefined"
+            }
+          }
+        },
+        "changeAction": {
+          "name": "changeAction",
+          "description": "Async action on change. Fires after onChange if not prevented.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(checked: boolean, e: ChangeEvent<HTMLInputElement, Element>) => void | Promise<void>"
+          },
+          "table": {
+            "type": {
+              "summary": "(checked: boolean, e: ChangeEvent<HTMLInputElement, Element>) => void | Promise<void>"
+            }
+          }
+        },
+        "isLoading": {
+          "name": "isLoading",
+          "description": "Whether the checkbox is in a loading state.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "htmlName": {
+          "name": "htmlName",
+          "description": "The HTML name attribute for the underlying checkbox input.\nUseful for form submissions.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "disabledMessage": {
+          "name": "disabledMessage",
+          "description": "Explains why the checkbox is disabled. When set together with\n`isDisabled`, the checkbox shows a tooltip with this text on hover and\nkeyboard focus, and the control stays focusable (via `aria-disabled`) so\nthe reason is discoverable by keyboard and assistive technology.\nActivation stays blocked.\n\nUse this instead of wrapping a disabled checkbox in `Tooltip` — disabled\ncontrols don't emit the pointer events an external tooltip needs.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "isReadOnly": {
+          "name": "isReadOnly",
+          "description": "Whether the checkbox is read-only.\nDisplays the current state at full opacity but prevents interaction.\nUnlike `isDisabled`, read-only checkboxes are not visually dimmed.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "width": {
+          "name": "width",
+          "description": "Width of the field. Numbers are treated as pixels, strings are used as-is\n(e.g. `'100%'`). Sizes the whole field (label, control, and status) so they\nstay aligned, unlike setting width via `xstyle`/`className`/`style`.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "SizeValue | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "SizeValue | undefined"
+            }
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "The size of the checkbox.\n- 'sm': Compact size (28px row height)\n- 'md': Default size (36px row height)",
+          "type": {
+            "required": false,
+            "raw": "\"md\" | \"sm\"",
+            "name": "enum",
+            "value": [
+              "md",
+              "sm"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"md\" | \"sm\""
+            },
+            "defaultValue": {
+              "summary": "'md'"
+            }
+          }
+        },
+        "onFocus": {
+          "name": "onFocus",
+          "description": "Callback fired when the checkbox receives focus.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(e: FocusEvent<HTMLInputElement, Element>) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(e: FocusEvent<HTMLInputElement, Element>) => void"
+            }
+          }
+        },
+        "onBlur": {
+          "name": "onBlur",
+          "description": "Callback fired when the checkbox loses focus.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(e: FocusEvent<HTMLInputElement, Element>) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(e: FocusEvent<HTMLInputElement, Element>) => void"
+            }
+          }
+        },
+        "xstyle": {
+          "name": "xstyle",
+          "description": "StyleX styles created via `stylex.create()`. Merged with the component's\nbase styles inside a single `stylex.props()` call for optimal deduplication.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "StyleXStyles"
+          },
+          "table": {
+            "type": {
+              "summary": "StyleXStyles"
+            }
+          }
+        },
+        "status": {
+          "name": "status",
+          "description": "The border state. Inside a `Form.Item` it follows the item's validation\nunless set here.",
+          "type": {
+            "required": false,
+            "raw": "\"error\" | \"warning\" | \"\"",
+            "name": "enum",
+            "value": [
+              "error",
+              "warning",
+              ""
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"error\" | \"warning\" | \"\""
+            }
+          }
+        },
+        "disabled": {
+          "name": "disabled",
+          "description": "Set by `<Form disabled>` through `Form.Item`.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "value": {
+          "name": "value",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "boolean | \"indeterminate\" | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean | \"indeterminate\" | undefined"
+            }
+          }
+        },
+        "defaultValue": {
+          "name": "defaultValue",
+          "description": "The starting value when `value` is not set (uncontrolled), as in antd.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "boolean | \"indeterminate\" | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean | \"indeterminate\" | undefined"
+            }
+          }
+        },
+        "defaultChecked": {
+          "name": "defaultChecked",
+          "description": "antd's name for `defaultValue`.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "boolean | \"indeterminate\" | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean | \"indeterminate\" | undefined"
+            }
+          }
+        },
+        "checked": {
+          "name": "checked",
+          "description": "antd's name for the value, for `valuePropName=\"checked\"`.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "boolean | \"indeterminate\" | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean | \"indeterminate\" | undefined"
+            }
+          }
+        },
+        "onChange": {
+          "name": "onChange",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(checked: boolean, e: ChangeEvent<HTMLInputElement, Element>) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(checked: boolean, e: ChangeEvent<HTMLInputElement, Element>) => void"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "The text beside the control.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,954 @@
+{
+  "components": {
+    "components-datagrid": {
+      "id": "components-datagrid",
+      "name": "DataGrid<Resource>",
+      "path": "./src/components/DataGrid/DataGrid.stories.tsx",
+      "import": "import { Button, DataGrid, DataGridExportModal, DataGridSettingsModal } from '@lablup/ui-common';\nimport { fn } from 'storybook/test';",
+      "stories": {
+        "components-datagrid--default": {
+          "id": "components-datagrid--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <DataGrid\n    data={makeResources(30)}\n    columns={[\n      {\n        key: \"name\",\n        header: \"Name\",\n        renderCell: (r) => r.name,\n        sortKey: \"name\",\n        compare: byString(\"name\"),\n        isAlwaysVisible: true,\n        exportKeys: [\"name\"],\n      },\n      {\n        key: \"kind\",\n        header: \"Kind\",\n        renderCell: (r) => r.kind,\n        sortKey: \"kind\",\n        compare: byString(\"kind\"),\n        exportKeys: [\"kind\"],\n      },\n      {\n        key: \"status\",\n        header: \"Status\",\n        renderCell: (r) => r.status,\n        sortKey: \"status\",\n        compare: byString(\"status\"),\n        exportKeys: [\"status\"],\n      },\n      {\n        key: \"region\",\n        header: \"Region\",\n        renderCell: (r) => r.region,\n        exportKeys: [\"region\"],\n      },\n      {\n        key: \"cpu\",\n        header: \"CPU\",\n        renderCell: (r) => r.cpu,\n        align: \"end\",\n        width: 90,\n        sortKey: \"cpu\",\n        compare: byNumber(\"cpu\"),\n        exportKeys: [\"cpu\"],\n      },\n      {\n        key: \"memory\",\n        header: \"Memory\",\n        renderCell: (r) => `${r.memoryGiB} GiB`,\n        align: \"end\",\n        width: 110,\n        sortKey: \"memory\",\n        compare: byNumber(\"memoryGiB\"),\n        exportKeys: [\"memory_gib\"],\n      },\n      {\n        key: \"createdAt\",\n        header: \"Created\",\n        renderCell: (r) => r.createdAt,\n        width: 130,\n        sortKey: \"createdAt\",\n        compare: byString(\"createdAt\"),\n        exportKeys: [\"created_at\"],\n      },\n    ]}\n    idKey=\"id\"\n    onSortChange={fn()}\n  />\n);",
+          "template": [
+            "const Default = () => (\n  <DataGrid",
+            {
+              "kind": "attr",
+              "arg": "data",
+              "text": "\n    data={makeResources(30)}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "columns",
+              "text": "\n    columns={[\n      {\n        key: \"name\",\n        header: \"Name\",\n        renderCell: (r) => r.name,\n        sortKey: \"name\",\n        compare: byString(\"name\"),\n        isAlwaysVisible: true,\n        exportKeys: [\"name\"],\n      },\n      {\n        key: \"kind\",\n        header: \"Kind\",\n        renderCell: (r) => r.kind,\n        sortKey: \"kind\",\n        compare: byString(\"kind\"),\n        exportKeys: [\"kind\"],\n      },\n      {\n        key: \"status\",\n        header: \"Status\",\n        renderCell: (r) => r.status,\n        sortKey: \"status\",\n        compare: byString(\"status\"),\n        exportKeys: [\"status\"],\n      },\n      {\n        key: \"region\",\n        header: \"Region\",\n        renderCell: (r) => r.region,\n        exportKeys: [\"region\"],\n      },\n      {\n        key: \"cpu\",\n        header: \"CPU\",\n        renderCell: (r) => r.cpu,\n        align: \"end\",\n        width: 90,\n        sortKey: \"cpu\",\n        compare: byNumber(\"cpu\"),\n        exportKeys: [\"cpu\"],\n      },\n      {\n        key: \"memory\",\n        header: \"Memory\",\n        renderCell: (r) => `${r.memoryGiB} GiB`,\n        align: \"end\",\n        width: 110,\n        sortKey: \"memory\",\n        compare: byNumber(\"memoryGiB\"),\n        exportKeys: [\"memory_gib\"],\n      },\n      {\n        key: \"createdAt\",\n        header: \"Created\",\n        renderCell: (r) => r.createdAt,\n        width: 130,\n        sortKey: \"createdAt\",\n        compare: byString(\"createdAt\"),\n        exportKeys: [\"created_at\"],\n      },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "idKey",
+              "text": "\n    idKey=\"id\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onSortChange",
+              "text": "\n    onSortChange={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "data",
+                "columns",
+                "idKey",
+                "onSortChange"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "warning": "Incomplete snippet: `makeResources`, `byString`, `byNumber` could not be resolved statically."
+        },
+        "components-datagrid--sorting": {
+          "id": "components-datagrid--sorting",
+          "name": "Sorting",
+          "snippet": "const Sorting = (args) => {\n  const [sort, setSort] = useState<DataGridSort | null>({\n    sortKey: \"cpu\",\n    direction: \"descending\",\n  });\n  return (\n    <DataGrid<Resource>\n      data={makeResources(30)} columns={[\n        {\n          key: \"name\",\n          header: \"Name\",\n          renderCell: (r) => r.name,\n          sortKey: \"name\",\n          compare: byString(\"name\"),\n          isAlwaysVisible: true,\n          exportKeys: [\"name\"],\n        },\n        {\n          key: \"kind\",\n          header: \"Kind\",\n          renderCell: (r) => r.kind,\n          sortKey: \"kind\",\n          compare: byString(\"kind\"),\n          exportKeys: [\"kind\"],\n        },\n        {\n          key: \"status\",\n          header: \"Status\",\n          renderCell: (r) => r.status,\n          sortKey: \"status\",\n          compare: byString(\"status\"),\n          exportKeys: [\"status\"],\n        },\n        {\n          key: \"region\",\n          header: \"Region\",\n          renderCell: (r) => r.region,\n          exportKeys: [\"region\"],\n        },\n        {\n          key: \"cpu\",\n          header: \"CPU\",\n          renderCell: (r) => r.cpu,\n          align: \"end\",\n          width: 90,\n          sortKey: \"cpu\",\n          compare: byNumber(\"cpu\"),\n          exportKeys: [\"cpu\"],\n        },\n        {\n          key: \"memory\",\n          header: \"Memory\",\n          renderCell: (r) => `${r.memoryGiB} GiB`,\n          align: \"end\",\n          width: 110,\n          sortKey: \"memory\",\n          compare: byNumber(\"memoryGiB\"),\n          exportKeys: [\"memory_gib\"],\n        },\n        {\n          key: \"createdAt\",\n          header: \"Created\",\n          renderCell: (r) => r.createdAt,\n          width: 130,\n          sortKey: \"createdAt\",\n          compare: byString(\"createdAt\"),\n          exportKeys: [\"created_at\"],\n        },\n      ]} idKey=\"id\"\n      sort={sort}\n      onSortChange={(next) => {\n        args.onSortChange?.(next);\n        setSort(next);\n      }}\n    />\n  );\n};",
+          "template": [
+            "const Sorting = (args) => {\n  const [sort, setSort] = useState<DataGridSort | null>({\n    sortKey: \"cpu\",\n    direction: \"descending\",\n  });\n  return (\n    <DataGrid<Resource>",
+            {
+              "kind": "attr",
+              "arg": "data",
+              "text": "\n      data={makeResources(30)}",
+              "space": "\n      "
+            },
+            {
+              "kind": "attr",
+              "arg": "columns",
+              "text": " columns={[\n        {\n          key: \"name\",\n          header: \"Name\",\n          renderCell: (r) => r.name,\n          sortKey: \"name\",\n          compare: byString(\"name\"),\n          isAlwaysVisible: true,\n          exportKeys: [\"name\"],\n        },\n        {\n          key: \"kind\",\n          header: \"Kind\",\n          renderCell: (r) => r.kind,\n          sortKey: \"kind\",\n          compare: byString(\"kind\"),\n          exportKeys: [\"kind\"],\n        },\n        {\n          key: \"status\",\n          header: \"Status\",\n          renderCell: (r) => r.status,\n          sortKey: \"status\",\n          compare: byString(\"status\"),\n          exportKeys: [\"status\"],\n        },\n        {\n          key: \"region\",\n          header: \"Region\",\n          renderCell: (r) => r.region,\n          exportKeys: [\"region\"],\n        },\n        {\n          key: \"cpu\",\n          header: \"CPU\",\n          renderCell: (r) => r.cpu,\n          align: \"end\",\n          width: 90,\n          sortKey: \"cpu\",\n          compare: byNumber(\"cpu\"),\n          exportKeys: [\"cpu\"],\n        },\n        {\n          key: \"memory\",\n          header: \"Memory\",\n          renderCell: (r) => `${r.memoryGiB} GiB`,\n          align: \"end\",\n          width: 110,\n          sortKey: \"memory\",\n          compare: byNumber(\"memoryGiB\"),\n          exportKeys: [\"memory_gib\"],\n        },\n        {\n          key: \"createdAt\",\n          header: \"Created\",\n          renderCell: (r) => r.createdAt,\n          width: 130,\n          sortKey: \"createdAt\",\n          compare: byString(\"createdAt\"),\n          exportKeys: [\"created_at\"],\n        },\n      ]}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "idKey",
+              "text": " idKey=\"id\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "sort",
+                "onSortChange",
+                "data",
+                "columns",
+                "idKey"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      sort={sort}\n      onSortChange={(next) => {\n        args.onSortChange?.(next);\n        setSort(next);\n      }}\n    />\n  );\n};"
+          ],
+          "warning": "Incomplete snippet: `makeResources`, `byString`, `byNumber` could not be resolved statically."
+        },
+        "components-datagrid--selection": {
+          "id": "components-datagrid--selection",
+          "name": "Selection",
+          "snippet": "const Selection = () => {\n  const [selectedKeys, setSelectedKeys] = useState<DataGridKey[]>([\n    \"res-001\",\n    \"res-004\",\n  ]);\n  return (\n    <DataGrid<Resource>\n      data={makeResources(30)} columns={[\n        {\n          key: \"name\",\n          header: \"Name\",\n          renderCell: (r) => r.name,\n          sortKey: \"name\",\n          compare: byString(\"name\"),\n          isAlwaysVisible: true,\n          exportKeys: [\"name\"],\n        },\n        {\n          key: \"kind\",\n          header: \"Kind\",\n          renderCell: (r) => r.kind,\n          sortKey: \"kind\",\n          compare: byString(\"kind\"),\n          exportKeys: [\"kind\"],\n        },\n        {\n          key: \"status\",\n          header: \"Status\",\n          renderCell: (r) => r.status,\n          sortKey: \"status\",\n          compare: byString(\"status\"),\n          exportKeys: [\"status\"],\n        },\n        {\n          key: \"region\",\n          header: \"Region\",\n          renderCell: (r) => r.region,\n          exportKeys: [\"region\"],\n        },\n        {\n          key: \"cpu\",\n          header: \"CPU\",\n          renderCell: (r) => r.cpu,\n          align: \"end\",\n          width: 90,\n          sortKey: \"cpu\",\n          compare: byNumber(\"cpu\"),\n          exportKeys: [\"cpu\"],\n        },\n        {\n          key: \"memory\",\n          header: \"Memory\",\n          renderCell: (r) => `${r.memoryGiB} GiB`,\n          align: \"end\",\n          width: 110,\n          sortKey: \"memory\",\n          compare: byNumber(\"memoryGiB\"),\n          exportKeys: [\"memory_gib\"],\n        },\n        {\n          key: \"createdAt\",\n          header: \"Created\",\n          renderCell: (r) => r.createdAt,\n          width: 130,\n          sortKey: \"createdAt\",\n          compare: byString(\"createdAt\"),\n          exportKeys: [\"created_at\"],\n        },\n      ]} idKey=\"id\" onSortChange={fn()}\n      selection={{\n        selectedKeys,\n        onChange: (keys) => setSelectedKeys(keys),\n        getIsItemEnabled: (r) => r.status !== \"Pending\",\n        getRowLabel: (r) => r.name,\n      }}\n    />\n  );\n};",
+          "template": [
+            "const Selection = () => {\n  const [selectedKeys, setSelectedKeys] = useState<DataGridKey[]>([\n    \"res-001\",\n    \"res-004\",\n  ]);\n  return (\n    <DataGrid<Resource>",
+            {
+              "kind": "attr",
+              "arg": "data",
+              "text": "\n      data={makeResources(30)}",
+              "space": "\n      "
+            },
+            {
+              "kind": "attr",
+              "arg": "columns",
+              "text": " columns={[\n        {\n          key: \"name\",\n          header: \"Name\",\n          renderCell: (r) => r.name,\n          sortKey: \"name\",\n          compare: byString(\"name\"),\n          isAlwaysVisible: true,\n          exportKeys: [\"name\"],\n        },\n        {\n          key: \"kind\",\n          header: \"Kind\",\n          renderCell: (r) => r.kind,\n          sortKey: \"kind\",\n          compare: byString(\"kind\"),\n          exportKeys: [\"kind\"],\n        },\n        {\n          key: \"status\",\n          header: \"Status\",\n          renderCell: (r) => r.status,\n          sortKey: \"status\",\n          compare: byString(\"status\"),\n          exportKeys: [\"status\"],\n        },\n        {\n          key: \"region\",\n          header: \"Region\",\n          renderCell: (r) => r.region,\n          exportKeys: [\"region\"],\n        },\n        {\n          key: \"cpu\",\n          header: \"CPU\",\n          renderCell: (r) => r.cpu,\n          align: \"end\",\n          width: 90,\n          sortKey: \"cpu\",\n          compare: byNumber(\"cpu\"),\n          exportKeys: [\"cpu\"],\n        },\n        {\n          key: \"memory\",\n          header: \"Memory\",\n          renderCell: (r) => `${r.memoryGiB} GiB`,\n          align: \"end\",\n          width: 110,\n          sortKey: \"memory\",\n          compare: byNumber(\"memoryGiB\"),\n          exportKeys: [\"memory_gib\"],\n        },\n        {\n          key: \"createdAt\",\n          header: \"Created\",\n          renderCell: (r) => r.createdAt,\n          width: 130,\n          sortKey: \"createdAt\",\n          compare: byString(\"createdAt\"),\n          exportKeys: [\"created_at\"],\n        },\n      ]}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "idKey",
+              "text": " idKey=\"id\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "onSortChange",
+              "text": " onSortChange={fn()}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "selection",
+                "data",
+                "columns",
+                "idKey",
+                "onSortChange"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      selection={{\n        selectedKeys,\n        onChange: (keys) => setSelectedKeys(keys),\n        getIsItemEnabled: (r) => r.status !== \"Pending\",\n        getRowLabel: (r) => r.name,\n      }}\n    />\n  );\n};"
+          ],
+          "warning": "Incomplete snippet: `makeResources`, `byString`, `byNumber` could not be resolved statically."
+        },
+        "components-datagrid--select-all-hidden": {
+          "id": "components-datagrid--select-all-hidden",
+          "name": "Select All Hidden",
+          "snippet": "const SelectAllHidden = () => {\n  const [selectedKeys, setSelectedKeys] = useState<DataGridKey[]>([\"res-001\"]);\n  return (\n    <DataGrid<Resource>\n      data={makeResources(30)} columns={[\n        {\n          key: \"name\",\n          header: \"Name\",\n          renderCell: (r) => r.name,\n          sortKey: \"name\",\n          compare: byString(\"name\"),\n          isAlwaysVisible: true,\n          exportKeys: [\"name\"],\n        },\n        {\n          key: \"kind\",\n          header: \"Kind\",\n          renderCell: (r) => r.kind,\n          sortKey: \"kind\",\n          compare: byString(\"kind\"),\n          exportKeys: [\"kind\"],\n        },\n        {\n          key: \"status\",\n          header: \"Status\",\n          renderCell: (r) => r.status,\n          sortKey: \"status\",\n          compare: byString(\"status\"),\n          exportKeys: [\"status\"],\n        },\n        {\n          key: \"region\",\n          header: \"Region\",\n          renderCell: (r) => r.region,\n          exportKeys: [\"region\"],\n        },\n        {\n          key: \"cpu\",\n          header: \"CPU\",\n          renderCell: (r) => r.cpu,\n          align: \"end\",\n          width: 90,\n          sortKey: \"cpu\",\n          compare: byNumber(\"cpu\"),\n          exportKeys: [\"cpu\"],\n        },\n        {\n          key: \"memory\",\n          header: \"Memory\",\n          renderCell: (r) => `${r.memoryGiB} GiB`,\n          align: \"end\",\n          width: 110,\n          sortKey: \"memory\",\n          compare: byNumber(\"memoryGiB\"),\n          exportKeys: [\"memory_gib\"],\n        },\n        {\n          key: \"createdAt\",\n          header: \"Created\",\n          renderCell: (r) => r.createdAt,\n          width: 130,\n          sortKey: \"createdAt\",\n          compare: byString(\"createdAt\"),\n          exportKeys: [\"created_at\"],\n        },\n      ]} idKey=\"id\" onSortChange={fn()}\n      selection={{\n        selectedKeys,\n        onChange: setSelectedKeys,\n        getRowLabel: (r) => r.name,\n        isSelectAllHidden: true,\n      }}\n    />\n  );\n};",
+          "template": [
+            "const SelectAllHidden = () => {\n  const [selectedKeys, setSelectedKeys] = useState<DataGridKey[]>([\"res-001\"]);\n  return (\n    <DataGrid<Resource>",
+            {
+              "kind": "attr",
+              "arg": "data",
+              "text": "\n      data={makeResources(30)}",
+              "space": "\n      "
+            },
+            {
+              "kind": "attr",
+              "arg": "columns",
+              "text": " columns={[\n        {\n          key: \"name\",\n          header: \"Name\",\n          renderCell: (r) => r.name,\n          sortKey: \"name\",\n          compare: byString(\"name\"),\n          isAlwaysVisible: true,\n          exportKeys: [\"name\"],\n        },\n        {\n          key: \"kind\",\n          header: \"Kind\",\n          renderCell: (r) => r.kind,\n          sortKey: \"kind\",\n          compare: byString(\"kind\"),\n          exportKeys: [\"kind\"],\n        },\n        {\n          key: \"status\",\n          header: \"Status\",\n          renderCell: (r) => r.status,\n          sortKey: \"status\",\n          compare: byString(\"status\"),\n          exportKeys: [\"status\"],\n        },\n        {\n          key: \"region\",\n          header: \"Region\",\n          renderCell: (r) => r.region,\n          exportKeys: [\"region\"],\n        },\n        {\n          key: \"cpu\",\n          header: \"CPU\",\n          renderCell: (r) => r.cpu,\n          align: \"end\",\n          width: 90,\n          sortKey: \"cpu\",\n          compare: byNumber(\"cpu\"),\n          exportKeys: [\"cpu\"],\n        },\n        {\n          key: \"memory\",\n          header: \"Memory\",\n          renderCell: (r) => `${r.memoryGiB} GiB`,\n          align: \"end\",\n          width: 110,\n          sortKey: \"memory\",\n          compare: byNumber(\"memoryGiB\"),\n          exportKeys: [\"memory_gib\"],\n        },\n        {\n          key: \"createdAt\",\n          header: \"Created\",\n          renderCell: (r) => r.createdAt,\n          width: 130,\n          sortKey: \"createdAt\",\n          compare: byString(\"createdAt\"),\n          exportKeys: [\"created_at\"],\n        },\n      ]}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "idKey",
+              "text": " idKey=\"id\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "onSortChange",
+              "text": " onSortChange={fn()}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "selection",
+                "data",
+                "columns",
+                "idKey",
+                "onSortChange"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      selection={{\n        selectedKeys,\n        onChange: setSelectedKeys,\n        getRowLabel: (r) => r.name,\n        isSelectAllHidden: true,\n      }}\n    />\n  );\n};"
+          ],
+          "warning": "Incomplete snippet: `makeResources`, `byString`, `byNumber` could not be resolved statically."
+        },
+        "components-datagrid--column-resizing": {
+          "id": "components-datagrid--column-resizing",
+          "name": "Column Resizing",
+          "snippet": "const ColumnResizing = () => (\n  <DataGrid\n    data={makeResources(30)}\n    columns={COLUMNS.map((column) => ({ ...column, width: column.width ?? 160 }))}\n    idKey=\"id\"\n    onSortChange={fn()}\n    isResizable\n  />\n);",
+          "template": [
+            "const ColumnResizing = () => (\n  <DataGrid",
+            {
+              "kind": "attr",
+              "arg": "data",
+              "text": "\n    data={makeResources(30)}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "columns",
+              "text": "\n    columns={COLUMNS.map((column) => ({ ...column, width: column.width ?? 160 }))}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "idKey",
+              "text": "\n    idKey=\"id\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onSortChange",
+              "text": "\n    onSortChange={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "isResizable",
+              "text": "\n    isResizable",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "data",
+                "columns",
+                "idKey",
+                "onSortChange",
+                "isResizable"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "warning": "Incomplete snippet: `makeResources`, `COLUMNS` could not be resolved statically."
+        },
+        "components-datagrid--not-resizable": {
+          "id": "components-datagrid--not-resizable",
+          "name": "Not Resizable",
+          "snippet": "const NotResizable = () => (\n  <DataGrid\n    data={makeResources(30)}\n    columns={[\n      {\n        key: \"name\",\n        header: \"Name\",\n        renderCell: (r) => r.name,\n        sortKey: \"name\",\n        compare: byString(\"name\"),\n        isAlwaysVisible: true,\n        exportKeys: [\"name\"],\n      },\n      {\n        key: \"kind\",\n        header: \"Kind\",\n        renderCell: (r) => r.kind,\n        sortKey: \"kind\",\n        compare: byString(\"kind\"),\n        exportKeys: [\"kind\"],\n      },\n      {\n        key: \"status\",\n        header: \"Status\",\n        renderCell: (r) => r.status,\n        sortKey: \"status\",\n        compare: byString(\"status\"),\n        exportKeys: [\"status\"],\n      },\n      {\n        key: \"region\",\n        header: \"Region\",\n        renderCell: (r) => r.region,\n        exportKeys: [\"region\"],\n      },\n      {\n        key: \"cpu\",\n        header: \"CPU\",\n        renderCell: (r) => r.cpu,\n        align: \"end\",\n        width: 90,\n        sortKey: \"cpu\",\n        compare: byNumber(\"cpu\"),\n        exportKeys: [\"cpu\"],\n      },\n      {\n        key: \"memory\",\n        header: \"Memory\",\n        renderCell: (r) => `${r.memoryGiB} GiB`,\n        align: \"end\",\n        width: 110,\n        sortKey: \"memory\",\n        compare: byNumber(\"memoryGiB\"),\n        exportKeys: [\"memory_gib\"],\n      },\n      {\n        key: \"createdAt\",\n        header: \"Created\",\n        renderCell: (r) => r.createdAt,\n        width: 130,\n        sortKey: \"createdAt\",\n        compare: byString(\"createdAt\"),\n        exportKeys: [\"created_at\"],\n      },\n    ]}\n    idKey=\"id\"\n    onSortChange={fn()}\n    isResizable={false}\n  />\n);",
+          "template": [
+            "const NotResizable = () => (\n  <DataGrid",
+            {
+              "kind": "attr",
+              "arg": "data",
+              "text": "\n    data={makeResources(30)}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "columns",
+              "text": "\n    columns={[\n      {\n        key: \"name\",\n        header: \"Name\",\n        renderCell: (r) => r.name,\n        sortKey: \"name\",\n        compare: byString(\"name\"),\n        isAlwaysVisible: true,\n        exportKeys: [\"name\"],\n      },\n      {\n        key: \"kind\",\n        header: \"Kind\",\n        renderCell: (r) => r.kind,\n        sortKey: \"kind\",\n        compare: byString(\"kind\"),\n        exportKeys: [\"kind\"],\n      },\n      {\n        key: \"status\",\n        header: \"Status\",\n        renderCell: (r) => r.status,\n        sortKey: \"status\",\n        compare: byString(\"status\"),\n        exportKeys: [\"status\"],\n      },\n      {\n        key: \"region\",\n        header: \"Region\",\n        renderCell: (r) => r.region,\n        exportKeys: [\"region\"],\n      },\n      {\n        key: \"cpu\",\n        header: \"CPU\",\n        renderCell: (r) => r.cpu,\n        align: \"end\",\n        width: 90,\n        sortKey: \"cpu\",\n        compare: byNumber(\"cpu\"),\n        exportKeys: [\"cpu\"],\n      },\n      {\n        key: \"memory\",\n        header: \"Memory\",\n        renderCell: (r) => `${r.memoryGiB} GiB`,\n        align: \"end\",\n        width: 110,\n        sortKey: \"memory\",\n        compare: byNumber(\"memoryGiB\"),\n        exportKeys: [\"memory_gib\"],\n      },\n      {\n        key: \"createdAt\",\n        header: \"Created\",\n        renderCell: (r) => r.createdAt,\n        width: 130,\n        sortKey: \"createdAt\",\n        compare: byString(\"createdAt\"),\n        exportKeys: [\"created_at\"],\n      },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "idKey",
+              "text": "\n    idKey=\"id\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onSortChange",
+              "text": "\n    onSortChange={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "isResizable",
+              "text": "\n    isResizable={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "data",
+                "columns",
+                "idKey",
+                "onSortChange",
+                "isResizable"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "warning": "Incomplete snippet: `makeResources`, `byString`, `byNumber` could not be resolved statically."
+        },
+        "components-datagrid--pinned-columns": {
+          "id": "components-datagrid--pinned-columns",
+          "name": "Pinned Columns",
+          "snippet": "const PinnedColumns = () => (\n  <DataGrid\n    data={makeResources(30)}\n    columns={COLUMNS.map((column) =>\n      column.key === \"name\"\n        ? { ...column, pin: \"start\" as const, width: 180 }\n        : column.key === \"createdAt\"\n          ? { ...column, pin: \"end\" as const }\n          : column,\n    )}\n    idKey=\"id\"\n    onSortChange={fn()}\n    scrollWidth={1400}\n  />\n);",
+          "template": [
+            "const PinnedColumns = () => (\n  <DataGrid",
+            {
+              "kind": "attr",
+              "arg": "data",
+              "text": "\n    data={makeResources(30)}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "columns",
+              "text": "\n    columns={COLUMNS.map((column) =>\n      column.key === \"name\"\n        ? { ...column, pin: \"start\" as const, width: 180 }\n        : column.key === \"createdAt\"\n          ? { ...column, pin: \"end\" as const }\n          : column,\n    )}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "idKey",
+              "text": "\n    idKey=\"id\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onSortChange",
+              "text": "\n    onSortChange={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "scrollWidth",
+              "text": "\n    scrollWidth={1400}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "data",
+                "columns",
+                "idKey",
+                "onSortChange",
+                "scrollWidth"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "warning": "Incomplete snippet: `makeResources`, `COLUMNS` could not be resolved statically."
+        },
+        "components-datagrid--sticky-header": {
+          "id": "components-datagrid--sticky-header",
+          "name": "Sticky Header",
+          "snippet": "const StickyHeader = () => (\n  <DataGrid\n    data={makeResources(30)}\n    columns={[\n      {\n        key: \"name\",\n        header: \"Name\",\n        renderCell: (r) => r.name,\n        sortKey: \"name\",\n        compare: byString(\"name\"),\n        isAlwaysVisible: true,\n        exportKeys: [\"name\"],\n      },\n      {\n        key: \"kind\",\n        header: \"Kind\",\n        renderCell: (r) => r.kind,\n        sortKey: \"kind\",\n        compare: byString(\"kind\"),\n        exportKeys: [\"kind\"],\n      },\n      {\n        key: \"status\",\n        header: \"Status\",\n        renderCell: (r) => r.status,\n        sortKey: \"status\",\n        compare: byString(\"status\"),\n        exportKeys: [\"status\"],\n      },\n      {\n        key: \"region\",\n        header: \"Region\",\n        renderCell: (r) => r.region,\n        exportKeys: [\"region\"],\n      },\n      {\n        key: \"cpu\",\n        header: \"CPU\",\n        renderCell: (r) => r.cpu,\n        align: \"end\",\n        width: 90,\n        sortKey: \"cpu\",\n        compare: byNumber(\"cpu\"),\n        exportKeys: [\"cpu\"],\n      },\n      {\n        key: \"memory\",\n        header: \"Memory\",\n        renderCell: (r) => `${r.memoryGiB} GiB`,\n        align: \"end\",\n        width: 110,\n        sortKey: \"memory\",\n        compare: byNumber(\"memoryGiB\"),\n        exportKeys: [\"memory_gib\"],\n      },\n      {\n        key: \"createdAt\",\n        header: \"Created\",\n        renderCell: (r) => r.createdAt,\n        width: 130,\n        sortKey: \"createdAt\",\n        compare: byString(\"createdAt\"),\n        exportKeys: [\"created_at\"],\n      },\n    ]}\n    idKey=\"id\"\n    onSortChange={fn()}\n    pagination={false}\n    maxHeight={320}\n  />\n);",
+          "template": [
+            "const StickyHeader = () => (\n  <DataGrid",
+            {
+              "kind": "attr",
+              "arg": "data",
+              "text": "\n    data={makeResources(30)}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "columns",
+              "text": "\n    columns={[\n      {\n        key: \"name\",\n        header: \"Name\",\n        renderCell: (r) => r.name,\n        sortKey: \"name\",\n        compare: byString(\"name\"),\n        isAlwaysVisible: true,\n        exportKeys: [\"name\"],\n      },\n      {\n        key: \"kind\",\n        header: \"Kind\",\n        renderCell: (r) => r.kind,\n        sortKey: \"kind\",\n        compare: byString(\"kind\"),\n        exportKeys: [\"kind\"],\n      },\n      {\n        key: \"status\",\n        header: \"Status\",\n        renderCell: (r) => r.status,\n        sortKey: \"status\",\n        compare: byString(\"status\"),\n        exportKeys: [\"status\"],\n      },\n      {\n        key: \"region\",\n        header: \"Region\",\n        renderCell: (r) => r.region,\n        exportKeys: [\"region\"],\n      },\n      {\n        key: \"cpu\",\n        header: \"CPU\",\n        renderCell: (r) => r.cpu,\n        align: \"end\",\n        width: 90,\n        sortKey: \"cpu\",\n        compare: byNumber(\"cpu\"),\n        exportKeys: [\"cpu\"],\n      },\n      {\n        key: \"memory\",\n        header: \"Memory\",\n        renderCell: (r) => `${r.memoryGiB} GiB`,\n        align: \"end\",\n        width: 110,\n        sortKey: \"memory\",\n        compare: byNumber(\"memoryGiB\"),\n        exportKeys: [\"memory_gib\"],\n      },\n      {\n        key: \"createdAt\",\n        header: \"Created\",\n        renderCell: (r) => r.createdAt,\n        width: 130,\n        sortKey: \"createdAt\",\n        compare: byString(\"createdAt\"),\n        exportKeys: [\"created_at\"],\n      },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "idKey",
+              "text": "\n    idKey=\"id\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onSortChange",
+              "text": "\n    onSortChange={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "pagination",
+              "text": "\n    pagination={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "maxHeight",
+              "text": "\n    maxHeight={320}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "data",
+                "columns",
+                "idKey",
+                "onSortChange",
+                "pagination",
+                "maxHeight"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "warning": "Incomplete snippet: `makeResources`, `byString`, `byNumber` could not be resolved statically."
+        },
+        "components-datagrid--group-headers": {
+          "id": "components-datagrid--group-headers",
+          "name": "Group Headers",
+          "snippet": "const GroupHeaders = () => (\n  <DataGrid\n    data={makeResources(30)}\n    columns={COLUMNS.map((column) =>\n      column.key === \"cpu\" || column.key === \"memory\"\n        ? { ...column, groupHeader: \"Allocation\" }\n        : column,\n    )}\n    idKey=\"id\"\n    onSortChange={fn()}\n  />\n);",
+          "template": [
+            "const GroupHeaders = () => (\n  <DataGrid",
+            {
+              "kind": "attr",
+              "arg": "data",
+              "text": "\n    data={makeResources(30)}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "columns",
+              "text": "\n    columns={COLUMNS.map((column) =>\n      column.key === \"cpu\" || column.key === \"memory\"\n        ? { ...column, groupHeader: \"Allocation\" }\n        : column,\n    )}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "idKey",
+              "text": "\n    idKey=\"id\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onSortChange",
+              "text": "\n    onSortChange={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "data",
+                "columns",
+                "idKey",
+                "onSortChange"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "warning": "Incomplete snippet: `makeResources`, `COLUMNS` could not be resolved statically."
+        },
+        "components-datagrid--expansion": {
+          "id": "components-datagrid--expansion",
+          "name": "Expansion",
+          "snippet": "const Expansion = () => (\n  <DataGrid\n    data={makeResources(30)}\n    columns={[\n      {\n        key: \"name\",\n        header: \"Name\",\n        renderCell: (r) => r.name,\n        sortKey: \"name\",\n        compare: byString(\"name\"),\n        isAlwaysVisible: true,\n        exportKeys: [\"name\"],\n      },\n      {\n        key: \"kind\",\n        header: \"Kind\",\n        renderCell: (r) => r.kind,\n        sortKey: \"kind\",\n        compare: byString(\"kind\"),\n        exportKeys: [\"kind\"],\n      },\n      {\n        key: \"status\",\n        header: \"Status\",\n        renderCell: (r) => r.status,\n        sortKey: \"status\",\n        compare: byString(\"status\"),\n        exportKeys: [\"status\"],\n      },\n      {\n        key: \"region\",\n        header: \"Region\",\n        renderCell: (r) => r.region,\n        exportKeys: [\"region\"],\n      },\n      {\n        key: \"cpu\",\n        header: \"CPU\",\n        renderCell: (r) => r.cpu,\n        align: \"end\",\n        width: 90,\n        sortKey: \"cpu\",\n        compare: byNumber(\"cpu\"),\n        exportKeys: [\"cpu\"],\n      },\n      {\n        key: \"memory\",\n        header: \"Memory\",\n        renderCell: (r) => `${r.memoryGiB} GiB`,\n        align: \"end\",\n        width: 110,\n        sortKey: \"memory\",\n        compare: byNumber(\"memoryGiB\"),\n        exportKeys: [\"memory_gib\"],\n      },\n      {\n        key: \"createdAt\",\n        header: \"Created\",\n        renderCell: (r) => r.createdAt,\n        width: 130,\n        sortKey: \"createdAt\",\n        compare: byString(\"createdAt\"),\n        exportKeys: [\"created_at\"],\n      },\n    ]}\n    idKey=\"id\"\n    onSortChange={fn()}\n    expansion={{\n      renderExpandedRow: (r) =>\n        `${r.name} runs in ${r.region} with ${r.cpu} CPU and ${r.memoryGiB} GiB memory.`,\n      getIsRowExpandable: (r) => r.kind === \"Compute\",\n      onExpandedKeysChange: fn(),\n    }}\n  />\n);",
+          "template": [
+            "const Expansion = () => (\n  <DataGrid",
+            {
+              "kind": "attr",
+              "arg": "data",
+              "text": "\n    data={makeResources(30)}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "columns",
+              "text": "\n    columns={[\n      {\n        key: \"name\",\n        header: \"Name\",\n        renderCell: (r) => r.name,\n        sortKey: \"name\",\n        compare: byString(\"name\"),\n        isAlwaysVisible: true,\n        exportKeys: [\"name\"],\n      },\n      {\n        key: \"kind\",\n        header: \"Kind\",\n        renderCell: (r) => r.kind,\n        sortKey: \"kind\",\n        compare: byString(\"kind\"),\n        exportKeys: [\"kind\"],\n      },\n      {\n        key: \"status\",\n        header: \"Status\",\n        renderCell: (r) => r.status,\n        sortKey: \"status\",\n        compare: byString(\"status\"),\n        exportKeys: [\"status\"],\n      },\n      {\n        key: \"region\",\n        header: \"Region\",\n        renderCell: (r) => r.region,\n        exportKeys: [\"region\"],\n      },\n      {\n        key: \"cpu\",\n        header: \"CPU\",\n        renderCell: (r) => r.cpu,\n        align: \"end\",\n        width: 90,\n        sortKey: \"cpu\",\n        compare: byNumber(\"cpu\"),\n        exportKeys: [\"cpu\"],\n      },\n      {\n        key: \"memory\",\n        header: \"Memory\",\n        renderCell: (r) => `${r.memoryGiB} GiB`,\n        align: \"end\",\n        width: 110,\n        sortKey: \"memory\",\n        compare: byNumber(\"memoryGiB\"),\n        exportKeys: [\"memory_gib\"],\n      },\n      {\n        key: \"createdAt\",\n        header: \"Created\",\n        renderCell: (r) => r.createdAt,\n        width: 130,\n        sortKey: \"createdAt\",\n        compare: byString(\"createdAt\"),\n        exportKeys: [\"created_at\"],\n      },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "idKey",
+              "text": "\n    idKey=\"id\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onSortChange",
+              "text": "\n    onSortChange={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "expansion",
+              "text": "\n    expansion={{\n      renderExpandedRow: (r) =>\n        `${r.name} runs in ${r.region} with ${r.cpu} CPU and ${r.memoryGiB} GiB memory.`,\n      getIsRowExpandable: (r) => r.kind === \"Compute\",\n      onExpandedKeysChange: fn(),\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "data",
+                "columns",
+                "idKey",
+                "onSortChange",
+                "expansion"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "warning": "Incomplete snippet: `makeResources`, `byString`, `byNumber` could not be resolved statically."
+        },
+        "components-datagrid--column-settings": {
+          "id": "components-datagrid--column-settings",
+          "name": "Column Settings",
+          "snippet": "const ColumnSettings = () => (\n  <DataGrid\n    data={makeResources(30)}\n    columns={[\n      {\n        key: \"name\",\n        header: \"Name\",\n        renderCell: (r) => r.name,\n        sortKey: \"name\",\n        compare: byString(\"name\"),\n        isAlwaysVisible: true,\n        exportKeys: [\"name\"],\n      },\n      {\n        key: \"kind\",\n        header: \"Kind\",\n        renderCell: (r) => r.kind,\n        sortKey: \"kind\",\n        compare: byString(\"kind\"),\n        exportKeys: [\"kind\"],\n      },\n      {\n        key: \"status\",\n        header: \"Status\",\n        renderCell: (r) => r.status,\n        sortKey: \"status\",\n        compare: byString(\"status\"),\n        exportKeys: [\"status\"],\n      },\n      {\n        key: \"region\",\n        header: \"Region\",\n        renderCell: (r) => r.region,\n        exportKeys: [\"region\"],\n      },\n      {\n        key: \"cpu\",\n        header: \"CPU\",\n        renderCell: (r) => r.cpu,\n        align: \"end\",\n        width: 90,\n        sortKey: \"cpu\",\n        compare: byNumber(\"cpu\"),\n        exportKeys: [\"cpu\"],\n      },\n      {\n        key: \"memory\",\n        header: \"Memory\",\n        renderCell: (r) => `${r.memoryGiB} GiB`,\n        align: \"end\",\n        width: 110,\n        sortKey: \"memory\",\n        compare: byNumber(\"memoryGiB\"),\n        exportKeys: [\"memory_gib\"],\n      },\n      {\n        key: \"createdAt\",\n        header: \"Created\",\n        renderCell: (r) => r.createdAt,\n        width: 130,\n        sortKey: \"createdAt\",\n        compare: byString(\"createdAt\"),\n        exportKeys: [\"created_at\"],\n      },\n    ]}\n    idKey=\"id\"\n    onSortChange={fn()}\n    columnSettings={{\n      defaultOverrides: { region: { hidden: true } },\n      onOverridesChange: fn(),\n    }}\n  />\n);",
+          "template": [
+            "const ColumnSettings = () => (\n  <DataGrid",
+            {
+              "kind": "attr",
+              "arg": "data",
+              "text": "\n    data={makeResources(30)}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "columns",
+              "text": "\n    columns={[\n      {\n        key: \"name\",\n        header: \"Name\",\n        renderCell: (r) => r.name,\n        sortKey: \"name\",\n        compare: byString(\"name\"),\n        isAlwaysVisible: true,\n        exportKeys: [\"name\"],\n      },\n      {\n        key: \"kind\",\n        header: \"Kind\",\n        renderCell: (r) => r.kind,\n        sortKey: \"kind\",\n        compare: byString(\"kind\"),\n        exportKeys: [\"kind\"],\n      },\n      {\n        key: \"status\",\n        header: \"Status\",\n        renderCell: (r) => r.status,\n        sortKey: \"status\",\n        compare: byString(\"status\"),\n        exportKeys: [\"status\"],\n      },\n      {\n        key: \"region\",\n        header: \"Region\",\n        renderCell: (r) => r.region,\n        exportKeys: [\"region\"],\n      },\n      {\n        key: \"cpu\",\n        header: \"CPU\",\n        renderCell: (r) => r.cpu,\n        align: \"end\",\n        width: 90,\n        sortKey: \"cpu\",\n        compare: byNumber(\"cpu\"),\n        exportKeys: [\"cpu\"],\n      },\n      {\n        key: \"memory\",\n        header: \"Memory\",\n        renderCell: (r) => `${r.memoryGiB} GiB`,\n        align: \"end\",\n        width: 110,\n        sortKey: \"memory\",\n        compare: byNumber(\"memoryGiB\"),\n        exportKeys: [\"memory_gib\"],\n      },\n      {\n        key: \"createdAt\",\n        header: \"Created\",\n        renderCell: (r) => r.createdAt,\n        width: 130,\n        sortKey: \"createdAt\",\n        compare: byString(\"createdAt\"),\n        exportKeys: [\"created_at\"],\n      },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "idKey",
+              "text": "\n    idKey=\"id\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onSortChange",
+              "text": "\n    onSortChange={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "columnSettings",
+              "text": "\n    columnSettings={{\n      defaultOverrides: { region: { hidden: true } },\n      onOverridesChange: fn(),\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "data",
+                "columns",
+                "idKey",
+                "onSortChange",
+                "columnSettings"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "warning": "Incomplete snippet: `makeResources`, `byString`, `byNumber` could not be resolved statically."
+        },
+        "components-datagrid--csv-export": {
+          "id": "components-datagrid--csv-export",
+          "name": "Csv Export",
+          "snippet": "const CsvExport = () => (\n  <DataGrid\n    data={makeResources(30)}\n    columns={[\n      {\n        key: \"name\",\n        header: \"Name\",\n        renderCell: (r) => r.name,\n        sortKey: \"name\",\n        compare: byString(\"name\"),\n        isAlwaysVisible: true,\n        exportKeys: [\"name\"],\n      },\n      {\n        key: \"kind\",\n        header: \"Kind\",\n        renderCell: (r) => r.kind,\n        sortKey: \"kind\",\n        compare: byString(\"kind\"),\n        exportKeys: [\"kind\"],\n      },\n      {\n        key: \"status\",\n        header: \"Status\",\n        renderCell: (r) => r.status,\n        sortKey: \"status\",\n        compare: byString(\"status\"),\n        exportKeys: [\"status\"],\n      },\n      {\n        key: \"region\",\n        header: \"Region\",\n        renderCell: (r) => r.region,\n        exportKeys: [\"region\"],\n      },\n      {\n        key: \"cpu\",\n        header: \"CPU\",\n        renderCell: (r) => r.cpu,\n        align: \"end\",\n        width: 90,\n        sortKey: \"cpu\",\n        compare: byNumber(\"cpu\"),\n        exportKeys: [\"cpu\"],\n      },\n      {\n        key: \"memory\",\n        header: \"Memory\",\n        renderCell: (r) => `${r.memoryGiB} GiB`,\n        align: \"end\",\n        width: 110,\n        sortKey: \"memory\",\n        compare: byNumber(\"memoryGiB\"),\n        exportKeys: [\"memory_gib\"],\n      },\n      {\n        key: \"createdAt\",\n        header: \"Created\",\n        renderCell: (r) => r.createdAt,\n        width: 130,\n        sortKey: \"createdAt\",\n        compare: byString(\"createdAt\"),\n        exportKeys: [\"created_at\"],\n      },\n    ]}\n    idKey=\"id\"\n    onSortChange={fn()}\n    csvExport={{\n      supportedKeys: [\"name\", \"kind\", \"status\", \"region\", \"cpu\", \"memory_gib\"],\n      onExport: fn(async (_keys: string[]) => {}),\n      notice: \"The export includes at most 1,000 rows.\",\n    }}\n  />\n);",
+          "template": [
+            "const CsvExport = () => (\n  <DataGrid",
+            {
+              "kind": "attr",
+              "arg": "data",
+              "text": "\n    data={makeResources(30)}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "columns",
+              "text": "\n    columns={[\n      {\n        key: \"name\",\n        header: \"Name\",\n        renderCell: (r) => r.name,\n        sortKey: \"name\",\n        compare: byString(\"name\"),\n        isAlwaysVisible: true,\n        exportKeys: [\"name\"],\n      },\n      {\n        key: \"kind\",\n        header: \"Kind\",\n        renderCell: (r) => r.kind,\n        sortKey: \"kind\",\n        compare: byString(\"kind\"),\n        exportKeys: [\"kind\"],\n      },\n      {\n        key: \"status\",\n        header: \"Status\",\n        renderCell: (r) => r.status,\n        sortKey: \"status\",\n        compare: byString(\"status\"),\n        exportKeys: [\"status\"],\n      },\n      {\n        key: \"region\",\n        header: \"Region\",\n        renderCell: (r) => r.region,\n        exportKeys: [\"region\"],\n      },\n      {\n        key: \"cpu\",\n        header: \"CPU\",\n        renderCell: (r) => r.cpu,\n        align: \"end\",\n        width: 90,\n        sortKey: \"cpu\",\n        compare: byNumber(\"cpu\"),\n        exportKeys: [\"cpu\"],\n      },\n      {\n        key: \"memory\",\n        header: \"Memory\",\n        renderCell: (r) => `${r.memoryGiB} GiB`,\n        align: \"end\",\n        width: 110,\n        sortKey: \"memory\",\n        compare: byNumber(\"memoryGiB\"),\n        exportKeys: [\"memory_gib\"],\n      },\n      {\n        key: \"createdAt\",\n        header: \"Created\",\n        renderCell: (r) => r.createdAt,\n        width: 130,\n        sortKey: \"createdAt\",\n        compare: byString(\"createdAt\"),\n        exportKeys: [\"created_at\"],\n      },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "idKey",
+              "text": "\n    idKey=\"id\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onSortChange",
+              "text": "\n    onSortChange={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "csvExport",
+              "text": "\n    csvExport={{\n      supportedKeys: [\"name\", \"kind\", \"status\", \"region\", \"cpu\", \"memory_gib\"],\n      onExport: fn(async (_keys: string[]) => {}),\n      notice: \"The export includes at most 1,000 rows.\",\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "data",
+                "columns",
+                "idKey",
+                "onSortChange",
+                "csvExport"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "warning": "Incomplete snippet: `makeResources`, `byString`, `byNumber` could not be resolved statically."
+        },
+        "components-datagrid--server-pagination": {
+          "id": "components-datagrid--server-pagination",
+          "name": "Server Pagination",
+          "snippet": "const ServerPagination = () => {\n  const [page, setPage] = useState(1);\n  const [pageSize, setPageSize] = useState(10);\n  return (\n    <DataGrid<Resource>\n      columns={[\n        {\n          key: \"name\",\n          header: \"Name\",\n          renderCell: (r) => r.name,\n          sortKey: \"name\",\n          compare: byString(\"name\"),\n          isAlwaysVisible: true,\n          exportKeys: [\"name\"],\n        },\n        {\n          key: \"kind\",\n          header: \"Kind\",\n          renderCell: (r) => r.kind,\n          sortKey: \"kind\",\n          compare: byString(\"kind\"),\n          exportKeys: [\"kind\"],\n        },\n        {\n          key: \"status\",\n          header: \"Status\",\n          renderCell: (r) => r.status,\n          sortKey: \"status\",\n          compare: byString(\"status\"),\n          exportKeys: [\"status\"],\n        },\n        {\n          key: \"region\",\n          header: \"Region\",\n          renderCell: (r) => r.region,\n          exportKeys: [\"region\"],\n        },\n        {\n          key: \"cpu\",\n          header: \"CPU\",\n          renderCell: (r) => r.cpu,\n          align: \"end\",\n          width: 90,\n          sortKey: \"cpu\",\n          compare: byNumber(\"cpu\"),\n          exportKeys: [\"cpu\"],\n        },\n        {\n          key: \"memory\",\n          header: \"Memory\",\n          renderCell: (r) => `${r.memoryGiB} GiB`,\n          align: \"end\",\n          width: 110,\n          sortKey: \"memory\",\n          compare: byNumber(\"memoryGiB\"),\n          exportKeys: [\"memory_gib\"],\n        },\n        {\n          key: \"createdAt\",\n          header: \"Created\",\n          renderCell: (r) => r.createdAt,\n          width: 130,\n          sortKey: \"createdAt\",\n          compare: byString(\"createdAt\"),\n          exportKeys: [\"created_at\"],\n        },\n      ]} idKey=\"id\" onSortChange={fn()}\n      data={MANY_RESOURCES.slice((page - 1) * pageSize, page * pageSize)}\n      pagination={{\n        page,\n        pageSize,\n        totalItems: MANY_RESOURCES.length,\n        onChange: (nextPage, nextSize) => {\n          setPage(nextPage);\n          setPageSize(nextSize);\n        },\n      }}\n    />\n  );\n};",
+          "template": [
+            "const ServerPagination = () => {\n  const [page, setPage] = useState(1);\n  const [pageSize, setPageSize] = useState(10);\n  return (\n    <DataGrid<Resource>",
+            {
+              "kind": "attr",
+              "arg": "columns",
+              "text": "\n      columns={[\n        {\n          key: \"name\",\n          header: \"Name\",\n          renderCell: (r) => r.name,\n          sortKey: \"name\",\n          compare: byString(\"name\"),\n          isAlwaysVisible: true,\n          exportKeys: [\"name\"],\n        },\n        {\n          key: \"kind\",\n          header: \"Kind\",\n          renderCell: (r) => r.kind,\n          sortKey: \"kind\",\n          compare: byString(\"kind\"),\n          exportKeys: [\"kind\"],\n        },\n        {\n          key: \"status\",\n          header: \"Status\",\n          renderCell: (r) => r.status,\n          sortKey: \"status\",\n          compare: byString(\"status\"),\n          exportKeys: [\"status\"],\n        },\n        {\n          key: \"region\",\n          header: \"Region\",\n          renderCell: (r) => r.region,\n          exportKeys: [\"region\"],\n        },\n        {\n          key: \"cpu\",\n          header: \"CPU\",\n          renderCell: (r) => r.cpu,\n          align: \"end\",\n          width: 90,\n          sortKey: \"cpu\",\n          compare: byNumber(\"cpu\"),\n          exportKeys: [\"cpu\"],\n        },\n        {\n          key: \"memory\",\n          header: \"Memory\",\n          renderCell: (r) => `${r.memoryGiB} GiB`,\n          align: \"end\",\n          width: 110,\n          sortKey: \"memory\",\n          compare: byNumber(\"memoryGiB\"),\n          exportKeys: [\"memory_gib\"],\n        },\n        {\n          key: \"createdAt\",\n          header: \"Created\",\n          renderCell: (r) => r.createdAt,\n          width: 130,\n          sortKey: \"createdAt\",\n          compare: byString(\"createdAt\"),\n          exportKeys: [\"created_at\"],\n        },\n      ]}",
+              "space": "\n      "
+            },
+            {
+              "kind": "attr",
+              "arg": "idKey",
+              "text": " idKey=\"id\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "onSortChange",
+              "text": " onSortChange={fn()}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "data",
+                "pagination",
+                "columns",
+                "idKey",
+                "onSortChange"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      data={MANY_RESOURCES.slice((page - 1) * pageSize, page * pageSize)}\n      pagination={{\n        page,\n        pageSize,\n        totalItems: MANY_RESOURCES.length,\n        onChange: (nextPage, nextSize) => {\n          setPage(nextPage);\n          setPageSize(nextSize);\n        },\n      }}\n    />\n  );\n};"
+          ],
+          "warning": "Incomplete snippet: `makeResources`, `byString`, `byNumber` could not be resolved statically."
+        },
+        "components-datagrid--narrow-container": {
+          "id": "components-datagrid--narrow-container",
+          "name": "Narrow Container",
+          "snippet": "const NarrowContainer = () => <div style={{ width: 360, overflow: \"hidden\" }}>\n  <DataGrid<Resource>\n    data={makeResources(240)}\n    columns={[\n      {\n        key: \"name\",\n        header: \"Name\",\n        renderCell: (r) => r.name,\n        sortKey: \"name\",\n        compare: byString(\"name\"),\n        isAlwaysVisible: true,\n        exportKeys: [\"name\"],\n      },\n      {\n        key: \"kind\",\n        header: \"Kind\",\n        renderCell: (r) => r.kind,\n        sortKey: \"kind\",\n        compare: byString(\"kind\"),\n        exportKeys: [\"kind\"],\n      },\n      {\n        key: \"status\",\n        header: \"Status\",\n        renderCell: (r) => r.status,\n        sortKey: \"status\",\n        compare: byString(\"status\"),\n        exportKeys: [\"status\"],\n      },\n      {\n        key: \"region\",\n        header: \"Region\",\n        renderCell: (r) => r.region,\n        exportKeys: [\"region\"],\n      },\n      {\n        key: \"cpu\",\n        header: \"CPU\",\n        renderCell: (r) => r.cpu,\n        align: \"end\",\n        width: 90,\n        sortKey: \"cpu\",\n        compare: byNumber(\"cpu\"),\n        exportKeys: [\"cpu\"],\n      },\n      {\n        key: \"memory\",\n        header: \"Memory\",\n        renderCell: (r) => `${r.memoryGiB} GiB`,\n        align: \"end\",\n        width: 110,\n        sortKey: \"memory\",\n        compare: byNumber(\"memoryGiB\"),\n        exportKeys: [\"memory_gib\"],\n      },\n      {\n        key: \"createdAt\",\n        header: \"Created\",\n        renderCell: (r) => r.createdAt,\n        width: 130,\n        sortKey: \"createdAt\",\n        compare: byString(\"createdAt\"),\n        exportKeys: [\"created_at\"],\n      },\n    ]}\n    idKey=\"id\"\n    onSortChange={fn()}\n    columnSettings={{ onOverridesChange: fn() }}\n  />\n</div>;",
+          "template": [
+            "const NarrowContainer = () => <div style={{ width: 360, overflow: \"hidden\" }}>\n  <DataGrid<Resource>",
+            {
+              "kind": "attr",
+              "arg": "data",
+              "text": "\n    data={makeResources(240)}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "columns",
+              "text": "\n    columns={[\n      {\n        key: \"name\",\n        header: \"Name\",\n        renderCell: (r) => r.name,\n        sortKey: \"name\",\n        compare: byString(\"name\"),\n        isAlwaysVisible: true,\n        exportKeys: [\"name\"],\n      },\n      {\n        key: \"kind\",\n        header: \"Kind\",\n        renderCell: (r) => r.kind,\n        sortKey: \"kind\",\n        compare: byString(\"kind\"),\n        exportKeys: [\"kind\"],\n      },\n      {\n        key: \"status\",\n        header: \"Status\",\n        renderCell: (r) => r.status,\n        sortKey: \"status\",\n        compare: byString(\"status\"),\n        exportKeys: [\"status\"],\n      },\n      {\n        key: \"region\",\n        header: \"Region\",\n        renderCell: (r) => r.region,\n        exportKeys: [\"region\"],\n      },\n      {\n        key: \"cpu\",\n        header: \"CPU\",\n        renderCell: (r) => r.cpu,\n        align: \"end\",\n        width: 90,\n        sortKey: \"cpu\",\n        compare: byNumber(\"cpu\"),\n        exportKeys: [\"cpu\"],\n      },\n      {\n        key: \"memory\",\n        header: \"Memory\",\n        renderCell: (r) => `${r.memoryGiB} GiB`,\n        align: \"end\",\n        width: 110,\n        sortKey: \"memory\",\n        compare: byNumber(\"memoryGiB\"),\n        exportKeys: [\"memory_gib\"],\n      },\n      {\n        key: \"createdAt\",\n        header: \"Created\",\n        renderCell: (r) => r.createdAt,\n        width: 130,\n        sortKey: \"createdAt\",\n        compare: byString(\"createdAt\"),\n        exportKeys: [\"created_at\"],\n      },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "idKey",
+              "text": "\n    idKey=\"id\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onSortChange",
+              "text": "\n    onSortChange={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "columnSettings",
+              "text": "\n    columnSettings={{ onOverridesChange: fn() }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "data",
+                "columns",
+                "idKey",
+                "onSortChange",
+                "columnSettings"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n</div>;"
+          ],
+          "description": "In a narrow, clipping container the bottom bar wraps instead of being cut off.",
+          "warning": "Incomplete snippet: `makeResources`, `byString`, `byNumber` could not be resolved statically."
+        },
+        "components-datagrid--without-pagination": {
+          "id": "components-datagrid--without-pagination",
+          "name": "Without Pagination",
+          "snippet": "const WithoutPagination = () => (\n  <DataGrid\n    data={RESOURCES.slice(0, 5)}\n    columns={[\n      {\n        key: \"name\",\n        header: \"Name\",\n        renderCell: (r) => r.name,\n        sortKey: \"name\",\n        compare: byString(\"name\"),\n        isAlwaysVisible: true,\n        exportKeys: [\"name\"],\n      },\n      {\n        key: \"kind\",\n        header: \"Kind\",\n        renderCell: (r) => r.kind,\n        sortKey: \"kind\",\n        compare: byString(\"kind\"),\n        exportKeys: [\"kind\"],\n      },\n      {\n        key: \"status\",\n        header: \"Status\",\n        renderCell: (r) => r.status,\n        sortKey: \"status\",\n        compare: byString(\"status\"),\n        exportKeys: [\"status\"],\n      },\n      {\n        key: \"region\",\n        header: \"Region\",\n        renderCell: (r) => r.region,\n        exportKeys: [\"region\"],\n      },\n      {\n        key: \"cpu\",\n        header: \"CPU\",\n        renderCell: (r) => r.cpu,\n        align: \"end\",\n        width: 90,\n        sortKey: \"cpu\",\n        compare: byNumber(\"cpu\"),\n        exportKeys: [\"cpu\"],\n      },\n      {\n        key: \"memory\",\n        header: \"Memory\",\n        renderCell: (r) => `${r.memoryGiB} GiB`,\n        align: \"end\",\n        width: 110,\n        sortKey: \"memory\",\n        compare: byNumber(\"memoryGiB\"),\n        exportKeys: [\"memory_gib\"],\n      },\n      {\n        key: \"createdAt\",\n        header: \"Created\",\n        renderCell: (r) => r.createdAt,\n        width: 130,\n        sortKey: \"createdAt\",\n        compare: byString(\"createdAt\"),\n        exportKeys: [\"created_at\"],\n      },\n    ]}\n    idKey=\"id\"\n    onSortChange={fn()}\n    pagination={false}\n  />\n);",
+          "template": [
+            "const WithoutPagination = () => (\n  <DataGrid",
+            {
+              "kind": "attr",
+              "arg": "data",
+              "text": "\n    data={RESOURCES.slice(0, 5)}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "columns",
+              "text": "\n    columns={[\n      {\n        key: \"name\",\n        header: \"Name\",\n        renderCell: (r) => r.name,\n        sortKey: \"name\",\n        compare: byString(\"name\"),\n        isAlwaysVisible: true,\n        exportKeys: [\"name\"],\n      },\n      {\n        key: \"kind\",\n        header: \"Kind\",\n        renderCell: (r) => r.kind,\n        sortKey: \"kind\",\n        compare: byString(\"kind\"),\n        exportKeys: [\"kind\"],\n      },\n      {\n        key: \"status\",\n        header: \"Status\",\n        renderCell: (r) => r.status,\n        sortKey: \"status\",\n        compare: byString(\"status\"),\n        exportKeys: [\"status\"],\n      },\n      {\n        key: \"region\",\n        header: \"Region\",\n        renderCell: (r) => r.region,\n        exportKeys: [\"region\"],\n      },\n      {\n        key: \"cpu\",\n        header: \"CPU\",\n        renderCell: (r) => r.cpu,\n        align: \"end\",\n        width: 90,\n        sortKey: \"cpu\",\n        compare: byNumber(\"cpu\"),\n        exportKeys: [\"cpu\"],\n      },\n      {\n        key: \"memory\",\n        header: \"Memory\",\n        renderCell: (r) => `${r.memoryGiB} GiB`,\n        align: \"end\",\n        width: 110,\n        sortKey: \"memory\",\n        compare: byNumber(\"memoryGiB\"),\n        exportKeys: [\"memory_gib\"],\n      },\n      {\n        key: \"createdAt\",\n        header: \"Created\",\n        renderCell: (r) => r.createdAt,\n        width: 130,\n        sortKey: \"createdAt\",\n        compare: byString(\"createdAt\"),\n        exportKeys: [\"created_at\"],\n      },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "idKey",
+              "text": "\n    idKey=\"id\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onSortChange",
+              "text": "\n    onSortChange={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "pagination",
+              "text": "\n    pagination={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "data",
+                "columns",
+                "idKey",
+                "onSortChange",
+                "pagination"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "warning": "Incomplete snippet: `RESOURCES`, `byString`, `byNumber` could not be resolved statically."
+        },
+        "components-datagrid--loading": {
+          "id": "components-datagrid--loading",
+          "name": "Loading",
+          "snippet": "const Loading = () => (\n  <DataGrid\n    data={makeResources(30)}\n    columns={[\n      {\n        key: \"name\",\n        header: \"Name\",\n        renderCell: (r) => r.name,\n        sortKey: \"name\",\n        compare: byString(\"name\"),\n        isAlwaysVisible: true,\n        exportKeys: [\"name\"],\n      },\n      {\n        key: \"kind\",\n        header: \"Kind\",\n        renderCell: (r) => r.kind,\n        sortKey: \"kind\",\n        compare: byString(\"kind\"),\n        exportKeys: [\"kind\"],\n      },\n      {\n        key: \"status\",\n        header: \"Status\",\n        renderCell: (r) => r.status,\n        sortKey: \"status\",\n        compare: byString(\"status\"),\n        exportKeys: [\"status\"],\n      },\n      {\n        key: \"region\",\n        header: \"Region\",\n        renderCell: (r) => r.region,\n        exportKeys: [\"region\"],\n      },\n      {\n        key: \"cpu\",\n        header: \"CPU\",\n        renderCell: (r) => r.cpu,\n        align: \"end\",\n        width: 90,\n        sortKey: \"cpu\",\n        compare: byNumber(\"cpu\"),\n        exportKeys: [\"cpu\"],\n      },\n      {\n        key: \"memory\",\n        header: \"Memory\",\n        renderCell: (r) => `${r.memoryGiB} GiB`,\n        align: \"end\",\n        width: 110,\n        sortKey: \"memory\",\n        compare: byNumber(\"memoryGiB\"),\n        exportKeys: [\"memory_gib\"],\n      },\n      {\n        key: \"createdAt\",\n        header: \"Created\",\n        renderCell: (r) => r.createdAt,\n        width: 130,\n        sortKey: \"createdAt\",\n        compare: byString(\"createdAt\"),\n        exportKeys: [\"created_at\"],\n      },\n    ]}\n    idKey=\"id\"\n    onSortChange={fn()}\n    isLoading\n  />\n);",
+          "template": [
+            "const Loading = () => (\n  <DataGrid",
+            {
+              "kind": "attr",
+              "arg": "data",
+              "text": "\n    data={makeResources(30)}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "columns",
+              "text": "\n    columns={[\n      {\n        key: \"name\",\n        header: \"Name\",\n        renderCell: (r) => r.name,\n        sortKey: \"name\",\n        compare: byString(\"name\"),\n        isAlwaysVisible: true,\n        exportKeys: [\"name\"],\n      },\n      {\n        key: \"kind\",\n        header: \"Kind\",\n        renderCell: (r) => r.kind,\n        sortKey: \"kind\",\n        compare: byString(\"kind\"),\n        exportKeys: [\"kind\"],\n      },\n      {\n        key: \"status\",\n        header: \"Status\",\n        renderCell: (r) => r.status,\n        sortKey: \"status\",\n        compare: byString(\"status\"),\n        exportKeys: [\"status\"],\n      },\n      {\n        key: \"region\",\n        header: \"Region\",\n        renderCell: (r) => r.region,\n        exportKeys: [\"region\"],\n      },\n      {\n        key: \"cpu\",\n        header: \"CPU\",\n        renderCell: (r) => r.cpu,\n        align: \"end\",\n        width: 90,\n        sortKey: \"cpu\",\n        compare: byNumber(\"cpu\"),\n        exportKeys: [\"cpu\"],\n      },\n      {\n        key: \"memory\",\n        header: \"Memory\",\n        renderCell: (r) => `${r.memoryGiB} GiB`,\n        align: \"end\",\n        width: 110,\n        sortKey: \"memory\",\n        compare: byNumber(\"memoryGiB\"),\n        exportKeys: [\"memory_gib\"],\n      },\n      {\n        key: \"createdAt\",\n        header: \"Created\",\n        renderCell: (r) => r.createdAt,\n        width: 130,\n        sortKey: \"createdAt\",\n        compare: byString(\"createdAt\"),\n        exportKeys: [\"created_at\"],\n      },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "idKey",
+              "text": "\n    idKey=\"id\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onSortChange",
+              "text": "\n    onSortChange={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "isLoading",
+              "text": "\n    isLoading",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "data",
+                "columns",
+                "idKey",
+                "onSortChange",
+                "isLoading"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "warning": "Incomplete snippet: `makeResources`, `byString`, `byNumber` could not be resolved statically."
+        },
+        "components-datagrid--empty": {
+          "id": "components-datagrid--empty",
+          "name": "Empty",
+          "snippet": "const Empty = () => (\n  <DataGrid\n    data={[]}\n    columns={[\n      {\n        key: \"name\",\n        header: \"Name\",\n        renderCell: (r) => r.name,\n        sortKey: \"name\",\n        compare: byString(\"name\"),\n        isAlwaysVisible: true,\n        exportKeys: [\"name\"],\n      },\n      {\n        key: \"kind\",\n        header: \"Kind\",\n        renderCell: (r) => r.kind,\n        sortKey: \"kind\",\n        compare: byString(\"kind\"),\n        exportKeys: [\"kind\"],\n      },\n      {\n        key: \"status\",\n        header: \"Status\",\n        renderCell: (r) => r.status,\n        sortKey: \"status\",\n        compare: byString(\"status\"),\n        exportKeys: [\"status\"],\n      },\n      {\n        key: \"region\",\n        header: \"Region\",\n        renderCell: (r) => r.region,\n        exportKeys: [\"region\"],\n      },\n      {\n        key: \"cpu\",\n        header: \"CPU\",\n        renderCell: (r) => r.cpu,\n        align: \"end\",\n        width: 90,\n        sortKey: \"cpu\",\n        compare: byNumber(\"cpu\"),\n        exportKeys: [\"cpu\"],\n      },\n      {\n        key: \"memory\",\n        header: \"Memory\",\n        renderCell: (r) => `${r.memoryGiB} GiB`,\n        align: \"end\",\n        width: 110,\n        sortKey: \"memory\",\n        compare: byNumber(\"memoryGiB\"),\n        exportKeys: [\"memory_gib\"],\n      },\n      {\n        key: \"createdAt\",\n        header: \"Created\",\n        renderCell: (r) => r.createdAt,\n        width: 130,\n        sortKey: \"createdAt\",\n        compare: byString(\"createdAt\"),\n        exportKeys: [\"created_at\"],\n      },\n    ]}\n    idKey=\"id\"\n    onSortChange={fn()}\n  />\n);",
+          "template": [
+            "const Empty = () => (\n  <DataGrid",
+            {
+              "kind": "attr",
+              "arg": "data",
+              "text": "\n    data={[]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "columns",
+              "text": "\n    columns={[\n      {\n        key: \"name\",\n        header: \"Name\",\n        renderCell: (r) => r.name,\n        sortKey: \"name\",\n        compare: byString(\"name\"),\n        isAlwaysVisible: true,\n        exportKeys: [\"name\"],\n      },\n      {\n        key: \"kind\",\n        header: \"Kind\",\n        renderCell: (r) => r.kind,\n        sortKey: \"kind\",\n        compare: byString(\"kind\"),\n        exportKeys: [\"kind\"],\n      },\n      {\n        key: \"status\",\n        header: \"Status\",\n        renderCell: (r) => r.status,\n        sortKey: \"status\",\n        compare: byString(\"status\"),\n        exportKeys: [\"status\"],\n      },\n      {\n        key: \"region\",\n        header: \"Region\",\n        renderCell: (r) => r.region,\n        exportKeys: [\"region\"],\n      },\n      {\n        key: \"cpu\",\n        header: \"CPU\",\n        renderCell: (r) => r.cpu,\n        align: \"end\",\n        width: 90,\n        sortKey: \"cpu\",\n        compare: byNumber(\"cpu\"),\n        exportKeys: [\"cpu\"],\n      },\n      {\n        key: \"memory\",\n        header: \"Memory\",\n        renderCell: (r) => `${r.memoryGiB} GiB`,\n        align: \"end\",\n        width: 110,\n        sortKey: \"memory\",\n        compare: byNumber(\"memoryGiB\"),\n        exportKeys: [\"memory_gib\"],\n      },\n      {\n        key: \"createdAt\",\n        header: \"Created\",\n        renderCell: (r) => r.createdAt,\n        width: 130,\n        sortKey: \"createdAt\",\n        compare: byString(\"createdAt\"),\n        exportKeys: [\"created_at\"],\n      },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "idKey",
+              "text": "\n    idKey=\"id\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onSortChange",
+              "text": "\n    onSortChange={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "data",
+                "columns",
+                "idKey",
+                "onSortChange"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "warning": "Incomplete snippet: `byString`, `byNumber` could not be resolved statically."
+        },
+        "components-datagrid--custom-empty-state": {
+          "id": "components-datagrid--custom-empty-state",
+          "name": "Custom Empty State",
+          "snippet": "const CustomEmptyState = () => (\n  <DataGrid\n    data={[]}\n    columns={[\n      {\n        key: \"name\",\n        header: \"Name\",\n        renderCell: (r) => r.name,\n        sortKey: \"name\",\n        compare: byString(\"name\"),\n        isAlwaysVisible: true,\n        exportKeys: [\"name\"],\n      },\n      {\n        key: \"kind\",\n        header: \"Kind\",\n        renderCell: (r) => r.kind,\n        sortKey: \"kind\",\n        compare: byString(\"kind\"),\n        exportKeys: [\"kind\"],\n      },\n      {\n        key: \"status\",\n        header: \"Status\",\n        renderCell: (r) => r.status,\n        sortKey: \"status\",\n        compare: byString(\"status\"),\n        exportKeys: [\"status\"],\n      },\n      {\n        key: \"region\",\n        header: \"Region\",\n        renderCell: (r) => r.region,\n        exportKeys: [\"region\"],\n      },\n      {\n        key: \"cpu\",\n        header: \"CPU\",\n        renderCell: (r) => r.cpu,\n        align: \"end\",\n        width: 90,\n        sortKey: \"cpu\",\n        compare: byNumber(\"cpu\"),\n        exportKeys: [\"cpu\"],\n      },\n      {\n        key: \"memory\",\n        header: \"Memory\",\n        renderCell: (r) => `${r.memoryGiB} GiB`,\n        align: \"end\",\n        width: 110,\n        sortKey: \"memory\",\n        compare: byNumber(\"memoryGiB\"),\n        exportKeys: [\"memory_gib\"],\n      },\n      {\n        key: \"createdAt\",\n        header: \"Created\",\n        renderCell: (r) => r.createdAt,\n        width: 130,\n        sortKey: \"createdAt\",\n        compare: byString(\"createdAt\"),\n        exportKeys: [\"created_at\"],\n      },\n    ]}\n    idKey=\"id\"\n    onSortChange={fn()}\n    emptyState=\"No resources match the filter.\"\n  />\n);",
+          "template": [
+            "const CustomEmptyState = () => (\n  <DataGrid",
+            {
+              "kind": "attr",
+              "arg": "data",
+              "text": "\n    data={[]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "columns",
+              "text": "\n    columns={[\n      {\n        key: \"name\",\n        header: \"Name\",\n        renderCell: (r) => r.name,\n        sortKey: \"name\",\n        compare: byString(\"name\"),\n        isAlwaysVisible: true,\n        exportKeys: [\"name\"],\n      },\n      {\n        key: \"kind\",\n        header: \"Kind\",\n        renderCell: (r) => r.kind,\n        sortKey: \"kind\",\n        compare: byString(\"kind\"),\n        exportKeys: [\"kind\"],\n      },\n      {\n        key: \"status\",\n        header: \"Status\",\n        renderCell: (r) => r.status,\n        sortKey: \"status\",\n        compare: byString(\"status\"),\n        exportKeys: [\"status\"],\n      },\n      {\n        key: \"region\",\n        header: \"Region\",\n        renderCell: (r) => r.region,\n        exportKeys: [\"region\"],\n      },\n      {\n        key: \"cpu\",\n        header: \"CPU\",\n        renderCell: (r) => r.cpu,\n        align: \"end\",\n        width: 90,\n        sortKey: \"cpu\",\n        compare: byNumber(\"cpu\"),\n        exportKeys: [\"cpu\"],\n      },\n      {\n        key: \"memory\",\n        header: \"Memory\",\n        renderCell: (r) => `${r.memoryGiB} GiB`,\n        align: \"end\",\n        width: 110,\n        sortKey: \"memory\",\n        compare: byNumber(\"memoryGiB\"),\n        exportKeys: [\"memory_gib\"],\n      },\n      {\n        key: \"createdAt\",\n        header: \"Created\",\n        renderCell: (r) => r.createdAt,\n        width: 130,\n        sortKey: \"createdAt\",\n        compare: byString(\"createdAt\"),\n        exportKeys: [\"created_at\"],\n      },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "idKey",
+              "text": "\n    idKey=\"id\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onSortChange",
+              "text": "\n    onSortChange={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "emptyState",
+              "text": "\n    emptyState=\"No resources match the filter.\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "data",
+                "columns",
+                "idKey",
+                "onSortChange",
+                "emptyState"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "warning": "Incomplete snippet: `byString`, `byNumber` could not be resolved statically."
+        },
+        "components-datagrid--settings-modal": {
+          "id": "components-datagrid--settings-modal",
+          "name": "Settings Modal",
+          "snippet": "const SettingsModal = function Render() {\n  const [isOpen, setIsOpen] = useState(false);\n  return (\n    <>\n      <Button label=\"Open settings\" onClick={() => setIsOpen(true)} />\n      <DataGridSettingsModal\n        isOpen={isOpen}\n        onOpenChange={setIsOpen}\n        columns={COLUMNS.map((column) => ({\n          key: column.key,\n          label: String(column.header),\n          isAlwaysVisible: column.isAlwaysVisible,\n        }))}\n        visibleColumnKeys={[\"name\", \"kind\", \"status\", \"cpu\"]}\n        onApply={fn()}\n      />\n    </>\n  );\n};",
+          "template": [
+            "const SettingsModal = function Render() {\n  const [isOpen, setIsOpen] = useState(false);\n  return (\n    <>\n      <Button label=\"Open settings\" onClick={() => setIsOpen(true)} />\n      <DataGridSettingsModal\n        isOpen={isOpen}\n        onOpenChange={setIsOpen}\n        columns={COLUMNS.map((column) => ({\n          key: column.key,\n          label: String(column.header),\n          isAlwaysVisible: column.isAlwaysVisible,\n        }))}\n        visibleColumnKeys={[\"name\", \"kind\", \"status\", \"cpu\"]}\n        onApply={fn()}\n      />\n    </>\n  );\n};"
+          ],
+          "warning": "Incomplete snippet: `makeResources`, `byString`, `byNumber` could not be resolved statically."
+        },
+        "components-datagrid--export-modal": {
+          "id": "components-datagrid--export-modal",
+          "name": "Export Modal",
+          "snippet": "const ExportModal = function Render() {\n  const [isOpen, setIsOpen] = useState(false);\n  return (\n    <>\n      <Button label=\"Open export\" onClick={() => setIsOpen(true)} />\n      <DataGridExportModal\n        isOpen={isOpen}\n        onOpenChange={setIsOpen}\n        columns={COLUMNS.map((column) => ({\n          key: column.key,\n          label: String(column.header),\n          exportKeys: column.exportKeys ?? [],\n        }))}\n        supportedKeys={[\"name\", \"kind\", \"status\", \"cpu\"]}\n        onExport={fn()}\n      />\n    </>\n  );\n};",
+          "template": [
+            "const ExportModal = function Render() {\n  const [isOpen, setIsOpen] = useState(false);\n  return (\n    <>\n      <Button label=\"Open export\" onClick={() => setIsOpen(true)} />\n      <DataGridExportModal\n        isOpen={isOpen}\n        onOpenChange={setIsOpen}\n        columns={COLUMNS.map((column) => ({\n          key: column.key,\n          label: String(column.header),\n          exportKeys: column.exportKeys ?? [],\n        }))}\n        supportedKeys={[\"name\", \"kind\", \"status\", \"cpu\"]}\n        onExport={fn()}\n      />\n    </>\n  );\n};"
+          ],
+          "warning": "Incomplete snippet: `makeResources`, `byString`, `byNumber` could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,1286 @@
+{
+  "components": {
+    "form-controls-textinput": {
+      "id": "form-controls-textinput",
+      "path": "./src/formControls/TextInput/TextInput.stories.tsx",
+      "name": "TextInput",
+      "description": "TextInput on its own and inside `Form.Item`. On its own it is named by\n`aria-label` and, without `value`, keeps its own state, as antd's\ncontrols do. Inside an item, the item owns the label, the help text and the\nmessage, and supplies the value (src/formControls).",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "TextInput",
+        "exportName": "TextInput",
+        "filePath": "src/formControls/TextInput/index.ts",
+        "props": {
+          "ref": {
+            "name": "ref",
+            "required": false,
+            "type": {
+              "name": "Ref<HTMLInputElement> | undefined"
+            },
+            "description": "Ref forwarded to the root element",
+            "defaultValue": null,
+            "parent": {
+              "name": "TextInputProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/TextInput/TextInput.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TextInputProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/TextInput/TextInput.d.ts"
+              }
+            ]
+          },
+          "type": {
+            "name": "type",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"text\" | \"password\" | \"email\" | \"search\" | \"tel\" | \"url\"",
+              "value": [
+                {
+                  "value": "\"text\""
+                },
+                {
+                  "value": "\"password\""
+                },
+                {
+                  "value": "\"email\""
+                },
+                {
+                  "value": "\"search\""
+                },
+                {
+                  "value": "\"tel\""
+                },
+                {
+                  "value": "\"url\""
+                }
+              ]
+            },
+            "description": "The HTML input type. `email`, `tel` and `url` also bring up the matching\ntouch keyboard (email, phone pad, URL); `search` makes the field a search\nbox (pair it with `enterKeyHint=\"search\"` for a Search key).",
+            "defaultValue": {
+              "value": "'text'"
+            },
+            "parent": {
+              "name": "TextInputProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/TextInput/TextInput.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TextInputProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/TextInput/TextInput.d.ts"
+              }
+            ]
+          },
+          "isReadOnly": {
+            "name": "isReadOnly",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the input is read-only.\nThe value is shown at full opacity and still submits with the form, but\ncannot be edited. Unlike `isDisabled`, a read-only input is not dimmed and\nkeeps its form value — use it for a value the user should see and send\nbut not change. `isDisabled` takes precedence when both are set.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "TextInputProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/TextInput/TextInput.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TextInputProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/TextInput/TextInput.d.ts"
+              }
+            ]
+          },
+          "disabledMessage": {
+            "name": "disabledMessage",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Explains why the input is disabled. When set together with `isDisabled`,\nthe input shows a tooltip with this text on hover and keyboard focus, and\nstays focusable (via `aria-disabled`) so the reason is discoverable by\nkeyboard and assistive technology. The field cannot be edited (it becomes\nread-only) while disabled.\n\nUse this instead of wrapping a disabled input in `Tooltip`, so the reason\nis attached to the field itself.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TextInputProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/TextInput/TextInput.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TextInputProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/TextInput/TextInput.d.ts"
+              }
+            ]
+          },
+          "startIcon": {
+            "name": "startIcon",
+            "required": false,
+            "type": {
+              "name": "ReactNode | IconType"
+            },
+            "description": "Icon to display at the start of the input.\nAccepts a ReactNode (e.g. `<Icon icon={SearchIcon} />`) or an SVG icon component directly.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TextInputProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/TextInput/TextInput.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TextInputProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/TextInput/TextInput.d.ts"
+              }
+            ]
+          },
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"lg\" | \"md\" | \"sm\"",
+              "value": [
+                {
+                  "value": "\"lg\""
+                },
+                {
+                  "value": "\"md\""
+                },
+                {
+                  "value": "\"sm\""
+                }
+              ]
+            },
+            "description": "The size of the input.\n- 'sm': Compact size (18px height)\n- 'md': Default size (26px height)",
+            "defaultValue": {
+              "value": "'md'"
+            },
+            "parent": {
+              "name": "TextInputProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/TextInput/TextInput.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TextInputProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/TextInput/TextInput.d.ts"
+              }
+            ]
+          },
+          "changeAction": {
+            "name": "changeAction",
+            "required": false,
+            "type": {
+              "name": "(value: string, e: ChangeEvent<HTMLInputElement, Element>) => void | Promise<void>"
+            },
+            "description": "Async action on change. Fires after onChange if not prevented.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TextInputProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/TextInput/TextInput.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TextInputProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/TextInput/TextInput.d.ts"
+              }
+            ]
+          },
+          "isLoading": {
+            "name": "isLoading",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the input is in a loading state.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "TextInputProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/TextInput/TextInput.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TextInputProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/TextInput/TextInput.d.ts"
+              }
+            ]
+          },
+          "placeholder": {
+            "name": "placeholder",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Placeholder text shown when the input is empty.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TextInputProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/TextInput/TextInput.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TextInputProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/TextInput/TextInput.d.ts"
+              }
+            ]
+          },
+          "width": {
+            "name": "width",
+            "required": false,
+            "type": {
+              "name": "SizeValue | undefined"
+            },
+            "description": "Width of the field. Numbers are treated as pixels, strings are used as-is\n(e.g. `'100%'`). Sizes the whole field (label, control, and status) so they\nstay aligned, unlike setting width via `controlXstyle`/`controlClassName`/`controlStyle`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TextInputProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/TextInput/TextInput.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TextInputProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/TextInput/TextInput.d.ts"
+              }
+            ]
+          },
+          "hasClear": {
+            "name": "hasClear",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to show a clear button when a value is set.\nWhen clicked, resets the value to an empty string and returns focus to the input.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "TextInputProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/TextInput/TextInput.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TextInputProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/TextInput/TextInput.d.ts"
+              }
+            ]
+          },
+          "hasAutoFocus": {
+            "name": "hasAutoFocus",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to automatically focus the input on mount.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "TextInputProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/TextInput/TextInput.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TextInputProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/TextInput/TextInput.d.ts"
+              }
+            ]
+          },
+          "htmlName": {
+            "name": "htmlName",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "The HTML name attribute for the input.\nUseful for form submissions.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TextInputProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/TextInput/TextInput.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TextInputProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/TextInput/TextInput.d.ts"
+              }
+            ]
+          },
+          "onEnter": {
+            "name": "onEnter",
+            "required": false,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "Callback fired when the user presses the Enter key.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TextInputProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/TextInput/TextInput.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TextInputProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/TextInput/TextInput.d.ts"
+              }
+            ]
+          },
+          "onKeyDown": {
+            "name": "onKeyDown",
+            "required": false,
+            "type": {
+              "name": "(e: KeyboardEvent<HTMLInputElement>) => void"
+            },
+            "description": "Callback fired on keydown events on the input.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TextInputProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/TextInput/TextInput.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TextInputProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/TextInput/TextInput.d.ts"
+              }
+            ]
+          },
+          "autoComplete": {
+            "name": "autoComplete",
+            "required": false,
+            "type": {
+              "name": "HTMLInputAutoCompleteAttribute | undefined"
+            },
+            "description": "The native `autocomplete` attribute, forwarded to the input unchanged.\nThe value stays React-controlled regardless — this only hints the\nbrowser/password manager's suggestion behavior (e.g. `'off'` for a\nsession-scoped field that must not reuse a prior value).",
+            "defaultValue": null,
+            "parent": {
+              "name": "TextInputProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/TextInput/TextInput.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TextInputProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/TextInput/TextInput.d.ts"
+              }
+            ]
+          },
+          "hasSpellCheck": {
+            "name": "hasSpellCheck",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether misspelled words are underlined (the native `spellcheck`).\nUnset, the browser decides.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TextInputProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/TextInput/TextInput.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TextInputProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/TextInput/TextInput.d.ts"
+              }
+            ]
+          },
+          "enterKeyHint": {
+            "name": "enterKeyHint",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"enter\" | \"done\" | \"go\" | \"next\" | \"previous\" | \"search\" | \"send\"",
+              "value": [
+                {
+                  "value": "\"enter\""
+                },
+                {
+                  "value": "\"done\""
+                },
+                {
+                  "value": "\"go\""
+                },
+                {
+                  "value": "\"next\""
+                },
+                {
+                  "value": "\"previous\""
+                },
+                {
+                  "value": "\"search\""
+                },
+                {
+                  "value": "\"send\""
+                }
+              ]
+            },
+            "description": "What the Return key of a touch keyboard says (the native `enterkeyhint`).\nIt only labels the key: what Enter does stays with the field's own\nhandlers.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TextEntryTraitProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/textEntryTraits.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TextEntryTraitProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/textEntryTraits.d.ts"
+              }
+            ]
+          },
+          "inputMode": {
+            "name": "inputMode",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"none\" | \"text\" | \"tel\" | \"url\" | \"email\" | \"numeric\" | \"decimal\" | \"search\"",
+              "value": [
+                {
+                  "value": "\"none\""
+                },
+                {
+                  "value": "\"text\""
+                },
+                {
+                  "value": "\"tel\""
+                },
+                {
+                  "value": "\"url\""
+                },
+                {
+                  "value": "\"email\""
+                },
+                {
+                  "value": "\"numeric\""
+                },
+                {
+                  "value": "\"decimal\""
+                },
+                {
+                  "value": "\"search\""
+                }
+              ]
+            },
+            "description": "Which touch keyboard the field asks for (the native `inputmode`),\nwithout changing what the field accepts.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TextEntryTraitProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/textEntryTraits.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TextEntryTraitProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/textEntryTraits.d.ts"
+              }
+            ]
+          },
+          "autoCapitalize": {
+            "name": "autoCapitalize",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"off\" | \"none\" | \"on\" | \"sentences\" | \"words\" | \"characters\"",
+              "value": [
+                {
+                  "value": "\"off\""
+                },
+                {
+                  "value": "\"none\""
+                },
+                {
+                  "value": "\"on\""
+                },
+                {
+                  "value": "\"sentences\""
+                },
+                {
+                  "value": "\"words\""
+                },
+                {
+                  "value": "\"characters\""
+                }
+              ]
+            },
+            "description": "When a touch keyboard capitalizes as you type (the native\n`autocapitalize`).",
+            "defaultValue": null,
+            "parent": {
+              "name": "TextEntryTraitProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/textEntryTraits.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TextEntryTraitProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/textEntryTraits.d.ts"
+              }
+            ]
+          },
+          "hasAutoCorrect": {
+            "name": "hasAutoCorrect",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether a touch keyboard corrects words as you type (the native\n`autocorrect`).",
+            "defaultValue": null,
+            "parent": {
+              "name": "TextEntryTraitProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/textEntryTraits.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TextEntryTraitProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/textEntryTraits.d.ts"
+              }
+            ]
+          },
+          "containerXstyle": {
+            "name": "containerXstyle",
+            "required": false,
+            "type": {
+              "name": "StyleXStyles"
+            },
+            "description": "StyleX styles for the field container (the Field box around the label,\ncontrol, and status). Has no effect where no Field box renders: inside\nInputGroup (style the InputGroup instead) and in a `horizontal-labels`\nFormLayout.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FieldContainerStyleProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "FieldContainerStyleProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
+              }
+            ]
+          },
+          "containerClassName": {
+            "name": "containerClassName",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Class name for the field container. Same targeting as `containerXstyle`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FieldContainerStyleProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "FieldContainerStyleProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
+              }
+            ]
+          },
+          "containerStyle": {
+            "name": "containerStyle",
+            "required": false,
+            "type": {
+              "name": "CSSProperties"
+            },
+            "description": "Inline styles for the field container. Same targeting as `containerXstyle`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FieldContainerStyleProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "FieldContainerStyleProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
+              }
+            ]
+          },
+          "controlXstyle": {
+            "name": "controlXstyle",
+            "required": false,
+            "type": {
+              "name": "StyleXStyles"
+            },
+            "description": "StyleX styles for the visual control box: the element that paints the\nfield border and background and holds its icons and end controls. Never\nthe native input.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FieldControlStyleProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "FieldControlStyleProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
+              }
+            ]
+          },
+          "controlClassName": {
+            "name": "controlClassName",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Class name for the visual control box.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FieldControlStyleProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "FieldControlStyleProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
+              }
+            ]
+          },
+          "controlStyle": {
+            "name": "controlStyle",
+            "required": false,
+            "type": {
+              "name": "CSSProperties"
+            },
+            "description": "Inline styles for the visual control box.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FieldControlStyleProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "FieldControlStyleProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
+              }
+            ]
+          },
+          "status": {
+            "name": "status",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"error\" | \"warning\" | \"\"",
+              "value": [
+                {
+                  "value": "\"error\""
+                },
+                {
+                  "value": "\"warning\""
+                },
+                {
+                  "value": "\"\""
+                }
+              ]
+            },
+            "description": "The border state. Inside a `Form.Item` it follows the item's validation\nunless set here.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormControlProps",
+              "fileName": "src/formControls/formControl.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FormControlProps",
+                "fileName": "src/formControls/formControl.tsx"
+              }
+            ]
+          },
+          "disabled": {
+            "name": "disabled",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Set by `<Form disabled>` through `Form.Item`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormControlProps",
+              "fileName": "src/formControls/formControl.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FormControlProps",
+                "fileName": "src/formControls/formControl.tsx"
+              }
+            ]
+          },
+          "value": {
+            "name": "value",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "TextInputProps",
+              "fileName": "src/formControls/TextInput/TextInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/formControls/TextInput/TextInput.tsx"
+              }
+            ]
+          },
+          "defaultValue": {
+            "name": "defaultValue",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "The starting value when `value` is not set (uncontrolled), as in antd.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TextInputProps",
+              "fileName": "src/formControls/TextInput/TextInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/formControls/TextInput/TextInput.tsx"
+              }
+            ]
+          },
+          "onChange": {
+            "name": "onChange",
+            "required": false,
+            "type": {
+              "name": "(value: string, e: ChangeEvent<HTMLInputElement, Element>) => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "TextInputProps",
+              "fileName": "src/formControls/TextInput/TextInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/formControls/TextInput/TextInput.tsx"
+              }
+            ]
+          },
+          "maxLength": {
+            "name": "maxLength",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "The native limit on the text's length, as antd's Input takes. Astryx\npasses it to the `<input>` but does not declare it.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TextInputProps",
+              "fileName": "src/formControls/TextInput/TextInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/formControls/TextInput/TextInput.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "ref": {
+          "name": "ref",
+          "description": "Ref forwarded to the root element",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "Ref<HTMLInputElement> | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "Ref<HTMLInputElement> | undefined"
+            }
+          }
+        },
+        "type": {
+          "name": "type",
+          "description": "The HTML input type. `email`, `tel` and `url` also bring up the matching\ntouch keyboard (email, phone pad, URL); `search` makes the field a search\nbox (pair it with `enterKeyHint=\"search\"` for a Search key).",
+          "type": {
+            "required": false,
+            "raw": "\"text\" | \"password\" | \"email\" | \"search\" | \"tel\" | \"url\"",
+            "name": "enum",
+            "value": [
+              "text",
+              "password",
+              "email",
+              "search",
+              "tel",
+              "url"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"text\" | \"password\" | \"email\" | \"search\" | \"tel\" | \"url\""
+            },
+            "defaultValue": {
+              "summary": "'text'"
+            }
+          }
+        },
+        "isReadOnly": {
+          "name": "isReadOnly",
+          "description": "Whether the input is read-only.\nThe value is shown at full opacity and still submits with the form, but\ncannot be edited. Unlike `isDisabled`, a read-only input is not dimmed and\nkeeps its form value — use it for a value the user should see and send\nbut not change. `isDisabled` takes precedence when both are set.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "disabledMessage": {
+          "name": "disabledMessage",
+          "description": "Explains why the input is disabled. When set together with `isDisabled`,\nthe input shows a tooltip with this text on hover and keyboard focus, and\nstays focusable (via `aria-disabled`) so the reason is discoverable by\nkeyboard and assistive technology. The field cannot be edited (it becomes\nread-only) while disabled.\n\nUse this instead of wrapping a disabled input in `Tooltip`, so the reason\nis attached to the field itself.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "startIcon": {
+          "name": "startIcon",
+          "description": "Icon to display at the start of the input.\nAccepts a ReactNode (e.g. `<Icon icon={SearchIcon} />`) or an SVG icon component directly.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode | IconType"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode | IconType"
+            }
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "The size of the input.\n- 'sm': Compact size (18px height)\n- 'md': Default size (26px height)",
+          "type": {
+            "required": false,
+            "raw": "\"lg\" | \"md\" | \"sm\"",
+            "name": "enum",
+            "value": [
+              "lg",
+              "md",
+              "sm"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"lg\" | \"md\" | \"sm\""
+            },
+            "defaultValue": {
+              "summary": "'md'"
+            }
+          }
+        },
+        "changeAction": {
+          "name": "changeAction",
+          "description": "Async action on change. Fires after onChange if not prevented.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(value: string, e: ChangeEvent<HTMLInputElement, Element>) => void | Promise<void>"
+          },
+          "table": {
+            "type": {
+              "summary": "(value: string, e: ChangeEvent<HTMLInputElement, Element>) => void | Promise<void>"
+            }
+          }
+        },
+        "isLoading": {
+          "name": "isLoading",
+          "description": "Whether the input is in a loading state.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "placeholder": {
+          "name": "placeholder",
+          "description": "Placeholder text shown when the input is empty.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "width": {
+          "name": "width",
+          "description": "Width of the field. Numbers are treated as pixels, strings are used as-is\n(e.g. `'100%'`). Sizes the whole field (label, control, and status) so they\nstay aligned, unlike setting width via `controlXstyle`/`controlClassName`/`controlStyle`.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "SizeValue | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "SizeValue | undefined"
+            }
+          }
+        },
+        "hasClear": {
+          "name": "hasClear",
+          "description": "Whether to show a clear button when a value is set.\nWhen clicked, resets the value to an empty string and returns focus to the input.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "hasAutoFocus": {
+          "name": "hasAutoFocus",
+          "description": "Whether to automatically focus the input on mount.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "htmlName": {
+          "name": "htmlName",
+          "description": "The HTML name attribute for the input.\nUseful for form submissions.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "onEnter": {
+          "name": "onEnter",
+          "description": "Callback fired when the user presses the Enter key.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        },
+        "onKeyDown": {
+          "name": "onKeyDown",
+          "description": "Callback fired on keydown events on the input.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(e: KeyboardEvent<HTMLInputElement>) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(e: KeyboardEvent<HTMLInputElement>) => void"
+            }
+          }
+        },
+        "autoComplete": {
+          "name": "autoComplete",
+          "description": "The native `autocomplete` attribute, forwarded to the input unchanged.\nThe value stays React-controlled regardless — this only hints the\nbrowser/password manager's suggestion behavior (e.g. `'off'` for a\nsession-scoped field that must not reuse a prior value).",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "HTMLInputAutoCompleteAttribute | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "HTMLInputAutoCompleteAttribute | undefined"
+            }
+          }
+        },
+        "hasSpellCheck": {
+          "name": "hasSpellCheck",
+          "description": "Whether misspelled words are underlined (the native `spellcheck`).\nUnset, the browser decides.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "enterKeyHint": {
+          "name": "enterKeyHint",
+          "description": "What the Return key of a touch keyboard says (the native `enterkeyhint`).\nIt only labels the key: what Enter does stays with the field's own\nhandlers.",
+          "type": {
+            "required": false,
+            "raw": "\"enter\" | \"done\" | \"go\" | \"next\" | \"previous\" | \"search\" | \"send\"",
+            "name": "enum",
+            "value": [
+              "enter",
+              "done",
+              "go",
+              "next",
+              "previous",
+              "search",
+              "send"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"enter\" | \"done\" | \"go\" | \"next\" | \"previous\" | \"search\" | \"send\""
+            }
+          }
+        },
+        "inputMode": {
+          "name": "inputMode",
+          "description": "Which touch keyboard the field asks for (the native `inputmode`),\nwithout changing what the field accepts.",
+          "type": {
+            "required": false,
+            "raw": "\"none\" | \"text\" | \"tel\" | \"url\" | \"email\" | \"numeric\" | \"decimal\" | \"search\"",
+            "name": "enum",
+            "value": [
+              "none",
+              "text",
+              "tel",
+              "url",
+              "email",
+              "numeric",
+              "decimal",
+              "search"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"none\" | \"text\" | \"tel\" | \"url\" | \"email\" | \"numeric\" | \"decimal\" | \"search\""
+            }
+          }
+        },
+        "autoCapitalize": {
+          "name": "autoCapitalize",
+          "description": "When a touch keyboard capitalizes as you type (the native\n`autocapitalize`).",
+          "type": {
+            "required": false,
+            "raw": "\"off\" | \"none\" | \"on\" | \"sentences\" | \"words\" | \"characters\"",
+            "name": "enum",
+            "value": [
+              "off",
+              "none",
+              "on",
+              "sentences",
+              "words",
+              "characters"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"off\" | \"none\" | \"on\" | \"sentences\" | \"words\" | \"characters\""
+            }
+          }
+        },
+        "hasAutoCorrect": {
+          "name": "hasAutoCorrect",
+          "description": "Whether a touch keyboard corrects words as you type (the native\n`autocorrect`).",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "containerXstyle": {
+          "name": "containerXstyle",
+          "description": "StyleX styles for the field container (the Field box around the label,\ncontrol, and status). Has no effect where no Field box renders: inside\nInputGroup (style the InputGroup instead) and in a `horizontal-labels`\nFormLayout.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "StyleXStyles"
+          },
+          "table": {
+            "type": {
+              "summary": "StyleXStyles"
+            }
+          }
+        },
+        "containerClassName": {
+          "name": "containerClassName",
+          "description": "Class name for the field container. Same targeting as `containerXstyle`.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "containerStyle": {
+          "name": "containerStyle",
+          "description": "Inline styles for the field container. Same targeting as `containerXstyle`.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "CSSProperties"
+          },
+          "table": {
+            "type": {
+              "summary": "CSSProperties"
+            }
+          }
+        },
+        "controlXstyle": {
+          "name": "controlXstyle",
+          "description": "StyleX styles for the visual control box: the element that paints the\nfield border and background and holds its icons and end controls. Never\nthe native input.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "StyleXStyles"
+          },
+          "table": {
+            "type": {
+              "summary": "StyleXStyles"
+            }
+          }
+        },
+        "controlClassName": {
+          "name": "controlClassName",
+          "description": "Class name for the visual control box.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "controlStyle": {
+          "name": "controlStyle",
+          "description": "Inline styles for the visual control box.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "CSSProperties"
+          },
+          "table": {
+            "type": {
+              "summary": "CSSProperties"
+            }
+          }
+        },
+        "status": {
+          "name": "status",
+          "description": "The border state. Inside a `Form.Item` it follows the item's validation\nunless set here.",
+          "type": {
+            "required": false,
+            "raw": "\"error\" | \"warning\" | \"\"",
+            "name": "enum",
+            "value": [
+              "error",
+              "warning",
+              ""
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"error\" | \"warning\" | \"\""
+            }
+          }
+        },
+        "disabled": {
+          "name": "disabled",
+          "description": "Set by `<Form disabled>` through `Form.Item`.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "value": {
+          "name": "value",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "defaultValue": {
+          "name": "defaultValue",
+          "description": "The starting value when `value` is not set (uncontrolled), as in antd.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "onChange": {
+          "name": "onChange",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(value: string, e: ChangeEvent<HTMLInputElement, Element>) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(value: string, e: ChangeEvent<HTMLInputElement, Element>) => void"
+            }
+          }
+        },
+        "maxLength": {
+          "name": "maxLength",
+          "description": "The native limit on the text's length, as antd's Input takes. Astryx\npasses it to the `<input>` but does not declare it.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        }
+      }
+    }
+  }
+}

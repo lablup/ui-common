@@ -1,0 +1,1537 @@
+{
+  "components": {
+    "form-controls-datetimeinput": {
+      "id": "form-controls-datetimeinput",
+      "path": "./src/formControls/DateTimeInput/DateTimeInput.stories.tsx",
+      "name": "DateTimeInput",
+      "description": "DateTimeInput on its own and inside `Form.Item`. On its own it is named by\n`aria-label` and, without `value`, keeps its own state, as antd's\ncontrols do. Inside an item, the item owns the label, the help text and the\nmessage, and supplies the value (src/formControls).",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "DateTimeInput",
+        "exportName": "DateTimeInput",
+        "filePath": "src/formControls/DateTimeInput/index.ts",
+        "props": {
+          "ref": {
+            "name": "ref",
+            "required": false,
+            "type": {
+              "name": "Ref<HTMLInputElement> | undefined"
+            },
+            "description": "Ref forwarded to the date input element",
+            "defaultValue": null,
+            "parent": {
+              "name": "DateTimeInputProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/DateTimeInput/DateTimeInput.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "DateTimeInputProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/DateTimeInput/DateTimeInput.d.ts"
+              }
+            ]
+          },
+          "disabledMessage": {
+            "name": "disabledMessage",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Explains why the input is disabled. When set together with\n`isDisabled`, the input shows a tooltip with this text on hover and\nkeyboard focus, and the date and time fields are described by it, so the\nreason is discoverable by keyboard and assistive technology. Typing and\ncalendar activation stay blocked.\n\nUse this instead of wrapping a disabled input in `Tooltip`, so the\nreason is tied to the field.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DateTimeInputProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/DateTimeInput/DateTimeInput.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "DateTimeInputProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/DateTimeInput/DateTimeInput.d.ts"
+              }
+            ]
+          },
+          "changeAction": {
+            "name": "changeAction",
+            "required": false,
+            "type": {
+              "name": "(value: ISODateTimeString | undefined) => void | Promise<void>"
+            },
+            "description": "Async action on change. Fires after onChange.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DateTimeInputProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/DateTimeInput/DateTimeInput.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "DateTimeInputProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/DateTimeInput/DateTimeInput.d.ts"
+              }
+            ]
+          },
+          "isLoading": {
+            "name": "isLoading",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the input is in a loading state.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "DateTimeInputProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/DateTimeInput/DateTimeInput.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "DateTimeInputProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/DateTimeInput/DateTimeInput.d.ts"
+              }
+            ]
+          },
+          "min": {
+            "name": "min",
+            "required": false,
+            "type": {
+              "name": "ISODateTimeString"
+            },
+            "description": "Minimum selectable datetime in ISO format.\nConstrains both date and time selection.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DateTimeInputProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/DateTimeInput/DateTimeInput.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "DateTimeInputProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/DateTimeInput/DateTimeInput.d.ts"
+              }
+            ]
+          },
+          "max": {
+            "name": "max",
+            "required": false,
+            "type": {
+              "name": "ISODateTimeString"
+            },
+            "description": "Maximum selectable datetime in ISO format.\nConstrains both date and time selection.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DateTimeInputProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/DateTimeInput/DateTimeInput.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "DateTimeInputProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/DateTimeInput/DateTimeInput.d.ts"
+              }
+            ]
+          },
+          "dateConstraints": {
+            "name": "dateConstraints",
+            "required": false,
+            "type": {
+              "name": "readonly ((date: Date) => boolean)[]",
+              "element": {
+                "name": "(date: Date) => boolean"
+              }
+            },
+            "description": "Custom date constraint functions.\nDate is disabled in the calendar if ANY function returns false.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DateTimeInputProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/DateTimeInput/DateTimeInput.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "DateTimeInputProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/DateTimeInput/DateTimeInput.d.ts"
+              }
+            ]
+          },
+          "hasSeconds": {
+            "name": "hasSeconds",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to include seconds in the time portion.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "DateTimeInputProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/DateTimeInput/DateTimeInput.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "DateTimeInputProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/DateTimeInput/DateTimeInput.d.ts"
+              }
+            ]
+          },
+          "hourFormat": {
+            "name": "hourFormat",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"12h\" | \"24h\"",
+              "value": [
+                {
+                  "value": "\"12h\""
+                },
+                {
+                  "value": "\"24h\""
+                }
+              ]
+            },
+            "description": "Hour display format: '12h' with the locale's day period, or '24h'.\nWhen unset, follows the `InternationalizationProvider` locale's hour\ncycle (`en-US` 12-hour, `en-GB` 24-hour); a per-user preference rides on\nthe locale tag (`en-US-u-hc-h23`).",
+            "defaultValue": {
+              "value": "the locale's hour cycle"
+            },
+            "parent": {
+              "name": "DateTimeInputProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/DateTimeInput/DateTimeInput.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "DateTimeInputProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/DateTimeInput/DateTimeInput.d.ts"
+              }
+            ]
+          },
+          "timeIncrement": {
+            "name": "timeIncrement",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "1 | 5 | 10 | 15 | 30",
+              "value": [
+                {
+                  "value": "1"
+                },
+                {
+                  "value": "5"
+                },
+                {
+                  "value": "10"
+                },
+                {
+                  "value": "15"
+                },
+                {
+                  "value": "30"
+                }
+              ]
+            },
+            "description": "Minute step for the time field. Astryx's typed field uses it for arrow-key\nstepping. The default value permits the native time picker; a non-default\nvalue retains the Astryx time field because iOS does not apply native\n`step` as picker cadence. Ignored by the Astryx touch sheet.",
+            "defaultValue": {
+              "value": "1"
+            },
+            "parent": {
+              "name": "DateTimeInputProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/DateTimeInput/DateTimeInput.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "DateTimeInputProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/DateTimeInput/DateTimeInput.d.ts"
+              }
+            ]
+          },
+          "timeOptionInterval": {
+            "name": "timeOptionInterval",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "5 | 10 | 15 | 30 | 60",
+              "value": [
+                {
+                  "value": "5"
+                },
+                {
+                  "value": "10"
+                },
+                {
+                  "value": "15"
+                },
+                {
+                  "value": "30"
+                },
+                {
+                  "value": "60"
+                }
+              ]
+            },
+            "description": "Minute cadence for a dropdown of preset times on the desktop time field. Set\nit to turn the time field into a combobox listing every valid time at that\ncadence (`60` gives the 12 AM - 11 PM list, `15` a quarter-hour list).\n\nOmitted, the desktop time field stays a plain text input: typed entry and\narrow-key stepping only, with no combobox semantics added to the\naccessibility tree. Typed entry keeps working when the dropdown is on — the\nlist is a shortcut, not a restriction, so a time between two options can\nstill be typed.\n\nSetting this prop retains Astryx's typed/combobox time field even when\n`nativePicker` otherwise selects native controls, because the OS picker has\nno equivalent preset list. The Astryx touch sheet uses wheels instead.\nIndependent of `timeIncrement`, which governs arrow-key stepping.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DateTimeInputProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/DateTimeInput/DateTimeInput.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "DateTimeInputProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/DateTimeInput/DateTimeInput.d.ts"
+              }
+            ]
+          },
+          "hasClear": {
+            "name": "hasClear",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to show a clear button when a value is set.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "DateTimeInputProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/DateTimeInput/DateTimeInput.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "DateTimeInputProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/DateTimeInput/DateTimeInput.d.ts"
+              }
+            ]
+          },
+          "placeholder": {
+            "name": "placeholder",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Placeholder text shown in the date portion when no date is selected. A\ncaller placeholder replaces the calendar format hint.",
+            "defaultValue": {
+              "value": "\"Select a date\""
+            },
+            "parent": {
+              "name": "DateTimeInputProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/DateTimeInput/DateTimeInput.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "DateTimeInputProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/DateTimeInput/DateTimeInput.d.ts"
+              }
+            ]
+          },
+          "calendar": {
+            "name": "calendar",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"gregory\" | \"iso8601\" | \"buddhist\" | \"roc\" | \"japanese\" | \"persian\" | \"indian\" | \"hebrew\" | \"chinese\" | \"dangi\" | \"coptic\" | \"ethiopic\" | \"ethioaa\" | \"islamic-civil\" | \"islamic-tbla\" | \"islamic-umalqura\"",
+              "value": [
+                {
+                  "value": "\"gregory\""
+                },
+                {
+                  "value": "\"iso8601\""
+                },
+                {
+                  "value": "\"buddhist\""
+                },
+                {
+                  "value": "\"roc\""
+                },
+                {
+                  "value": "\"japanese\""
+                },
+                {
+                  "value": "\"persian\""
+                },
+                {
+                  "value": "\"indian\""
+                },
+                {
+                  "value": "\"hebrew\""
+                },
+                {
+                  "value": "\"chinese\""
+                },
+                {
+                  "value": "\"dangi\""
+                },
+                {
+                  "value": "\"coptic\""
+                },
+                {
+                  "value": "\"ethiopic\""
+                },
+                {
+                  "value": "\"ethioaa\""
+                },
+                {
+                  "value": "\"islamic-civil\""
+                },
+                {
+                  "value": "\"islamic-tbla\""
+                },
+                {
+                  "value": "\"islamic-umalqura\""
+                }
+              ]
+            },
+            "description": "The calendar the date field reads and writes typed dates in, such as\n`'persian'`, `'hebrew'`, or `'buddhist'`. `value`, `onChange`, `min`, and\n`max` stay Gregorian ISO datetimes in every calendar. People type a date\nthe way the locale writes it in this calendar, and the committed date\ntext uses it. Years are years of this calendar, so set `min` and `max` to\ncatch a year typed in the wrong calendar. Calendars other than `gregory`,\n`iso8601`, `buddhist`, `roc`, and `japanese` need `Temporal`, native or a\npolyfill the application loads; without it the field uses the Gregorian\ncalendar.",
+            "defaultValue": {
+              "value": "the InternationalizationProvider's calendar, else `'gregory'`"
+            },
+            "parent": {
+              "name": "DateTimeInputProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/DateTimeInput/DateTimeInput.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "DateTimeInputProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/DateTimeInput/DateTimeInput.d.ts"
+              }
+            ]
+          },
+          "timePlaceholder": {
+            "name": "timePlaceholder",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Placeholder text shown in the time portion when no time is selected.\nOn touch, this appears in the closed time segment before a time is chosen.",
+            "defaultValue": {
+              "value": "\"Select a time\""
+            },
+            "parent": {
+              "name": "DateTimeInputProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/DateTimeInput/DateTimeInput.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "DateTimeInputProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/DateTimeInput/DateTimeInput.d.ts"
+              }
+            ]
+          },
+          "timeLabel": {
+            "name": "timeLabel",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Accessible label for the time portion of the field. Defaults to\n`\"{label} time\"` so it is tied to the field's own label and localizable,\nrather than a hardcoded English \"Time\".",
+            "defaultValue": null,
+            "parent": {
+              "name": "DateTimeInputProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/DateTimeInput/DateTimeInput.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "DateTimeInputProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/DateTimeInput/DateTimeInput.d.ts"
+              }
+            ]
+          },
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"sm\" | \"md\" | \"lg\"",
+              "value": [
+                {
+                  "value": "\"sm\""
+                },
+                {
+                  "value": "\"md\""
+                },
+                {
+                  "value": "\"lg\""
+                }
+              ]
+            },
+            "description": "The size of the inputs.",
+            "defaultValue": {
+              "value": "'md'"
+            },
+            "parent": {
+              "name": "DateTimeInputProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/DateTimeInput/DateTimeInput.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "DateTimeInputProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/DateTimeInput/DateTimeInput.d.ts"
+              }
+            ]
+          },
+          "onEntryErrorChange": {
+            "name": "onEntryErrorChange",
+            "required": false,
+            "type": {
+              "name": "(error: DateInputEntryError | null) => void"
+            },
+            "description": "Called each time the date segment's rejection of typed text changes, with\n`null` when the rejection ends. `kind` is `'unreadable'`, `'incomplete'`,\n`'nonexistent'` (a date the calendar does not have), `'outOfRange'`\n(before the date of `min` or after the date of `max`), or `'unavailable'`\n(a day `dateConstraints` rules out). `text` is the typed text, and `date`\nis the Gregorian ISO date the text names, for `'outOfRange'` and\n`'unavailable'`.\n\nIt also runs when a new `min`, `max`, `dateConstraints`, or `value`, a\ncalendar pick, disabling the field, or Enter or blur changes the\nrejection, and never twice for the same rejection. It reports `null` when\nthe typed field leaves while its rejection stands, as when a presentation\nor pointer change shows the native or touch picker. Passing it lets an\n`error` `status` word the rejection (see `status`). A rejection that\nstarts under an unchanged error message announces that message once. The\nnative and touch pickers take no typed text, so they report no rejection.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DateTimeInputProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/DateTimeInput/DateTimeInput.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "DateTimeInputProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/DateTimeInput/DateTimeInput.d.ts"
+              }
+            ]
+          },
+          "entryErrorBehavior": {
+            "name": "entryErrorBehavior",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"complete\" | \"blur-or-enter\"",
+              "value": [
+                {
+                  "value": "\"complete\""
+                },
+                {
+                  "value": "\"blur-or-enter\""
+                }
+              ]
+            },
+            "description": "When both segments show their own entry errors: a typed date or time that\nthe field rejects. It sets when the error shows, not when validation\nruns, so it is not React Aria's `validationBehavior` (native versus ARIA\nvalidation). It does not change a caller's `status`.\n\n- `'complete'` — a complete typed date the calendar does not have or that\n  is out of range, and a complete typed time outside the range, show at\n  once. A time the native control reports outside the range shows at\n  once. Other rejected text shows at Enter or blur.\n- `'blur-or-enter'` — every rejection waits for Enter or blur in its\n  segment. The message, `aria-invalid`, the invalid styling, the\n  announcement, and the date segment's `onEntryErrorChange` report then\n  appear together. An edit that the field accepts or that empties the\n  segment clears the error at once. An edit that leaves the entry wrong\n  keeps the shown error until the next Enter or blur.\n\nA date that the native control refuses shows at Enter or blur under both\nvalues.",
+            "defaultValue": {
+              "value": "the nearest FormLayout's `defaultEntryErrorBehavior`, else `'complete'`"
+            },
+            "parent": {
+              "name": "DateTimeInputProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/DateTimeInput/DateTimeInput.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "DateTimeInputProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/DateTimeInput/DateTimeInput.d.ts"
+              }
+            ]
+          },
+          "width": {
+            "name": "width",
+            "required": false,
+            "type": {
+              "name": "SizeValue | undefined"
+            },
+            "description": "Width of the field. Numbers are treated as pixels, strings are used as-is\n(e.g. `'100%'`). Sizes the whole field (label, control, and status) so they\nstay aligned, unlike setting width via `containerXstyle` or `controlXstyle`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DateTimeInputProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/DateTimeInput/DateTimeInput.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "DateTimeInputProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/DateTimeInput/DateTimeInput.d.ts"
+              }
+            ]
+          },
+          "numberOfMonths": {
+            "name": "numberOfMonths",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "1 | 2",
+              "value": [
+                {
+                  "value": "1"
+                },
+                {
+                  "value": "2"
+                }
+              ]
+            },
+            "description": "Number of months to display in the desktop calendar popover. Ignored on the\nmobile touch sheet, whose Date panel always shows one swipe-paged month at a\ntime.",
+            "defaultValue": {
+              "value": "1"
+            },
+            "parent": {
+              "name": "DateTimeInputProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/DateTimeInput/DateTimeInput.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "DateTimeInputProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/DateTimeInput/DateTimeInput.d.ts"
+              }
+            ]
+          },
+          "weekStartsOn": {
+            "name": "weekStartsOn",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "0 | 1 | 2 | 3 | 4 | 5 | 6 | \"sun\" | \"mon\" | \"tue\" | \"wed\" | \"thu\" | \"fri\" | \"sat\"",
+              "value": [
+                {
+                  "value": "0"
+                },
+                {
+                  "value": "1"
+                },
+                {
+                  "value": "2"
+                },
+                {
+                  "value": "3"
+                },
+                {
+                  "value": "4"
+                },
+                {
+                  "value": "5"
+                },
+                {
+                  "value": "6"
+                },
+                {
+                  "value": "\"sun\""
+                },
+                {
+                  "value": "\"mon\""
+                },
+                {
+                  "value": "\"tue\""
+                },
+                {
+                  "value": "\"wed\""
+                },
+                {
+                  "value": "\"thu\""
+                },
+                {
+                  "value": "\"fri\""
+                },
+                {
+                  "value": "\"sat\""
+                }
+              ]
+            },
+            "description": "First day of week in the calendar. Accepts a number\n(0 = Sunday … 6 = Saturday) or a three-letter day name ('sun'–'sat',\ncase-insensitive).",
+            "defaultValue": {
+              "value": "0"
+            },
+            "parent": {
+              "name": "DateTimeInputProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/DateTimeInput/DateTimeInput.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "DateTimeInputProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/DateTimeInput/DateTimeInput.d.ts"
+              }
+            ]
+          },
+          "nativePicker": {
+            "name": "nativePicker",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"touch\" | \"always\" | \"never\"",
+              "value": [
+                {
+                  "value": "\"touch\""
+                },
+                {
+                  "value": "\"always\""
+                },
+                {
+                  "value": "\"never\""
+                }
+              ]
+            },
+            "description": "When date and time picking are handed to the browser/OS instead of Astryx's\ncalendar and time surfaces.\n\n- `'touch'` (default): native date and time inputs on a coarse primary\n  pointer; Astryx's typed fields and popovers otherwise\n- `'always'`: native date and time inputs wherever the browser supports them\n- `'never'`: Astryx's own surfaces everywhere — typed fields on a fine\n  pointer and the coordinated Date/Time bottom sheet on a coarse pointer\n\nNative pickers cannot express `numberOfMonths`, `weekStartsOn`,\n`dateConstraints`, or `timeOptionInterval`. Calendar-only options are\nignored in native mode and constraints are enforced on commit. The native\ntime control is used for the default minute-precision contract; requesting\n`hasSeconds`, a non-default `timeIncrement`, or `timeOptionInterval` keeps\nAstryx's time field because iOS cannot represent those behaviors faithfully.\n`min` / `max` are forwarded to each native control as hints and enforced in\nJavaScript. `hourFormat` formats the closed value; the OS picker follows the\nuser's locale.\n\nIn a calendar other than `gregory` or `iso8601`, `'touch'` and `'always'`\nuse Astryx's popovers on a fine pointer and the bottom sheet on a coarse\npointer.",
+            "defaultValue": {
+              "value": "'touch'"
+            },
+            "parent": {
+              "name": "DateTimeInputProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/DateTimeInput/DateTimeInput.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "DateTimeInputProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/DateTimeInput/DateTimeInput.d.ts"
+              }
+            ]
+          },
+          "presentation": {
+            "name": "presentation",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"adaptive-bottom-sheet\" | \"adaptive-native\" | \"bottom-sheet\" | \"native\" | \"popover\"",
+              "value": [
+                {
+                  "value": "\"adaptive-bottom-sheet\""
+                },
+                {
+                  "value": "\"adaptive-native\""
+                },
+                {
+                  "value": "\"bottom-sheet\""
+                },
+                {
+                  "value": "\"native\""
+                },
+                {
+                  "value": "\"popover\""
+                }
+              ]
+            },
+            "description": "Which surfaces collect the date and time (`spec:AST-043` FR1). Every\nvalue opens pickers; the typed-fields-only `'text-input'` belongs to\n`TimeInput`.\n\n- `'popover'`: Astryx's typed fields + popovers on every pointer\n- `'bottom-sheet'`: Astryx's bottom-sheet date/time wheels on every pointer\n- `'native'`: browser/OS date and time pickers on every pointer, with no\n  Astryx fallback (FR2), except in a calendar other than `gregory` or\n  `iso8601`, where it is `'adaptive-bottom-sheet'` and warns in\n  development\n- `'adaptive-bottom-sheet'`: popovers on a fine pointer, bottom sheet on\n  a coarse pointer\n- `'adaptive-native'` (default): popovers on a fine pointer, browser/OS\n  pickers on a coarse pointer, keeping the released per-segment Astryx\n  fallbacks (seconds, non-default `timeIncrement`, `timeOptionInterval`)\n  where a native control cannot express the value (FR2), and the bottom\n  sheet in a calendar other than `gregory` or `iso8601`",
+            "defaultValue": {
+              "value": "'adaptive-native'"
+            },
+            "parent": {
+              "name": "DateTimeInputProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/DateTimeInput/DateTimeInput.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "DateTimeInputProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/DateTimeInput/DateTimeInput.d.ts"
+              }
+            ]
+          },
+          "containerXstyle": {
+            "name": "containerXstyle",
+            "required": false,
+            "type": {
+              "name": "StyleXStyles"
+            },
+            "description": "StyleX styles for the field container (the Field box around the label,\ncontrol, and status). Has no effect where no Field box renders: inside\nInputGroup (style the InputGroup instead) and in a `horizontal-labels`\nFormLayout.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FieldContainerStyleProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "FieldContainerStyleProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
+              }
+            ]
+          },
+          "containerClassName": {
+            "name": "containerClassName",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Class name for the field container. Same targeting as `containerXstyle`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FieldContainerStyleProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "FieldContainerStyleProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
+              }
+            ]
+          },
+          "containerStyle": {
+            "name": "containerStyle",
+            "required": false,
+            "type": {
+              "name": "CSSProperties"
+            },
+            "description": "Inline styles for the field container. Same targeting as `containerXstyle`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FieldContainerStyleProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "FieldContainerStyleProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
+              }
+            ]
+          },
+          "controlXstyle": {
+            "name": "controlXstyle",
+            "required": false,
+            "type": {
+              "name": "StyleXStyles"
+            },
+            "description": "StyleX styles for the visual control box: the element that paints the\nfield border and background and holds its icons and end controls. Never\nthe native input.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FieldControlStyleProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "FieldControlStyleProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
+              }
+            ]
+          },
+          "controlClassName": {
+            "name": "controlClassName",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Class name for the visual control box.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FieldControlStyleProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "FieldControlStyleProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
+              }
+            ]
+          },
+          "controlStyle": {
+            "name": "controlStyle",
+            "required": false,
+            "type": {
+              "name": "CSSProperties"
+            },
+            "description": "Inline styles for the visual control box.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FieldControlStyleProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "FieldControlStyleProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
+              }
+            ]
+          },
+          "status": {
+            "name": "status",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"error\" | \"warning\" | \"\"",
+              "value": [
+                {
+                  "value": "\"error\""
+                },
+                {
+                  "value": "\"warning\""
+                },
+                {
+                  "value": "\"\""
+                }
+              ]
+            },
+            "description": "The border state. Inside a `Form.Item` it follows the item's validation\nunless set here.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormControlProps",
+              "fileName": "src/formControls/formControl.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FormControlProps",
+                "fileName": "src/formControls/formControl.tsx"
+              }
+            ]
+          },
+          "disabled": {
+            "name": "disabled",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Set by `<Form disabled>` through `Form.Item`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormControlProps",
+              "fileName": "src/formControls/formControl.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FormControlProps",
+                "fileName": "src/formControls/formControl.tsx"
+              }
+            ]
+          },
+          "value": {
+            "name": "value",
+            "required": false,
+            "type": {
+              "name": "ISODateTimeString"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DateTimeInputProps",
+              "fileName": "src/formControls/DateTimeInput/DateTimeInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/formControls/DateTimeInput/DateTimeInput.tsx"
+              }
+            ]
+          },
+          "defaultValue": {
+            "name": "defaultValue",
+            "required": false,
+            "type": {
+              "name": "ISODateTimeString"
+            },
+            "description": "The starting value when `value` is not set (uncontrolled), as in antd.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DateTimeInputProps",
+              "fileName": "src/formControls/DateTimeInput/DateTimeInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/formControls/DateTimeInput/DateTimeInput.tsx"
+              }
+            ]
+          },
+          "onChange": {
+            "name": "onChange",
+            "required": false,
+            "type": {
+              "name": "(value: ISODateTimeString | undefined) => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DateTimeInputProps",
+              "fileName": "src/formControls/DateTimeInput/DateTimeInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/formControls/DateTimeInput/DateTimeInput.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "ref": {
+          "name": "ref",
+          "description": "Ref forwarded to the date input element",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "Ref<HTMLInputElement> | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "Ref<HTMLInputElement> | undefined"
+            }
+          }
+        },
+        "disabledMessage": {
+          "name": "disabledMessage",
+          "description": "Explains why the input is disabled. When set together with\n`isDisabled`, the input shows a tooltip with this text on hover and\nkeyboard focus, and the date and time fields are described by it, so the\nreason is discoverable by keyboard and assistive technology. Typing and\ncalendar activation stay blocked.\n\nUse this instead of wrapping a disabled input in `Tooltip`, so the\nreason is tied to the field.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "changeAction": {
+          "name": "changeAction",
+          "description": "Async action on change. Fires after onChange.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(value: ISODateTimeString | undefined) => void | Promise<void>"
+          },
+          "table": {
+            "type": {
+              "summary": "(value: ISODateTimeString | undefined) => void | Promise<void>"
+            }
+          }
+        },
+        "isLoading": {
+          "name": "isLoading",
+          "description": "Whether the input is in a loading state.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "min": {
+          "name": "min",
+          "description": "Minimum selectable datetime in ISO format.\nConstrains both date and time selection.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ISODateTimeString"
+          },
+          "table": {
+            "type": {
+              "summary": "ISODateTimeString"
+            }
+          }
+        },
+        "max": {
+          "name": "max",
+          "description": "Maximum selectable datetime in ISO format.\nConstrains both date and time selection.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ISODateTimeString"
+          },
+          "table": {
+            "type": {
+              "summary": "ISODateTimeString"
+            }
+          }
+        },
+        "dateConstraints": {
+          "name": "dateConstraints",
+          "description": "Custom date constraint functions.\nDate is disabled in the calendar if ANY function returns false.",
+          "type": {
+            "required": false,
+            "raw": "readonly ((date: Date) => boolean)[]",
+            "name": "array",
+            "value": {
+              "name": "function",
+              "value": "(date: Date) => boolean"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "readonly ((date: Date) => boolean)[]"
+            }
+          }
+        },
+        "hasSeconds": {
+          "name": "hasSeconds",
+          "description": "Whether to include seconds in the time portion.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "hourFormat": {
+          "name": "hourFormat",
+          "description": "Hour display format: '12h' with the locale's day period, or '24h'.\nWhen unset, follows the `InternationalizationProvider` locale's hour\ncycle (`en-US` 12-hour, `en-GB` 24-hour); a per-user preference rides on\nthe locale tag (`en-US-u-hc-h23`).",
+          "type": {
+            "required": false,
+            "raw": "\"12h\" | \"24h\"",
+            "name": "enum",
+            "value": [
+              "12h",
+              "24h"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"12h\" | \"24h\""
+            },
+            "defaultValue": {
+              "summary": "the locale's hour cycle"
+            }
+          }
+        },
+        "timeIncrement": {
+          "name": "timeIncrement",
+          "description": "Minute step for the time field. Astryx's typed field uses it for arrow-key\nstepping. The default value permits the native time picker; a non-default\nvalue retains the Astryx time field because iOS does not apply native\n`step` as picker cadence. Ignored by the Astryx touch sheet.",
+          "type": {
+            "required": false,
+            "raw": "1 | 5 | 10 | 15 | 30",
+            "name": "enum",
+            "value": [
+              1,
+              5,
+              10,
+              15,
+              30
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "1 | 5 | 10 | 15 | 30"
+            },
+            "defaultValue": {
+              "summary": "1"
+            }
+          }
+        },
+        "timeOptionInterval": {
+          "name": "timeOptionInterval",
+          "description": "Minute cadence for a dropdown of preset times on the desktop time field. Set\nit to turn the time field into a combobox listing every valid time at that\ncadence (`60` gives the 12 AM - 11 PM list, `15` a quarter-hour list).\n\nOmitted, the desktop time field stays a plain text input: typed entry and\narrow-key stepping only, with no combobox semantics added to the\naccessibility tree. Typed entry keeps working when the dropdown is on — the\nlist is a shortcut, not a restriction, so a time between two options can\nstill be typed.\n\nSetting this prop retains Astryx's typed/combobox time field even when\n`nativePicker` otherwise selects native controls, because the OS picker has\nno equivalent preset list. The Astryx touch sheet uses wheels instead.\nIndependent of `timeIncrement`, which governs arrow-key stepping.",
+          "type": {
+            "required": false,
+            "raw": "5 | 10 | 15 | 30 | 60",
+            "name": "enum",
+            "value": [
+              5,
+              10,
+              15,
+              30,
+              60
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "5 | 10 | 15 | 30 | 60"
+            }
+          }
+        },
+        "hasClear": {
+          "name": "hasClear",
+          "description": "Whether to show a clear button when a value is set.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "placeholder": {
+          "name": "placeholder",
+          "description": "Placeholder text shown in the date portion when no date is selected. A\ncaller placeholder replaces the calendar format hint.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"Select a date\""
+            }
+          }
+        },
+        "calendar": {
+          "name": "calendar",
+          "description": "The calendar the date field reads and writes typed dates in, such as\n`'persian'`, `'hebrew'`, or `'buddhist'`. `value`, `onChange`, `min`, and\n`max` stay Gregorian ISO datetimes in every calendar. People type a date\nthe way the locale writes it in this calendar, and the committed date\ntext uses it. Years are years of this calendar, so set `min` and `max` to\ncatch a year typed in the wrong calendar. Calendars other than `gregory`,\n`iso8601`, `buddhist`, `roc`, and `japanese` need `Temporal`, native or a\npolyfill the application loads; without it the field uses the Gregorian\ncalendar.",
+          "type": {
+            "required": false,
+            "raw": "\"gregory\" | \"iso8601\" | \"buddhist\" | \"roc\" | \"japanese\" | \"persian\" | \"indian\" | \"hebrew\" | \"chinese\" | \"dangi\" | \"coptic\" | \"ethiopic\" | \"ethioaa\" | \"islamic-civil\" | \"islamic-tbla\" | \"islamic-umalqura\"",
+            "name": "enum",
+            "value": [
+              "gregory",
+              "iso8601",
+              "buddhist",
+              "roc",
+              "japanese",
+              "persian",
+              "indian",
+              "hebrew",
+              "chinese",
+              "dangi",
+              "coptic",
+              "ethiopic",
+              "ethioaa",
+              "islamic-civil",
+              "islamic-tbla",
+              "islamic-umalqura"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"gregory\" | \"iso8601\" | \"buddhist\" | \"roc\" | \"japanese\" | \"persian\" | \"indian\" | \"hebrew\" | \"chinese\" | \"dangi\" | \"coptic\" | \"ethiopic\" | \"ethioaa\" | \"islamic-civil\" | \"islamic-tbla\" | \"islamic-umalqura\""
+            },
+            "defaultValue": {
+              "summary": "the InternationalizationProvider's calendar, else `'gregory'`"
+            }
+          }
+        },
+        "timePlaceholder": {
+          "name": "timePlaceholder",
+          "description": "Placeholder text shown in the time portion when no time is selected.\nOn touch, this appears in the closed time segment before a time is chosen.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"Select a time\""
+            }
+          }
+        },
+        "timeLabel": {
+          "name": "timeLabel",
+          "description": "Accessible label for the time portion of the field. Defaults to\n`\"{label} time\"` so it is tied to the field's own label and localizable,\nrather than a hardcoded English \"Time\".",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "The size of the inputs.",
+          "type": {
+            "required": false,
+            "raw": "\"sm\" | \"md\" | \"lg\"",
+            "name": "enum",
+            "value": [
+              "sm",
+              "md",
+              "lg"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"sm\" | \"md\" | \"lg\""
+            },
+            "defaultValue": {
+              "summary": "'md'"
+            }
+          }
+        },
+        "onEntryErrorChange": {
+          "name": "onEntryErrorChange",
+          "description": "Called each time the date segment's rejection of typed text changes, with\n`null` when the rejection ends. `kind` is `'unreadable'`, `'incomplete'`,\n`'nonexistent'` (a date the calendar does not have), `'outOfRange'`\n(before the date of `min` or after the date of `max`), or `'unavailable'`\n(a day `dateConstraints` rules out). `text` is the typed text, and `date`\nis the Gregorian ISO date the text names, for `'outOfRange'` and\n`'unavailable'`.\n\nIt also runs when a new `min`, `max`, `dateConstraints`, or `value`, a\ncalendar pick, disabling the field, or Enter or blur changes the\nrejection, and never twice for the same rejection. It reports `null` when\nthe typed field leaves while its rejection stands, as when a presentation\nor pointer change shows the native or touch picker. Passing it lets an\n`error` `status` word the rejection (see `status`). A rejection that\nstarts under an unchanged error message announces that message once. The\nnative and touch pickers take no typed text, so they report no rejection.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(error: DateInputEntryError | null) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(error: DateInputEntryError | null) => void"
+            }
+          }
+        },
+        "entryErrorBehavior": {
+          "name": "entryErrorBehavior",
+          "description": "When both segments show their own entry errors: a typed date or time that\nthe field rejects. It sets when the error shows, not when validation\nruns, so it is not React Aria's `validationBehavior` (native versus ARIA\nvalidation). It does not change a caller's `status`.\n\n- `'complete'` — a complete typed date the calendar does not have or that\n  is out of range, and a complete typed time outside the range, show at\n  once. A time the native control reports outside the range shows at\n  once. Other rejected text shows at Enter or blur.\n- `'blur-or-enter'` — every rejection waits for Enter or blur in its\n  segment. The message, `aria-invalid`, the invalid styling, the\n  announcement, and the date segment's `onEntryErrorChange` report then\n  appear together. An edit that the field accepts or that empties the\n  segment clears the error at once. An edit that leaves the entry wrong\n  keeps the shown error until the next Enter or blur.\n\nA date that the native control refuses shows at Enter or blur under both\nvalues.",
+          "type": {
+            "required": false,
+            "raw": "\"complete\" | \"blur-or-enter\"",
+            "name": "enum",
+            "value": [
+              "complete",
+              "blur-or-enter"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"complete\" | \"blur-or-enter\""
+            },
+            "defaultValue": {
+              "summary": "the nearest FormLayout's `defaultEntryErrorBehavior`, else `'complete'`"
+            }
+          }
+        },
+        "width": {
+          "name": "width",
+          "description": "Width of the field. Numbers are treated as pixels, strings are used as-is\n(e.g. `'100%'`). Sizes the whole field (label, control, and status) so they\nstay aligned, unlike setting width via `containerXstyle` or `controlXstyle`.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "SizeValue | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "SizeValue | undefined"
+            }
+          }
+        },
+        "numberOfMonths": {
+          "name": "numberOfMonths",
+          "description": "Number of months to display in the desktop calendar popover. Ignored on the\nmobile touch sheet, whose Date panel always shows one swipe-paged month at a\ntime.",
+          "type": {
+            "required": false,
+            "raw": "1 | 2",
+            "name": "enum",
+            "value": [
+              1,
+              2
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "1 | 2"
+            },
+            "defaultValue": {
+              "summary": "1"
+            }
+          }
+        },
+        "weekStartsOn": {
+          "name": "weekStartsOn",
+          "description": "First day of week in the calendar. Accepts a number\n(0 = Sunday … 6 = Saturday) or a three-letter day name ('sun'–'sat',\ncase-insensitive).",
+          "type": {
+            "required": false,
+            "raw": "0 | 1 | 2 | 3 | 4 | 5 | 6 | \"sun\" | \"mon\" | \"tue\" | \"wed\" | \"thu\" | \"fri\" | \"sat\"",
+            "name": "enum",
+            "value": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              "sun",
+              "mon",
+              "tue",
+              "wed",
+              "thu",
+              "fri",
+              "sat"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "0 | 1 | 2 | 3 | 4 | 5 | 6 | \"sun\" | \"mon\" | \"tue\" | \"wed\" | \"thu\" | \"fri\" | \"sat\""
+            },
+            "defaultValue": {
+              "summary": "0"
+            }
+          }
+        },
+        "nativePicker": {
+          "name": "nativePicker",
+          "description": "When date and time picking are handed to the browser/OS instead of Astryx's\ncalendar and time surfaces.\n\n- `'touch'` (default): native date and time inputs on a coarse primary\n  pointer; Astryx's typed fields and popovers otherwise\n- `'always'`: native date and time inputs wherever the browser supports them\n- `'never'`: Astryx's own surfaces everywhere — typed fields on a fine\n  pointer and the coordinated Date/Time bottom sheet on a coarse pointer\n\nNative pickers cannot express `numberOfMonths`, `weekStartsOn`,\n`dateConstraints`, or `timeOptionInterval`. Calendar-only options are\nignored in native mode and constraints are enforced on commit. The native\ntime control is used for the default minute-precision contract; requesting\n`hasSeconds`, a non-default `timeIncrement`, or `timeOptionInterval` keeps\nAstryx's time field because iOS cannot represent those behaviors faithfully.\n`min` / `max` are forwarded to each native control as hints and enforced in\nJavaScript. `hourFormat` formats the closed value; the OS picker follows the\nuser's locale.\n\nIn a calendar other than `gregory` or `iso8601`, `'touch'` and `'always'`\nuse Astryx's popovers on a fine pointer and the bottom sheet on a coarse\npointer.",
+          "type": {
+            "required": false,
+            "raw": "\"touch\" | \"always\" | \"never\"",
+            "name": "enum",
+            "value": [
+              "touch",
+              "always",
+              "never"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"touch\" | \"always\" | \"never\""
+            },
+            "defaultValue": {
+              "summary": "'touch'"
+            }
+          }
+        },
+        "presentation": {
+          "name": "presentation",
+          "description": "Which surfaces collect the date and time (`spec:AST-043` FR1). Every\nvalue opens pickers; the typed-fields-only `'text-input'` belongs to\n`TimeInput`.\n\n- `'popover'`: Astryx's typed fields + popovers on every pointer\n- `'bottom-sheet'`: Astryx's bottom-sheet date/time wheels on every pointer\n- `'native'`: browser/OS date and time pickers on every pointer, with no\n  Astryx fallback (FR2), except in a calendar other than `gregory` or\n  `iso8601`, where it is `'adaptive-bottom-sheet'` and warns in\n  development\n- `'adaptive-bottom-sheet'`: popovers on a fine pointer, bottom sheet on\n  a coarse pointer\n- `'adaptive-native'` (default): popovers on a fine pointer, browser/OS\n  pickers on a coarse pointer, keeping the released per-segment Astryx\n  fallbacks (seconds, non-default `timeIncrement`, `timeOptionInterval`)\n  where a native control cannot express the value (FR2), and the bottom\n  sheet in a calendar other than `gregory` or `iso8601`",
+          "type": {
+            "required": false,
+            "raw": "\"adaptive-bottom-sheet\" | \"adaptive-native\" | \"bottom-sheet\" | \"native\" | \"popover\"",
+            "name": "enum",
+            "value": [
+              "adaptive-bottom-sheet",
+              "adaptive-native",
+              "bottom-sheet",
+              "native",
+              "popover"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"adaptive-bottom-sheet\" | \"adaptive-native\" | \"bottom-sheet\" | \"native\" | \"popover\""
+            },
+            "defaultValue": {
+              "summary": "'adaptive-native'"
+            }
+          }
+        },
+        "containerXstyle": {
+          "name": "containerXstyle",
+          "description": "StyleX styles for the field container (the Field box around the label,\ncontrol, and status). Has no effect where no Field box renders: inside\nInputGroup (style the InputGroup instead) and in a `horizontal-labels`\nFormLayout.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "StyleXStyles"
+          },
+          "table": {
+            "type": {
+              "summary": "StyleXStyles"
+            }
+          }
+        },
+        "containerClassName": {
+          "name": "containerClassName",
+          "description": "Class name for the field container. Same targeting as `containerXstyle`.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "containerStyle": {
+          "name": "containerStyle",
+          "description": "Inline styles for the field container. Same targeting as `containerXstyle`.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "CSSProperties"
+          },
+          "table": {
+            "type": {
+              "summary": "CSSProperties"
+            }
+          }
+        },
+        "controlXstyle": {
+          "name": "controlXstyle",
+          "description": "StyleX styles for the visual control box: the element that paints the\nfield border and background and holds its icons and end controls. Never\nthe native input.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "StyleXStyles"
+          },
+          "table": {
+            "type": {
+              "summary": "StyleXStyles"
+            }
+          }
+        },
+        "controlClassName": {
+          "name": "controlClassName",
+          "description": "Class name for the visual control box.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "controlStyle": {
+          "name": "controlStyle",
+          "description": "Inline styles for the visual control box.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "CSSProperties"
+          },
+          "table": {
+            "type": {
+              "summary": "CSSProperties"
+            }
+          }
+        },
+        "status": {
+          "name": "status",
+          "description": "The border state. Inside a `Form.Item` it follows the item's validation\nunless set here.",
+          "type": {
+            "required": false,
+            "raw": "\"error\" | \"warning\" | \"\"",
+            "name": "enum",
+            "value": [
+              "error",
+              "warning",
+              ""
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"error\" | \"warning\" | \"\""
+            }
+          }
+        },
+        "disabled": {
+          "name": "disabled",
+          "description": "Set by `<Form disabled>` through `Form.Item`.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "value": {
+          "name": "value",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ISODateTimeString"
+          },
+          "table": {
+            "type": {
+              "summary": "ISODateTimeString"
+            }
+          }
+        },
+        "defaultValue": {
+          "name": "defaultValue",
+          "description": "The starting value when `value` is not set (uncontrolled), as in antd.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ISODateTimeString"
+          },
+          "table": {
+            "type": {
+              "summary": "ISODateTimeString"
+            }
+          }
+        },
+        "onChange": {
+          "name": "onChange",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(value: ISODateTimeString | undefined) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(value: ISODateTimeString | undefined) => void"
+            }
+          }
+        }
+      }
+    }
+  }
+}

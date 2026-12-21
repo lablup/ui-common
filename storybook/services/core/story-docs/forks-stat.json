@@ -1,0 +1,229 @@
+{
+  "components": {
+    "forks-stat": {
+      "id": "forks-stat",
+      "name": "Stat",
+      "path": "./src/forks/Stat/Stat.stories.tsx",
+      "import": "import { Stat } from '@lablup/ui-common';",
+      "stories": {
+        "forks-stat--default": {
+          "id": "forks-stat--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <Stat\n    label=\"Sessions\"\n    value=\"1,204\"\n    delta={{ value: \"-918\", direction: \"down\" }}\n    description=\"Last 7 days\"\n  />\n);",
+          "template": [
+            "const Default = () => (\n  <Stat",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Sessions\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "value",
+              "text": "\n    value=\"1,204\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "delta",
+              "text": "\n    delta={{ value: \"-918\", direction: \"down\" }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "description",
+              "text": "\n    description=\"Last 7 days\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "value",
+                "delta",
+                "description"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "forks-stat--with-delta-tooltip": {
+          "id": "forks-stat--with-delta-tooltip",
+          "name": "With Delta Tooltip",
+          "snippet": "const WithDeltaTooltip = () => (\n  <Stat\n    label=\"Sessions\"\n    value=\"1,204\"\n    delta={{ value: \"-918\", direction: \"down\" }}\n    description=\"Last 7 days\"\n    deltaTooltip=\"Previous 7 days: 2,122\"\n  />\n);",
+          "template": [
+            "const WithDeltaTooltip = () => (\n  <Stat",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Sessions\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "value",
+              "text": "\n    value=\"1,204\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "delta",
+              "text": "\n    delta={{ value: \"-918\", direction: \"down\" }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "description",
+              "text": "\n    description=\"Last 7 days\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "deltaTooltip",
+              "text": "\n    deltaTooltip=\"Previous 7 days: 2,122\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "value",
+                "delta",
+                "description",
+                "deltaTooltip"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "Hover the delta, or Tab to it, to see what it compares."
+        },
+        "forks-stat--with-positive-delta-tooltip": {
+          "id": "forks-stat--with-positive-delta-tooltip",
+          "name": "With Positive Delta Tooltip",
+          "snippet": "const WithPositiveDeltaTooltip = () => (\n  <Stat\n    label=\"Sessions\"\n    value=\"1,204\"\n    delta={{ value: \"+918\", direction: \"up\" }}\n    description=\"Last 7 days\"\n    deltaTooltip=\"Previous 7 days: 286\"\n  />\n);",
+          "template": [
+            "const WithPositiveDeltaTooltip = () => (\n  <Stat",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Sessions\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "value",
+              "text": "\n    value=\"1,204\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "delta",
+              "text": "\n    delta={{ value: \"+918\", direction: \"up\" }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "description",
+              "text": "\n    description=\"Last 7 days\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "deltaTooltip",
+              "text": "\n    deltaTooltip=\"Previous 7 days: 286\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "value",
+                "delta",
+                "description",
+                "deltaTooltip"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "An increase: the up glyph and the positive colour, with the same tooltip."
+        },
+        "forks-stat--with-delta-tooltip-and-media": {
+          "id": "forks-stat--with-delta-tooltip-and-media",
+          "name": "With Delta Tooltip And Media",
+          "snippet": "const WithDeltaTooltipAndMedia = () => (\n  <Stat\n    label=\"Sessions\"\n    value=\"1,204\"\n    delta={{ value: \"-918\", direction: \"down\" }}\n    description=\"Last 7 days\"\n    deltaTooltip=\"Previous 7 days: 2,122\"\n    media={<Sparkline />}\n  />\n);",
+          "template": [
+            "const WithDeltaTooltipAndMedia = () => (\n  <Stat",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Sessions\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "value",
+              "text": "\n    value=\"1,204\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "delta",
+              "text": "\n    delta={{ value: \"-918\", direction: \"down\" }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "description",
+              "text": "\n    description=\"Last 7 days\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "deltaTooltip",
+              "text": "\n    deltaTooltip=\"Previous 7 days: 2,122\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "media",
+              "text": "\n    media={<Sparkline />}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "value",
+                "delta",
+                "description",
+                "deltaTooltip",
+                "media"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "The sparkline stays outside the delta's tooltip.",
+          "warning": "Incomplete snippet: `Sparkline` could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

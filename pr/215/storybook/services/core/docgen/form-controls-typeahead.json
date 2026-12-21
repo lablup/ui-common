@@ -1,0 +1,1106 @@
+{
+  "components": {
+    "form-controls-typeahead": {
+      "id": "form-controls-typeahead",
+      "path": "./src/formControls/Typeahead/Typeahead.stories.tsx",
+      "name": "Typeahead",
+      "description": "Typeahead on its own and inside `Form.Item`. On its own it is named by\n`aria-label` and, without `value`, keeps its own state, as antd's\ncontrols do. Inside an item, the item owns the label, the help text and the\nmessage, and supplies the value (src/formControls).",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Typeahead",
+        "exportName": "Typeahead",
+        "filePath": "src/formControls/Typeahead/index.ts",
+        "props": {
+          "onKeyDown": {
+            "name": "onKeyDown",
+            "required": false,
+            "type": {
+              "name": "KeyboardEventHandler<HTMLElement>"
+            },
+            "description": "Key handler. Runs after the built-in key handling, so it observes every key\nand cannot cancel navigation, selection, or token editing. It receives keys\non the combobox input and on the field's other controls (the clear button\nand tokens).",
+            "defaultValue": null,
+            "parent": {
+              "name": "TypeaheadProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Typeahead/Typeahead.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TypeaheadProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Typeahead/Typeahead.d.ts"
+              }
+            ]
+          },
+          "ref": {
+            "name": "ref",
+            "required": false,
+            "type": {
+              "name": "Ref<HTMLInputElement> | undefined"
+            },
+            "description": "Ref forwarded to the combobox input.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TypeaheadProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Typeahead/Typeahead.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TypeaheadProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Typeahead/Typeahead.d.ts"
+              }
+            ]
+          },
+          "startIcon": {
+            "name": "startIcon",
+            "required": false,
+            "type": {
+              "name": "ReactNode | IconType"
+            },
+            "description": "Icon to display at the start of the input.\nAccepts a ReactNode (e.g. `<Icon icon={SearchIcon} />`) or an SVG icon component directly.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TypeaheadProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Typeahead/Typeahead.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TypeaheadProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Typeahead/Typeahead.d.ts"
+              }
+            ]
+          },
+          "width": {
+            "name": "width",
+            "required": false,
+            "type": {
+              "name": "SizeValue | undefined"
+            },
+            "description": "Width of the field. Numbers are treated as pixels, strings are used as-is\n(e.g. `'100%'`). Sizes the whole field (label, control, and status) so they\nstay aligned, unlike setting width via `xstyle`/`className`/`style`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TypeaheadProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Typeahead/Typeahead.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TypeaheadProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Typeahead/Typeahead.d.ts"
+              }
+            ]
+          },
+          "searchSource": {
+            "name": "searchSource",
+            "required": true,
+            "type": {
+              "name": "SearchSource<SearchableItem<unknown>>"
+            },
+            "description": "Search source providing items.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TypeaheadProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Typeahead/Typeahead.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TypeaheadProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Typeahead/Typeahead.d.ts"
+              }
+            ]
+          },
+          "renderItem": {
+            "name": "renderItem",
+            "required": false,
+            "type": {
+              "name": "(item: SearchableItem<unknown>) => ReactNode"
+            },
+            "description": "Render function for dropdown items. Default: TypeaheadItem.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TypeaheadProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Typeahead/Typeahead.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TypeaheadProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Typeahead/Typeahead.d.ts"
+              }
+            ]
+          },
+          "placeholder": {
+            "name": "placeholder",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Placeholder text.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TypeaheadProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Typeahead/Typeahead.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TypeaheadProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Typeahead/Typeahead.d.ts"
+              }
+            ]
+          },
+          "hasEntriesOnFocus": {
+            "name": "hasEntriesOnFocus",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Show results on focus before typing.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "TypeaheadProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Typeahead/Typeahead.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TypeaheadProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Typeahead/Typeahead.d.ts"
+              }
+            ]
+          },
+          "maxMenuItems": {
+            "name": "maxMenuItems",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Max dropdown items.",
+            "defaultValue": {
+              "value": "10"
+            },
+            "parent": {
+              "name": "TypeaheadProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Typeahead/Typeahead.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TypeaheadProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Typeahead/Typeahead.d.ts"
+              }
+            ]
+          },
+          "minQueryLength": {
+            "name": "minQueryLength",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Minimum query length before the search source is queried. Below it no\nsearch runs and the menu stays closed — useful for remote sources where\none or two characters match too much to be worth fetching.",
+            "defaultValue": {
+              "value": "1"
+            },
+            "parent": {
+              "name": "TypeaheadProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Typeahead/Typeahead.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TypeaheadProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Typeahead/Typeahead.d.ts"
+              }
+            ]
+          },
+          "emptySearchText": {
+            "name": "emptySearchText",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Content shown when the query matched nothing (`spec:AST-056` FR1).\nTakes a `ReactNode`, so a dead end can carry a link or a create row.\n\nThe message is announced in a polite live region as the text it renders,\nread from the DOM, so an element is announced as written and anything\nmarked `aria-hidden` is left out of both. Content that renders no text\nannounces nothing, matching the screen.\n\n`null` means \"not given\", exactly as `undefined` does, so it falls\nthrough to the default. Pass an empty string to render nothing.",
+            "defaultValue": {
+              "value": "'No results found'"
+            },
+            "parent": {
+              "name": "TypeaheadProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Typeahead/Typeahead.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TypeaheadProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Typeahead/Typeahead.d.ts"
+              }
+            ]
+          },
+          "disabledMessage": {
+            "name": "disabledMessage",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Explains why the input is disabled. When set together with `isDisabled`,\nthe input shows a tooltip with this text on hover and keyboard focus, and\nthe reason describes the field for assistive technology. Editing and\nselection stay blocked.\n\nUse this instead of wrapping a disabled input in `Tooltip`, so the reason\nis attached to the field itself.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TypeaheadProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Typeahead/Typeahead.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TypeaheadProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Typeahead/Typeahead.d.ts"
+              }
+            ]
+          },
+          "hasClear": {
+            "name": "hasClear",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Show clear button.",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "TypeaheadProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Typeahead/Typeahead.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TypeaheadProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Typeahead/Typeahead.d.ts"
+              }
+            ]
+          },
+          "hasAutoFocus": {
+            "name": "hasAutoFocus",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Auto-focus on mount.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "TypeaheadProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Typeahead/Typeahead.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TypeaheadProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Typeahead/Typeahead.d.ts"
+              }
+            ]
+          },
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"sm\" | \"md\" | \"lg\"",
+              "value": [
+                {
+                  "value": "\"sm\""
+                },
+                {
+                  "value": "\"md\""
+                },
+                {
+                  "value": "\"lg\""
+                }
+              ]
+            },
+            "description": "Input size.",
+            "defaultValue": {
+              "value": "'md'"
+            },
+            "parent": {
+              "name": "TypeaheadProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Typeahead/Typeahead.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TypeaheadProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Typeahead/Typeahead.d.ts"
+              }
+            ]
+          },
+          "debounceMs": {
+            "name": "debounceMs",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Debounce delay in ms before triggering search after typing.\nSet to 0 for synchronous/local search sources that don't need debouncing.",
+            "defaultValue": {
+              "value": "150"
+            },
+            "parent": {
+              "name": "TypeaheadProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Typeahead/Typeahead.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TypeaheadProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Typeahead/Typeahead.d.ts"
+              }
+            ]
+          },
+          "onChangeQuery": {
+            "name": "onChangeQuery",
+            "required": false,
+            "type": {
+              "name": "(query: string) => void"
+            },
+            "description": "Query change callback.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TypeaheadProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Typeahead/Typeahead.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TypeaheadProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Typeahead/Typeahead.d.ts"
+              }
+            ]
+          },
+          "onOpenChange": {
+            "name": "onOpenChange",
+            "required": false,
+            "type": {
+              "name": "(isOpen: boolean) => void"
+            },
+            "description": "Callback when dropdown opens/closes.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TypeaheadProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Typeahead/Typeahead.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TypeaheadProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Typeahead/Typeahead.d.ts"
+              }
+            ]
+          },
+          "menu": {
+            "name": "menu",
+            "required": false,
+            "type": {
+              "name": "BaseTypeaheadMenu | undefined"
+            },
+            "description": "What the menu shows: the result list, optionally with information around\nit, or content that takes focus. Forwarded to BaseTypeahead; see\n`BaseTypeaheadMenu`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TypeaheadProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Typeahead/Typeahead.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TypeaheadProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Typeahead/Typeahead.d.ts"
+              }
+            ]
+          },
+          "handleRef": {
+            "name": "handleRef",
+            "required": false,
+            "type": {
+              "name": "Ref<BaseTypeaheadHandle> | undefined"
+            },
+            "description": "Imperative handle to open and close the menu.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TypeaheadProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Typeahead/Typeahead.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TypeaheadProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Typeahead/Typeahead.d.ts"
+              }
+            ]
+          },
+          "containerXstyle": {
+            "name": "containerXstyle",
+            "required": false,
+            "type": {
+              "name": "StyleXStyles"
+            },
+            "description": "StyleX styles for the field container (the Field box around the label,\ncontrol, and status). Has no effect where no Field box renders: inside\nInputGroup (style the InputGroup instead) and in a `horizontal-labels`\nFormLayout.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FieldContainerStyleProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "FieldContainerStyleProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
+              }
+            ]
+          },
+          "containerClassName": {
+            "name": "containerClassName",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Class name for the field container. Same targeting as `containerXstyle`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FieldContainerStyleProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "FieldContainerStyleProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
+              }
+            ]
+          },
+          "containerStyle": {
+            "name": "containerStyle",
+            "required": false,
+            "type": {
+              "name": "CSSProperties"
+            },
+            "description": "Inline styles for the field container. Same targeting as `containerXstyle`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FieldContainerStyleProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "FieldContainerStyleProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
+              }
+            ]
+          },
+          "controlXstyle": {
+            "name": "controlXstyle",
+            "required": false,
+            "type": {
+              "name": "StyleXStyles"
+            },
+            "description": "StyleX styles for the visual control box: the element that paints the\nfield border and background and holds its icons and end controls. Never\nthe native input.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FieldControlStyleProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "FieldControlStyleProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
+              }
+            ]
+          },
+          "controlClassName": {
+            "name": "controlClassName",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Class name for the visual control box.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FieldControlStyleProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "FieldControlStyleProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
+              }
+            ]
+          },
+          "controlStyle": {
+            "name": "controlStyle",
+            "required": false,
+            "type": {
+              "name": "CSSProperties"
+            },
+            "description": "Inline styles for the visual control box.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FieldControlStyleProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "FieldControlStyleProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
+              }
+            ]
+          },
+          "status": {
+            "name": "status",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"error\" | \"warning\" | \"\"",
+              "value": [
+                {
+                  "value": "\"error\""
+                },
+                {
+                  "value": "\"warning\""
+                },
+                {
+                  "value": "\"\""
+                }
+              ]
+            },
+            "description": "The border state. Inside a `Form.Item` it follows the item's validation\nunless set here.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormControlProps",
+              "fileName": "src/formControls/formControl.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FormControlProps",
+                "fileName": "src/formControls/formControl.tsx"
+              }
+            ]
+          },
+          "disabled": {
+            "name": "disabled",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Set by `<Form disabled>` through `Form.Item`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormControlProps",
+              "fileName": "src/formControls/formControl.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FormControlProps",
+                "fileName": "src/formControls/formControl.tsx"
+              }
+            ]
+          },
+          "value": {
+            "name": "value",
+            "required": false,
+            "type": {
+              "name": "SearchableItem<unknown> | null | undefined"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "TypeaheadProps",
+              "fileName": "src/formControls/Typeahead/Typeahead.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/formControls/Typeahead/Typeahead.tsx"
+              }
+            ]
+          },
+          "defaultValue": {
+            "name": "defaultValue",
+            "required": false,
+            "type": {
+              "name": "SearchableItem<unknown> | null | undefined"
+            },
+            "description": "The starting value when `value` is not set (uncontrolled), as in antd.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TypeaheadProps",
+              "fileName": "src/formControls/Typeahead/Typeahead.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/formControls/Typeahead/Typeahead.tsx"
+              }
+            ]
+          },
+          "onChange": {
+            "name": "onChange",
+            "required": false,
+            "type": {
+              "name": "(item: SearchableItem<unknown> | null) => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "TypeaheadProps",
+              "fileName": "src/formControls/Typeahead/Typeahead.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/formControls/Typeahead/Typeahead.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "onKeyDown": {
+          "name": "onKeyDown",
+          "description": "Key handler. Runs after the built-in key handling, so it observes every key\nand cannot cancel navigation, selection, or token editing. It receives keys\non the combobox input and on the field's other controls (the clear button\nand tokens).",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "KeyboardEventHandler<HTMLElement>"
+          },
+          "table": {
+            "type": {
+              "summary": "KeyboardEventHandler<HTMLElement>"
+            }
+          }
+        },
+        "ref": {
+          "name": "ref",
+          "description": "Ref forwarded to the combobox input.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "Ref<HTMLInputElement> | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "Ref<HTMLInputElement> | undefined"
+            }
+          }
+        },
+        "startIcon": {
+          "name": "startIcon",
+          "description": "Icon to display at the start of the input.\nAccepts a ReactNode (e.g. `<Icon icon={SearchIcon} />`) or an SVG icon component directly.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode | IconType"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode | IconType"
+            }
+          }
+        },
+        "width": {
+          "name": "width",
+          "description": "Width of the field. Numbers are treated as pixels, strings are used as-is\n(e.g. `'100%'`). Sizes the whole field (label, control, and status) so they\nstay aligned, unlike setting width via `xstyle`/`className`/`style`.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "SizeValue | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "SizeValue | undefined"
+            }
+          }
+        },
+        "searchSource": {
+          "name": "searchSource",
+          "description": "Search source providing items.",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "SearchSource<SearchableItem<unknown>>"
+          },
+          "table": {
+            "type": {
+              "summary": "SearchSource<SearchableItem<unknown>>"
+            }
+          }
+        },
+        "renderItem": {
+          "name": "renderItem",
+          "description": "Render function for dropdown items. Default: TypeaheadItem.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(item: SearchableItem<unknown>) => ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "(item: SearchableItem<unknown>) => ReactNode"
+            }
+          }
+        },
+        "placeholder": {
+          "name": "placeholder",
+          "description": "Placeholder text.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "hasEntriesOnFocus": {
+          "name": "hasEntriesOnFocus",
+          "description": "Show results on focus before typing.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "maxMenuItems": {
+          "name": "maxMenuItems",
+          "description": "Max dropdown items.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "10"
+            }
+          }
+        },
+        "minQueryLength": {
+          "name": "minQueryLength",
+          "description": "Minimum query length before the search source is queried. Below it no\nsearch runs and the menu stays closed — useful for remote sources where\none or two characters match too much to be worth fetching.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "1"
+            }
+          }
+        },
+        "emptySearchText": {
+          "name": "emptySearchText",
+          "description": "Content shown when the query matched nothing (`spec:AST-056` FR1).\nTakes a `ReactNode`, so a dead end can carry a link or a create row.\n\nThe message is announced in a polite live region as the text it renders,\nread from the DOM, so an element is announced as written and anything\nmarked `aria-hidden` is left out of both. Content that renders no text\nannounces nothing, matching the screen.\n\n`null` means \"not given\", exactly as `undefined` does, so it falls\nthrough to the default. Pass an empty string to render nothing.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            },
+            "defaultValue": {
+              "summary": "'No results found'"
+            }
+          }
+        },
+        "disabledMessage": {
+          "name": "disabledMessage",
+          "description": "Explains why the input is disabled. When set together with `isDisabled`,\nthe input shows a tooltip with this text on hover and keyboard focus, and\nthe reason describes the field for assistive technology. Editing and\nselection stay blocked.\n\nUse this instead of wrapping a disabled input in `Tooltip`, so the reason\nis attached to the field itself.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "hasClear": {
+          "name": "hasClear",
+          "description": "Show clear button.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        },
+        "hasAutoFocus": {
+          "name": "hasAutoFocus",
+          "description": "Auto-focus on mount.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "Input size.",
+          "type": {
+            "required": false,
+            "raw": "\"sm\" | \"md\" | \"lg\"",
+            "name": "enum",
+            "value": [
+              "sm",
+              "md",
+              "lg"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"sm\" | \"md\" | \"lg\""
+            },
+            "defaultValue": {
+              "summary": "'md'"
+            }
+          }
+        },
+        "debounceMs": {
+          "name": "debounceMs",
+          "description": "Debounce delay in ms before triggering search after typing.\nSet to 0 for synchronous/local search sources that don't need debouncing.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "150"
+            }
+          }
+        },
+        "onChangeQuery": {
+          "name": "onChangeQuery",
+          "description": "Query change callback.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(query: string) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(query: string) => void"
+            }
+          }
+        },
+        "onOpenChange": {
+          "name": "onOpenChange",
+          "description": "Callback when dropdown opens/closes.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(isOpen: boolean) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(isOpen: boolean) => void"
+            }
+          }
+        },
+        "menu": {
+          "name": "menu",
+          "description": "What the menu shows: the result list, optionally with information around\nit, or content that takes focus. Forwarded to BaseTypeahead; see\n`BaseTypeaheadMenu`.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "BaseTypeaheadMenu | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "BaseTypeaheadMenu | undefined"
+            }
+          }
+        },
+        "handleRef": {
+          "name": "handleRef",
+          "description": "Imperative handle to open and close the menu.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "Ref<BaseTypeaheadHandle> | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "Ref<BaseTypeaheadHandle> | undefined"
+            }
+          }
+        },
+        "containerXstyle": {
+          "name": "containerXstyle",
+          "description": "StyleX styles for the field container (the Field box around the label,\ncontrol, and status). Has no effect where no Field box renders: inside\nInputGroup (style the InputGroup instead) and in a `horizontal-labels`\nFormLayout.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "StyleXStyles"
+          },
+          "table": {
+            "type": {
+              "summary": "StyleXStyles"
+            }
+          }
+        },
+        "containerClassName": {
+          "name": "containerClassName",
+          "description": "Class name for the field container. Same targeting as `containerXstyle`.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "containerStyle": {
+          "name": "containerStyle",
+          "description": "Inline styles for the field container. Same targeting as `containerXstyle`.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "CSSProperties"
+          },
+          "table": {
+            "type": {
+              "summary": "CSSProperties"
+            }
+          }
+        },
+        "controlXstyle": {
+          "name": "controlXstyle",
+          "description": "StyleX styles for the visual control box: the element that paints the\nfield border and background and holds its icons and end controls. Never\nthe native input.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "StyleXStyles"
+          },
+          "table": {
+            "type": {
+              "summary": "StyleXStyles"
+            }
+          }
+        },
+        "controlClassName": {
+          "name": "controlClassName",
+          "description": "Class name for the visual control box.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "controlStyle": {
+          "name": "controlStyle",
+          "description": "Inline styles for the visual control box.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "CSSProperties"
+          },
+          "table": {
+            "type": {
+              "summary": "CSSProperties"
+            }
+          }
+        },
+        "status": {
+          "name": "status",
+          "description": "The border state. Inside a `Form.Item` it follows the item's validation\nunless set here.",
+          "type": {
+            "required": false,
+            "raw": "\"error\" | \"warning\" | \"\"",
+            "name": "enum",
+            "value": [
+              "error",
+              "warning",
+              ""
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"error\" | \"warning\" | \"\""
+            }
+          }
+        },
+        "disabled": {
+          "name": "disabled",
+          "description": "Set by `<Form disabled>` through `Form.Item`.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "value": {
+          "name": "value",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "SearchableItem<unknown> | null | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "SearchableItem<unknown> | null | undefined"
+            }
+          }
+        },
+        "defaultValue": {
+          "name": "defaultValue",
+          "description": "The starting value when `value` is not set (uncontrolled), as in antd.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "SearchableItem<unknown> | null | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "SearchableItem<unknown> | null | undefined"
+            }
+          }
+        },
+        "onChange": {
+          "name": "onChange",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(item: SearchableItem<unknown> | null) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(item: SearchableItem<unknown> | null) => void"
+            }
+          }
+        }
+      }
+    }
+  }
+}
