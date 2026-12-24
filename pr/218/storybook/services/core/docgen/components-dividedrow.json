@@ -1,0 +1,388 @@
+{
+  "components": {
+    "components-dividedrow": {
+      "id": "components-dividedrow",
+      "path": "./src/components/DividedRow/DividedRow.stories.tsx",
+      "name": "DividedRow",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "DividedRow",
+        "exportName": "DividedRow",
+        "filePath": "src/components/DividedRow/DividedRow.tsx",
+        "props": {
+          "children": {
+            "name": "children",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DividedRowProps",
+              "fileName": "src/components/DividedRow/DividedRow.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DividedRowProps",
+                "fileName": "src/components/DividedRow/DividedRow.tsx"
+              }
+            ]
+          },
+          "wrap": {
+            "name": "wrap",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"wrap\" | \"nowrap\"",
+              "value": [
+                {
+                  "value": "\"wrap\""
+                },
+                {
+                  "value": "\"nowrap\""
+                }
+              ]
+            },
+            "description": "Whether items flow onto more lines.",
+            "defaultValue": {
+              "value": "\"wrap\""
+            },
+            "parent": {
+              "name": "DividedRowProps",
+              "fileName": "src/components/DividedRow/DividedRow.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DividedRowProps",
+                "fileName": "src/components/DividedRow/DividedRow.tsx"
+              }
+            ]
+          },
+          "rowGap": {
+            "name": "rowGap",
+            "required": false,
+            "type": {
+              "name": "string | number | undefined"
+            },
+            "description": "Gap between lines. A number is pixels.",
+            "defaultValue": {
+              "value": "\"var(--spacing-8)\""
+            },
+            "parent": {
+              "name": "DividedRowProps",
+              "fileName": "src/components/DividedRow/DividedRow.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DividedRowProps",
+                "fileName": "src/components/DividedRow/DividedRow.tsx"
+              }
+            ]
+          },
+          "columnGap": {
+            "name": "columnGap",
+            "required": false,
+            "type": {
+              "name": "string | number | undefined"
+            },
+            "description": "Gap between items on a line; the divider sits in its middle. A number is\npixels.",
+            "defaultValue": {
+              "value": "\"var(--spacing-12)\""
+            },
+            "parent": {
+              "name": "DividedRowProps",
+              "fileName": "src/components/DividedRow/DividedRow.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DividedRowProps",
+                "fileName": "src/components/DividedRow/DividedRow.tsx"
+              }
+            ]
+          },
+          "dividerWidth": {
+            "name": "dividerWidth",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Divider thickness in pixels.",
+            "defaultValue": {
+              "value": "1"
+            },
+            "parent": {
+              "name": "DividedRowProps",
+              "fileName": "src/components/DividedRow/DividedRow.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DividedRowProps",
+                "fileName": "src/components/DividedRow/DividedRow.tsx"
+              }
+            ]
+          },
+          "dividerColor": {
+            "name": "dividerColor",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Divider colour.",
+            "defaultValue": {
+              "value": "var(--color-border)"
+            },
+            "parent": {
+              "name": "DividedRowProps",
+              "fileName": "src/components/DividedRow/DividedRow.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DividedRowProps",
+                "fileName": "src/components/DividedRow/DividedRow.tsx"
+              }
+            ]
+          },
+          "dividerInset": {
+            "name": "dividerInset",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "How far the divider stops short of the item's top and bottom, in pixels.",
+            "defaultValue": {
+              "value": "0"
+            },
+            "parent": {
+              "name": "DividedRowProps",
+              "fileName": "src/components/DividedRow/DividedRow.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DividedRowProps",
+                "fileName": "src/components/DividedRow/DividedRow.tsx"
+              }
+            ]
+          },
+          "itemStyle": {
+            "name": "itemStyle",
+            "required": false,
+            "type": {
+              "name": "CSSProperties"
+            },
+            "description": "Inline styles on each item's wrapper.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DividedRowProps",
+              "fileName": "src/components/DividedRow/DividedRow.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DividedRowProps",
+                "fileName": "src/components/DividedRow/DividedRow.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DividedRowProps",
+              "fileName": "src/components/DividedRow/DividedRow.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DividedRowProps",
+                "fileName": "src/components/DividedRow/DividedRow.tsx"
+              }
+            ]
+          },
+          "style": {
+            "name": "style",
+            "required": false,
+            "type": {
+              "name": "CSSProperties"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DividedRowProps",
+              "fileName": "src/components/DividedRow/DividedRow.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DividedRowProps",
+                "fileName": "src/components/DividedRow/DividedRow.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "children": {
+          "name": "children",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "wrap": {
+          "name": "wrap",
+          "description": "Whether items flow onto more lines.",
+          "type": {
+            "required": false,
+            "raw": "\"wrap\" | \"nowrap\"",
+            "name": "enum",
+            "value": [
+              "wrap",
+              "nowrap"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"wrap\" | \"nowrap\""
+            },
+            "defaultValue": {
+              "summary": "\"wrap\""
+            }
+          }
+        },
+        "rowGap": {
+          "name": "rowGap",
+          "description": "Gap between lines. A number is pixels.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | number | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | number | undefined"
+            },
+            "defaultValue": {
+              "summary": "\"var(--spacing-8)\""
+            }
+          }
+        },
+        "columnGap": {
+          "name": "columnGap",
+          "description": "Gap between items on a line; the divider sits in its middle. A number is\npixels.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | number | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | number | undefined"
+            },
+            "defaultValue": {
+              "summary": "\"var(--spacing-12)\""
+            }
+          }
+        },
+        "dividerWidth": {
+          "name": "dividerWidth",
+          "description": "Divider thickness in pixels.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "1"
+            }
+          }
+        },
+        "dividerColor": {
+          "name": "dividerColor",
+          "description": "Divider colour.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "var(--color-border)"
+            }
+          }
+        },
+        "dividerInset": {
+          "name": "dividerInset",
+          "description": "How far the divider stops short of the item's top and bottom, in pixels.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "0"
+            }
+          }
+        },
+        "itemStyle": {
+          "name": "itemStyle",
+          "description": "Inline styles on each item's wrapper.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "CSSProperties"
+          },
+          "table": {
+            "type": {
+              "summary": "CSSProperties"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "style": {
+          "name": "style",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "CSSProperties"
+          },
+          "table": {
+            "type": {
+              "summary": "CSSProperties"
+            }
+          }
+        }
+      }
+    }
+  }
+}

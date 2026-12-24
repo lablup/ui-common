@@ -1,0 +1,1216 @@
+{
+  "components": {
+    "form-controls-daterangeinput": {
+      "id": "form-controls-daterangeinput",
+      "path": "./src/formControls/DateRangeInput/DateRangeInput.stories.tsx",
+      "name": "DateRangeInput",
+      "description": "DateRangeInput on its own and inside `Form.Item`. On its own it is named by\n`aria-label` and, without `value`, keeps its own state, as antd's\ncontrols do. Inside an item, the item owns the label, the help text and the\nmessage, and supplies the value (src/formControls).",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "DateRangeInput",
+        "exportName": "DateRangeInput",
+        "filePath": "src/formControls/DateRangeInput/index.ts",
+        "props": {
+          "ref": {
+            "name": "ref",
+            "required": false,
+            "type": {
+              "name": "Ref<HTMLButtonElement> | undefined"
+            },
+            "description": "Ref forwarded to the trigger button",
+            "defaultValue": null,
+            "parent": {
+              "name": "DateRangeInputProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/DateRangeInput/DateRangeInput.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "DateRangeInputProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/DateRangeInput/DateRangeInput.d.ts"
+              }
+            ]
+          },
+          "disabledMessage": {
+            "name": "disabledMessage",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Explains why the input is disabled. When set together with\n`isDisabled`, the input shows a tooltip with this text on hover and\nkeyboard focus, and the trigger is described by it, so the reason is\ndiscoverable by keyboard and assistive technology. Activation stays\nblocked.\n\nUse this instead of wrapping a disabled input in `Tooltip`, so the\nreason is tied to the field.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DateRangeInputProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/DateRangeInput/DateRangeInput.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "DateRangeInputProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/DateRangeInput/DateRangeInput.d.ts"
+              }
+            ]
+          },
+          "changeAction": {
+            "name": "changeAction",
+            "required": false,
+            "type": {
+              "name": "(value: DateRange | null) => void | Promise<void>"
+            },
+            "description": "Async action on change. Fires after onChange.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DateRangeInputProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/DateRangeInput/DateRangeInput.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "DateRangeInputProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/DateRangeInput/DateRangeInput.d.ts"
+              }
+            ]
+          },
+          "isLoading": {
+            "name": "isLoading",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the input is in a loading state.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "DateRangeInputProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/DateRangeInput/DateRangeInput.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "DateRangeInputProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/DateRangeInput/DateRangeInput.d.ts"
+              }
+            ]
+          },
+          "min": {
+            "name": "min",
+            "required": false,
+            "type": {
+              "name": "`${number}${number}${number}${number}-${number}${number}-${number}${number}`"
+            },
+            "description": "Minimum selectable date in ISO format.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DateRangeInputProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/DateRangeInput/DateRangeInput.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "DateRangeInputProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/DateRangeInput/DateRangeInput.d.ts"
+              }
+            ]
+          },
+          "max": {
+            "name": "max",
+            "required": false,
+            "type": {
+              "name": "`${number}${number}${number}${number}-${number}${number}-${number}${number}`"
+            },
+            "description": "Maximum selectable date in ISO format.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DateRangeInputProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/DateRangeInput/DateRangeInput.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "DateRangeInputProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/DateRangeInput/DateRangeInput.d.ts"
+              }
+            ]
+          },
+          "dateConstraints": {
+            "name": "dateConstraints",
+            "required": false,
+            "type": {
+              "name": "readonly ((date: Date) => boolean)[]",
+              "element": {
+                "name": "(date: Date) => boolean"
+              }
+            },
+            "description": "Custom date constraint functions.\nA date is disabled if ANY function returns false.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DateRangeInputProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/DateRangeInput/DateRangeInput.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "DateRangeInputProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/DateRangeInput/DateRangeInput.d.ts"
+              }
+            ]
+          },
+          "maxRangeSpan": {
+            "name": "maxRangeSpan",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Maximum number of days the selected range may span, counting both\nendpoints — `maxRangeSpan={7}` allows a 7-day window (start + 6 days).\nOnce a start date is picked, days beyond this distance from it are\ndisabled, so the user can't stretch the range past the cap. Use for\nrolling windows like \"at most a week from the chosen day\"; for fixed\ncalendar bounds use `min`/`max`.\n\nThis constrains selection only — it never rewrites a `value` that is\nalready wider than the cap. Surface such a value with `status` if you\nneed to flag it. A `preset` whose range violates the cap is disabled\n(shown but not committable) rather than allowed to override it.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DateRangeInputProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/DateRangeInput/DateRangeInput.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "DateRangeInputProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/DateRangeInput/DateRangeInput.d.ts"
+              }
+            ]
+          },
+          "minRangeSpan": {
+            "name": "minRangeSpan",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Minimum number of days the selected range must span, counting both\nendpoints — `minRangeSpan={2}` forbids a single-day range. Once a start\ndate is picked, days closer than this to it are disabled — except the\nstart itself, which stays selectable. Clicking the start again commits a\none-day range when the minimum allows it; otherwise it cancels the\nin-progress selection so the start can be moved. Defaults to 1 (a\nsame-day start and end is allowed).",
+            "defaultValue": null,
+            "parent": {
+              "name": "DateRangeInputProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/DateRangeInput/DateRangeInput.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "DateRangeInputProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/DateRangeInput/DateRangeInput.d.ts"
+              }
+            ]
+          },
+          "presets": {
+            "name": "presets",
+            "required": false,
+            "type": {
+              "name": "readonly DateRangePreset[]",
+              "element": {
+                "name": "DateRangePreset"
+              }
+            },
+            "description": "Preset date ranges shown as quick-select options beside the calendar.\nA preset is disabled when either endpoint violates `min`, `max`, or\n`dateConstraints`, or when its span violates `minRangeSpan` or\n`maxRangeSpan`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DateRangeInputProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/DateRangeInput/DateRangeInput.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "DateRangeInputProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/DateRangeInput/DateRangeInput.d.ts"
+              }
+            ]
+          },
+          "hasClear": {
+            "name": "hasClear",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to show a clear button when a range is selected.",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "DateRangeInputProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/DateRangeInput/DateRangeInput.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "DateRangeInputProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/DateRangeInput/DateRangeInput.d.ts"
+              }
+            ]
+          },
+          "placeholder": {
+            "name": "placeholder",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Placeholder text shown when no range is selected.",
+            "defaultValue": {
+              "value": "\"Select date range\""
+            },
+            "parent": {
+              "name": "DateRangeInputProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/DateRangeInput/DateRangeInput.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "DateRangeInputProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/DateRangeInput/DateRangeInput.d.ts"
+              }
+            ]
+          },
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"sm\" | \"md\" | \"lg\"",
+              "value": [
+                {
+                  "value": "\"sm\""
+                },
+                {
+                  "value": "\"md\""
+                },
+                {
+                  "value": "\"lg\""
+                }
+              ]
+            },
+            "description": "The size of the trigger.",
+            "defaultValue": {
+              "value": "'md'"
+            },
+            "parent": {
+              "name": "DateRangeInputProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/DateRangeInput/DateRangeInput.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "DateRangeInputProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/DateRangeInput/DateRangeInput.d.ts"
+              }
+            ]
+          },
+          "width": {
+            "name": "width",
+            "required": false,
+            "type": {
+              "name": "SizeValue | undefined"
+            },
+            "description": "Width of the field. Numbers are treated as pixels, strings are used as-is\n(e.g. `'100%'`). Sizes the whole field (label, control, and status) so they\nstay aligned, unlike setting width via `containerXstyle` or `controlXstyle`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DateRangeInputProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/DateRangeInput/DateRangeInput.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "DateRangeInputProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/DateRangeInput/DateRangeInput.d.ts"
+              }
+            ]
+          },
+          "numberOfMonths": {
+            "name": "numberOfMonths",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "1 | 2",
+              "value": [
+                {
+                  "value": "1"
+                },
+                {
+                  "value": "2"
+                }
+              ]
+            },
+            "description": "Number of months to display in the calendar.",
+            "defaultValue": {
+              "value": "2"
+            },
+            "parent": {
+              "name": "DateRangeInputProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/DateRangeInput/DateRangeInput.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "DateRangeInputProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/DateRangeInput/DateRangeInput.d.ts"
+              }
+            ]
+          },
+          "calendar": {
+            "name": "calendar",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"gregory\" | \"iso8601\" | \"buddhist\" | \"roc\" | \"japanese\" | \"persian\" | \"indian\" | \"hebrew\" | \"chinese\" | \"dangi\" | \"coptic\" | \"ethiopic\" | \"ethioaa\" | \"islamic-civil\" | \"islamic-tbla\" | \"islamic-umalqura\"",
+              "value": [
+                {
+                  "value": "\"gregory\""
+                },
+                {
+                  "value": "\"iso8601\""
+                },
+                {
+                  "value": "\"buddhist\""
+                },
+                {
+                  "value": "\"roc\""
+                },
+                {
+                  "value": "\"japanese\""
+                },
+                {
+                  "value": "\"persian\""
+                },
+                {
+                  "value": "\"indian\""
+                },
+                {
+                  "value": "\"hebrew\""
+                },
+                {
+                  "value": "\"chinese\""
+                },
+                {
+                  "value": "\"dangi\""
+                },
+                {
+                  "value": "\"coptic\""
+                },
+                {
+                  "value": "\"ethiopic\""
+                },
+                {
+                  "value": "\"ethioaa\""
+                },
+                {
+                  "value": "\"islamic-civil\""
+                },
+                {
+                  "value": "\"islamic-tbla\""
+                },
+                {
+                  "value": "\"islamic-umalqura\""
+                }
+              ]
+            },
+            "description": "The calendar the trigger text and the popover calendar show, such as\n`'persian'`, `'hebrew'`, or `'buddhist'`. `value`, `onChange`, `min`,\n`max`, and presets stay Gregorian ISO dates in every calendar. Calendars\nother than `gregory`, `iso8601`, `buddhist`, `roc`, and `japanese` need\n`Temporal`, native or a polyfill the application loads; without it the\nfield shows Gregorian dates.",
+            "defaultValue": {
+              "value": "the InternationalizationProvider's calendar, else `'gregory'`"
+            },
+            "parent": {
+              "name": "DateRangeInputProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/DateRangeInput/DateRangeInput.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "DateRangeInputProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/DateRangeInput/DateRangeInput.d.ts"
+              }
+            ]
+          },
+          "weekStartsOn": {
+            "name": "weekStartsOn",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "0 | 1 | 2 | 3 | 4 | 5 | 6 | \"sun\" | \"mon\" | \"tue\" | \"wed\" | \"thu\" | \"fri\" | \"sat\"",
+              "value": [
+                {
+                  "value": "0"
+                },
+                {
+                  "value": "1"
+                },
+                {
+                  "value": "2"
+                },
+                {
+                  "value": "3"
+                },
+                {
+                  "value": "4"
+                },
+                {
+                  "value": "5"
+                },
+                {
+                  "value": "6"
+                },
+                {
+                  "value": "\"sun\""
+                },
+                {
+                  "value": "\"mon\""
+                },
+                {
+                  "value": "\"tue\""
+                },
+                {
+                  "value": "\"wed\""
+                },
+                {
+                  "value": "\"thu\""
+                },
+                {
+                  "value": "\"fri\""
+                },
+                {
+                  "value": "\"sat\""
+                }
+              ]
+            },
+            "description": "First day of week in the calendar. Accepts a number\n(0 = Sunday … 6 = Saturday) or a three-letter day name ('sun'–'sat',\ncase-insensitive).",
+            "defaultValue": {
+              "value": "0"
+            },
+            "parent": {
+              "name": "DateRangeInputProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/DateRangeInput/DateRangeInput.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "DateRangeInputProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/DateRangeInput/DateRangeInput.d.ts"
+              }
+            ]
+          },
+          "presentation": {
+            "name": "presentation",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"popover\" | \"bottom-sheet\" | \"adaptive-bottom-sheet\"",
+              "value": [
+                {
+                  "value": "\"popover\""
+                },
+                {
+                  "value": "\"bottom-sheet\""
+                },
+                {
+                  "value": "\"adaptive-bottom-sheet\""
+                }
+              ]
+            },
+            "description": "The surface that collects the range. `'adaptive-bottom-sheet'` opens a\nbottom sheet of scrolling months under a coarse primary pointer (a phone\nor a tablet) and the popover otherwise. `'popover'` keeps the popover on\nevery device; `'bottom-sheet'` shows the sheet on every device.",
+            "defaultValue": {
+              "value": "'adaptive-bottom-sheet'"
+            },
+            "parent": {
+              "name": "DateRangeInputProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/DateRangeInput/DateRangeInput.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "DateRangeInputProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/DateRangeInput/DateRangeInput.d.ts"
+              }
+            ]
+          },
+          "containerXstyle": {
+            "name": "containerXstyle",
+            "required": false,
+            "type": {
+              "name": "StyleXStyles"
+            },
+            "description": "StyleX styles for the field container (the Field box around the label,\ncontrol, and status). Has no effect where no Field box renders: inside\nInputGroup (style the InputGroup instead) and in a `horizontal-labels`\nFormLayout.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FieldContainerStyleProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "FieldContainerStyleProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
+              }
+            ]
+          },
+          "containerClassName": {
+            "name": "containerClassName",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Class name for the field container. Same targeting as `containerXstyle`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FieldContainerStyleProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "FieldContainerStyleProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
+              }
+            ]
+          },
+          "containerStyle": {
+            "name": "containerStyle",
+            "required": false,
+            "type": {
+              "name": "CSSProperties"
+            },
+            "description": "Inline styles for the field container. Same targeting as `containerXstyle`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FieldContainerStyleProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "FieldContainerStyleProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
+              }
+            ]
+          },
+          "controlXstyle": {
+            "name": "controlXstyle",
+            "required": false,
+            "type": {
+              "name": "StyleXStyles"
+            },
+            "description": "StyleX styles for the visual control box: the element that paints the\nfield border and background and holds its icons and end controls. Never\nthe native input.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FieldControlStyleProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "FieldControlStyleProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
+              }
+            ]
+          },
+          "controlClassName": {
+            "name": "controlClassName",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Class name for the visual control box.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FieldControlStyleProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "FieldControlStyleProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
+              }
+            ]
+          },
+          "controlStyle": {
+            "name": "controlStyle",
+            "required": false,
+            "type": {
+              "name": "CSSProperties"
+            },
+            "description": "Inline styles for the visual control box.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FieldControlStyleProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "FieldControlStyleProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
+              }
+            ]
+          },
+          "status": {
+            "name": "status",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"error\" | \"warning\" | \"\"",
+              "value": [
+                {
+                  "value": "\"error\""
+                },
+                {
+                  "value": "\"warning\""
+                },
+                {
+                  "value": "\"\""
+                }
+              ]
+            },
+            "description": "The border state. Inside a `Form.Item` it follows the item's validation\nunless set here.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormControlProps",
+              "fileName": "src/formControls/formControl.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FormControlProps",
+                "fileName": "src/formControls/formControl.tsx"
+              }
+            ]
+          },
+          "disabled": {
+            "name": "disabled",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Set by `<Form disabled>` through `Form.Item`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormControlProps",
+              "fileName": "src/formControls/formControl.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FormControlProps",
+                "fileName": "src/formControls/formControl.tsx"
+              }
+            ]
+          },
+          "value": {
+            "name": "value",
+            "required": false,
+            "type": {
+              "name": "DateRange | null | undefined"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DateRangeInputProps",
+              "fileName": "src/formControls/DateRangeInput/DateRangeInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/formControls/DateRangeInput/DateRangeInput.tsx"
+              }
+            ]
+          },
+          "defaultValue": {
+            "name": "defaultValue",
+            "required": false,
+            "type": {
+              "name": "DateRange | null | undefined"
+            },
+            "description": "The starting value when `value` is not set (uncontrolled), as in antd.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DateRangeInputProps",
+              "fileName": "src/formControls/DateRangeInput/DateRangeInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/formControls/DateRangeInput/DateRangeInput.tsx"
+              }
+            ]
+          },
+          "onChange": {
+            "name": "onChange",
+            "required": false,
+            "type": {
+              "name": "(value: DateRange | null) => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DateRangeInputProps",
+              "fileName": "src/formControls/DateRangeInput/DateRangeInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/formControls/DateRangeInput/DateRangeInput.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "ref": {
+          "name": "ref",
+          "description": "Ref forwarded to the trigger button",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "Ref<HTMLButtonElement> | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "Ref<HTMLButtonElement> | undefined"
+            }
+          }
+        },
+        "disabledMessage": {
+          "name": "disabledMessage",
+          "description": "Explains why the input is disabled. When set together with\n`isDisabled`, the input shows a tooltip with this text on hover and\nkeyboard focus, and the trigger is described by it, so the reason is\ndiscoverable by keyboard and assistive technology. Activation stays\nblocked.\n\nUse this instead of wrapping a disabled input in `Tooltip`, so the\nreason is tied to the field.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "changeAction": {
+          "name": "changeAction",
+          "description": "Async action on change. Fires after onChange.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(value: DateRange | null) => void | Promise<void>"
+          },
+          "table": {
+            "type": {
+              "summary": "(value: DateRange | null) => void | Promise<void>"
+            }
+          }
+        },
+        "isLoading": {
+          "name": "isLoading",
+          "description": "Whether the input is in a loading state.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "min": {
+          "name": "min",
+          "description": "Minimum selectable date in ISO format.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "`${number}${number}${number}${number}-${number}${number}-${number}${number}`"
+          },
+          "table": {
+            "type": {
+              "summary": "`${number}${number}${number}${number}-${number}${number}-${number}${number}`"
+            }
+          }
+        },
+        "max": {
+          "name": "max",
+          "description": "Maximum selectable date in ISO format.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "`${number}${number}${number}${number}-${number}${number}-${number}${number}`"
+          },
+          "table": {
+            "type": {
+              "summary": "`${number}${number}${number}${number}-${number}${number}-${number}${number}`"
+            }
+          }
+        },
+        "dateConstraints": {
+          "name": "dateConstraints",
+          "description": "Custom date constraint functions.\nA date is disabled if ANY function returns false.",
+          "type": {
+            "required": false,
+            "raw": "readonly ((date: Date) => boolean)[]",
+            "name": "array",
+            "value": {
+              "name": "function",
+              "value": "(date: Date) => boolean"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "readonly ((date: Date) => boolean)[]"
+            }
+          }
+        },
+        "maxRangeSpan": {
+          "name": "maxRangeSpan",
+          "description": "Maximum number of days the selected range may span, counting both\nendpoints — `maxRangeSpan={7}` allows a 7-day window (start + 6 days).\nOnce a start date is picked, days beyond this distance from it are\ndisabled, so the user can't stretch the range past the cap. Use for\nrolling windows like \"at most a week from the chosen day\"; for fixed\ncalendar bounds use `min`/`max`.\n\nThis constrains selection only — it never rewrites a `value` that is\nalready wider than the cap. Surface such a value with `status` if you\nneed to flag it. A `preset` whose range violates the cap is disabled\n(shown but not committable) rather than allowed to override it.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "minRangeSpan": {
+          "name": "minRangeSpan",
+          "description": "Minimum number of days the selected range must span, counting both\nendpoints — `minRangeSpan={2}` forbids a single-day range. Once a start\ndate is picked, days closer than this to it are disabled — except the\nstart itself, which stays selectable. Clicking the start again commits a\none-day range when the minimum allows it; otherwise it cancels the\nin-progress selection so the start can be moved. Defaults to 1 (a\nsame-day start and end is allowed).",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "presets": {
+          "name": "presets",
+          "description": "Preset date ranges shown as quick-select options beside the calendar.\nA preset is disabled when either endpoint violates `min`, `max`, or\n`dateConstraints`, or when its span violates `minRangeSpan` or\n`maxRangeSpan`.",
+          "type": {
+            "required": false,
+            "raw": "readonly DateRangePreset[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "DateRangePreset"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "readonly DateRangePreset[]"
+            }
+          }
+        },
+        "hasClear": {
+          "name": "hasClear",
+          "description": "Whether to show a clear button when a range is selected.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        },
+        "placeholder": {
+          "name": "placeholder",
+          "description": "Placeholder text shown when no range is selected.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"Select date range\""
+            }
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "The size of the trigger.",
+          "type": {
+            "required": false,
+            "raw": "\"sm\" | \"md\" | \"lg\"",
+            "name": "enum",
+            "value": [
+              "sm",
+              "md",
+              "lg"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"sm\" | \"md\" | \"lg\""
+            },
+            "defaultValue": {
+              "summary": "'md'"
+            }
+          }
+        },
+        "width": {
+          "name": "width",
+          "description": "Width of the field. Numbers are treated as pixels, strings are used as-is\n(e.g. `'100%'`). Sizes the whole field (label, control, and status) so they\nstay aligned, unlike setting width via `containerXstyle` or `controlXstyle`.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "SizeValue | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "SizeValue | undefined"
+            }
+          }
+        },
+        "numberOfMonths": {
+          "name": "numberOfMonths",
+          "description": "Number of months to display in the calendar.",
+          "type": {
+            "required": false,
+            "raw": "1 | 2",
+            "name": "enum",
+            "value": [
+              1,
+              2
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "1 | 2"
+            },
+            "defaultValue": {
+              "summary": "2"
+            }
+          }
+        },
+        "calendar": {
+          "name": "calendar",
+          "description": "The calendar the trigger text and the popover calendar show, such as\n`'persian'`, `'hebrew'`, or `'buddhist'`. `value`, `onChange`, `min`,\n`max`, and presets stay Gregorian ISO dates in every calendar. Calendars\nother than `gregory`, `iso8601`, `buddhist`, `roc`, and `japanese` need\n`Temporal`, native or a polyfill the application loads; without it the\nfield shows Gregorian dates.",
+          "type": {
+            "required": false,
+            "raw": "\"gregory\" | \"iso8601\" | \"buddhist\" | \"roc\" | \"japanese\" | \"persian\" | \"indian\" | \"hebrew\" | \"chinese\" | \"dangi\" | \"coptic\" | \"ethiopic\" | \"ethioaa\" | \"islamic-civil\" | \"islamic-tbla\" | \"islamic-umalqura\"",
+            "name": "enum",
+            "value": [
+              "gregory",
+              "iso8601",
+              "buddhist",
+              "roc",
+              "japanese",
+              "persian",
+              "indian",
+              "hebrew",
+              "chinese",
+              "dangi",
+              "coptic",
+              "ethiopic",
+              "ethioaa",
+              "islamic-civil",
+              "islamic-tbla",
+              "islamic-umalqura"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"gregory\" | \"iso8601\" | \"buddhist\" | \"roc\" | \"japanese\" | \"persian\" | \"indian\" | \"hebrew\" | \"chinese\" | \"dangi\" | \"coptic\" | \"ethiopic\" | \"ethioaa\" | \"islamic-civil\" | \"islamic-tbla\" | \"islamic-umalqura\""
+            },
+            "defaultValue": {
+              "summary": "the InternationalizationProvider's calendar, else `'gregory'`"
+            }
+          }
+        },
+        "weekStartsOn": {
+          "name": "weekStartsOn",
+          "description": "First day of week in the calendar. Accepts a number\n(0 = Sunday … 6 = Saturday) or a three-letter day name ('sun'–'sat',\ncase-insensitive).",
+          "type": {
+            "required": false,
+            "raw": "0 | 1 | 2 | 3 | 4 | 5 | 6 | \"sun\" | \"mon\" | \"tue\" | \"wed\" | \"thu\" | \"fri\" | \"sat\"",
+            "name": "enum",
+            "value": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              "sun",
+              "mon",
+              "tue",
+              "wed",
+              "thu",
+              "fri",
+              "sat"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "0 | 1 | 2 | 3 | 4 | 5 | 6 | \"sun\" | \"mon\" | \"tue\" | \"wed\" | \"thu\" | \"fri\" | \"sat\""
+            },
+            "defaultValue": {
+              "summary": "0"
+            }
+          }
+        },
+        "presentation": {
+          "name": "presentation",
+          "description": "The surface that collects the range. `'adaptive-bottom-sheet'` opens a\nbottom sheet of scrolling months under a coarse primary pointer (a phone\nor a tablet) and the popover otherwise. `'popover'` keeps the popover on\nevery device; `'bottom-sheet'` shows the sheet on every device.",
+          "type": {
+            "required": false,
+            "raw": "\"popover\" | \"bottom-sheet\" | \"adaptive-bottom-sheet\"",
+            "name": "enum",
+            "value": [
+              "popover",
+              "bottom-sheet",
+              "adaptive-bottom-sheet"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"popover\" | \"bottom-sheet\" | \"adaptive-bottom-sheet\""
+            },
+            "defaultValue": {
+              "summary": "'adaptive-bottom-sheet'"
+            }
+          }
+        },
+        "containerXstyle": {
+          "name": "containerXstyle",
+          "description": "StyleX styles for the field container (the Field box around the label,\ncontrol, and status). Has no effect where no Field box renders: inside\nInputGroup (style the InputGroup instead) and in a `horizontal-labels`\nFormLayout.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "StyleXStyles"
+          },
+          "table": {
+            "type": {
+              "summary": "StyleXStyles"
+            }
+          }
+        },
+        "containerClassName": {
+          "name": "containerClassName",
+          "description": "Class name for the field container. Same targeting as `containerXstyle`.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "containerStyle": {
+          "name": "containerStyle",
+          "description": "Inline styles for the field container. Same targeting as `containerXstyle`.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "CSSProperties"
+          },
+          "table": {
+            "type": {
+              "summary": "CSSProperties"
+            }
+          }
+        },
+        "controlXstyle": {
+          "name": "controlXstyle",
+          "description": "StyleX styles for the visual control box: the element that paints the\nfield border and background and holds its icons and end controls. Never\nthe native input.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "StyleXStyles"
+          },
+          "table": {
+            "type": {
+              "summary": "StyleXStyles"
+            }
+          }
+        },
+        "controlClassName": {
+          "name": "controlClassName",
+          "description": "Class name for the visual control box.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "controlStyle": {
+          "name": "controlStyle",
+          "description": "Inline styles for the visual control box.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "CSSProperties"
+          },
+          "table": {
+            "type": {
+              "summary": "CSSProperties"
+            }
+          }
+        },
+        "status": {
+          "name": "status",
+          "description": "The border state. Inside a `Form.Item` it follows the item's validation\nunless set here.",
+          "type": {
+            "required": false,
+            "raw": "\"error\" | \"warning\" | \"\"",
+            "name": "enum",
+            "value": [
+              "error",
+              "warning",
+              ""
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"error\" | \"warning\" | \"\""
+            }
+          }
+        },
+        "disabled": {
+          "name": "disabled",
+          "description": "Set by `<Form disabled>` through `Form.Item`.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "value": {
+          "name": "value",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "DateRange | null | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "DateRange | null | undefined"
+            }
+          }
+        },
+        "defaultValue": {
+          "name": "defaultValue",
+          "description": "The starting value when `value` is not set (uncontrolled), as in antd.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "DateRange | null | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "DateRange | null | undefined"
+            }
+          }
+        },
+        "onChange": {
+          "name": "onChange",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(value: DateRange | null) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(value: DateRange | null) => void"
+            }
+          }
+        }
+      }
+    }
+  }
+}
