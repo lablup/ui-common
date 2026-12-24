@@ -1,1 +1,0 @@
-import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{Gr as t}from"./iframe-CaksaHJD.js";import{r as n,t as r}from"./Button-DDIebbX7.js";function i({icon:e,...t}){return(0,a.jsx)(r,{...t,icon:e,isIconOnly:!0})}var a;function o(){return(o=e((()=>{n(),a=t(),i.displayName=`IconButton`})))()}export{o as n,i as t};
