@@ -1,0 +1,149 @@
+{
+  "components": {
+    "components-texthighlighter": {
+      "id": "components-texthighlighter",
+      "path": "./src/components/TextHighlighter/TextHighlighter.stories.tsx",
+      "name": "TextHighlighter",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "TextHighlighter",
+        "exportName": "TextHighlighter",
+        "filePath": "src/components/TextHighlighter/TextHighlighter.tsx",
+        "props": {
+          "children": {
+            "name": "children",
+            "required": false,
+            "type": {
+              "name": "string | null | undefined"
+            },
+            "description": "The text to search in.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TextHighlighterProps",
+              "fileName": "src/components/TextHighlighter/TextHighlighter.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TextHighlighterProps",
+                "fileName": "src/components/TextHighlighter/TextHighlighter.tsx"
+              }
+            ]
+          },
+          "keyword": {
+            "name": "keyword",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "The text to mark.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TextHighlighterProps",
+              "fileName": "src/components/TextHighlighter/TextHighlighter.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TextHighlighterProps",
+                "fileName": "src/components/TextHighlighter/TextHighlighter.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Class on the outer span.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TextHighlighterProps",
+              "fileName": "src/components/TextHighlighter/TextHighlighter.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TextHighlighterProps",
+                "fileName": "src/components/TextHighlighter/TextHighlighter.tsx"
+              }
+            ]
+          },
+          "highlightStyle": {
+            "name": "highlightStyle",
+            "required": false,
+            "type": {
+              "name": "CSSProperties"
+            },
+            "description": "Inline style of each marked part.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TextHighlighterProps",
+              "fileName": "src/components/TextHighlighter/TextHighlighter.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TextHighlighterProps",
+                "fileName": "src/components/TextHighlighter/TextHighlighter.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "children": {
+          "name": "children",
+          "description": "The text to search in.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | null | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | null | undefined"
+            }
+          }
+        },
+        "keyword": {
+          "name": "keyword",
+          "description": "The text to mark.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "Class on the outer span.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "highlightStyle": {
+          "name": "highlightStyle",
+          "description": "Inline style of each marked part.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "CSSProperties"
+          },
+          "table": {
+            "type": {
+              "summary": "CSSProperties"
+            }
+          }
+        }
+      }
+    }
+  }
+}

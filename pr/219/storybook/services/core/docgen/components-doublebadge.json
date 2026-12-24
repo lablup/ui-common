@@ -1,0 +1,64 @@
+{
+  "components": {
+    "components-doublebadge": {
+      "id": "components-doublebadge",
+      "path": "./src/components/DoubleBadge/DoubleBadge.stories.tsx",
+      "name": "DoubleBadge",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "DoubleBadge",
+        "exportName": "DoubleBadge",
+        "filePath": "src/components/DoubleBadge/DoubleBadge.tsx",
+        "props": {
+          "values": {
+            "name": "values",
+            "required": false,
+            "type": {
+              "name": "(string | DoubleBadgeValue)[]",
+              "element": {
+                "name": "string | DoubleBadgeValue"
+              }
+            },
+            "description": "The badges, in order.",
+            "defaultValue": {
+              "value": "[]"
+            },
+            "parent": {
+              "name": "DoubleBadgeProps",
+              "fileName": "src/components/DoubleBadge/DoubleBadge.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DoubleBadgeProps",
+                "fileName": "src/components/DoubleBadge/DoubleBadge.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "values": {
+          "name": "values",
+          "description": "The badges, in order.",
+          "type": {
+            "required": false,
+            "raw": "(string | DoubleBadgeValue)[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "string | DoubleBadgeValue"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "(string | DoubleBadgeValue)[]"
+            },
+            "defaultValue": {
+              "summary": "[]"
+            }
+          }
+        }
+      }
+    }
+  }
+}
