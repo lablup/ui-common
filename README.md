@@ -324,6 +324,8 @@ import { Modal } from "@lablup/ui-common/Modal";
 | `CountdownBorder`                                              | A border that fills as a countdown to a refresh             | `/components/CountdownBorder`    |
 | `DoubleToken`                                                  | A run of Tokens welded into one chip                        | `/components/DoubleToken`        |
 | `ListBanner`                                                   | A Banner that lists items, scrolling past a height          | `/components/ListBanner`         |
+| `TabView`                                                      | A tab strip with its panels                                 | `/TabView`                       |
+| `StatusLabel`                                                  | A status in words: a Badge with a StatusDot                 | `/StatusLabel`                   |
 | `usePrefersReducedMotion`                                      | The `prefers-reduced-motion` media query, as a hook         | root only                        |
 
 Their styles live in `@layer ui-common`, under `uic-` class names.
