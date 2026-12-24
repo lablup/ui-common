@@ -228,6 +228,22 @@ describe("forks of Astryx components", () => {
     }
   });
 
+  it("exports useClipboard from the root and from hooks, both ui-common's", () => {
+    const names = ["UseClipboardOptions", "UseClipboardReturn", "useClipboard"];
+    for (const file of ["src/index.ts", "src/astryx/hooks.ts"]) {
+      const own = /export (?:type )?\{([^}]*)\} from "\.\.?\/hooks\/clipboard"/g;
+      const content = result.files.get(file) ?? "";
+      const exported = [...content.matchAll(own)].flatMap((m) =>
+        m[1]!
+          .split(",")
+          .map((n) => n.trim())
+          .filter(Boolean),
+      );
+      expect(exported.sort(), file).toEqual(names);
+      expect(content.match(/^\s+useClipboard,$/m), file).toBeNull();
+    }
+  });
+
   it("takes the Drawer subpath with ui-common's copy and Astryx's DrawerHeader", () => {
     expect(result.files.has("src/astryx/Drawer.ts")).toBe(false);
     expect(result.exports["./Drawer"]).toEqual({

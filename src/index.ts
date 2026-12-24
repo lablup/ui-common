@@ -153,7 +153,8 @@
  * Slider, SliderBaseProps, SliderProps, SliderRangeProps, SliderSingleProps,
  * Switch, SwitchProps, TextArea, TextAreaProps, TextInput, TextInputProps,
  * TimeInput, TimeInputProps, Tokenizer, TokenizerProps, Tooltip, Typeahead,
- * TypeaheadProps, useTooltip.
+ * TypeaheadProps, UseClipboardOptions, UseClipboardReturn, useClipboard,
+ * useTooltip.
  */
 
 export {
@@ -548,7 +549,6 @@ export {
   useChatPasteAsToken,
   useChatStreamScroll,
   useClickableContainer,
-  useClipboard,
   useCollapsible,
   useCollator,
   useContainerReveal,
@@ -1361,8 +1361,6 @@ export type {
   UseChatStreamScrollOptions,
   UseChatStreamScrollReturn,
   UseClickableContainerOptions,
-  UseClipboardOptions,
-  UseClipboardReturn,
   UseCollapsibleOptions,
   UseCollapsibleReturn,
   UseContainerRevealOptions,
@@ -2123,6 +2121,10 @@ export type {
   UnitGridSkeletonProps,
   UnitGridUnit,
 } from "./components/UnitGrid";
+
+// useClipboard: ui-common's wrapper, same API, in place of Astryx's.
+export { useClipboard } from "./hooks/clipboard";
+export type { UseClipboardOptions, UseClipboardReturn } from "./hooks/clipboard";
 
 // usePrefersReducedMotion
 export { usePrefersReducedMotion } from "./hooks";

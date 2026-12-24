@@ -56,7 +56,8 @@ function CopyCommandButton({
         <Icon
           icon={isFailed ? "close" : isCopied ? "check" : "copy"}
           size="sm"
-          color="secondary"
+          // Astryx's Copy has this colour; it follows the block's syntax theme.
+          style={{ color: "var(--color-syntax-comment)" }}
         />
       }
       tooltip={isFailed ? failedLabel : idleLabel}
