@@ -5,6 +5,14 @@ Versioning follows the policy in [CONTRIBUTING.md](CONTRIBUTING.md#versioning).
 
 ## [Unreleased]
 
+### Added
+
+- **`TabView`**: `stripEndContent`, a slot on the strip's line for a menu of
+  every tab (`MoreMenu`) or an action.
+- **`DataGrid`**: `isResizable` on a column fixes that column's border while the
+  others resize, and `columnSettings.hasButton: false` keeps the overrides and
+  resized widths without the settings button.
+
 ## [0.3.1] - 2026-12-24 (Astryx 0.7.26)
 
 ### Added

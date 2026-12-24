@@ -17,6 +17,23 @@
     min-height: 0;
   }
 
+  /* The strip gives way and scrolls; what follows it stays whole. */
+  .uic-tab-view__bar {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-2);
+    min-width: 0;
+  }
+
+  .uic-tab-view__bar > .uic-tab-view__strip {
+    flex: 0 1 auto;
+    min-width: 0;
+  }
+
+  .uic-tab-view__bar > :not(.uic-tab-view__strip) {
+    flex-shrink: 0;
+  }
+
   .uic-tab-view__panel {
     min-width: 0;
   }

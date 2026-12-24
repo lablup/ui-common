@@ -66,6 +66,11 @@ export default {
       description: "false renders the strip alone; the caller renders the panels.",
       default: "true",
     },
+    {
+      name: "stripEndContent",
+      type: "ReactNode",
+      description: "After the strip, on its line: a MoreMenu of every tab, an action.",
+    },
     { name: "stripClassName", type: "string", description: "Class of the strip." },
     {
       name: "panelClassName",

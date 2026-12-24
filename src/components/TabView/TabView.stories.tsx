@@ -1,6 +1,7 @@
 import { useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Badge } from "@astryxdesign/core/Badge";
+import { MoreMenu } from "@astryxdesign/core/MoreMenu";
 import { File, Settings } from "lucide-react";
 
 import { TabView } from "./TabView";
@@ -72,6 +73,33 @@ export const StripOnly: Story = {
           {ITEMS.find((item) => item.value === value)?.content}
         </div>
       </>
+    );
+  },
+};
+
+export const WithAllTabsMenu: Story = {
+  render: function WithAllTabsMenuStory(args) {
+    const [value, setValue] = useState("overview");
+    return (
+      <div style={{ width: 240 }}>
+        <TabView
+          {...args}
+          value={value}
+          onChange={setValue}
+          stripEndContent={
+            <MoreMenu
+              label="All tabs"
+              size="sm"
+              items={ITEMS.map((item) => ({
+                label: item.label,
+                onClick: () => {
+                  setValue(item.value);
+                },
+              }))}
+            />
+          }
+        />
+      </div>
     );
   },
 };

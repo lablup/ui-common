@@ -62,6 +62,8 @@ export interface TabViewProps extends Omit<
   hasPanel?: boolean;
   /** Fills the container's height, the panel scrolling in what the strip leaves. @default false */
   isFullHeight?: boolean;
+  /** After the strip, on its line: a menu of every tab, an action. */
+  stripEndContent?: ReactNode;
   /** Class of the strip. */
   stripClassName?: string;
   /** Class of the selected panel. */
@@ -83,6 +85,7 @@ export function TabView({
   layout = "hug",
   hasPanel = true,
   isFullHeight = false,
+  stripEndContent,
   stripClassName,
   panelClassName,
   className,
@@ -106,6 +109,36 @@ export function TabView({
   const panelId = (item: TabViewItem, index: number) =>
     hasPanel ? `${baseId}-panel-${index}` : item.panelId;
 
+  const strip = (
+    <TabList
+      role="tablist"
+      aria-label={ariaLabel}
+      aria-labelledby={ariaLabelledBy}
+      value={selected ?? ""}
+      onChange={select}
+      size={size}
+      layout={layout}
+      className={join(
+        "uic-tab-view__strip",
+        `uic-tab-view__strip--${variant}`,
+        stripClassName,
+      )}
+    >
+      {items.map((item, index) => (
+        <Tab
+          key={item.value}
+          id={tabId(index)}
+          value={item.value}
+          label={item.label}
+          icon={item.icon}
+          endContent={item.endContent}
+          panelId={panelId(item, index)}
+          className="uic-tab-view__tab"
+        />
+      ))}
+    </TabList>
+  );
+
   return (
     <div
       {...divProps}
@@ -115,33 +148,14 @@ export function TabView({
         className,
       )}
     >
-      <TabList
-        role="tablist"
-        aria-label={ariaLabel}
-        aria-labelledby={ariaLabelledBy}
-        value={selected ?? ""}
-        onChange={select}
-        size={size}
-        layout={layout}
-        className={join(
-          "uic-tab-view__strip",
-          `uic-tab-view__strip--${variant}`,
-          stripClassName,
-        )}
-      >
-        {items.map((item, index) => (
-          <Tab
-            key={item.value}
-            id={tabId(index)}
-            value={item.value}
-            label={item.label}
-            icon={item.icon}
-            endContent={item.endContent}
-            panelId={panelId(item, index)}
-            className="uic-tab-view__tab"
-          />
-        ))}
-      </TabList>
+      {stripEndContent == null ? (
+        strip
+      ) : (
+        <div className="uic-tab-view__bar">
+          {strip}
+          {stripEndContent}
+        </div>
+      )}
       {hasPanel
         ? items.map((item, index) => {
             const isSelected = item.value === selected;

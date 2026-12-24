@@ -112,6 +112,8 @@ export interface DataGridColumn<T> {
   /** Lower bound, in pixels, of a flexing column. */
   minWidth?: number;
   align?: "start" | "center" | "end";
+  /** `false` keeps this column's border fixed while the others resize. Default: the grid's `isResizable` */
+  isResizable?: boolean;
   /** Makes the column sortable. The sort state names it by this key. */
   sortKey?: string;
   /**
@@ -153,6 +155,12 @@ export interface DataGridColumnSettings {
   onOverridesChange?: (overrides: DataGridColumnOverrides) => void;
   /** Whether the settings dialog lets the user reorder columns. Default: true */
   isReorderable?: boolean;
+  /**
+   * Whether the grid shows its settings button. `false` keeps the overrides
+   * (resized widths included) without a way to edit them from the grid.
+   * Default: true
+   */
+  hasButton?: boolean;
   /** Strings of the settings dialog. */
   modalProps?: Pick<
     DataGridSettingsModalProps,
@@ -269,7 +277,7 @@ export interface DataGridProps<T extends object = AnyRow> extends Omit<
   selection?: DataGridSelection<T>;
   /** The page bar. `false` shows every row and no bar. */
   pagination?: false | DataGridPagination;
-  /** Enables the column settings button and persists resized widths. */
+  /** Per-user columns: the settings button, and resized widths kept in the overrides. */
   columnSettings?: DataGridColumnSettings;
   /** Enables the CSV export button. */
   csvExport?: DataGridCsvExport;
@@ -746,7 +754,7 @@ export function DataGrid<T extends object = AnyRow>({
       header,
       align: column.align === "start" ? undefined : column.align,
       sortable: column.sortKey ? { sortKey: column.sortKey } : false,
-      resizable: isResizable,
+      resizable: isResizable && column.isResizable !== false,
       // In scroll-x mode a width-less column takes no width, so its content sizes it.
       width:
         width != null
@@ -1060,7 +1068,8 @@ export function DataGrid<T extends object = AnyRow>({
   const rangeStart = total === 0 ? 0 : (activePage - 1) * pageSize + 1;
   const rangeEnd = Math.min(activePage * pageSize, total);
   const isPagerVisible = !!pager && !(isHiddenOnSinglePage && total <= pageSize);
-  const hasBottomBar = isPagerVisible || !!columnSettings || !!csvExport;
+  const hasSettingsButton = !!columnSettings && columnSettings.hasButton !== false;
+  const hasBottomBar = isPagerVisible || hasSettingsButton || !!csvExport;
 
   const emptyStateNode = isPageOutOfRange ? (
     // The way back outranks any empty state the caller gave.
@@ -1206,7 +1215,7 @@ export function DataGrid<T extends object = AnyRow>({
               />
             </>
           ) : null}
-          {columnSettings ? (
+          {hasSettingsButton ? (
             <IconButton
               label={settingsLabel ?? t("uic.DataGrid.settings")}
               icon={<Settings />}
@@ -1228,7 +1237,7 @@ export function DataGrid<T extends object = AnyRow>({
         </HStack>
       ) : null}
 
-      {columnSettings ? (
+      {hasSettingsButton ? (
         <LazyDataGridSettingsModal
           {...columnSettings.modalProps}
           {...settingsDialog.modalProps}

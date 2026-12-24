@@ -110,6 +110,14 @@ describe("TabView", () => {
     expect(tab("Beta")).toHaveAttribute("aria-controls", "mine");
   });
 
+  it("puts the end content beside the strip, outside the tablist", () => {
+    setup({ stripEndContent: <button type="button">All tabs</button> });
+    const strip = screen.getByRole("tablist");
+    const end = screen.getByRole("button", { name: "All tabs" });
+    expect(strip).not.toContainElement(end);
+    expect(end.parentElement).toContainElement(strip);
+  });
+
   it("marks the look and passes attributes to the root", () => {
     const { container } = setup({
       variant: "segmented",

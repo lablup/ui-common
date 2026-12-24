@@ -834,6 +834,36 @@ describe("DataGrid column settings", () => {
     expect(headers()).toEqual(["Name", "Extra"]);
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
   });
+
+  it("keeps the overrides without the settings button", () => {
+    renderGrid({
+      data: makeRows(1),
+      columns: THREE,
+      columnSettings: { overrides: { size: { order: 0 } }, hasButton: false },
+    });
+    expect(headers()).toEqual(["Size", "Name"]);
+    expect(
+      screen.queryByRole("button", { name: "Table Settings" }),
+    ).not.toBeInTheDocument();
+  });
+
+  it("gives no resize border to a column that opts out", () => {
+    const separators = (fixed?: boolean) => {
+      const { unmount } = renderGrid({
+        data: makeRows(1),
+        columns: THREE.map((column) =>
+          column.key === "size" && fixed ? { ...column, isResizable: false } : column,
+        ),
+      });
+      const count = screen
+        .getAllByRole("columnheader")
+        .map((th) => within(th).queryAllByRole("separator").length);
+      unmount();
+      return count;
+    };
+    expect(separators()).toEqual([1, 1, 0]);
+    expect(separators(true)).toEqual([1, 0, 0]);
+  });
 });
 
 describe("DataGrid column settings over defaultOverrides", () => {
