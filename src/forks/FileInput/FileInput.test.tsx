@@ -1,7 +1,7 @@
 // Copyright (c) Meta Platforms, Inc. and affiliates.
 // Modifications copyright (c) Lablup Inc.
 //
-// Forked from @astryxdesign/core 0.7.17, src/FileInput/FileInput.test.tsx
+// Forked from @astryxdesign/core 0.7.26, src/FileInput/FileInput.test.tsx
 // (MIT; see NOTICE). Upstream's tests, run against the fork; ui-common's own
 // tests are in the *.fork.test.tsx beside it.
 // Left out: "does not announce a selection when validation rejects all files",
@@ -33,6 +33,7 @@ import { FileInput } from "./FileInput";
 import { InternationalizationProvider } from "@astryxdesign/core/i18n";
 import { Theme, defineTheme } from "@astryxdesign/core/theme";
 import { FormLayout } from "@astryxdesign/core/FormLayout";
+import { getTooltip } from "../../test/tooltipDescription";
 
 // The `=1` branch names the file; the `other` branch must not. Both come from
 // this test, so neither can pass against a hardcoded English string.
@@ -1308,20 +1309,21 @@ describe("FileInput", () => {
         />,
       );
 
-      const tooltip = screen.getByRole("tooltip", h);
-      expect(tooltip).toHaveTextContent("You need the Editor role");
+      const tooltip = () => getTooltip();
+      expect(tooltip()).toHaveTextContent("You need the Editor role");
 
       // The trigger button is visually hidden, so the disabled-reason tooltip
       // anchors its hover listeners to the visible container surface.
       const surface = document.querySelector(".astryx-file-input") as HTMLElement;
       fireEvent.mouseEnter(surface);
+      fireEvent.pointerMove(surface);
       await waitFor(() => {
-        expect(tooltip).toHaveAttribute("popover-open");
+        expect(tooltip()).toHaveAttribute("popover-open");
       });
 
       fireEvent.mouseLeave(surface);
       await waitFor(() => {
-        expect(tooltip).not.toHaveAttribute("popover-open");
+        expect(tooltip()).not.toHaveAttribute("popover-open");
       });
     });
 
@@ -1337,11 +1339,11 @@ describe("FileInput", () => {
         />,
       );
 
-      const tooltip = screen.getByRole("tooltip", h);
+      const tooltip = () => getTooltip();
       await user.tab();
       expect(screen.getByRole("button")).toHaveFocus();
       await waitFor(() => {
-        expect(tooltip).toHaveAttribute("popover-open");
+        expect(tooltip()).toHaveAttribute("popover-open");
       });
     });
 
@@ -1388,7 +1390,7 @@ describe("FileInput", () => {
         />,
       );
       const trigger = screen.getByRole("button");
-      const tooltip = screen.getByRole("tooltip", h);
+      const tooltip = getTooltip();
       expect(trigger.getAttribute("aria-describedby")).toContain(tooltip.id);
     });
 
@@ -1499,7 +1501,7 @@ describe("FileInput statusVariant forwarding", () => {
   // no message box, so the status button is the only place the message lives.
   function expectReachableTooltipStatus(message: string) {
     expect(screen.getByRole("button", { name: "Error details" })).toBeInTheDocument();
-    expect(screen.getByRole("tooltip", h)).toHaveTextContent(message);
+    expect(getTooltip()).toHaveTextContent(message);
     const trigger = screen.getByRole("button", { name: "Upload" });
     const describedBy = (trigger.getAttribute("aria-describedby") ?? "")
       .split(" ")
@@ -1569,7 +1571,7 @@ describe("FileInput statusVariant forwarding", () => {
 describe("FileInput status tooltip press", () => {
   it.each(["input", "dropzone"] as const)(
     "a click on the tooltip text does not open the picker in %s mode",
-    (mode) => {
+    async (mode) => {
       render(
         <FileInput
           label="Upload"
@@ -1581,9 +1583,11 @@ describe("FileInput status tooltip press", () => {
         />,
       );
       const openPicker = vi.spyOn(fileInputEl(), "click");
-      fireEvent.click(
-        within(screen.getByRole("tooltip", h)).getByText("File must be under 10MB"),
-      );
+      // The status tooltip's layer mounts at its first show.
+      fireEvent.mouseEnter(screen.getByRole("button", { name: "Error details" }));
+      fireEvent.pointerMove(screen.getByRole("button", { name: "Error details" }));
+      const tooltip = await screen.findByRole("tooltip", h);
+      fireEvent.click(within(tooltip).getByText("File must be under 10MB"));
       expect(openPicker).not.toHaveBeenCalled();
       // Positive control: a click on the surface itself still opens it.
       fireEvent.click(screen.getByRole("button", { name: "Upload" }));

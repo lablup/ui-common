@@ -1,9 +1,8 @@
 // Copyright (c) Meta Platforms, Inc. and affiliates.
 // Modifications copyright (c) Lablup Inc.
 //
-// Adapted from @astryxdesign/core 0.7.17, src/utils/focusReturn.ts
-// (MIT; see NOTICE), which core does not export. Used by the Drawer and Tour
-// forks.
+// Adapted from @astryxdesign/core 0.7.26, src/utils/focusReturn.ts
+// (MIT; see NOTICE), which core does not export. Used by the Drawer fork.
 
 import { isFocusDetached } from "@astryxdesign/core/utils";
 

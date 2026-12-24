@@ -1,7 +1,7 @@
 // Copyright (c) Meta Platforms, Inc. and affiliates.
 // Modifications copyright (c) Lablup Inc.
 //
-// Forked from @astryxdesign/core 0.7.17, src/Drawer/Drawer.tsx
+// Forked from @astryxdesign/core 0.7.26, src/Drawer/Drawer.tsx
 // (MIT; see NOTICE). Provenance and the drift guard: src/forks/provenance.json.
 
 "use client";
@@ -181,7 +181,7 @@ function registerNonModalDrawer(id: string): number {
 function unregisterNonModalDrawer(id: string): void {
   openNonModalDrawers.delete(id);
 }
-// @astryxdesign/core 0.7.17 src/hooks/useIsHydrating.ts, which core does not
+// @astryxdesign/core 0.7.26 src/hooks/useIsHydrating.ts, which core does not
 // export: true during server render and the hydrating client render.
 const subscribeNever = () => () => {};
 function useIsHydrating(): boolean {
@@ -192,7 +192,7 @@ function useIsHydrating(): boolean {
   );
 }
 
-// @astryxdesign/core 0.7.17 src/hooks/useSettledOpen.ts, which core does not
+// @astryxdesign/core 0.7.26 src/hooks/useSettledOpen.ts, which core does not
 // export: the open state as the server rendered it, until it first changes.
 function useSettledOpen<T>(
   requested: T,
@@ -208,7 +208,7 @@ function useSettledOpen<T>(
   return [settled, release];
 }
 
-// @astryxdesign/core 0.7.17 src/Layer/useBackdropPress.ts, which core does not
+// @astryxdesign/core 0.7.26 src/Layer/useBackdropPress.ts, which core does not
 // export: a backdrop press dismisses only when it starts and ends there, and
 // not when it light-dismissed a `popover="auto"` layer open above the drawer
 // (a menu in it), which keeps the press as its own. Left out: upstream's
@@ -275,7 +275,7 @@ function useBackdropPress(onBackdropPress: () => void, isEnabled: boolean) {
   return { onPointerDownCapture, onPointerUpCapture, onPointerCancelCapture, onClick };
 }
 
-// @astryxdesign/core 0.7.17 src/utils/chainEventHandlers.ts, which core does
+// @astryxdesign/core 0.7.26 src/utils/chainEventHandlers.ts, which core does
 // not export: every handler runs, in argument order.
 function chainEventHandlers<E extends React.SyntheticEvent>(
   ...handlers: (((event: E) => void) | undefined)[]
@@ -287,7 +287,7 @@ function chainEventHandlers<E extends React.SyntheticEvent>(
   };
 }
 
-// @astryxdesign/core 0.7.17 src/Layer/layerClickBoundary.ts and
+// @astryxdesign/core 0.7.26 src/Layer/layerClickBoundary.ts and
 // src/privateAttributes/layerRoot.stylex.ts, which core does not export: a
 // press inside the drawer runs the drawer's handlers, then stops in the React
 // tree (never natively), and the root carries the layer-root mark.
@@ -372,7 +372,7 @@ export interface DrawerProps extends BaseProps<HTMLDialogElement> {
 
   /**
    * Desktop width budget. A number is pixels; a string is any CSS length
-   * (`'50%'`, `'32rem'`). Below the mobile breakpoint (640px), this
+   * (`'50%'`, `'32rem'`). At or below the mobile breakpoint (640px), this
    * remains the maximum while the drawer preserves a 56px reveal of the page
    * behind — see `experimental.isFullWidthOnMobile`.
    * @default 400
@@ -387,7 +387,7 @@ export interface DrawerProps extends BaseProps<HTMLDialogElement> {
    */
   experimental?: {
     /**
-     * Cover the full viewport width on mobile (below 640px) instead of
+     * Cover the full viewport width on mobile (640px and below) instead of
      * preserving the default 56px reveal of the page behind. The reveal makes
      * the drawer read as an overlay rather than a navigation.
      * @experimental
@@ -457,7 +457,7 @@ export interface DrawerProps extends BaseProps<HTMLDialogElement> {
  * Slides in from the logical start or end edge and floats above the page
  * using the native `<dialog>` element: modal with a scrim by default, or a
  * non-modal overlay with `hasScrim={false}` that leaves the page behind
- * interactive. `width` is the desktop budget; below 640px the panel preserves
+ * interactive. `width` is the desktop budget; at 640px and below the panel preserves
  * a 56px page reveal without exceeding that budget (or fills the viewport
  * with the experimental `experimental.isFullWidthOnMobile`). Escape
  * closes the top-most open drawer; focus returns to the element that

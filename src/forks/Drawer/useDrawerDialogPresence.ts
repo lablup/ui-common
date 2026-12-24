@@ -1,10 +1,15 @@
 // Copyright (c) Meta Platforms, Inc. and affiliates.
 //
-// Forked from @astryxdesign/core 0.7.17, src/Drawer/useDrawerDialogPresence.ts
+// Forked from @astryxdesign/core 0.7.26, src/Drawer/useDrawerDialogPresence.ts
 // (MIT; see NOTICE). Changed (marked `ui-common:`): a non-modal drawer opens
 // with `show()`, not `showPopover()`, so it stays out of the top layer (Drawer.tsx).
 // 0.7.17's focus return when the drawer is removed while open comes from
-// ../focusReturn.ts, upstream's helper less its focus-ring rule.
+// ../focusReturn.ts, upstream's helper less its focus-ring rule. Left out:
+// 0.7.26's close-time focus check (`trackLayerFocus` / `isLayerFocusStranded`
+// and drawerFrameFocus.ts), which keeps the opener from taking focus back when
+// focus already moved elsewhere. It reads core's per-document open-layer
+// records, module state shared with core's other layers, so the fork still
+// returns focus to the opener on every close.
 // Provenance and the drift guard: src/forks/provenance.json.
 
 "use client";

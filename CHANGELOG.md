@@ -14,7 +14,28 @@ Versioning follows the policy in [CONTRIBUTING.md](CONTRIBUTING.md#versioning).
   Clipboard API nothing changes. The code block inside Astryx's `Markdown` is
   still Astryx's.
 
+## [0.3.1] - 2026-12-24 (Astryx 0.7.26)
+
 ### Added
+
+- **`TabView`** (#216): a tab strip with its panels, for code moving from 0.1's
+  `Tabs`. Built on `TabList` and `Tab`: it adds the panels and their ids, an
+  uncontrolled mode, a `segmented` look and `hasPanel={false}`. Arrow keys move
+  focus and Enter or Space selects, as in `TabList`; 0.1 selected on arrow.
+- **`StatusLabel`** (#216): a `Badge` with a `StatusDot`, for code moving from
+  0.1's `StatusTag`. The status is read once.
+- **`DataGrid`** (#216): `onRowClick`, `getIsRowClickable` and
+  `getRowClickLabel` open a row (0.1's `DataTable` `onRowClick` and
+  `isRowClickable`). Keyboard and screen readers get a visually hidden button
+  in the first cell, so the row keeps its table semantics.
+
+## [0.3.0] - 2026-12-16 (Astryx 0.7.26)
+
+Astryx 0.7.17 → 0.7.26 (`@astryxdesign/lab` 0.7.26-canary.g7dfb1fb), taken inside its first day ahead of the repository's release-age quarantine (`pnpm-workspace.yaml` exempts the four exact versions). Astryx's own release notes: https://github.com/facebook/astryx/releases/tag/v0.7.18 through https://github.com/facebook/astryx/releases/tag/v0.7.26. `ui-common upgrade` across this version runs Astryx's one codemod for the span, `migrate-tablist-full-bleed-to-edge` (0.7.23), and moves the lab pin and its core override. **Breaking:** lab drops names that moved to core or were removed, lab's `Tour` has a new API, rendering defaults change (see Changed), and consumers set the `@astryxdesign/lab` core override to `0.7.26`.
+
+### Added
+
+- New mirrored subpaths for the components Astryx moved from lab to core: `CommentPin`, `ListInput`, `SelectableCardGroup` and `TransferList` (with `TransferListSelector` and `transferListVars`), also on the root entry with their types (`CommentPinProps`, `CommentUser`, `ListInput*`, `SelectableCardGroupProps`, `SelectableCardMemberProps`, `TransferList*`), plus `TabListEdge`, `ReorderHandleOptions` and `DateRangeInputPresentation`. `internal/reorderHandle.stylex` is mirrored; the new `internal/tour` and `internal/module-loader` entries are not (`exports.exclude.json`). New in `@lablup/ui-common/lab`: `IconNext`, the Topoicon set (`defineTopoiconSet`, `topoiconGlyphs`, `topoiconMonoSet`, `topoiconStandardSet`, `topoiconStarterGlyphs`, `isTopoiconGlyph`, `withTopoiconAxis`), the table data hooks (`useTableServerPagination`, `useTablePrefetch`, `useTableTreeDataSource`, `useTableRowExpansionDataSource`, `useTableInfinityVirtualization`, `useTableInfinityMeasuredRows`) and their types.
 
 - **`CodeEditor` (`@lablup/ui-common/lab`) edits like a code editor (#208).**
   ui-common's own `CodeEditor` now stands in for lab's, at the same import
@@ -46,9 +67,12 @@ Versioning follows the policy in [CONTRIBUTING.md](CONTRIBUTING.md#versioning).
 
 ### Changed
 
-- **Dependency refresh (development tooling).** No runtime dependency, peer range or Astryx pin moved, and the built CSS and type declarations are the same as 0.2.2's (declarations differ only in import quote style). `@stylexjs/stylex` 0.19.2 is the version the library is built and tested against. The repository uses pnpm 12.29.0 (`packageManager`). Development only: `typescript` 6.0, `eslint` and `@eslint/js` 10, `eslint-plugin-react-hooks` 7.1 (with the same two rules as before; its React Compiler rules are not turned on), `vite-plugin-dts` 5, `@testing-library/jest-dom` 8, `vite` 8.4, `vitest` 5.1.2, `typescript-eslint` 8.76, `prettier` 3.10, `sass`, `globals`, `@vitejs/plugin-react` and `@types/react`; for `@lablup/ui-common-cli`, `jscodeshift`, `postcss` and `postcss-selector-parser` within their ranges. Held back: Astryx 0.7.25 (it re-takes every fork and drops lab's `TourStepProps`, so it gets its own release), `lucide-react` 1.91 (it redraws `CircleHelp`, the `Form.Item` tooltip glyph), `typescript` 7 (`typescript-eslint` supports below 6.1), `jsdom` 30 and 31 (their event and CSS serialisation changes fail Board, PagedSelector and fork tests), Storybook 11 (`@vueless/storybook-dark-mode` supports Storybook 10 only), `playwright` 1.66 (needs new visual baselines), `@types/node` 26 and `intl-messageformat` 12 (it needs TypeScript 5.4 in the consumer).
-
-## [0.2.2] - 2026-12-08 (Astryx 0.7.17)
+- **Astryx 0.7.18 to 0.7.26** (see the heading above for the notes). What a consumer can see: text fields, checkboxes and radios draw their edge in the new `--color-border-control` role (the Lablup theme sets it); controls grow with enlarged text; single-line `Text` and `Heading` truncation breaks at words (`wordBreak="break-all"` for the old behaviour); `DateRangeInput` opens a bottom sheet under a coarse pointer (`presentation="popover"` keeps the popover); field labels draw in the medium weight and, when enabled, the secondary text colour; `TabList` draws focus rings inside the tab, takes `edge` (`isFullBleed` is now `edge="bleed"`), and in a theme that pads tabs its selected line spans the label; an `InputGroup` around a `DateInput`, `TimeInput` or `NumberInput` shows a rejected entry as an error message below the group; `Toast` loads its viewport with the first toast.
+- **Tooltips mount their layer on first show.** Until then the trigger's `aria-describedby` names a hidden copy of the text beside it, and no `role="tooltip"` element is in the document. This holds for ui-common's `Tooltip`, `IconWithTooltip`, `Form.Item`'s `tooltip`, the selectors' ellipsis and disabled-reason tooltips, and the forks. A test that queried the closed bubble by role reads the described element instead, or hovers first.
+- **lab `Tour` is upstream's again** (`@lablup/ui-common/lab`). Lab 0.7.26 rewrote it around a data-driven `steps` prop (`TourStep` is now a type, there is no `useTour`) and checks the popover state before `showPopover()`, which is the fix ui-common's fork carried, so the fork is removed. `TourStepProps`, `TourDismissSource` and `UseTourReturn` are gone; port a tour to `steps`.
+- The forks follow Astryx 0.7.26 and lab 0.7.26-canary.g7dfb1fb (re-taken by `scripts/sync-forks.mjs`). The `Drawer` fork leaves out upstream's close-time check for a stranded focus (`trackLayerFocus`, which reads core's shared open-layer records), so a closing drawer returns focus to its opener as before.
+- **Dependencies.** Runtime: `lucide-react` ^1.70.0 to ^1.91.0 (it redraws `CircleHelp`, the `Form.Item` tooltip glyph, and `Inbox`) and `intl-messageformat` ^11.2.15 to ^12.2.1 (ui-common's declarations do not reference its types). Development only: Storybook 11.0.5 (`storybook`, `@storybook/addon-docs`, `@storybook/addon-vitest`, `@storybook/react-vite`, `eslint-plugin-storybook`; `@vueless/storybook-dark-mode` declares Storybook 10 and is allowed 11 in `peerDependencyRules`; the docs' prop tables now come from Storybook's server-side docgen, which reads a component's own props where `react-docgen-typescript` listed some wrong ones, such as `Form`'s instance methods), `playwright` 1.66.0 with the matching CI image and new visual baselines, `jsdom` 31 and `@types/node` 26. The repository's CI runs every job that executes Node on Node 26. `engines` are unchanged.
+- **Dependency refresh (development tooling, #210).** It moved no runtime dependency, peer range or Astryx pin, and left the built CSS and type declarations as 0.2.2's (declarations differ only in import quote style). `@stylexjs/stylex` 0.19.2 is the version the library is built and tested against. The repository uses pnpm 12.29.0 (`packageManager`). Development only: `typescript` 6.0, `eslint` and `@eslint/js` 10, `eslint-plugin-react-hooks` 7.1 (with the same two rules as before; its React Compiler rules are not turned on), `vite-plugin-dts` 5, `@testing-library/jest-dom` 8, `vite` 8.4, `vitest` 5.1.2, `typescript-eslint` 8.76, `prettier` 3.10, `sass`, `globals`, `@vitejs/plugin-react` and `@types/react`; for `@lablup/ui-common-cli`, `jscodeshift`, `postcss` and `postcss-selector-parser` within their ranges. Held back: `typescript` 7 (`typescript-eslint` supports below 6.1).
 
 ### Fixed
 
@@ -63,6 +87,20 @@ Versioning follows the policy in [CONTRIBUTING.md](CONTRIBUTING.md#versioning).
   backend.ai-ui's `BAIModal` does with `okButtonProps.loading`.
   `AlertModal`, which draws its own buttons, does the same while
   `isActionLoading` is set: Escape does nothing and Cancel is disabled.
+  Another `clickAction` pending elsewhere in the app keeps the modal blocked
+  until that one ends too (React ends entangled transitions together; #204,
+  accepted as a known limitation). The fix merged after 0.2.2 was tagged, so
+  it ships here, not in 0.2.2.
+
+### Removed
+
+- From `@lablup/ui-common/lab`, because Astryx moved them to core: `InfoTip` (and `InfoTipProps`, `InfoTipSize`), `CommentPin` (`CommentPinParticipant` is now `CommentUser`), `ListInput` and its types, `SelectableCardGroup` (`SelectableCardGroupItem` is gone: a `SelectableCard` with a `value` joins the group, typed `SelectableCardMemberProps`), and `TransferList`, `TransferListSelector`, `transferListVars` and their types. Import them from the root entry or their new subpaths.
+- From `@lablup/ui-common/lab`, because lab removed them: the weighted icon family (`SVGIcon`, `WeightedSVGIcon`, `WeightedIconSprite`, `buildWeightedIcon`, `ICON_WEIGHTS`, `iconVars`, `opticalSize`, `variations`, `parseSVGPaths`, `registerWeightProbe`, `weightedIconSymbolId`, the starter icons `starterIcons` and `weightedStarterIcons` with every `*Icon` and `*WeightedIcon`, and their types). Lab's successor is `IconNext` with the Topoicon set; Lucide icons through `@lablup/ui-common` are unaffected.
+- `TourStepProps`, `TourDismissSource` and `UseTourReturn` (see the lab `Tour` entry under Changed).
+
+## [0.2.2] - 2026-12-08 (Astryx 0.7.17)
+
+### Fixed
 
 - **A `ChartTooltipSurface` returned from a lab `ChartTooltip` or
   `RadialTooltip` `render` is the only balloon (#199).** Lab's card around it
@@ -2698,7 +2736,11 @@ mid-migration.
   validation, and a clean external React install fixture.
 - Apache-2.0 license and the initial public boundary rules.
 
-[Unreleased]: https://github.com/lablup/ui-common/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/lablup/ui-common/compare/v0.3.1...HEAD
+[0.3.1]: https://github.com/lablup/ui-common/compare/v0.3.0...v0.3.1
+[0.3.0]: https://github.com/lablup/ui-common/compare/v0.2.2...v0.3.0
+[0.2.2]: https://github.com/lablup/ui-common/compare/v0.2.1...v0.2.2
+[0.2.1]: https://github.com/lablup/ui-common/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/lablup/ui-common/compare/v0.2.0-alpha.21...v0.2.0
 [0.2.0-alpha.21]: https://github.com/lablup/ui-common/compare/v0.2.0-alpha.20...v0.2.0-alpha.21
 [0.2.0-alpha.20]: https://github.com/lablup/ui-common/compare/v0.2.0-alpha.19...v0.2.0-alpha.20

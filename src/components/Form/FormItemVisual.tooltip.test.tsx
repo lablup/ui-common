@@ -4,26 +4,32 @@
  * help text is not in the label's own text, and a trigger reveals it.
  */
 import FormItemVisual from "./FormItemVisual";
-import { render, screen } from "@testing-library/react";
+import { act, render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 
 describe("FormItemVisual — tooltip", () => {
-  it("puts the tooltip text in an overlay layer, not in the label flow", () => {
+  it("puts the tooltip text in an overlay layer, not in the label flow", async () => {
     render(
       <FormItemVisual label="Memory" tooltip="Computer memory is temporary.">
         <input aria-label="memory" />
       </FormItemVisual>,
     );
-    const text = screen.getByText("Computer memory is temporary.");
-    // jsdom implements neither the Popover API nor CSS anchor positioning, so
-    // Astryx's layer sits in the tree and reads as "visible" here. What makes
-    // it a TOOLTIP rather than inline prose is the pair of attributes the
-    // browser acts on: `role="tooltip"` and `popover`, which keeps it out of
-    // the flow until hover/focus opens it. Before the fix the help text was a
-    // bare `<span>` in the label with neither.
-    const layer = text.closest('[role="tooltip"]');
-    expect(layer).not.toBeNull();
-    expect(layer?.hasAttribute("popover")).toBe(true);
+    // Before the first show Astryx keeps only a `hidden` copy of the text,
+    // which the trigger's aria-describedby names; nothing of it is in the flow.
+    // Before the fix the help text was a bare `<span>` in the label.
+    expect(
+      screen.getByText("Computer memory is temporary.").closest("[hidden]"),
+    ).not.toBeNull();
+
+    // Focus mounts the layer. jsdom implements neither the Popover API nor CSS
+    // anchor positioning, so what makes it a TOOLTIP rather than inline prose
+    // is the pair of attributes the browser acts on: `role="tooltip"` and
+    // `popover`, which keeps it out of the flow until hover/focus opens it.
+    const trigger = document.querySelector<HTMLElement>(".uic-form-item__tooltip");
+    act(() => trigger?.focus());
+    const layer = await screen.findByRole("tooltip", { hidden: true });
+    expect(layer).toHaveTextContent("Computer memory is temporary.");
+    expect(layer.hasAttribute("popover")).toBe(true);
   });
 
   it("renders a focusable trigger after the label", () => {

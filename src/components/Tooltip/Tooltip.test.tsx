@@ -21,6 +21,18 @@ function mediaContextOf(element: HTMLElement) {
   return element.closest(`[${MEDIA}]`);
 }
 
+/**
+ * The element a trigger's `aria-describedby` names. Since Astryx 0.7.26 that
+ * is the bubble's content once the tooltip has shown, and before then a hidden
+ * copy of the content beside the trigger (the bubble mounts on the first show).
+ */
+function describingElement(trigger: HTMLElement): HTMLElement {
+  const id = trigger.getAttribute("aria-describedby");
+  const element = id ? document.getElementById(id) : null;
+  expect(element).not.toBeNull();
+  return element as HTMLElement;
+}
+
 function HookTooltip({ content, isOpen }: { content: string; isOpen?: boolean }) {
   const tooltip = useTooltip({ isOpen });
   return (
@@ -45,9 +57,9 @@ describe.each(["light", "dark"] as const)("on a %s page", (mode) => {
         </Tooltip>
       </Theme>,
     );
-    const bubble = screen.getByRole("tooltip", { hidden: true });
     const context = mediaContextOf(screen.getByText("pnpm install"));
     expect(context).toHaveAttribute(MEDIA, "dark");
+    const bubble = describingElement(screen.getByRole("button", { name: "Trigger" }));
     expect(bubble).toContainElement(context as HTMLElement);
     // The bubble itself paints the surface and stays outside the context.
     expect(bubble).not.toHaveAttribute(MEDIA);
@@ -62,9 +74,9 @@ describe.each(["light", "dark"] as const)("on a %s page", (mode) => {
         <HookTooltip content="--flag" isOpen={isOpen} />
       </Theme>,
     );
-    const bubble = screen.getByRole("tooltip", { hidden: true });
     const context = mediaContextOf(screen.getByText("--flag"));
     expect(context).toHaveAttribute(MEDIA, "dark");
+    const bubble = describingElement(screen.getByRole("button", { name: "Trigger" }));
     expect(bubble).toContainElement(context as HTMLElement);
   });
 });
@@ -77,10 +89,9 @@ describe("Tooltip", () => {
       </Tooltip>,
     );
     const bubble = screen.getByRole("tooltip", { hidden: true });
-    expect(screen.getByRole("button", { name: "Copy" })).toHaveAttribute(
-      "aria-describedby",
-      bubble.id,
-    );
+    const description = describingElement(screen.getByRole("button", { name: "Copy" }));
+    expect(bubble).toContainElement(description);
+    expect(description).toHaveTextContent("Copies the command");
   });
 
   it("is what Astryx's Tooltip is not: Astryx's leaves the content on the page side", () => {

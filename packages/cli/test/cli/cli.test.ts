@@ -129,16 +129,16 @@ describe("output rewriting", { timeout: 60_000 }, () => {
     expect(note).toContain("hasClear");
     expect(note).not.toMatch(/does not export|Use ComplexSelector/);
     const notes = exclusionNotes(
-      "import { Drawer, DrawerHeader } from '@lablup/ui-common/Drawer'; import { TourStep } from '@lablup/ui-common/lab'",
+      "import { Drawer, DrawerHeader } from '@lablup/ui-common/Drawer'; import { StatDelta } from '@lablup/ui-common/lab'",
     );
     expect(notes).toHaveLength(2);
     expect(notes[0]).toMatch(
       /^Note: Drawer \(@lablup\/ui-common\/Drawer\) comes from ui-common/,
     );
     expect(notes[1]).toMatch(
-      /^Note: Tour \(@lablup\/ui-common\/lab\) comes from ui-common/,
+      /^Note: Stat \(@lablup\/ui-common\/lab\) comes from ui-common/,
     );
-    expect(exclusionNotes("Selectors and Tourniquet")).toEqual([]);
+    expect(exclusionNotes("Selectors and Statistics")).toEqual([]);
   });
 
   it("says ui-common's form controls are Form.Item wrappers without field chrome", () => {
@@ -261,8 +261,8 @@ describe("agents", { timeout: 60_000 }, () => {
       "- ComplexSelector (@lablup/ui-common/ComplexSelector) comes from ui-common: its own copy of Astryx's, same API and import path.",
     );
     expect(block).toContain("- Drawer (@lablup/ui-common/Drawer) comes from ui-common");
-    expect(block).toContain("- Tour (@lablup/ui-common/lab) comes from ui-common");
-    expect(block).not.toMatch(/Use (ComplexSelector|Drawer|Tour) /);
+    expect(block).toContain("- Stat (@lablup/ui-common/lab) comes from ui-common");
+    expect(block).not.toMatch(/Use (ComplexSelector|Drawer|Stat) /);
     expect(block).not.toMatch(/ui-common's own components: [^\n]*\bComplexSelector\b/);
     expect(block).toContain("uiCommonMessages");
     // The integration line ui-common contributes is restated, not duplicated.

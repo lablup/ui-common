@@ -48,7 +48,14 @@ const OPTIONS: MultiSelectorOptionType[] = [
 ];
 
 const trigger = () => screen.getByRole("combobox", { name: "Regions" });
-const tooltip = () => screen.queryByRole("tooltip", { hidden: true });
+/**
+ * The tooltip once it has shown, or before then its hidden description: Astryx
+ * mounts the bubble on the first show and describes the trigger with a hidden
+ * copy of the text until then.
+ */
+const tooltip = () =>
+  screen.queryByRole("tooltip", { hidden: true }) ??
+  document.querySelector<HTMLElement>("[data-astryx-tooltip-description]");
 
 describe("MultiSelector showSelectedOptionsTooltip", () => {
   it("lists the selected labels, resolved from options and sections", async () => {

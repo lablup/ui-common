@@ -11,16 +11,25 @@ packages:
 # @astryxdesign/lab is a canary build. Canary releases never age out of a
 # release-age quarantine by design, so it is excluded for as long as the exact
 # pin exists (the same exclusion backend.ai-webui carries).
+# Astryx 0.7.26 was taken inside its first day, ahead of the release-age
+# quarantine, by decision; drop these exact entries once it has aged out.
 minimumReleaseAgeExclude:
-  - "@astryxdesign/lab@0.7.17-canary.g4493a3c"
+  - "@astryxdesign/lab@0.7.26-canary.g7dfb1fb"
+  - "@astryxdesign/core@0.7.26"
+  - "@astryxdesign/theme-neutral@0.7.26"
+  - "@astryxdesign/cli@0.7.26"
 
 peerDependencyRules:
   # The lab canary declares an exact peer on the core canary it was cut from
-  # (`@astryxdesign/core@0.7.17-canary.g4493a3c`). It runs against the stable
-  # 0.7.17 that ui-common pins, which is how backend.ai-webui installs it too.
+  # (`@astryxdesign/core@0.7.26-canary.g7dfb1fb`). It runs against the stable
+  # 0.7.26 that ui-common pins, which is how backend.ai-webui installs it too.
   # This only silences the mismatch warning in this repository's dev install.
   allowedVersions:
-    "@astryxdesign/lab>@astryxdesign/core": "0.7.17"
+    "@astryxdesign/lab>@astryxdesign/core": "0.7.26"
+    # The dark-mode addon declares Storybook ^10 and has no release for 11. It
+    # uses only APIs Storybook 11 keeps (Button with ariaLabel, the theming
+    # `themes`, @storybook/global), and build-storybook runs it on 11.
+    "@vueless/storybook-dark-mode>storybook": "11"
 
 allowBuilds:
   # Each postinstall only prints an `astryx init` nudge; no build output is

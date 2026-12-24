@@ -60,7 +60,7 @@ jobs:
     # differ between hosts, so this runs in the image the baselines came from;
     # keep the tag equal to the `playwright` version in package.json.
     runs-on: ubuntu-latest
-    container: mcr.microsoft.com/playwright:v1.65.0-noble
+    container: mcr.microsoft.com/playwright:v1.66.0-noble
     steps:
       - uses: actions/checkout@v7
 

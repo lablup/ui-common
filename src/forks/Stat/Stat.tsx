@@ -1,7 +1,7 @@
 // Copyright (c) Meta Platforms, Inc. and affiliates.
 // Modifications copyright (c) Lablup Inc.
 //
-// Forked from @astryxdesign/lab 0.7.17-canary.g4493a3c, src/Stat/Stat.tsx
+// Forked from @astryxdesign/lab 0.7.26-canary.g7dfb1fb, src/Stat/Stat.tsx
 // (MIT; see NOTICE). Provenance and the drift guard: src/forks/provenance.json.
 
 "use client";

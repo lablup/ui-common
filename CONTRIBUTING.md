@@ -46,8 +46,8 @@ subpath.
 ```json
 {
   "name": "lab",
-  "exports": ["Tour", "TourProps"],
-  "replacedBy": "Tour",
+  "exports": ["Stat", "StatProps"],
+  "replacedBy": "Stat",
   "reason": "..."
 }
 ```
@@ -129,7 +129,6 @@ consumers, and ui-common's consumers import Astryx through ui-common.
 | `Switch`          | inside `src/formControls/Switch`    | a passed `id` reaches the native checkbox                                                                                                   | not filed                                                            |
 | `FileInput`       | inside `src/formControls/FileInput` | `aria-*`, `onFocus` and `onBlur` reach the trigger button, not the hidden native input                                                      | not filed                                                            |
 | `Drawer`          | `@lablup/ui-common/Drawer`          | stays out of the top layer (`show()` + z-index); `aria-modal` passes through; a `Modal` inside a scrimmed drawer opens above it (see below) | not filed                                                            |
-| `Tour`            | `@lablup/ui-common/lab`             | a step's highlight is promoted once (StrictMode)                                                                                            | not filed                                                            |
 | `Stat`            | `@lablup/ui-common/lab`             | `deltaTooltip`: a tooltip anchored to the delta, which takes keyboard focus for it, with `media` outside it (see below)                     | not filed                                                            |
 
 `Drawer`'s other changes are ui-common's own, not upstream fixes. Astryx (lab
@@ -295,6 +294,8 @@ ui-common's own components keep importing Astryx's controls from
 | `CountdownBorder`                                              | `src/components/CountdownBorder/`    | SVG, plain CSS                                      |
 | `DoubleToken`                                                  | `src/components/DoubleToken/`        | `Token`, `HStack`, `TextHighlighter`                |
 | `ListBanner`                                                   | `src/components/ListBanner/`         | `Banner`                                            |
+| `TabView`                                                      | `src/components/TabView/`            | `TabList`, `Tab`                                    |
+| `StatusLabel`                                                  | `src/components/StatusLabel/`        | `Badge`, `StatusDot`                                |
 
 Each has tests beside it. `src/components/componentStyles.test.ts` holds every
 stylesheet to the styling rules below.
@@ -476,7 +477,8 @@ A string with no prop is a bug. So is a prop with no catalog default.
   comment saying so.
 - `light-dark()` ships as is, as Astryx's does: the build keeps it, and
   `check:pack` fails on any `--lightningcss-*` variable in the tarball.
-- No focus styling. Astryx primitives draw focus.
+- No focus styling. Astryx primitives draw focus. One exception: a clickable
+  `DataGrid` row outlines itself while its visually hidden button has focus.
 - Restyle an Astryx primitive through a `uic-` class you pass it, never through
   its `astryx-` class. The Tooltip bubble takes no class, so `Tooltip.css`
   finds it by its role and the `uic-` host ui-common renders inside it, and

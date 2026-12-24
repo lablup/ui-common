@@ -39,9 +39,11 @@ import {
   type HTMLAttributes,
   type ReactElement,
   type ReactNode,
+  type MouseEvent,
   type TdHTMLAttributes,
 } from "react";
 import { EmptyState } from "@astryxdesign/core/EmptyState";
+import { hasInteractiveAncestor, hasTextSelection } from "@astryxdesign/core/hooks";
 import { Button } from "@astryxdesign/core/Button";
 import { Icon } from "@astryxdesign/core/Icon";
 import { IconButton } from "@astryxdesign/core/IconButton";
@@ -284,6 +286,20 @@ export interface DataGridProps<T extends object = AnyRow> extends Omit<
     index: number | undefined,
   ) => HTMLAttributes<HTMLTableRowElement>;
   /**
+   * Opens a row. A click on the row that is not on a control inside it calls
+   * this with the item and its page index. Keyboard and screen readers use a
+   * visually hidden button in the row's first cell, as Astryx's
+   * `ClickableCard` does, so the row keeps its table semantics.
+   */
+  onRowClick?: (item: T, index: number) => void;
+  /** With `onRowClick`: whether a row opens. @default every row */
+  getIsRowClickable?: (item: T, index: number) => boolean;
+  /**
+   * Accessible name of the button that opens a row.
+   * @default the catalog's uic.DataGrid.openRow ("Open row {position}")
+   */
+  getRowClickLabel?: (item: T, index: number) => string;
+  /**
    * Scrolls horizontally with the table at this width (at least the
    * container's). Columns without a width then size to their content.
    */
@@ -465,6 +481,9 @@ export function DataGrid<T extends object = AnyRow>({
   expansion,
   emptyState,
   getRowProps,
+  onRowClick,
+  getIsRowClickable,
+  getRowClickLabel,
   scrollWidth,
   maxHeight,
   isHeaderHidden = false,
@@ -641,6 +660,44 @@ export function DataGrid<T extends object = AnyRow>({
   const itemByKey = new Map<string, T>();
   sortedRows.forEach((item) => itemByKey.set(getRowKey(item), item));
 
+  /* ---- visibility + order ------------------------------------------------ */
+
+  const visibleColumns = columnSettings
+    ? columns.filter((column) => isDataGridColumnVisible(column, overrides))
+    : [...columns];
+  const orderedColumns = isReorderable
+    ? visibleColumns
+        .map((column, index) => ({ column, index }))
+        .sort(
+          (a, b) =>
+            (overrides[a.column.key]?.order ?? Number.MAX_SAFE_INTEGER) -
+              (overrides[b.column.key]?.order ?? Number.MAX_SAFE_INTEGER) ||
+            a.index - b.index,
+        )
+        .map(({ column }) => column)
+    : visibleColumns;
+
+  /* ---- row click ---------------------------------------------------------- */
+
+  const isRowClickable = (item: T) =>
+    !!onRowClick &&
+    (getIsRowClickable?.(item, rowIndexByKey.get(getRowKey(item)) ?? 0) ?? true);
+  const openRow = (item: T) => {
+    if (!isLoading) onRowClick?.(item, rowIndexByKey.get(getRowKey(item)) ?? 0);
+  };
+  const renderRowButton = (item: T) => {
+    const index = rowIndexByKey.get(getRowKey(item)) ?? 0;
+    const position = (pager ? (activePage - 1) * pageSize : 0) + index + 1;
+    return (
+      <VisuallyHidden as="span">
+        {/* No handler: its click bubbles to the row, so getRowProps' onClick runs first. */}
+        <button type="button" className="uic-data-grid__row-button">
+          {getRowClickLabel?.(item, index) ?? t("uic.DataGrid.openRow", { position })}
+        </button>
+      </VisuallyHidden>
+    );
+  };
+
   /* ---- Astryx columns ---------------------------------------------------- */
 
   const tableColumns: TableColumn<AnyRow>[] = [];
@@ -708,28 +765,23 @@ export function DataGrid<T extends object = AnyRow>({
         const content = column.renderCell
           ? column.renderCell(item, rowIndexByKey.get(getRowKey(item)) ?? 0)
           : defaultCell(row[column.key]);
-        if (textOverflow !== "truncate" || content == null) return content;
-        return <span className="uic-data-grid__clip">{content}</span>;
+        const cell =
+          textOverflow !== "truncate" || content == null ? (
+            content
+          ) : (
+            <span className="uic-data-grid__clip">{content}</span>
+          );
+        if (column.key !== orderedColumns[0]?.key || !isRowClickable(item)) return cell;
+        return (
+          <>
+            {renderRowButton(item)}
+            {cell}
+          </>
+        );
       },
     });
   }
 
-  /* ---- visibility + order ------------------------------------------------ */
-
-  const visibleColumns = columnSettings
-    ? columns.filter((column) => isDataGridColumnVisible(column, overrides))
-    : [...columns];
-  const orderedColumns = isReorderable
-    ? visibleColumns
-        .map((column, index) => ({ column, index }))
-        .sort(
-          (a, b) =>
-            (overrides[a.column.key]?.order ?? Number.MAX_SAFE_INTEGER) -
-              (overrides[b.column.key]?.order ?? Number.MAX_SAFE_INTEGER) ||
-            a.index - b.index,
-        )
-        .map(({ column }) => column)
-    : visibleColumns;
   const activeColumnKeys = [
     ...(hasExpansion ? [EXPAND_COLUMN_KEY] : []),
     ...orderedColumns.map((column) => column.key),
@@ -800,17 +852,42 @@ export function DataGrid<T extends object = AnyRow>({
       };
     },
     transformBodyRow: (props, row) => {
-      if (!getRowProps || isDetailRow(row)) return props;
+      if (isDetailRow(row)) return props;
       const item = row as T;
-      const extra = getRowProps(item, rowIndexByKey.get(getRowKey(item)));
-      if (!extra) return props;
+      const index = rowIndexByKey.get(getRowKey(item));
+      const extra = getRowProps?.(item, index);
+      const isClickable = isRowClickable(item);
+      if (!extra && !isClickable) return props;
+      const htmlProps = {
+        ...props.htmlProps,
+        ...extra,
+        style: { ...props.htmlProps.style, ...extra?.style },
+      };
       return {
         ...props,
-        htmlProps: {
-          ...props.htmlProps,
-          ...extra,
-          style: { ...props.htmlProps.style, ...extra.style },
-        },
+        htmlProps: isClickable
+          ? {
+              ...htmlProps,
+              className: ["uic-data-grid__row--clickable", htmlProps.className]
+                .filter(Boolean)
+                .join(" "),
+              onClick: (event: MouseEvent<HTMLTableRowElement>) => {
+                htmlProps.onClick?.(event);
+                const row = event.currentTarget;
+                const target = event.target as Element;
+                // A portal's click bubbles through React, not the DOM.
+                if (event.defaultPrevented || !row.contains(target)) return;
+                if (
+                  !target.closest(".uic-data-grid__row-button") &&
+                  (target.closest("label") ||
+                    hasInteractiveAncestor(target, row) ||
+                    hasTextSelection(row))
+                )
+                  return;
+                openRow(item);
+              },
+            }
+          : htmlProps,
       };
     },
   };

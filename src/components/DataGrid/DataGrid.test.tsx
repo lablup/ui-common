@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { useState, type ComponentProps } from "react";
 import { describe, expect, it, vi } from "vitest";
-import { render, screen, within } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { InternationalizationProvider } from "@astryxdesign/core/i18n";
 import { Selector } from "@astryxdesign/core/Selector";
@@ -627,6 +627,103 @@ describe("DataGrid chrome", () => {
     });
     expect(screen.getByText("row-12@1")).toBeInTheDocument();
     expect(getRowProps).toHaveBeenCalledWith(expect.objectContaining({ id: "12" }), 1);
+  });
+
+  describe("onRowClick", () => {
+    const columns = [
+      {
+        key: "name",
+        header: "Name",
+        renderCell: (row: { name: string }) => (
+          <>
+            <span>{row.name}</span>
+            <button type="button">act on {row.name}</button>
+            <label>note {row.name}</label>
+          </>
+        ),
+      },
+      { key: "id", header: "ID" },
+    ];
+    const rowOf = (name: string) => screen.getByText(name).closest("tr")!;
+
+    it("opens a row from its surface and from its button, once each", () => {
+      const onRowClick = vi.fn();
+      renderGrid({ data: makeRows(2), columns, onRowClick });
+      fireEvent.click(screen.getByText("row-2"));
+      expect(onRowClick).toHaveBeenCalledExactlyOnceWith(
+        expect.objectContaining({ id: "2" }),
+        1,
+      );
+      fireEvent.click(screen.getByRole("button", { name: "Open row 2" }));
+      expect(onRowClick).toHaveBeenCalledTimes(2);
+      expect(screen.getAllByRole("row")).toHaveLength(3);
+      expect(rowOf("row-2")).not.toHaveAttribute("role");
+      expect(rowOf("row-2")).not.toHaveAttribute("tabindex");
+    });
+
+    it("names the button by position across pages, or by getRowClickLabel", () => {
+      const onRowClick = vi.fn();
+      const props = {
+        data: makeRows(12),
+        pagination: { page: 2, pageSize: 10 },
+        columns,
+        onRowClick,
+      };
+      const first = renderGrid(props);
+      fireEvent.click(screen.getByRole("button", { name: "Open row 12" }));
+      expect(onRowClick).toHaveBeenCalledWith(expect.objectContaining({ id: "12" }), 1);
+      first.unmount();
+      renderGrid({ ...props, getRowClickLabel: (row) => `Open ${row.name}` });
+      expect(screen.getByRole("button", { name: "Open row-12" })).toBeInTheDocument();
+    });
+
+    it("leaves the controls and labels inside a row alone", () => {
+      const onRowClick = vi.fn();
+      renderGrid({ data: makeRows(1), columns, onRowClick, selection: {} });
+      fireEvent.click(screen.getByRole("button", { name: "act on row-1" }));
+      fireEvent.click(screen.getByText("note row-1"));
+      fireEvent.click(within(rowOf("row-1")).getByRole("checkbox"));
+      expect(onRowClick).not.toHaveBeenCalled();
+    });
+
+    it("skips the rows getIsRowClickable leaves out", () => {
+      const onRowClick = vi.fn();
+      renderGrid({
+        data: makeRows(2),
+        columns,
+        onRowClick,
+        getIsRowClickable: (row) => row.id === "1",
+      });
+      fireEvent.click(screen.getByText("row-2"));
+      expect(onRowClick).not.toHaveBeenCalled();
+      expect(screen.queryByRole("button", { name: "Open row 2" })).toBeNull();
+      expect(rowOf("row-2")).not.toHaveClass("uic-data-grid__row--clickable");
+    });
+
+    it("does nothing while loading", () => {
+      const onRowClick = vi.fn();
+      renderGrid({ data: makeRows(1), columns, onRowClick, isLoading: true });
+      fireEvent.click(screen.getByText("row-1"));
+      expect(onRowClick).not.toHaveBeenCalled();
+    });
+
+    it("runs a getRowProps onClick first and lets it prevent the click", () => {
+      const onRowClick = vi.fn();
+      const onClick = vi.fn((event: { preventDefault: () => void }) =>
+        event.preventDefault(),
+      );
+      renderGrid({
+        data: makeRows(1),
+        columns,
+        onRowClick,
+        getRowProps: () => ({ onClick, className: "mine" }),
+      });
+      fireEvent.click(screen.getByText("row-1"));
+      fireEvent.click(screen.getByRole("button", { name: "Open row 1" }));
+      expect(onClick).toHaveBeenCalledTimes(2);
+      expect(onRowClick).not.toHaveBeenCalled();
+      expect(rowOf("row-1")).toHaveClass("mine", "uic-data-grid__row--clickable");
+    });
   });
 
   it("passes the row's page index to getCellProps", () => {
