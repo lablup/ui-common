@@ -72,6 +72,16 @@
         "$ref": "../services/core/story-docs/components-charttooltip.json#/components/components-charttooltip"
       }
     },
+    "components-codeblock": {
+      "id": "components-codeblock",
+      "name": "CodeBlock",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-codeblock.json#/components/components-codeblock"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-codeblock.json#/components/components-codeblock"
+      }
+    },
     "components-codeeditor": {
       "id": "components-codeeditor",
       "name": "CodeEditor",

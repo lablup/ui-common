@@ -1,0 +1,874 @@
+{
+  "components": {
+    "components-codeblock": {
+      "id": "components-codeblock",
+      "path": "./src/components/CodeBlock/CodeBlock.stories.tsx",
+      "name": "CodeBlock",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "CodeBlock",
+        "exportName": "CodeBlock",
+        "filePath": "src/components/CodeBlock/CodeBlock.tsx",
+        "props": {
+          "ref": {
+            "name": "ref",
+            "required": false,
+            "type": {
+              "name": "Ref<HTMLPreElement> | undefined"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "CodeBlockProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/CodeBlock/CodeBlock.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "CodeBlockProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/CodeBlock/CodeBlock.d.ts"
+              }
+            ]
+          },
+          "code": {
+            "name": "code",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "CodeBlockProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/CodeBlock/CodeBlock.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "CodeBlockProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/CodeBlock/CodeBlock.d.ts"
+              }
+            ]
+          },
+          "language": {
+            "name": "language",
+            "required": false,
+            "type": {
+              "name": "string | CodeLanguage | undefined"
+            },
+            "description": "The code's language: a built-in identifier such as `'rust'`, or a\nlanguage value — a module imported on its own, such as `graphql` from\n`@astryxdesign/core/CodeBlock/languages/graphql`, or one made with\n`createCodeLanguage`. A string selects only a built-in grammar; the label\nshows the string, or the value's `name`.",
+            "defaultValue": {
+              "value": "'plaintext'"
+            },
+            "parent": {
+              "name": "CodeBlockProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/CodeBlock/CodeBlock.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "CodeBlockProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/CodeBlock/CodeBlock.d.ts"
+              }
+            ]
+          },
+          "title": {
+            "name": "title",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "CodeBlockProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/CodeBlock/CodeBlock.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "CodeBlockProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/CodeBlock/CodeBlock.d.ts"
+              }
+            ]
+          },
+          "hasLanguageLabel": {
+            "name": "hasLanguageLabel",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "CodeBlockProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/CodeBlock/CodeBlock.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "CodeBlockProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/CodeBlock/CodeBlock.d.ts"
+              }
+            ]
+          },
+          "hasLineNumbers": {
+            "name": "hasLineNumbers",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "CodeBlockProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/CodeBlock/CodeBlock.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "CodeBlockProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/CodeBlock/CodeBlock.d.ts"
+              }
+            ]
+          },
+          "startLineNumber": {
+            "name": "startLineNumber",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "First line's number in the source file. The gutter shows file\ncoordinates (`startLineNumber + index`) instead of starting at 1, so a\ncode excerpt reads with its real line numbers. `highlightLines` uses the\nsame file coordinates. Values below 1 clamp to 1.",
+            "defaultValue": {
+              "value": "1"
+            },
+            "parent": {
+              "name": "CodeBlockProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/CodeBlock/CodeBlock.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "CodeBlockProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/CodeBlock/CodeBlock.d.ts"
+              }
+            ]
+          },
+          "highlightLines": {
+            "name": "highlightLines",
+            "required": false,
+            "type": {
+              "name": "number[]",
+              "element": {
+                "name": "number"
+              }
+            },
+            "description": "1-indexed line numbers to highlight, in the same file coordinates as the gutter (see `startLineNumber`). Out-of-range entries render no highlight.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CodeBlockProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/CodeBlock/CodeBlock.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "CodeBlockProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/CodeBlock/CodeBlock.d.ts"
+              }
+            ]
+          },
+          "isDiff": {
+            "name": "isDiff",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Render the code as a unified diff over `language`: lines starting with\n`+` are added, `-` removed, `@@` is a hunk header (a `--- `/`+++ ` pair\ndirectly before one is a file header), anything else is context; the\nlabel reads `diff` or `<language> diff`. The glyph sits in its own column and the rest of every line\nkeeps the language's syntax highlighting. Copy still returns the exact\nsource, glyphs included.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CodeBlockProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/CodeBlock/CodeBlock.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "CodeBlockProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/CodeBlock/CodeBlock.d.ts"
+              }
+            ]
+          },
+          "hasCopyButton": {
+            "name": "hasCopyButton",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "CodeBlockProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/CodeBlock/CodeBlock.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "CodeBlockProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/CodeBlock/CodeBlock.d.ts"
+              }
+            ]
+          },
+          "onCopy": {
+            "name": "onCopy",
+            "required": false,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "CodeBlockProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/CodeBlock/CodeBlock.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "CodeBlockProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/CodeBlock/CodeBlock.d.ts"
+              }
+            ]
+          },
+          "onCopyError": {
+            "name": "onCopyError",
+            "required": false,
+            "type": {
+              "name": "(error: unknown) => void"
+            },
+            "description": "Called once with the rejection when the clipboard write fails. The copy\ncontrol then shows a cross and is named and announced as the localized\n\"Failed to copy value to clipboard.\"; the error itself is not shown.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CodeBlockProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/CodeBlock/CodeBlock.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "CodeBlockProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/CodeBlock/CodeBlock.d.ts"
+              }
+            ]
+          },
+          "endContent": {
+            "name": "endContent",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Your own controls, shown just before Copy: in the header when the block\nhas one, otherwise beside the code in the top inline-end corner, never\nover it. It never creates a header, and activating it never collapses the\nblock. You own each control's label, state, and action; ghost `sm`\nIconButtons match Copy's size and variant.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CodeBlockProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/CodeBlock/CodeBlock.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "CodeBlockProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/CodeBlock/CodeBlock.d.ts"
+              }
+            ]
+          },
+          "isWrapped": {
+            "name": "isWrapped",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "CodeBlockProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/CodeBlock/CodeBlock.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "CodeBlockProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/CodeBlock/CodeBlock.d.ts"
+              }
+            ]
+          },
+          "maxHeight": {
+            "name": "maxHeight",
+            "required": false,
+            "type": {
+              "name": "string | number | undefined"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "CodeBlockProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/CodeBlock/CodeBlock.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "CodeBlockProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/CodeBlock/CodeBlock.d.ts"
+              }
+            ]
+          },
+          "isCollapsible": {
+            "name": "isCollapsible",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "CodeBlockProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/CodeBlock/CodeBlock.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "CodeBlockProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/CodeBlock/CodeBlock.d.ts"
+              }
+            ]
+          },
+          "collapsibleThreshold": {
+            "name": "collapsibleThreshold",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "CodeBlockProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/CodeBlock/CodeBlock.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "CodeBlockProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/CodeBlock/CodeBlock.d.ts"
+              }
+            ]
+          },
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"sm\" | \"md\"",
+              "value": [
+                {
+                  "value": "\"sm\""
+                },
+                {
+                  "value": "\"md\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "CodeBlockProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/CodeBlock/CodeBlock.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "CodeBlockProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/CodeBlock/CodeBlock.d.ts"
+              }
+            ]
+          },
+          "width": {
+            "name": "width",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Width of the code block. Accepts any CSS width value.\n- `'fit-content'` (default): shrinks to the width of the longest line (with a min-width floor).\n- `'100%'`: stretches to fill the parent container width.\n- Any valid CSS width string (e.g. `'600px'`, `'50vw'`).",
+            "defaultValue": {
+              "value": "'fit-content'"
+            },
+            "parent": {
+              "name": "CodeBlockProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/CodeBlock/CodeBlock.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "CodeBlockProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/CodeBlock/CodeBlock.d.ts"
+              }
+            ]
+          },
+          "container": {
+            "name": "container",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"card\" | \"section\"",
+              "value": [
+                {
+                  "value": "\"card\""
+                },
+                {
+                  "value": "\"section\""
+                }
+              ]
+            },
+            "description": "Container presentation style.\n- `'card'` (default): border-radius and border with the muted syntax\n  background — standalone card look.\n- `'section'`: no border-radius, no border, and a transparent background\n  so the block blends into the card or panel it's embedded in. Set an\n  explicit background via `xstyle` if you need one.",
+            "defaultValue": {
+              "value": "'card'"
+            },
+            "parent": {
+              "name": "CodeBlockProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/CodeBlock/CodeBlock.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "CodeBlockProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/CodeBlock/CodeBlock.d.ts"
+              }
+            ]
+          },
+          "tokenizer": {
+            "name": "tokenizer",
+            "required": false,
+            "type": {
+              "name": "(code: string, language: string) => { type: string; start: number; end: number; }[]"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "CodeBlockProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/CodeBlock/CodeBlock.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "CodeBlockProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/CodeBlock/CodeBlock.d.ts"
+              }
+            ]
+          },
+          "highlightMode": {
+            "name": "highlightMode",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"auto\" | \"ranges\" | \"spans\"",
+              "value": [
+                {
+                  "value": "\"auto\""
+                },
+                {
+                  "value": "\"ranges\""
+                },
+                {
+                  "value": "\"spans\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "CodeBlockProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/CodeBlock/CodeBlock.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "CodeBlockProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/CodeBlock/CodeBlock.d.ts"
+              }
+            ]
+          },
+          "syntaxTheme": {
+            "name": "syntaxTheme",
+            "required": false,
+            "type": {
+              "name": "SyntaxThemeDefinition"
+            },
+            "description": "Per-instance syntax theme override. Shorthand for wrapping this block in\n`<SyntaxTheme theme={...}>` — accepts a preset from\n`@astryxdesign/core/theme/syntax` or a theme created with\n`defineSyntaxTheme()`. Without it, the block uses the theme-level syntax\ncolors from the nearest SyntaxTheme ancestor or `defineTheme({ syntax })`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CodeBlockProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/CodeBlock/CodeBlock.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "CodeBlockProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/CodeBlock/CodeBlock.d.ts"
+              }
+            ]
+          },
+          "xstyle": {
+            "name": "xstyle",
+            "required": false,
+            "type": {
+              "name": "StyleXStyles"
+            },
+            "description": "StyleX styles created via `stylex.create()`. Merged with the component's\nbase styles inside a single `stylex.props()` call for optimal deduplication.",
+            "defaultValue": null,
+            "parent": {
+              "name": "BaseProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/BaseProps.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "BaseProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/BaseProps.d.ts"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "ref": {
+          "name": "ref",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "Ref<HTMLPreElement> | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "Ref<HTMLPreElement> | undefined"
+            }
+          }
+        },
+        "code": {
+          "name": "code",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "language": {
+          "name": "language",
+          "description": "The code's language: a built-in identifier such as `'rust'`, or a\nlanguage value — a module imported on its own, such as `graphql` from\n`@astryxdesign/core/CodeBlock/languages/graphql`, or one made with\n`createCodeLanguage`. A string selects only a built-in grammar; the label\nshows the string, or the value's `name`.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | CodeLanguage | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | CodeLanguage | undefined"
+            },
+            "defaultValue": {
+              "summary": "'plaintext'"
+            }
+          }
+        },
+        "title": {
+          "name": "title",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "hasLanguageLabel": {
+          "name": "hasLanguageLabel",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "hasLineNumbers": {
+          "name": "hasLineNumbers",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "startLineNumber": {
+          "name": "startLineNumber",
+          "description": "First line's number in the source file. The gutter shows file\ncoordinates (`startLineNumber + index`) instead of starting at 1, so a\ncode excerpt reads with its real line numbers. `highlightLines` uses the\nsame file coordinates. Values below 1 clamp to 1.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "1"
+            }
+          }
+        },
+        "highlightLines": {
+          "name": "highlightLines",
+          "description": "1-indexed line numbers to highlight, in the same file coordinates as the gutter (see `startLineNumber`). Out-of-range entries render no highlight.",
+          "type": {
+            "required": false,
+            "raw": "number[]",
+            "name": "array",
+            "value": {
+              "name": "number"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "number[]"
+            }
+          }
+        },
+        "isDiff": {
+          "name": "isDiff",
+          "description": "Render the code as a unified diff over `language`: lines starting with\n`+` are added, `-` removed, `@@` is a hunk header (a `--- `/`+++ ` pair\ndirectly before one is a file header), anything else is context; the\nlabel reads `diff` or `<language> diff`. The glyph sits in its own column and the rest of every line\nkeeps the language's syntax highlighting. Copy still returns the exact\nsource, glyphs included.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "hasCopyButton": {
+          "name": "hasCopyButton",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        },
+        "onCopy": {
+          "name": "onCopy",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        },
+        "onCopyError": {
+          "name": "onCopyError",
+          "description": "Called once with the rejection when the clipboard write fails. The copy\ncontrol then shows a cross and is named and announced as the localized\n\"Failed to copy value to clipboard.\"; the error itself is not shown.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(error: unknown) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(error: unknown) => void"
+            }
+          }
+        },
+        "endContent": {
+          "name": "endContent",
+          "description": "Your own controls, shown just before Copy: in the header when the block\nhas one, otherwise beside the code in the top inline-end corner, never\nover it. It never creates a header, and activating it never collapses the\nblock. You own each control's label, state, and action; ghost `sm`\nIconButtons match Copy's size and variant.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "isWrapped": {
+          "name": "isWrapped",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "maxHeight": {
+          "name": "maxHeight",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | number | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | number | undefined"
+            }
+          }
+        },
+        "isCollapsible": {
+          "name": "isCollapsible",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "collapsibleThreshold": {
+          "name": "collapsibleThreshold",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "\"sm\" | \"md\"",
+            "name": "enum",
+            "value": [
+              "sm",
+              "md"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"sm\" | \"md\""
+            }
+          }
+        },
+        "width": {
+          "name": "width",
+          "description": "Width of the code block. Accepts any CSS width value.\n- `'fit-content'` (default): shrinks to the width of the longest line (with a min-width floor).\n- `'100%'`: stretches to fill the parent container width.\n- Any valid CSS width string (e.g. `'600px'`, `'50vw'`).",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "'fit-content'"
+            }
+          }
+        },
+        "container": {
+          "name": "container",
+          "description": "Container presentation style.\n- `'card'` (default): border-radius and border with the muted syntax\n  background — standalone card look.\n- `'section'`: no border-radius, no border, and a transparent background\n  so the block blends into the card or panel it's embedded in. Set an\n  explicit background via `xstyle` if you need one.",
+          "type": {
+            "required": false,
+            "raw": "\"card\" | \"section\"",
+            "name": "enum",
+            "value": [
+              "card",
+              "section"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"card\" | \"section\""
+            },
+            "defaultValue": {
+              "summary": "'card'"
+            }
+          }
+        },
+        "tokenizer": {
+          "name": "tokenizer",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(code: string, language: string) => { type: string; start: number; end: number; }[]"
+          },
+          "table": {
+            "type": {
+              "summary": "(code: string, language: string) => { type: string; start: number; end: number; }[]"
+            }
+          }
+        },
+        "highlightMode": {
+          "name": "highlightMode",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "\"auto\" | \"ranges\" | \"spans\"",
+            "name": "enum",
+            "value": [
+              "auto",
+              "ranges",
+              "spans"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"auto\" | \"ranges\" | \"spans\""
+            }
+          }
+        },
+        "syntaxTheme": {
+          "name": "syntaxTheme",
+          "description": "Per-instance syntax theme override. Shorthand for wrapping this block in\n`<SyntaxTheme theme={...}>` — accepts a preset from\n`@astryxdesign/core/theme/syntax` or a theme created with\n`defineSyntaxTheme()`. Without it, the block uses the theme-level syntax\ncolors from the nearest SyntaxTheme ancestor or `defineTheme({ syntax })`.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "SyntaxThemeDefinition"
+          },
+          "table": {
+            "type": {
+              "summary": "SyntaxThemeDefinition"
+            }
+          }
+        },
+        "xstyle": {
+          "name": "xstyle",
+          "description": "StyleX styles created via `stylex.create()`. Merged with the component's\nbase styles inside a single `stylex.props()` call for optimal deduplication.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "StyleXStyles"
+          },
+          "table": {
+            "type": {
+              "summary": "StyleXStyles"
+            }
+          }
+        }
+      }
+    }
+  }
+}

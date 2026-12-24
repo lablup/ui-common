@@ -1,0 +1,9 @@
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{Gr as t,mi as n,pi as r}from"./iframe-CaksaHJD.js";import{r as i,t as a}from"./helpers-DUjpBdDq.js";import{n as o,t as s}from"./Switch-mcMud9hb.js";function c(e){let[t,n]=i(e.value===!0);return(0,l.jsx)(s,{...e,value:t,onChange:(t,r)=>{n(t),e.onChange?.(t,r)}})}var l,u,d,f,p,m,h,g,_;function v(){return(v=e((()=>{r(),o(),a(),l=t(),n(),{fn:u}=__STORYBOOK_MODULE_TEST__,d={title:`Forks/Switch`,component:s,args:{label:`Notifications`,value:!1,onChange:u()},argTypes:{size:{control:`inline-radio`,options:[`sm`,`md`]}},render:e=>(0,l.jsx)(c,{...e})},f={},p={args:{value:!0}},m={args:{description:`Email me when a session ends.`}},h={args:{isDisabled:!0}},g={args:{status:{type:`error`,message:`Required.`}}},_=[`Default`,`On`,`WithDescription`,`Disabled`,`WithStatus`],f.parameters={...f.parameters,docs:{...f.parameters?.docs,source:{originalSource:`{}`,...f.parameters?.docs?.source}}},p.parameters={...p.parameters,docs:{...p.parameters?.docs,source:{originalSource:`{
+  args: { value: true },
+}`,...p.parameters?.docs?.source}}},m.parameters={...m.parameters,docs:{...m.parameters?.docs,source:{originalSource:`{
+  args: { description: "Email me when a session ends." },
+}`,...m.parameters?.docs?.source}}},h.parameters={...h.parameters,docs:{...h.parameters?.docs,source:{originalSource:`{
+  args: { isDisabled: true },
+}`,...h.parameters?.docs?.source}}},g.parameters={...g.parameters,docs:{...g.parameters?.docs,source:{originalSource:`{
+  args: { status: { type: "error", message: "Required." } },
+}`,...g.parameters?.docs?.source}}}})))()}v();export{f as Default,h as Disabled,p as On,m as WithDescription,g as WithStatus,_ as __namedExportsOrder,d as default};
