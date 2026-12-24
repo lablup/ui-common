@@ -1,0 +1,200 @@
+{
+  "components": {
+    "components-codeeditor": {
+      "id": "components-codeeditor",
+      "name": "CodeEditor",
+      "path": "./src/components/CodeEditor/CodeEditor.stories.tsx",
+      "import": "import { CodeEditor } from '@lablup/ui-common';\nimport { fn } from 'storybook/test';",
+      "stories": {
+        "components-codeeditor--default": {
+          "id": "components-codeeditor--default",
+          "name": "Default",
+          "snippet": "const Default = (args) => {\n  const [value, setValue] = useArgState(args.value);\n  return (\n    <CodeEditor\n      label=\"Server configuration\" language=\"toml\" hasLineNumbers\n      value={value}\n      onChange={(next) => {\n        setValue(next);\n        args.onChange(next);\n      }}\n    />\n  );\n};",
+          "template": [
+            "const Default = (args) => {\n  const [value, setValue] = useArgState(args.value);\n  return (\n    <CodeEditor",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n      label=\"Server configuration\"",
+              "space": "\n      "
+            },
+            {
+              "kind": "attr",
+              "arg": "language",
+              "text": " language=\"toml\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "hasLineNumbers",
+              "text": " hasLineNumbers",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "value",
+                "onChange",
+                "label",
+                "language",
+                "hasLineNumbers"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      value={value}\n      onChange={(next) => {\n        setValue(next);\n        args.onChange(next);\n      }}\n    />\n  );\n};"
+          ]
+        },
+        "components-codeeditor--wrapped": {
+          "id": "components-codeeditor--wrapped",
+          "name": "Wrapped",
+          "snippet": "const Wrapped = (args) => {\n  const [value, setValue] = useArgState(args.value);\n  return (\n    <CodeEditor\n      label=\"Notes\" language=\"markdown\" hasLineNumbers isWrapped\n      value={value}\n      onChange={(next) => {\n        setValue(next);\n        args.onChange(next);\n      }}\n    />\n  );\n};",
+          "template": [
+            "const Wrapped = (args) => {\n  const [value, setValue] = useArgState(args.value);\n  return (\n    <CodeEditor",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n      label=\"Notes\"",
+              "space": "\n      "
+            },
+            {
+              "kind": "attr",
+              "arg": "language",
+              "text": " language=\"markdown\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "hasLineNumbers",
+              "text": " hasLineNumbers",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "isWrapped",
+              "text": " isWrapped",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "value",
+                "onChange",
+                "label",
+                "language",
+                "hasLineNumbers",
+                "isWrapped"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      value={value}\n      onChange={(next) => {\n        setValue(next);\n        args.onChange(next);\n      }}\n    />\n  );\n};"
+          ],
+          "description": "Long lines wrap instead of scrolling; the line numbers go, since a wrapped line takes several rows."
+        },
+        "components-codeeditor--fixed-height": {
+          "id": "components-codeeditor--fixed-height",
+          "name": "Fixed Height",
+          "snippet": "const FixedHeight = (args) => {\n  const [value, setValue] = useArgState(args.value);\n  return (\n    <CodeEditor\n      label=\"Query\" language=\"graphql\" hasLineNumbers style={{ height: 240 }}\n      value={value}\n      onChange={(next) => {\n        setValue(next);\n        args.onChange(next);\n      }}\n    />\n  );\n};",
+          "template": [
+            "const FixedHeight = (args) => {\n  const [value, setValue] = useArgState(args.value);\n  return (\n    <CodeEditor",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n      label=\"Query\"",
+              "space": "\n      "
+            },
+            {
+              "kind": "attr",
+              "arg": "language",
+              "text": " language=\"graphql\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "hasLineNumbers",
+              "text": " hasLineNumbers",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "style",
+              "text": " style={{ height: 240 }}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "value",
+                "onChange",
+                "label",
+                "language",
+                "hasLineNumbers",
+                "style"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      value={value}\n      onChange={(next) => {\n        setValue(next);\n        args.onChange(next);\n      }}\n    />\n  );\n};"
+          ],
+          "description": "Given a height, the editor keeps it and the text box fills it: a click below the last line still lands in the text."
+        },
+        "components-codeeditor--read-only": {
+          "id": "components-codeeditor--read-only",
+          "name": "Read Only",
+          "snippet": "const ReadOnly = (args) => {\n  const [value, setValue] = useArgState(args.value);\n  return (\n    <CodeEditor\n      label=\"Server configuration\" language=\"toml\" hasLineNumbers isReadOnly\n      value={value}\n      onChange={(next) => {\n        setValue(next);\n        args.onChange(next);\n      }}\n    />\n  );\n};",
+          "template": [
+            "const ReadOnly = (args) => {\n  const [value, setValue] = useArgState(args.value);\n  return (\n    <CodeEditor",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n      label=\"Server configuration\"",
+              "space": "\n      "
+            },
+            {
+              "kind": "attr",
+              "arg": "language",
+              "text": " language=\"toml\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "hasLineNumbers",
+              "text": " hasLineNumbers",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "isReadOnly",
+              "text": " isReadOnly",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "value",
+                "onChange",
+                "label",
+                "language",
+                "hasLineNumbers",
+                "isReadOnly"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      value={value}\n      onChange={(next) => {\n        setValue(next);\n        args.onChange(next);\n      }}\n    />\n  );\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

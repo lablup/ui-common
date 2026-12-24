@@ -1,0 +1,89 @@
+{
+  "components": {
+    "components-commandpalette": {
+      "id": "components-commandpalette",
+      "name": "CommandPalette",
+      "path": "./src/components/CommandPalette/CommandPalette.stories.tsx",
+      "import": "import { Button, CommandPalette } from '@lablup/ui-common';\nimport { fn } from 'storybook/test';\nimport { createStaticSource } from '../../formControls/Typeahead';",
+      "stories": {
+        "components-commandpalette--default": {
+          "id": "components-commandpalette--default",
+          "name": "Default",
+          "snippet": "const Default = (args) => {\n  const [isOpen, setOpen] = useOpenState(args.isOpen, (next) =>\n    args.onOpenChange(next),\n  );\n  return (\n    <>\n      <Button label=\"Open palette\" onClick={() => setOpen(true)} />\n      <CommandPalette\n        onValueChange={fn()}\n        searchSource={createStaticSource([\n          { id: \"home\", label: \"Home\", auxiliaryData: { group: \"Pages\" } },\n          { id: \"sessions\", label: \"Sessions\", auxiliaryData: { group: \"Pages\" } },\n          { id: \"storage\", label: \"Storage\", auxiliaryData: { group: \"Pages\" } },\n          { id: \"settings\", label: \"Settings\", auxiliaryData: { group: \"Pages\" } },\n          { id: \"new-session\", label: \"Start a session\", auxiliaryData: { group: \"Actions\" } },\n          { id: \"upload\", label: \"Upload files\", auxiliaryData: { group: \"Actions\" } },\n          { id: \"theme\", label: \"Toggle dark mode\", auxiliaryData: { group: \"Actions\" } },\n          { id: \"help\", label: \"Open help\", auxiliaryData: { group: \"Actions\" } },\n        ])}\n        isOpen={isOpen}\n        onOpenChange={setOpen}\n      />\n    </>\n  );\n};",
+          "template": [
+            "const Default = (args) => {\n  const [isOpen, setOpen] = useOpenState(args.isOpen, (next) =>\n    args.onOpenChange(next),\n  );\n  return (\n    <>\n      <Button label=\"Open palette\" onClick={() => setOpen(true)} />\n      <CommandPalette",
+            {
+              "kind": "attr",
+              "arg": "onValueChange",
+              "text": "\n        onValueChange={fn()}",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "searchSource",
+              "text": "\n        searchSource={createStaticSource([\n          { id: \"home\", label: \"Home\", auxiliaryData: { group: \"Pages\" } },\n          { id: \"sessions\", label: \"Sessions\", auxiliaryData: { group: \"Pages\" } },\n          { id: \"storage\", label: \"Storage\", auxiliaryData: { group: \"Pages\" } },\n          { id: \"settings\", label: \"Settings\", auxiliaryData: { group: \"Pages\" } },\n          { id: \"new-session\", label: \"Start a session\", auxiliaryData: { group: \"Actions\" } },\n          { id: \"upload\", label: \"Upload files\", auxiliaryData: { group: \"Actions\" } },\n          { id: \"theme\", label: \"Toggle dark mode\", auxiliaryData: { group: \"Actions\" } },\n          { id: \"help\", label: \"Open help\", auxiliaryData: { group: \"Actions\" } },\n        ])}",
+              "space": "\n        "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "isOpen",
+                "onOpenChange",
+                "onValueChange",
+                "searchSource"
+              ],
+              "separator": "\n        ",
+              "text": "",
+              "space": "\n        "
+            },
+            "\n        isOpen={isOpen}\n        onOpenChange={setOpen}\n      />\n    </>\n  );\n};"
+          ]
+        },
+        "components-commandpalette--short-max-height": {
+          "id": "components-commandpalette--short-max-height",
+          "name": "Short Max Height",
+          "snippet": "const ShortMaxHeight = (args) => {\n  const [isOpen, setOpen] = useOpenState(args.isOpen, (next) =>\n    args.onOpenChange(next),\n  );\n  return (\n    <>\n      <Button label=\"Open palette\" onClick={() => setOpen(true)} />\n      <CommandPalette\n        onValueChange={fn()}\n        searchSource={createStaticSource([\n          { id: \"home\", label: \"Home\", auxiliaryData: { group: \"Pages\" } },\n          { id: \"sessions\", label: \"Sessions\", auxiliaryData: { group: \"Pages\" } },\n          { id: \"storage\", label: \"Storage\", auxiliaryData: { group: \"Pages\" } },\n          { id: \"settings\", label: \"Settings\", auxiliaryData: { group: \"Pages\" } },\n          { id: \"new-session\", label: \"Start a session\", auxiliaryData: { group: \"Actions\" } },\n          { id: \"upload\", label: \"Upload files\", auxiliaryData: { group: \"Actions\" } },\n          { id: \"theme\", label: \"Toggle dark mode\", auxiliaryData: { group: \"Actions\" } },\n          { id: \"help\", label: \"Open help\", auxiliaryData: { group: \"Actions\" } },\n        ])}\n        maxHeight={240}\n        isOpen={isOpen}\n        onOpenChange={setOpen}\n      />\n    </>\n  );\n};",
+          "template": [
+            "const ShortMaxHeight = (args) => {\n  const [isOpen, setOpen] = useOpenState(args.isOpen, (next) =>\n    args.onOpenChange(next),\n  );\n  return (\n    <>\n      <Button label=\"Open palette\" onClick={() => setOpen(true)} />\n      <CommandPalette",
+            {
+              "kind": "attr",
+              "arg": "onValueChange",
+              "text": "\n        onValueChange={fn()}",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "searchSource",
+              "text": "\n        searchSource={createStaticSource([\n          { id: \"home\", label: \"Home\", auxiliaryData: { group: \"Pages\" } },\n          { id: \"sessions\", label: \"Sessions\", auxiliaryData: { group: \"Pages\" } },\n          { id: \"storage\", label: \"Storage\", auxiliaryData: { group: \"Pages\" } },\n          { id: \"settings\", label: \"Settings\", auxiliaryData: { group: \"Pages\" } },\n          { id: \"new-session\", label: \"Start a session\", auxiliaryData: { group: \"Actions\" } },\n          { id: \"upload\", label: \"Upload files\", auxiliaryData: { group: \"Actions\" } },\n          { id: \"theme\", label: \"Toggle dark mode\", auxiliaryData: { group: \"Actions\" } },\n          { id: \"help\", label: \"Open help\", auxiliaryData: { group: \"Actions\" } },\n        ])}",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "maxHeight",
+              "text": "\n        maxHeight={240}",
+              "space": "\n        "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "isOpen",
+                "onOpenChange",
+                "onValueChange",
+                "searchSource",
+                "maxHeight"
+              ],
+              "separator": "\n        ",
+              "text": "",
+              "space": "\n        "
+            },
+            "\n        isOpen={isOpen}\n        onOpenChange={setOpen}\n      />\n    </>\n  );\n};"
+          ],
+          "description": "A passed `maxHeight` is still capped by the viewport below the offset."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

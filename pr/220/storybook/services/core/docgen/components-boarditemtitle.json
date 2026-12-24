@@ -1,0 +1,193 @@
+{
+  "components": {
+    "components-boarditemtitle": {
+      "id": "components-boarditemtitle",
+      "path": "./src/components/BoardItemTitle/BoardItemTitle.stories.tsx",
+      "name": "BoardItemTitle",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "BoardItemTitle",
+        "exportName": "BoardItemTitle",
+        "filePath": "src/components/BoardItemTitle/BoardItemTitle.tsx",
+        "props": {
+          "title": {
+            "name": "title",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "The title. A string renders as a level-5 heading; a node renders as is.",
+            "defaultValue": null,
+            "parent": {
+              "name": "BoardItemTitleProps",
+              "fileName": "src/components/BoardItemTitle/BoardItemTitle.tsx"
+            },
+            "declarations": [
+              {
+                "name": "BoardItemTitleProps",
+                "fileName": "src/components/BoardItemTitle/BoardItemTitle.tsx"
+              }
+            ]
+          },
+          "tooltip": {
+            "name": "tooltip",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Help text in a tooltip beside the title. Without it, no help glyph.",
+            "defaultValue": null,
+            "parent": {
+              "name": "BoardItemTitleProps",
+              "fileName": "src/components/BoardItemTitle/BoardItemTitle.tsx"
+            },
+            "declarations": [
+              {
+                "name": "BoardItemTitleProps",
+                "fileName": "src/components/BoardItemTitle/BoardItemTitle.tsx"
+              }
+            ]
+          },
+          "tooltipIcon": {
+            "name": "tooltipIcon",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Glyph of the help tooltip.",
+            "defaultValue": {
+              "value": "the theme's `info` icon"
+            },
+            "parent": {
+              "name": "BoardItemTitleProps",
+              "fileName": "src/components/BoardItemTitle/BoardItemTitle.tsx"
+            },
+            "declarations": [
+              {
+                "name": "BoardItemTitleProps",
+                "fileName": "src/components/BoardItemTitle/BoardItemTitle.tsx"
+              }
+            ]
+          },
+          "endContent": {
+            "name": "endContent",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Actions at the end of the row.",
+            "defaultValue": null,
+            "parent": {
+              "name": "BoardItemTitleProps",
+              "fileName": "src/components/BoardItemTitle/BoardItemTitle.tsx"
+            },
+            "declarations": [
+              {
+                "name": "BoardItemTitleProps",
+                "fileName": "src/components/BoardItemTitle/BoardItemTitle.tsx"
+              }
+            ]
+          },
+          "inline": {
+            "name": "inline",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Inside a Board item's `description`, stay in the body instead of moving\nto the item's header row (a second section title, say).",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "BoardItemTitleProps",
+              "fileName": "src/components/BoardItemTitle/BoardItemTitle.tsx"
+            },
+            "declarations": [
+              {
+                "name": "BoardItemTitleProps",
+                "fileName": "src/components/BoardItemTitle/BoardItemTitle.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "title": {
+          "name": "title",
+          "description": "The title. A string renders as a level-5 heading; a node renders as is.",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "tooltip": {
+          "name": "tooltip",
+          "description": "Help text in a tooltip beside the title. Without it, no help glyph.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "tooltipIcon": {
+          "name": "tooltipIcon",
+          "description": "Glyph of the help tooltip.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            },
+            "defaultValue": {
+              "summary": "the theme's `info` icon"
+            }
+          }
+        },
+        "endContent": {
+          "name": "endContent",
+          "description": "Actions at the end of the row.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "inline": {
+          "name": "inline",
+          "description": "Inside a Board item's `description`, stay in the body instead of moving\nto the item's header row (a second section title, say).",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        }
+      }
+    }
+  }
+}
