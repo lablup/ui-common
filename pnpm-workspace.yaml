@@ -31,6 +31,13 @@ peerDependencyRules:
     # `themes`, @storybook/global), and build-storybook runs it on 11.
     "@vueless/storybook-dark-mode>storybook": "11"
 
+overrides:
+  # Security: linkedom (via @astryxdesign/cli) declares htmlparser2 ^10.1.0,
+  # which needs domutils 3.x, and GHSA-42h4-gpjh-8xhf has no fix in 3.x.
+  # htmlparser2 11 uses domutils 4. Remove this once linkedom itself declares
+  # htmlparser2 11 or later.
+  "linkedom>htmlparser2": "^11.0.0"
+
 allowBuilds:
   # Each postinstall only prints an `astryx init` nudge; no build output is
   # needed. Listing them keeps pnpm from failing with ERR_PNPM_IGNORED_BUILDS.
