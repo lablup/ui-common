@@ -1,0 +1,14 @@
+{
+  "v": 1,
+  "docs": {
+    "docs-overview-introduction--documentation": {
+      "id": "docs-overview-introduction--documentation",
+      "name": "Documentation",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/docs-overview-introduction--documentation.json#/components/docs-overview-introduction--documentation/docs/docs-overview-introduction--documentation"
+      },
+      "title": "Docs Overview/Introduction",
+      "summary": "# @lablup/ui-common Lablup's UI layer on top of [Astryx](https://github.com/facebook/astry..."
+    }
+  }
+}

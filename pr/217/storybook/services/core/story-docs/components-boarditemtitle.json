@@ -1,0 +1,181 @@
+{
+  "components": {
+    "components-boarditemtitle": {
+      "id": "components-boarditemtitle",
+      "name": "BoardItemTitle",
+      "path": "./src/components/BoardItemTitle/BoardItemTitle.stories.tsx",
+      "import": "import { BoardItemTitle, Button } from '@lablup/ui-common';\nimport { fn } from 'storybook/test';",
+      "stories": {
+        "components-boarditemtitle--default": {
+          "id": "components-boarditemtitle--default",
+          "name": "Default",
+          "snippet": "const Default = () => <BoardItemTitle title=\"Active sessions\" />;",
+          "template": [
+            "const Default = () => <BoardItemTitle",
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": " title=\"Active sessions\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "title"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "components-boarditemtitle--with-tooltip": {
+          "id": "components-boarditemtitle--with-tooltip",
+          "name": "With Tooltip",
+          "snippet": "const WithTooltip = () => (\n  <BoardItemTitle\n    title=\"Active sessions\"\n    tooltip=\"Counts only sessions that are running now.\"\n  />\n);",
+          "template": [
+            "const WithTooltip = () => (\n  <BoardItemTitle",
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": "\n    title=\"Active sessions\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "tooltip",
+              "text": "\n    tooltip=\"Counts only sessions that are running now.\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "title",
+                "tooltip"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "components-boarditemtitle--with-actions": {
+          "id": "components-boarditemtitle--with-actions",
+          "name": "With Actions",
+          "snippet": "const WithActions = () => (\n  <BoardItemTitle\n    title=\"Active sessions\"\n    tooltip=\"Counts only sessions that are running now.\"\n    endContent={<Button label=\"Refresh\" size=\"sm\" onClick={fn()} />}\n  />\n);",
+          "template": [
+            "const WithActions = () => (\n  <BoardItemTitle",
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": "\n    title=\"Active sessions\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "tooltip",
+              "text": "\n    tooltip=\"Counts only sessions that are running now.\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "endContent",
+              "text": "\n    endContent={<Button label=\"Refresh\" size=\"sm\" onClick={fn()} />}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "title",
+                "tooltip",
+                "endContent"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "components-boarditemtitle--narrow": {
+          "id": "components-boarditemtitle--narrow",
+          "name": "Narrow",
+          "snippet": "const Narrow = () => (\n  <BoardItemTitle\n    title=\"Resource usage by project\"\n    tooltip=\"Updated every minute.\"\n    endContent={<>\n      <Button label=\"Export\" size=\"sm\" />\n      <Button label=\"Refresh\" size=\"sm\" />\n    </>}\n  />\n);",
+          "template": [
+            "const Narrow = () => (\n  <BoardItemTitle",
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": "\n    title=\"Resource usage by project\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "tooltip",
+              "text": "\n    tooltip=\"Updated every minute.\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "endContent",
+              "text": "\n    endContent={<>\n      <Button label=\"Export\" size=\"sm\" />\n      <Button label=\"Refresh\" size=\"sm\" />\n    </>}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "title",
+                "tooltip",
+                "endContent"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "components-boarditemtitle--long-title": {
+          "id": "components-boarditemtitle--long-title",
+          "name": "Long Title",
+          "snippet": "const LongTitle = () => (\n  <BoardItemTitle\n    title=\"Create a new storage folder for this project\"\n    tooltip=\"Updated every minute.\"\n  />\n);",
+          "template": [
+            "const LongTitle = () => (\n  <BoardItemTitle",
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": "\n    title=\"Create a new storage folder for this project\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "tooltip",
+              "text": "\n    tooltip=\"Updated every minute.\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "title",
+                "tooltip"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "A title wider than the row wraps at word boundaries instead of overflowing."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

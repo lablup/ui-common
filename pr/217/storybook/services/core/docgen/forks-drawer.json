@@ -1,0 +1,548 @@
+{
+  "components": {
+    "forks-drawer": {
+      "id": "forks-drawer",
+      "path": "./src/forks/Drawer/Drawer.stories.tsx",
+      "name": "Drawer",
+      "description": "An overlay panel for inspectors and detail views.\n\nSlides in from the logical start or end edge and floats above the page\nusing the native `<dialog>` element: modal with a scrim by default, or a\nnon-modal overlay with `hasScrim={false}` that leaves the page behind\ninteractive. `width` is the desktop budget; at 640px and below the panel preserves\na 56px page reveal without exceeding that budget (or fills the viewport\nwith the experimental `experimental.isFullWidthOnMobile`). Escape\ncloses the top-most open drawer; focus returns to the element that\nopened it.\n\nDismissal matches Dialog: `purpose` decides whether Escape and a scrim click\nclose the drawer, and `DrawerHeader` renders a close button when given\n`onOpenChange`.\n\nLike Dialog, the drawer is a container: `padding` (or a theme's `padding`\non `drawer`) insets the content area, a lone Section child escapes that\ninset, and a Layout inside picks it up for its header, content, and footer\nregions. The default inset is `--spacing-4`, matching Dialog.",
+      "jsDocTags": {
+        "example": [
+          "```\nconst [selected, setSelected] = useState(null);\nconst handleOpenChange = isOpen => !isOpen && setSelected(null);\n<Drawer\n  isOpen={selected != null}\n  onOpenChange={handleOpenChange}\n  label={`Details: ${selected?.name}`}>\n  <Layout\n    header={<DrawerHeader title={selected?.name} onOpenChange={handleOpenChange} />}\n    content={<LayoutContent><HostDetails host={selected} /></LayoutContent>}\n  />\n</Drawer>\n```"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "Drawer",
+        "exportName": "Drawer",
+        "filePath": "src/forks/Drawer/Drawer.tsx",
+        "props": {
+          "ref": {
+            "name": "ref",
+            "required": false,
+            "type": {
+              "name": "Ref<HTMLDialogElement> | undefined"
+            },
+            "description": "Ref forwarded to the root <dialog> element",
+            "defaultValue": null,
+            "parent": {
+              "name": "DrawerProps",
+              "fileName": "src/forks/Drawer/Drawer.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DrawerProps",
+                "fileName": "src/forks/Drawer/Drawer.tsx"
+              }
+            ]
+          },
+          "isOpen": {
+            "name": "isOpen",
+            "required": true,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the drawer is open. Fully controlled — pair with `onOpenChange`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DrawerProps",
+              "fileName": "src/forks/Drawer/Drawer.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DrawerProps",
+                "fileName": "src/forks/Drawer/Drawer.tsx"
+              }
+            ]
+          },
+          "onOpenChange": {
+            "name": "onOpenChange",
+            "required": true,
+            "type": {
+              "name": "(isOpen: boolean) => void"
+            },
+            "description": "Called when the drawer requests an open-state change. Escape and a scrim\nclick call it with `false` as `purpose` allows; a `DrawerHeader` close\nbutton calls it when you pass the same callback to the header. The caller\nowns the open state. When sibling drawers are open, Escape only closes the\ntop (last-opened) drawer.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DrawerProps",
+              "fileName": "src/forks/Drawer/Drawer.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DrawerProps",
+                "fileName": "src/forks/Drawer/Drawer.tsx"
+              }
+            ]
+          },
+          "side": {
+            "name": "side",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"start\" | \"end\"",
+              "value": [
+                {
+                  "value": "\"start\""
+                },
+                {
+                  "value": "\"end\""
+                }
+              ]
+            },
+            "description": "Which edge the drawer slides from.\n- `'end'` — inline-end edge (right in LTR) — the inspector convention\n- `'start'` — inline-start edge (left in LTR)",
+            "defaultValue": {
+              "value": "\"end\""
+            },
+            "parent": {
+              "name": "DrawerProps",
+              "fileName": "src/forks/Drawer/Drawer.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DrawerProps",
+                "fileName": "src/forks/Drawer/Drawer.tsx"
+              }
+            ]
+          },
+          "width": {
+            "name": "width",
+            "required": false,
+            "type": {
+              "name": "string | number | undefined"
+            },
+            "description": "Desktop width budget. A number is pixels; a string is any CSS length\n(`'50%'`, `'32rem'`). At or below the mobile breakpoint (640px), this\nremains the maximum while the drawer preserves a 56px reveal of the page\nbehind — see `experimental.isFullWidthOnMobile`.",
+            "defaultValue": {
+              "value": "400"
+            },
+            "parent": {
+              "name": "DrawerProps",
+              "fileName": "src/forks/Drawer/Drawer.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DrawerProps",
+                "fileName": "src/forks/Drawer/Drawer.tsx"
+              }
+            ]
+          },
+          "experimental": {
+            "name": "experimental",
+            "required": false,
+            "type": {
+              "name": "{ isFullWidthOnMobile?: boolean | undefined; }"
+            },
+            "description": "Experimental options, outside the stable compatibility promise: anything\nin this object may change or be removed in a patch release. Omit it for\nthe stable behavior.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DrawerProps",
+              "fileName": "src/forks/Drawer/Drawer.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DrawerProps",
+                "fileName": "src/forks/Drawer/Drawer.tsx"
+              }
+            ]
+          },
+          "label": {
+            "name": "label",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "Accessible label for the drawer (required — the drawer has no\nbuilt-in heading to derive a name from).",
+            "defaultValue": null,
+            "parent": {
+              "name": "DrawerProps",
+              "fileName": "src/forks/Drawer/Drawer.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DrawerProps",
+                "fileName": "src/forks/Drawer/Drawer.tsx"
+              }
+            ]
+          },
+          "hasScrim": {
+            "name": "hasScrim",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to render a modal scrim behind the drawer.\n- `true` (default) — `showModal()`: top layer, focus trap, body scroll\n  lock, click-outside-to-close.\n- `false` — `showPopover()`: non-modal top-layer overlay; the page behind\n  stays interactive. Escape still closes through the shared layer stack.",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "DrawerProps",
+              "fileName": "src/forks/Drawer/Drawer.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DrawerProps",
+                "fileName": "src/forks/Drawer/Drawer.tsx"
+              }
+            ]
+          },
+          "purpose": {
+            "name": "purpose",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"required\" | \"form\" | \"info\"",
+              "value": [
+                {
+                  "value": "\"required\""
+                },
+                {
+                  "value": "\"form\""
+                },
+                {
+                  "value": "\"info\""
+                }
+              ]
+            },
+            "description": "Configures how the drawer enables dismissals, matching Dialog.\n- required: Disables Escape and scrim click (for mandatory flows); a\n  modal required drawer is exposed as an `alertdialog`\n- form: Prevents scrim click, allows the Escape key\n- info: Allows Escape and scrim click\n\nA non-modal drawer has no scrim, so `form` and `info` behave the same.",
+            "defaultValue": {
+              "value": "\"info\""
+            },
+            "parent": {
+              "name": "DrawerProps",
+              "fileName": "src/forks/Drawer/Drawer.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DrawerProps",
+                "fileName": "src/forks/Drawer/Drawer.tsx"
+              }
+            ]
+          },
+          "padding": {
+            "name": "padding",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "0 | 0.5 | 1 | 1.5 | 2 | 3 | 4 | 5 | 6 | 8 | 10",
+              "value": [
+                {
+                  "value": "0"
+                },
+                {
+                  "value": "0.5"
+                },
+                {
+                  "value": "1"
+                },
+                {
+                  "value": "1.5"
+                },
+                {
+                  "value": "2"
+                },
+                {
+                  "value": "3"
+                },
+                {
+                  "value": "4"
+                },
+                {
+                  "value": "5"
+                },
+                {
+                  "value": "6"
+                },
+                {
+                  "value": "8"
+                },
+                {
+                  "value": "10"
+                }
+              ]
+            },
+            "description": "Internal padding of the drawer content using the spacing scale, matching\nDialog. Accepts numeric spacing steps: 0, 0.5, 1, 1.5, 2, 3, 4, 5, 6, 8,\n10. When omitted, uses the theme default for drawers (`--spacing-4`, 16px,\nunless the theme sets `padding` on `drawer`), as Dialog does. Pass `0` for\na full-bleed content area. The content area is a container: a Section that\nis its only child escapes the padding, bleed children such as Table and\nDivider compensate against it, and a Layout picks it up for its regions.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DrawerProps",
+              "fileName": "src/forks/Drawer/Drawer.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DrawerProps",
+                "fileName": "src/forks/Drawer/Drawer.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Drawer content. Rendered inside a full-height scrollable area.\nFocus the element with `data-autofocus` on open, if present.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DrawerProps",
+              "fileName": "src/forks/Drawer/Drawer.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DrawerProps",
+                "fileName": "src/forks/Drawer/Drawer.tsx"
+              }
+            ]
+          },
+          "data-testid": {
+            "name": "data-testid",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Test ID for the root element.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DrawerProps",
+              "fileName": "src/forks/Drawer/Drawer.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DrawerProps",
+                "fileName": "src/forks/Drawer/Drawer.tsx"
+              }
+            ]
+          },
+          "xstyle": {
+            "name": "xstyle",
+            "required": false,
+            "type": {
+              "name": "StyleXStyles"
+            },
+            "description": "StyleX styles created via `stylex.create()`. Merged with the component's\nbase styles inside a single `stylex.props()` call for optimal deduplication.",
+            "defaultValue": null,
+            "parent": {
+              "name": "BaseProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/BaseProps.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "BaseProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/BaseProps.d.ts"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "ref": {
+          "name": "ref",
+          "description": "Ref forwarded to the root <dialog> element",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "Ref<HTMLDialogElement> | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "Ref<HTMLDialogElement> | undefined"
+            }
+          }
+        },
+        "isOpen": {
+          "name": "isOpen",
+          "description": "Whether the drawer is open. Fully controlled — pair with `onOpenChange`.",
+          "type": {
+            "required": true,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "onOpenChange": {
+          "name": "onOpenChange",
+          "description": "Called when the drawer requests an open-state change. Escape and a scrim\nclick call it with `false` as `purpose` allows; a `DrawerHeader` close\nbutton calls it when you pass the same callback to the header. The caller\nowns the open state. When sibling drawers are open, Escape only closes the\ntop (last-opened) drawer.",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "(isOpen: boolean) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(isOpen: boolean) => void"
+            }
+          }
+        },
+        "side": {
+          "name": "side",
+          "description": "Which edge the drawer slides from.\n- `'end'` — inline-end edge (right in LTR) — the inspector convention\n- `'start'` — inline-start edge (left in LTR)",
+          "type": {
+            "required": false,
+            "raw": "\"start\" | \"end\"",
+            "name": "enum",
+            "value": [
+              "start",
+              "end"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"start\" | \"end\""
+            },
+            "defaultValue": {
+              "summary": "\"end\""
+            }
+          }
+        },
+        "width": {
+          "name": "width",
+          "description": "Desktop width budget. A number is pixels; a string is any CSS length\n(`'50%'`, `'32rem'`). At or below the mobile breakpoint (640px), this\nremains the maximum while the drawer preserves a 56px reveal of the page\nbehind — see `experimental.isFullWidthOnMobile`.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | number | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | number | undefined"
+            },
+            "defaultValue": {
+              "summary": "400"
+            }
+          }
+        },
+        "experimental": {
+          "name": "experimental",
+          "description": "Experimental options, outside the stable compatibility promise: anything\nin this object may change or be removed in a patch release. Omit it for\nthe stable behavior.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "{ isFullWidthOnMobile?: boolean | undefined; }"
+          },
+          "table": {
+            "type": {
+              "summary": "{ isFullWidthOnMobile?: boolean | undefined; }"
+            }
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "Accessible label for the drawer (required — the drawer has no\nbuilt-in heading to derive a name from).",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "hasScrim": {
+          "name": "hasScrim",
+          "description": "Whether to render a modal scrim behind the drawer.\n- `true` (default) — `showModal()`: top layer, focus trap, body scroll\n  lock, click-outside-to-close.\n- `false` — `showPopover()`: non-modal top-layer overlay; the page behind\n  stays interactive. Escape still closes through the shared layer stack.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        },
+        "purpose": {
+          "name": "purpose",
+          "description": "Configures how the drawer enables dismissals, matching Dialog.\n- required: Disables Escape and scrim click (for mandatory flows); a\n  modal required drawer is exposed as an `alertdialog`\n- form: Prevents scrim click, allows the Escape key\n- info: Allows Escape and scrim click\n\nA non-modal drawer has no scrim, so `form` and `info` behave the same.",
+          "type": {
+            "required": false,
+            "raw": "\"required\" | \"form\" | \"info\"",
+            "name": "enum",
+            "value": [
+              "required",
+              "form",
+              "info"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"required\" | \"form\" | \"info\""
+            },
+            "defaultValue": {
+              "summary": "\"info\""
+            }
+          }
+        },
+        "padding": {
+          "name": "padding",
+          "description": "Internal padding of the drawer content using the spacing scale, matching\nDialog. Accepts numeric spacing steps: 0, 0.5, 1, 1.5, 2, 3, 4, 5, 6, 8,\n10. When omitted, uses the theme default for drawers (`--spacing-4`, 16px,\nunless the theme sets `padding` on `drawer`), as Dialog does. Pass `0` for\na full-bleed content area. The content area is a container: a Section that\nis its only child escapes the padding, bleed children such as Table and\nDivider compensate against it, and a Layout picks it up for its regions.",
+          "type": {
+            "required": false,
+            "raw": "0 | 0.5 | 1 | 1.5 | 2 | 3 | 4 | 5 | 6 | 8 | 10",
+            "name": "enum",
+            "value": [
+              0,
+              0.5,
+              1,
+              1.5,
+              2,
+              3,
+              4,
+              5,
+              6,
+              8,
+              10
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "0 | 0.5 | 1 | 1.5 | 2 | 3 | 4 | 5 | 6 | 8 | 10"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "Drawer content. Rendered inside a full-height scrollable area.\nFocus the element with `data-autofocus` on open, if present.",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "data-testid": {
+          "name": "data-testid",
+          "description": "Test ID for the root element.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "xstyle": {
+          "name": "xstyle",
+          "description": "StyleX styles created via `stylex.create()`. Merged with the component's\nbase styles inside a single `stylex.props()` call for optimal deduplication.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "StyleXStyles"
+          },
+          "table": {
+            "type": {
+              "summary": "StyleXStyles"
+            }
+          }
+        }
+      }
+    }
+  }
+}

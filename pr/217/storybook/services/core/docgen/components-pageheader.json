@@ -1,0 +1,349 @@
+{
+  "components": {
+    "components-pageheader": {
+      "id": "components-pageheader",
+      "path": "./src/components/PageHeader/PageHeader.stories.tsx",
+      "name": "PageHeader",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "PageHeader",
+        "exportName": "PageHeader",
+        "filePath": "src/components/PageHeader/PageHeader.tsx",
+        "props": {
+          "title": {
+            "name": "title",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "Page title, rendered as the page's `h1`",
+            "defaultValue": null,
+            "parent": {
+              "name": "PageHeaderProps",
+              "fileName": "src/components/PageHeader/PageHeader.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PageHeaderProps",
+                "fileName": "src/components/PageHeader/PageHeader.tsx"
+              }
+            ]
+          },
+          "description": {
+            "name": "description",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Page description, below the title",
+            "defaultValue": null,
+            "parent": {
+              "name": "PageHeaderProps",
+              "fileName": "src/components/PageHeader/PageHeader.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PageHeaderProps",
+                "fileName": "src/components/PageHeader/PageHeader.tsx"
+              }
+            ]
+          },
+          "actions": {
+            "name": "actions",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Actions on the trailing side; they wrap below the title when crowded",
+            "defaultValue": null,
+            "parent": {
+              "name": "PageHeaderProps",
+              "fileName": "src/components/PageHeader/PageHeader.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PageHeaderProps",
+                "fileName": "src/components/PageHeader/PageHeader.tsx"
+              }
+            ]
+          },
+          "error": {
+            "name": "error",
+            "required": false,
+            "type": {
+              "name": "string | null | undefined"
+            },
+            "description": "Error message shown in a banner below the header",
+            "defaultValue": null,
+            "parent": {
+              "name": "PageHeaderProps",
+              "fileName": "src/components/PageHeader/PageHeader.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PageHeaderProps",
+                "fileName": "src/components/PageHeader/PageHeader.tsx"
+              }
+            ]
+          },
+          "errorDetail": {
+            "name": "errorDetail",
+            "required": false,
+            "type": {
+              "name": "string | null | undefined"
+            },
+            "description": "Secondary line under the message, for the raw detail a server returned.\nKept separate so the message stays readable when the detail is long.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PageHeaderProps",
+              "fileName": "src/components/PageHeader/PageHeader.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PageHeaderProps",
+                "fileName": "src/components/PageHeader/PageHeader.tsx"
+              }
+            ]
+          },
+          "onRetry": {
+            "name": "onRetry",
+            "required": false,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "Callback for the Retry button, rendered before the dismiss control when\nset. Dismissal is a pure dismissal and must not retry, which is why these\nare two props rather than one.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PageHeaderProps",
+              "fileName": "src/components/PageHeader/PageHeader.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PageHeaderProps",
+                "fileName": "src/components/PageHeader/PageHeader.tsx"
+              }
+            ]
+          },
+          "retryLabel": {
+            "name": "retryLabel",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Label for the Retry button. Default: the catalog's `uic.common.retry`",
+            "defaultValue": null,
+            "parent": {
+              "name": "PageHeaderProps",
+              "fileName": "src/components/PageHeader/PageHeader.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PageHeaderProps",
+                "fileName": "src/components/PageHeader/PageHeader.tsx"
+              }
+            ]
+          },
+          "onErrorDismiss": {
+            "name": "onErrorDismiss",
+            "required": false,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "Callback when the error is dismissed; renders the dismiss button",
+            "defaultValue": null,
+            "parent": {
+              "name": "PageHeaderProps",
+              "fileName": "src/components/PageHeader/PageHeader.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PageHeaderProps",
+                "fileName": "src/components/PageHeader/PageHeader.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Additional CSS class names on the `header` element",
+            "defaultValue": {
+              "value": "\"\""
+            },
+            "parent": {
+              "name": "PageHeaderProps",
+              "fileName": "src/components/PageHeader/PageHeader.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PageHeaderProps",
+                "fileName": "src/components/PageHeader/PageHeader.tsx"
+              }
+            ]
+          },
+          "dismissErrorLabel": {
+            "name": "dismissErrorLabel",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Accessible label for the dismiss button. Default: the catalog's\n`uic.PageHeader.dismissError` (\"Dismiss error\")",
+            "defaultValue": null,
+            "parent": {
+              "name": "PageHeaderProps",
+              "fileName": "src/components/PageHeader/PageHeader.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PageHeaderProps",
+                "fileName": "src/components/PageHeader/PageHeader.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "title": {
+          "name": "title",
+          "description": "Page title, rendered as the page's `h1`",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "description": {
+          "name": "description",
+          "description": "Page description, below the title",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "actions": {
+          "name": "actions",
+          "description": "Actions on the trailing side; they wrap below the title when crowded",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "error": {
+          "name": "error",
+          "description": "Error message shown in a banner below the header",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | null | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | null | undefined"
+            }
+          }
+        },
+        "errorDetail": {
+          "name": "errorDetail",
+          "description": "Secondary line under the message, for the raw detail a server returned.\nKept separate so the message stays readable when the detail is long.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | null | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | null | undefined"
+            }
+          }
+        },
+        "onRetry": {
+          "name": "onRetry",
+          "description": "Callback for the Retry button, rendered before the dismiss control when\nset. Dismissal is a pure dismissal and must not retry, which is why these\nare two props rather than one.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        },
+        "retryLabel": {
+          "name": "retryLabel",
+          "description": "Label for the Retry button. Default: the catalog's `uic.common.retry`",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "onErrorDismiss": {
+          "name": "onErrorDismiss",
+          "description": "Callback when the error is dismissed; renders the dismiss button",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "Additional CSS class names on the `header` element",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            }
+          }
+        },
+        "dismissErrorLabel": {
+          "name": "dismissErrorLabel",
+          "description": "Accessible label for the dismiss button. Default: the catalog's\n`uic.PageHeader.dismissError` (\"Dismiss error\")",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}
