@@ -1,0 +1,8 @@
+@layer ui-common {
+  /* A status-coloured dot disappears into a badge filled with the same status
+     colour, so on those badges it takes the colour of the text beside it. */
+  .uic-status-label__dot {
+    color: inherit;
+    background-color: currentcolor;
+  }
+}

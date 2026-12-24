@@ -11,11 +11,13 @@
 import { Badge, type BadgeProps, type BadgeVariant } from "@astryxdesign/core/Badge";
 import { StatusDot, type StatusDotVariant } from "@astryxdesign/core/StatusDot";
 
+import "./StatusLabel.css";
+
 export interface StatusLabelProps extends Omit<
   BadgeProps,
   "variant" | "label" | "icon"
 > {
-  /** Colour of the badge and the dot. */
+  /** Colour of the badge. */
   variant: StatusDotVariant;
   /** The status, in words. */
   label: string;
@@ -40,10 +42,11 @@ export function StatusLabel({
   hasDot = true,
   ...badgeProps
 }: StatusLabelProps) {
+  const badgeVariant = BADGE_VARIANT[variant];
   return (
     <Badge
       {...badgeProps}
-      variant={BADGE_VARIANT[variant] ?? "neutral"}
+      variant={badgeVariant ?? "neutral"}
       label={label}
       icon={
         hasDot ? (
@@ -52,6 +55,7 @@ export function StatusLabel({
             label={label}
             isPulsing={isPulsing}
             aria-hidden="true"
+            className={badgeVariant && "uic-status-label__dot"}
           />
         ) : undefined
       }

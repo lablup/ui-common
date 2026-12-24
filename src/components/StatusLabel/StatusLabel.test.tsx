@@ -30,6 +30,16 @@ describe("StatusLabel", () => {
     );
   });
 
+  it("gives the dot the text colour on a filled badge only", () => {
+    const { container, rerender } = render(
+      <StatusLabel variant="success" label="Running" />,
+    );
+    const dot = () => container.querySelector(".astryx-status-dot");
+    expect(dot()).toHaveClass("uic-status-label__dot");
+    rerender(<StatusLabel variant="neutral" label="Idle" />);
+    expect(dot()).not.toHaveClass("uic-status-label__dot");
+  });
+
   it("leaves the dot out with hasDot={false}", () => {
     const { container } = render(
       <StatusLabel variant="success" label="Running" hasDot={false} />,
