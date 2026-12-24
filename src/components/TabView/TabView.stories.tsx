@@ -20,6 +20,7 @@ const meta = {
     variant: { control: "inline-radio", options: ["underlined", "segmented"] },
     size: { control: "inline-radio", options: ["sm", "md", "lg"] },
     layout: { control: "inline-radio", options: ["hug", "fill"] },
+    stripEndContent: { control: false },
   },
 } satisfies Meta<typeof TabView>;
 
