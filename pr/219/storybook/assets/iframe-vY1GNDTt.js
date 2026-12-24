@@ -1,1 +1,0 @@
-import{t as e}from"./iframe-DNPTG35s.js";e();

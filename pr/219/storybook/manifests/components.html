@@ -620,7 +620,7 @@
 <header>
   <div class="wrap">
     <h1>Manifest Debugger</h1>
-    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><span class="filter-pill ok" aria-disabled="true">73 components ok</span><a class="filter-pill info" data-k="infos" href="#filter-infos">41/73 infos</a><span class="filter-pill ok" aria-disabled="true">458 stories ok</span><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">86/458 incomplete snippets</a><a class="filter-pill ok" data-k="docs" href="#filter-docs">1 doc ok</a></div>
+    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><span class="filter-pill ok" aria-disabled="true">73 components ok</span><a class="filter-pill info" data-k="infos" href="#filter-infos">41/73 infos</a><span class="filter-pill ok" aria-disabled="true">460 stories ok</span><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">88/460 incomplete snippets</a><a class="filter-pill ok" data-k="docs" href="#filter-docs">1 doc ok</a></div>
   </div>
 </header>
 <main>
@@ -5306,7 +5306,7 @@ import { RotateCw } from 'lucide-react';</code></pre>
       <div class="badges">
         <label for="c-16-components-datagrid-props" class="badge ok as-toggle">39 prop types</label>
         <label for="c-16-components-datagrid-info" class="badge info as-toggle">1 info</label>
-        <label for="c-16-components-datagrid-stories" class="badge ok as-toggle">21 stories · 21 incomplete</label>
+        <label for="c-16-components-datagrid-stories" class="badge ok as-toggle">23 stories · 23 incomplete</label>
         
         <label for="c-16-components-datagrid-subcomponents" class="badge ok as-toggle">2 subcomponents</label>
       </div>
@@ -5983,6 +5983,28 @@ import { fn } from 'storybook/test';</code></pre>
             </div>
             <div class="note ok">
               <div class="row">
+                <span class="ex-name">Fixed Width Column</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              <div class="hint">One column keeps its width while the others can be resized.</div>
+              <pre><code>const FixedWidthColumn = () =&gt; (
+  &lt;DataGrid
+    data={makeResources(30)}
+    columns={COLUMNS.map((column) =&gt; ({
+      ...column,
+      width: column.width ?? 160,
+      isResizable: column.key !== &quot;createdAt&quot;,
+    }))}
+    idKey=&quot;id&quot;
+    onSortChange={fn()}
+    isResizable
+  /&gt;
+);</code></pre>
+              <div class="snippet-warning">Incomplete snippet: `makeResources`, `COLUMNS` could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
                 <span class="ex-name">Pinned Columns</span>
                 <span class="badge info">incomplete example</span>
               </div>
@@ -6265,6 +6287,89 @@ import { fn } from 'storybook/test';</code></pre>
     idKey=&quot;id&quot;
     onSortChange={fn()}
     columnSettings={{
+      defaultOverrides: { region: { hidden: true } },
+      onOverridesChange: fn(),
+    }}
+  /&gt;
+);</code></pre>
+              <div class="snippet-warning">Incomplete snippet: `makeResources`, `byString`, `byNumber` could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Column Settings Without Button</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              <div class="hint">The overrides apply, and the grid shows no settings button of its own.</div>
+              <pre><code>const ColumnSettingsWithoutButton = () =&gt; (
+  &lt;DataGrid
+    data={makeResources(30)}
+    columns={[
+      {
+        key: &quot;name&quot;,
+        header: &quot;Name&quot;,
+        renderCell: (r) =&gt; r.name,
+        sortKey: &quot;name&quot;,
+        compare: byString(&quot;name&quot;),
+        isAlwaysVisible: true,
+        exportKeys: [&quot;name&quot;],
+      },
+      {
+        key: &quot;kind&quot;,
+        header: &quot;Kind&quot;,
+        renderCell: (r) =&gt; r.kind,
+        sortKey: &quot;kind&quot;,
+        compare: byString(&quot;kind&quot;),
+        exportKeys: [&quot;kind&quot;],
+      },
+      {
+        key: &quot;status&quot;,
+        header: &quot;Status&quot;,
+        renderCell: (r) =&gt; r.status,
+        sortKey: &quot;status&quot;,
+        compare: byString(&quot;status&quot;),
+        exportKeys: [&quot;status&quot;],
+      },
+      {
+        key: &quot;region&quot;,
+        header: &quot;Region&quot;,
+        renderCell: (r) =&gt; r.region,
+        exportKeys: [&quot;region&quot;],
+      },
+      {
+        key: &quot;cpu&quot;,
+        header: &quot;CPU&quot;,
+        renderCell: (r) =&gt; r.cpu,
+        align: &quot;end&quot;,
+        width: 90,
+        sortKey: &quot;cpu&quot;,
+        compare: byNumber(&quot;cpu&quot;),
+        exportKeys: [&quot;cpu&quot;],
+      },
+      {
+        key: &quot;memory&quot;,
+        header: &quot;Memory&quot;,
+        renderCell: (r) =&gt; `${r.memoryGiB} GiB`,
+        align: &quot;end&quot;,
+        width: 110,
+        sortKey: &quot;memory&quot;,
+        compare: byNumber(&quot;memoryGiB&quot;),
+        exportKeys: [&quot;memory_gib&quot;],
+      },
+      {
+        key: &quot;createdAt&quot;,
+        header: &quot;Created&quot;,
+        renderCell: (r) =&gt; r.createdAt,
+        width: 130,
+        sortKey: &quot;createdAt&quot;,
+        compare: byString(&quot;createdAt&quot;),
+        exportKeys: [&quot;created_at&quot;],
+      },
+    ]}
+    idKey=&quot;id&quot;
+    onSortChange={fn()}
+    columnSettings={{
+      hasButton: false,
       defaultOverrides: { region: { hidden: true } },
       onOverridesChange: fn(),
     }}
