@@ -21,16 +21,13 @@ import { describe, expect, it } from "vitest";
 const COMPONENTS_DIR = __dirname;
 const ROOT = join(COMPONENTS_DIR, "..", "..");
 
-/** Astryx's tokens, with the ones a syntax theme sets. */
 const ASTRYX_TOKENS = new Set(
-  ["tokens.stylex.js", "syntax/tokens.js"].flatMap((file) =>
-    [
-      ...readFileSync(
-        join(ROOT, "node_modules/@astryxdesign/core/dist/theme", file),
-        "utf8",
-      ).matchAll(/["'](--[a-z0-9-]+)["']:/g),
-    ].map((m) => m[1] ?? ""),
-  ),
+  [
+    ...readFileSync(
+      join(ROOT, "node_modules/@astryxdesign/core/dist/theme/tokens.stylex.js"),
+      "utf8",
+    ).matchAll(/"(--[a-z0-9-]+)":/g),
+  ].map((m) => m[1] ?? ""),
 );
 
 /**

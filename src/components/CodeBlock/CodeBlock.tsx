@@ -13,9 +13,17 @@ import { Icon } from "@astryxdesign/core/Icon";
 import { IconButton } from "@astryxdesign/core/IconButton";
 import { themeProps } from "@astryxdesign/core/utils";
 
+import { compiledStyles } from "../../forks/compiled";
 import { useCopyCommand, useHasClipboardApi } from "../../hooks/copyCommand";
 
 export type { CodeBlockProps };
+
+/**
+ * Astryx's own compiled style of its Copy: the syntax theme's comment colour,
+ * in Astryx's layer, so a theme rule for the button still wins. The test that
+ * compares the two buttons fails when an Astryx bump changes it.
+ */
+const styles = compiledStyles({ copyButton: { kMwMTN: "x1mjzq1q", $$css: true } });
 
 export function CodeBlock(props: CodeBlockProps) {
   const hasClipboardApi = useHasClipboardApi();
@@ -56,8 +64,7 @@ function CopyCommandButton({
         <Icon
           icon={isFailed ? "close" : isCopied ? "check" : "copy"}
           size="sm"
-          // Astryx's Copy has this colour; it follows the block's syntax theme.
-          style={{ color: "var(--color-syntax-comment)" }}
+          color="inherit"
         />
       }
       tooltip={isFailed ? failedLabel : idleLabel}
@@ -70,6 +77,7 @@ function CopyCommandButton({
         if (copy(code)) onCopy?.();
         else onCopyError?.(new Error("The browser did not copy the text."));
       }}
+      xstyle={styles.copyButton}
       {...themeProps("code-block-copy-button")}
     />
   );
