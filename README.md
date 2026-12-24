@@ -546,14 +546,14 @@ Removed in 0.2, each replaced by Astryx:
 | `Badge`       | `Badge`, or `Token` for a chip           |
 | `BaseCard`    | `Card`, or `ClickableCard`               |
 | `Button`      | `Button`, or `IconButton`                |
-| `DataTable`   | `Table`                                  |
+| `DataTable`   | `Table`, or `DataGrid`                   |
 | `Drawer`      | `Drawer` from `@lablup/ui-common/Drawer` |
 | `EmptyState`  | `EmptyState`                             |
 | `ProgressBar` | `ProgressBar`                            |
 | `Select`      | `Selector`                               |
 | `Skeleton`    | `Skeleton` (the composites stay)         |
-| `StatusTag`   | `StatusDot`                              |
-| `Tabs`        | `TabList`                                |
+| `StatusTag`   | `StatusDot`, or `StatusLabel` with text  |
+| `Tabs`        | `TabView`, or `TabList` for the strip    |
 | `Tooltip`     | `Tooltip`                                |
 
 The kept components keep their 0.1 props. Their class names moved to `uic-`

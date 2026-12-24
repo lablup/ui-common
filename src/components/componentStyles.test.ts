@@ -137,9 +137,16 @@ describe("component stylesheets", () => {
     expect(literals).toEqual([]);
   });
 
-  it.each(FILES)("$name leaves focus to Astryx", ({ css }) => {
-    expect(css).not.toMatch(/:focus/);
-    expect(css).not.toMatch(/\boutline\s*:/);
+  // The one exception: a clickable DataGrid row shows the focus of its visually
+  // hidden button (CONTRIBUTING, "Styling").
+  const ROW_FOCUS =
+    /\.uic-data-grid__row--clickable:has\(\.uic-data-grid__row-button:focus-visible\)\s*\{[^}]*\}/;
+
+  it.each(FILES)("$name leaves focus to Astryx", ({ name, css }) => {
+    const rest =
+      name === join("DataGrid", "DataGrid.css") ? css.replace(ROW_FOCUS, "") : css;
+    expect(rest).not.toMatch(/:focus/);
+    expect(rest).not.toMatch(/\boutline\s*:/);
   });
 });
 

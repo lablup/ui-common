@@ -32,6 +32,17 @@
     display: none;
   }
 
+  .uic-data-grid__row--clickable {
+    position: relative;
+    cursor: pointer;
+  }
+
+  /* The focused button is visually hidden, so its row shows the focus. */
+  .uic-data-grid__row--clickable:has(.uic-data-grid__row-button:focus-visible) {
+    outline: 2px solid var(--color-accent);
+    outline-offset: -2px;
+  }
+
   /* Header and body content clip here: the resize and sticky-column plugins
      set `overflow: visible` on the cell so their handle and shadow can bleed
      out, which cancels the cell's own ellipsis. */

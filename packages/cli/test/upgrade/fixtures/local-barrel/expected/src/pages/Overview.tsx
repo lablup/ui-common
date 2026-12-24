@@ -8,7 +8,7 @@ export function Overview({ kind, sort }: { kind: StatusKind; sort: SortDirection
   const [region, setRegion] = useState("kr");
   return (
     <ClickableCard onClick={() => setRegion("kr")} label="Open the overview">
-      {/* TODO(ui-common-upgrade): StatusDot renders only the dot; `label` becomes its accessible name. Keep the visible text: <HStack gap={1}><StatusDot variant=... label={label} /><Text>{label}</Text></HStack>. */}
+      {/* TODO(ui-common-upgrade): StatusDot renders only the dot; `label` becomes its accessible name. StatusLabel (ui-common after 0.3.0) keeps the visible text. Without it: <HStack gap={1}><StatusDot variant=... label={label} /><Text>{label}</Text></HStack>. */}
       <StatusTag variant="success" label={kind} />
       {/* TODO(ui-common-upgrade): `label` is required and is the accessible name; the old visible `label` text maps to it with isLabelHidden when it was not shown. */}
       <Meter value={40} variant="success" />

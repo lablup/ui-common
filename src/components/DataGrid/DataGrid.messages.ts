@@ -18,6 +18,11 @@ export const dataGridMessages = defineMessages({
     defaultMessage: "Expand row",
     description: "Accessible name of the button that shows or hides a row's details",
   },
+  "uic.DataGrid.openRow": {
+    defaultMessage: "Open row {position}",
+    description:
+      "Accessible name of the button that opens a clickable row; {position} is the row's number across pages",
+  },
   "uic.DataGrid.selectionColumn": {
     defaultMessage: "Selection",
     description:

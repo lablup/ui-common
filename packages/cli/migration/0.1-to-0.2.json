@@ -194,7 +194,7 @@
       "manual": [
         "Sorting, column resizing, column visibility and persisted column state are Table plugins (`plugins`), not props.",
         "loading, loadingState and emptyState: render them around the Table.",
-        "onRowClick, isRowClickable and rowClassName: use the row-interaction plugin or children mode.",
+        "onRowClick and isRowClickable: Table has no row click; use DataGrid with onRowClick and getIsRowClickable (ui-common after 0.3.0). rowClassName: DataGrid getRowProps.",
         "The .data-table classes are gone."
       ]
     },
@@ -417,7 +417,7 @@
         "isPulsing": { "whenState": ["preparing", "stopping", "busy"], "value": true }
       },
       "manual": [
-        "StatusDot renders only the dot; `label` becomes its accessible name. Keep the visible text: <HStack gap={1}><StatusDot variant=... label={label} /><Text>{label}</Text></HStack>.",
+        "StatusDot renders only the dot; `label` becomes its accessible name. StatusLabel (ui-common after 0.3.0) keeps the visible text. Without it: <HStack gap={1}><StatusDot variant=... label={label} /><Text>{label}</Text></HStack>.",
         "size has no counterpart.",
         "The .status-tag classes and data-testid=\"status-tag-indicator\" are gone."
       ]
@@ -459,10 +459,10 @@
       ],
       "valueMaps": {},
       "manual": [
-        "TabList renders the strip only. `tabs` (id, label, content) becomes <Tab value={id} label={label} /> children, and the active panel is rendered by the caller.",
+        "TabView (ui-common after 0.3.0) renders the strip and the panels. TabList renders the strip only: `tabs` (id, label, content) becomes <Tab value={id} label={label} /> children, and the active panel is rendered by the caller.",
         "defaultTab (uncontrolled) needs caller state: TabList is controlled.",
         "groups, overflowMode, showOverflowControls, showGroupLabels and the overflow labels: TabList chooses overflow itself (`overflow`); groups have no counterpart.",
-        "variant: underlined is the default; segmented maps to SegmentedControl; compact to size=\"sm\".",
+        "variant: underlined is the default; segmented maps to TabView variant=\"segmented\", compact to that with size=\"sm\"; SegmentedControl is for a choice without panels.",
         "fillContainer becomes layout=\"fill\".",
         "The .tabs classes are gone."
       ]

@@ -162,6 +162,7 @@
   { "name": "SmoothHeight", "source": "components/SmoothHeight/index.ts" },
   { "name": "StatCard", "source": "components/StatCard/index.ts" },
   { "name": "Statistic", "source": "components/Statistic/index.ts" },
+  { "name": "StatusLabel", "source": "components/StatusLabel/index.ts" },
   { "name": "StepNumberInput", "source": "components/StepNumberInput/index.ts" },
   {
     "name": "Switch",
@@ -174,6 +175,7 @@
     "source": "formControls/TagsInput/index.ts",
     "subpath": "TagsInput"
   },
+  { "name": "TabView", "source": "components/TabView/index.ts" },
   {
     "name": "TextArea",
     "source": "formControls/TextArea/index.ts",

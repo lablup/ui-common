@@ -1,0 +1,55 @@
+/*
+ * TabView: Astryx's TabList over its panels. The segmented look turns the
+ * strip into a muted track and raises the selected tab, in place of the
+ * underline.
+ */
+@layer ui-common {
+  .uic-tab-view {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-3);
+    min-width: 0;
+  }
+
+  .uic-tab-view--full-height {
+    flex: 1;
+    height: 100%;
+    min-height: 0;
+  }
+
+  .uic-tab-view__panel {
+    min-width: 0;
+  }
+
+  .uic-tab-view__panel[hidden] {
+    display: none;
+  }
+
+  .uic-tab-view--full-height > .uic-tab-view__panel:not([hidden]) {
+    flex: 1;
+    min-height: 0;
+    overflow: auto;
+  }
+
+  .uic-tab-view__strip--segmented {
+    align-self: flex-start;
+    max-width: 100%;
+    padding: var(--spacing-0-5);
+    border-radius: var(--radius-element);
+    background: var(--color-background-muted);
+  }
+
+  .uic-tab-view__strip--segmented .uic-tab-view__tab {
+    border-radius: var(--radius-inner);
+  }
+
+  .uic-tab-view__strip--segmented .uic-tab-view__tab[aria-selected="true"] {
+    background: var(--color-background-surface);
+    box-shadow: var(--shadow-low);
+  }
+
+  /* The underline is the tab's last child. */
+  .uic-tab-view__strip--segmented .uic-tab-view__tab > span:last-child {
+    display: none;
+  }
+}

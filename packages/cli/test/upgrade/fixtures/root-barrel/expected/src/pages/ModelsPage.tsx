@@ -57,7 +57,7 @@ export function ModelsPage({ models, onOpen }: { models: Model[]; onOpen: (id: s
           <Badge variant="success" label={model.name} />
           {/* TODO(ui-common-upgrade): variant="primary" has no semantic Badge variant; pick `info` or a colour variant such as `orange`. */}
           <Badge variant="primary" label="New" />
-          {/* TODO(ui-common-upgrade): StatusDot renders only the dot; `label` becomes its accessible name. Keep the visible text: <HStack gap={1}><StatusDot variant=... label={label} /><Text>{label}</Text></HStack>. */}
+          {/* TODO(ui-common-upgrade): StatusDot renders only the dot; `label` becomes its accessible name. StatusLabel (ui-common after 0.3.0) keeps the visible text. Without it: <HStack gap={1}><StatusDot variant=... label={label} /><Text>{label}</Text></HStack>. */}
           <StatusDot
             variant={({
               running: "success",
@@ -70,7 +70,7 @@ export function ModelsPage({ models, onOpen }: { models: Model[]; onOpen: (id: s
             } as const)[model.state]}
             label={model.state}
             isPulsing={["preparing", "stopping", "busy"].includes(model.state)} />
-          {/* TODO(ui-common-upgrade): StatusDot renders only the dot; `label` becomes its accessible name. Keep the visible text: <HStack gap={1}><StatusDot variant=... label={label} /><Text>{label}</Text></HStack>. */}
+          {/* TODO(ui-common-upgrade): StatusDot renders only the dot; `label` becomes its accessible name. StatusLabel (ui-common after 0.3.0) keeps the visible text. Without it: <HStack gap={1}><StatusDot variant=... label={label} /><Text>{label}</Text></HStack>. */}
           <StatusDot variant="accent" label="Preparing" isPulsing />
           {/* TODO(ui-common-upgrade): size and animated have no counterpart. */}
           <ProgressBar

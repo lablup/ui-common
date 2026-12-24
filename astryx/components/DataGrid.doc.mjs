@@ -131,6 +131,24 @@ export default {
       description: "Extra attributes for a body row.",
     },
     {
+      name: "onRowClick",
+      type: "(item: T, index: number) => void",
+      description:
+        "Opens a row: a click on it outside any control, or the visually hidden button in its first cell.",
+    },
+    {
+      name: "getIsRowClickable",
+      type: "(item: T, index: number) => boolean",
+      description: "With onRowClick: whether a row opens.",
+      default: "every row",
+    },
+    {
+      name: "getRowClickLabel",
+      type: "(item: T, index: number) => string",
+      description: "Accessible name of the button that opens a row.",
+      default: "the catalog's uic.DataGrid.openRow",
+    },
+    {
       name: "density",
       type: "'compact' | 'balanced' | 'spacious'",
       description: "Astryx Table density.",
