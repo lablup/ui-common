@@ -36,6 +36,12 @@
   },
   { "name": "ColorPicker", "source": "components/ColorPicker/index.ts" },
   {
+    "name": "CodeBlock",
+    "source": "components/CodeBlock/index.ts",
+    "subpath": "CodeBlock",
+    "wraps": "@astryxdesign/core/CodeBlock"
+  },
+  {
     "name": "CommandPalette",
     "source": "components/CommandPalette/index.ts",
     "subpath": "CommandPalette",
@@ -225,5 +231,10 @@
   },
   { "name": "UncontrolledInput", "source": "components/UncontrolledInput/index.ts" },
   { "name": "UnitGrid", "source": "components/UnitGrid/index.ts" },
+  {
+    "name": "useClipboard",
+    "source": "hooks/clipboard.ts",
+    "wraps": "@astryxdesign/core/hooks"
+  },
   { "name": "usePrefersReducedMotion", "source": "hooks/index.ts" }
 ]

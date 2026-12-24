@@ -108,6 +108,11 @@ newline; handles Enter, a typed closing bracket or quote, IME keys and the
 first Escape before lab does, after the caller's own key handlers; highlights
 Astryx's language values (`CodeBlock/languages/*`) by name; and adds one
 prop, `isWrapped`, in Astryx's naming (`CodeBlock`, `DiffViewer`).
+`CodeBlock` (src/components/CodeBlock) and the `useClipboard` hook
+(src/hooks/useClipboard.ts, served from `hooks`) also copy where the browser
+has no Clipboard API, a page served over http, through the browser's copy
+command; with the API they are Astryx's. Astryx's components that render a
+`CodeBlock` of their own (`Markdown`) keep Astryx's.
 Each has an `exports.exclude.json` entry and an `exports.customs.json` entry
 with `"wraps"`, and exports exactly Astryx's names.
 

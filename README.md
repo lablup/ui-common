@@ -485,6 +485,8 @@ stays put while the results change, and a tooltip's bubble is always a dark
 surface with its content in `MediaTheme mode="dark"`, so a code box, icon or
 ghost button in it keeps its contrast (a theme styles that content through
 `onDark`).
+`CodeBlock` and the `useClipboard` hook are wrapped the same way, so that they
+also copy on a page served over http, where the browser has no Clipboard API.
 
 ### Name rule
 
@@ -493,7 +495,7 @@ If a name is `Button`, it is Astryx's `Button`. The same holds the other way:
 `DialogHeader` from `@lablup/ui-common/Modal` is Astryx's own `DialogHeader`.
 The exceptions keep Astryx's name on purpose: the forks (fixed copies, same
 API), the form controls (wrapped for `Form.Item`), and `Popover`,
-`CommandPalette` and `Tooltip` (wrapped, same API).
+`CommandPalette`, `Tooltip`, `CodeBlock` and `useClipboard` (wrapped, same API).
 
 ## Strings
 
