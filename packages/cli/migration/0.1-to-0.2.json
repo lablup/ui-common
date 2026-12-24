@@ -463,6 +463,7 @@
         "defaultTab (uncontrolled) needs caller state: TabList is controlled.",
         "groups, overflowMode, showOverflowControls, showGroupLabels and the overflow labels: TabList chooses overflow itself (`overflow`); groups have no counterpart.",
         "variant: underlined is the default; segmented maps to TabView variant=\"segmented\", compact to that with size=\"sm\"; SegmentedControl is for a choice without panels.",
+        "Arrow keys: 0.1 selected the tab they reached. TabList and TabView only move focus; Enter or Space selects.",
         "fillContainer becomes layout=\"fill\".",
         "The .tabs classes are gone."
       ]
