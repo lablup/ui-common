@@ -34,7 +34,7 @@
                 }
               ]
             },
-            "description": "Colour of the badge and the dot.",
+            "description": "Colour of the badge.",
             "defaultValue": null,
             "parent": {
               "name": "StatusLabelProps",
@@ -151,7 +151,7 @@
       "argTypes": {
         "variant": {
           "name": "variant",
-          "description": "Colour of the badge and the dot.",
+          "description": "Colour of the badge.",
           "type": {
             "required": true,
             "raw": "\"accent\" | \"error\" | \"neutral\" | \"success\" | \"warning\"",

@@ -1,0 +1,1 @@
+import{t as e}from"./iframe-SG-LnNbZ.js";e();
