@@ -1,0 +1,172 @@
+{
+  "components": {
+    "components-imagewithfallback": {
+      "id": "components-imagewithfallback",
+      "name": "ImageWithFallback",
+      "path": "./src/components/ImageWithFallback/ImageWithFallback.stories.tsx",
+      "import": "import { ImageOff } from 'lucide-react';\nimport { ImageWithFallback } from '@lablup/ui-common';",
+      "stories": {
+        "components-imagewithfallback--default": {
+          "id": "components-imagewithfallback--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <ImageWithFallback\n    src={`data:image/svg+xml,${encodeURIComponent(\n      '<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 48 48\"><rect width=\"48\" height=\"48\" rx=\"8\" fill=\"#4f6bed\"/><circle cx=\"24\" cy=\"24\" r=\"10\" fill=\"#ffffff\"/></svg>',\n    )}`}\n    alt=\"Sample logo\"\n    fallbackIcon={<ImageOff size={24} />}\n    width={48}\n    height={48}\n  />\n);",
+          "template": [
+            "const Default = () => (\n  <ImageWithFallback",
+            {
+              "kind": "attr",
+              "arg": "src",
+              "text": "\n    src={`data:image/svg+xml,${encodeURIComponent(\n      '<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 48 48\"><rect width=\"48\" height=\"48\" rx=\"8\" fill=\"#4f6bed\"/><circle cx=\"24\" cy=\"24\" r=\"10\" fill=\"#ffffff\"/></svg>',\n    )}`}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "alt",
+              "text": "\n    alt=\"Sample logo\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "fallbackIcon",
+              "text": "\n    fallbackIcon={<ImageOff size={24} />}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "width",
+              "text": "\n    width={48}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "height",
+              "text": "\n    height={48}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "src",
+                "alt",
+                "fallbackIcon",
+                "width",
+                "height"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "components-imagewithfallback--fallback": {
+          "id": "components-imagewithfallback--fallback",
+          "name": "Fallback",
+          "snippet": "const Fallback = () => (\n  <ImageWithFallback\n    src=\"missing-image.png\"\n    alt=\"Sample logo\"\n    fallbackIcon={<ImageOff size={24} />}\n    width={48}\n    height={48}\n  />\n);",
+          "template": [
+            "const Fallback = () => (\n  <ImageWithFallback",
+            {
+              "kind": "attr",
+              "arg": "src",
+              "text": "\n    src=\"missing-image.png\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "alt",
+              "text": "\n    alt=\"Sample logo\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "fallbackIcon",
+              "text": "\n    fallbackIcon={<ImageOff size={24} />}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "width",
+              "text": "\n    width={48}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "height",
+              "text": "\n    height={48}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "src",
+                "alt",
+                "fallbackIcon",
+                "width",
+                "height"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "components-imagewithfallback--decorative-fallback": {
+          "id": "components-imagewithfallback--decorative-fallback",
+          "name": "Decorative Fallback",
+          "snippet": "const DecorativeFallback = () => (\n  <ImageWithFallback\n    src=\"missing-image.png\"\n    alt=\"\"\n    fallbackIcon={<ImageOff size={24} />}\n    width={48}\n    height={48}\n  />\n);",
+          "template": [
+            "const DecorativeFallback = () => (\n  <ImageWithFallback",
+            {
+              "kind": "attr",
+              "arg": "src",
+              "text": "\n    src=\"missing-image.png\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "alt",
+              "text": "\n    alt=\"\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "fallbackIcon",
+              "text": "\n    fallbackIcon={<ImageOff size={24} />}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "width",
+              "text": "\n    width={48}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "height",
+              "text": "\n    height={48}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "src",
+                "alt",
+                "fallbackIcon",
+                "width",
+                "height"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

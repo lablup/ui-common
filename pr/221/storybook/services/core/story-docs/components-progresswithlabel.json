@@ -1,0 +1,311 @@
+{
+  "components": {
+    "components-progresswithlabel": {
+      "id": "components-progresswithlabel",
+      "name": "ProgressWithLabel",
+      "path": "./src/components/ProgressWithLabel/ProgressWithLabel.stories.tsx",
+      "import": "import { ProgressWithLabel } from '@lablup/ui-common';",
+      "stories": {
+        "components-progresswithlabel--default": {
+          "id": "components-progresswithlabel--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <ProgressWithLabel\n    label=\"CPU\"\n    valueLabel=\"3 / 8 cores\"\n    value={37.5}\n    width={220}\n  />\n);",
+          "template": [
+            "const Default = () => (\n  <ProgressWithLabel",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"CPU\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "valueLabel",
+              "text": "\n    valueLabel=\"3 / 8 cores\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "value",
+              "text": "\n    value={37.5}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "width",
+              "text": "\n    width={220}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "valueLabel",
+                "value",
+                "width"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "components-progresswithlabel--sizes": {
+          "id": "components-progresswithlabel--sizes",
+          "name": "Sizes",
+          "snippet": "const Sizes = (args) => (\n  <div style={{ display: \"grid\", gap: 12 }}>\n    {([\"sm\", \"md\", \"lg\"] as const).map((size) => (\n      <ProgressWithLabel key={size} {...args} size={size} />\n    ))}\n  </div>\n);",
+          "template": [
+            "const Sizes = (args) => (\n  <div style={{ display: \"grid\", gap: 12 }}>\n    {([\"sm\", \"md\", \"lg\"] as const).map((size) => (\n      <ProgressWithLabel key={size} {...args} size={size} />\n    ))}\n  </div>\n);"
+          ]
+        },
+        "components-progresswithlabel--custom-color": {
+          "id": "components-progresswithlabel--custom-color",
+          "name": "Custom Color",
+          "snippet": "const CustomColor = () => (\n  <ProgressWithLabel\n    label=\"Memory\"\n    valueLabel=\"58 / 64 GiB\"\n    value={90.6}\n    width={220}\n    color=\"var(--color-warning)\"\n  />\n);",
+          "template": [
+            "const CustomColor = () => (\n  <ProgressWithLabel",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Memory\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "valueLabel",
+              "text": "\n    valueLabel=\"58 / 64 GiB\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "value",
+              "text": "\n    value={90.6}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "width",
+              "text": "\n    width={220}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "color",
+              "text": "\n    color=\"var(--color-warning)\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "valueLabel",
+                "value",
+                "width",
+                "color"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "components-progresswithlabel--missing-value": {
+          "id": "components-progresswithlabel--missing-value",
+          "name": "Missing Value",
+          "snippet": "const MissingValue = () => (\n  <ProgressWithLabel label=\"GPU\" valueLabel=\"-\" value={undefined} width={220} />\n);",
+          "template": [
+            "const MissingValue = () => (\n  <ProgressWithLabel",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"GPU\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "valueLabel",
+              "text": " valueLabel=\"-\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "value",
+              "text": " value={undefined}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "width",
+              "text": " width={220}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "valueLabel",
+                "value",
+                "width"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ]
+        },
+        "components-progresswithlabel--over-full": {
+          "id": "components-progresswithlabel--over-full",
+          "name": "Over Full",
+          "snippet": "const OverFull = () => (\n  <ProgressWithLabel\n    label=\"Storage\"\n    valueLabel=\"12 / 8 TiB\"\n    value={150}\n    width={220}\n  />\n);",
+          "template": [
+            "const OverFull = () => (\n  <ProgressWithLabel",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Storage\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "valueLabel",
+              "text": "\n    valueLabel=\"12 / 8 TiB\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "value",
+              "text": "\n    value={150}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "width",
+              "text": "\n    width={220}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "valueLabel",
+                "value",
+                "width"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "components-progresswithlabel--without-value-label": {
+          "id": "components-progresswithlabel--without-value-label",
+          "name": "Without Value Label",
+          "snippet": "const WithoutValueLabel = () => (\n  <ProgressWithLabel\n    label=\"CPU\"\n    valueLabel=\"3 / 8 cores\"\n    value={37.5}\n    width={220}\n    hasValueLabel={false}\n  />\n);",
+          "template": [
+            "const WithoutValueLabel = () => (\n  <ProgressWithLabel",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"CPU\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "valueLabel",
+              "text": "\n    valueLabel=\"3 / 8 cores\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "value",
+              "text": "\n    value={37.5}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "width",
+              "text": "\n    width={220}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "hasValueLabel",
+              "text": "\n    hasValueLabel={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "valueLabel",
+                "value",
+                "width",
+                "hasValueLabel"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "components-progresswithlabel--fills-container": {
+          "id": "components-progresswithlabel--fills-container",
+          "name": "Fills Container",
+          "snippet": "const FillsContainer = () => <div style={{ display: \"flex\", maxWidth: 480 }}>\n  <ProgressWithLabel\n    label=\"CPU\"\n    valueLabel=\"3 / 8 cores\"\n    value={37.5}\n    width={undefined}\n  />\n</div>;",
+          "template": [
+            "const FillsContainer = () => <div style={{ display: \"flex\", maxWidth: 480 }}>\n  <ProgressWithLabel",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"CPU\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "valueLabel",
+              "text": "\n    valueLabel=\"3 / 8 cores\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "value",
+              "text": "\n    value={37.5}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "width",
+              "text": "\n    width={undefined}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "valueLabel",
+                "value",
+                "width"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n</div>;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,2348 @@
+{
+  "components": {
+    "components-datagrid": {
+      "id": "components-datagrid",
+      "path": "./src/components/DataGrid/DataGrid.stories.tsx",
+      "name": "DataGrid<Resource>",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "DataGrid",
+        "exportName": "DataGrid",
+        "filePath": "src/components/DataGrid/DataGrid.tsx",
+        "props": {
+          "data": {
+            "name": "data",
+            "required": false,
+            "type": {
+              "name": "readonly Resource[]",
+              "element": {
+                "name": "Resource"
+              }
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DataGridProps",
+              "fileName": "src/components/DataGrid/DataGrid.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DataGridProps",
+                "fileName": "src/components/DataGrid/DataGrid.tsx"
+              }
+            ]
+          },
+          "columns": {
+            "name": "columns",
+            "required": false,
+            "type": {
+              "name": "readonly DataGridColumn<Resource>[]",
+              "element": {
+                "name": "DataGridColumn<Resource>"
+              }
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "[]"
+            },
+            "parent": {
+              "name": "DataGridProps",
+              "fileName": "src/components/DataGrid/DataGrid.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DataGridProps",
+                "fileName": "src/components/DataGrid/DataGrid.tsx"
+              }
+            ]
+          },
+          "idKey": {
+            "name": "idKey",
+            "required": false,
+            "type": {
+              "name": "string | ((item: Resource) => Key) | undefined"
+            },
+            "description": "Row identity: a field name or a function. A missing field falls back to\nthe row's `key`, then its `id`, then its position.",
+            "defaultValue": {
+              "value": "\"id\""
+            },
+            "parent": {
+              "name": "DataGridProps",
+              "fileName": "src/components/DataGrid/DataGrid.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DataGridProps",
+                "fileName": "src/components/DataGrid/DataGrid.tsx"
+              }
+            ]
+          },
+          "isLoading": {
+            "name": "isLoading",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Dims the rows and blocks input while data is refetched.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "DataGridProps",
+              "fileName": "src/components/DataGrid/DataGrid.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DataGridProps",
+                "fileName": "src/components/DataGrid/DataGrid.tsx"
+              }
+            ]
+          },
+          "isResizable": {
+            "name": "isResizable",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Drag-to-resize column borders. Default: true",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "DataGridProps",
+              "fileName": "src/components/DataGrid/DataGrid.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DataGridProps",
+                "fileName": "src/components/DataGrid/DataGrid.tsx"
+              }
+            ]
+          },
+          "sort": {
+            "name": "sort",
+            "required": false,
+            "type": {
+              "name": "DataGridSort | null | undefined"
+            },
+            "description": "Controlled sort; `null` for none.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DataGridProps",
+              "fileName": "src/components/DataGrid/DataGrid.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DataGridProps",
+                "fileName": "src/components/DataGrid/DataGrid.tsx"
+              }
+            ]
+          },
+          "defaultSort": {
+            "name": "defaultSort",
+            "required": false,
+            "type": {
+              "name": "DataGridSort | null | undefined"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DataGridProps",
+              "fileName": "src/components/DataGrid/DataGrid.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DataGridProps",
+                "fileName": "src/components/DataGrid/DataGrid.tsx"
+              }
+            ]
+          },
+          "onSortChange": {
+            "name": "onSortChange",
+            "required": false,
+            "type": {
+              "name": "(sort: DataGridSort | null) => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DataGridProps",
+              "fileName": "src/components/DataGrid/DataGrid.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DataGridProps",
+                "fileName": "src/components/DataGrid/DataGrid.tsx"
+              }
+            ]
+          },
+          "selection": {
+            "name": "selection",
+            "required": false,
+            "type": {
+              "name": "DataGridSelection<Resource>"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DataGridProps",
+              "fileName": "src/components/DataGrid/DataGrid.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DataGridProps",
+                "fileName": "src/components/DataGrid/DataGrid.tsx"
+              }
+            ]
+          },
+          "pagination": {
+            "name": "pagination",
+            "required": false,
+            "type": {
+              "name": "false | DataGridPagination | undefined"
+            },
+            "description": "The page bar. `false` shows every row and no bar.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DataGridProps",
+              "fileName": "src/components/DataGrid/DataGrid.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DataGridProps",
+                "fileName": "src/components/DataGrid/DataGrid.tsx"
+              }
+            ]
+          },
+          "columnSettings": {
+            "name": "columnSettings",
+            "required": false,
+            "type": {
+              "name": "DataGridColumnSettings"
+            },
+            "description": "Enables the column settings button and persists resized widths.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DataGridProps",
+              "fileName": "src/components/DataGrid/DataGrid.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DataGridProps",
+                "fileName": "src/components/DataGrid/DataGrid.tsx"
+              }
+            ]
+          },
+          "csvExport": {
+            "name": "csvExport",
+            "required": false,
+            "type": {
+              "name": "DataGridCsvExport"
+            },
+            "description": "Enables the CSV export button.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DataGridProps",
+              "fileName": "src/components/DataGrid/DataGrid.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DataGridProps",
+                "fileName": "src/components/DataGrid/DataGrid.tsx"
+              }
+            ]
+          },
+          "expansion": {
+            "name": "expansion",
+            "required": false,
+            "type": {
+              "name": "DataGridExpansion<Resource>"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DataGridProps",
+              "fileName": "src/components/DataGrid/DataGrid.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DataGridProps",
+                "fileName": "src/components/DataGrid/DataGrid.tsx"
+              }
+            ]
+          },
+          "emptyState": {
+            "name": "emptyState",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Shown in place of the rows when there are none. A string gets the default\nicon and layout, a node is rendered as is, `false` shows nothing. Default:\nthe catalog's `uic.DataGrid.noData`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DataGridProps",
+              "fileName": "src/components/DataGrid/DataGrid.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DataGridProps",
+                "fileName": "src/components/DataGrid/DataGrid.tsx"
+              }
+            ]
+          },
+          "getRowProps": {
+            "name": "getRowProps",
+            "required": false,
+            "type": {
+              "name": "(item: Resource, index: number | undefined) => HTMLAttributes<HTMLTableRowElement>"
+            },
+            "description": "Extra attributes for a body row.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DataGridProps",
+              "fileName": "src/components/DataGrid/DataGrid.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DataGridProps",
+                "fileName": "src/components/DataGrid/DataGrid.tsx"
+              }
+            ]
+          },
+          "onRowClick": {
+            "name": "onRowClick",
+            "required": false,
+            "type": {
+              "name": "(item: Resource, index: number) => void"
+            },
+            "description": "Opens a row. A click on the row that is not on a control inside it calls\nthis with the item and its page index. Keyboard and screen readers use a\nvisually hidden button in the row's first cell, as Astryx's\n`ClickableCard` does, so the row keeps its table semantics.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DataGridProps",
+              "fileName": "src/components/DataGrid/DataGrid.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DataGridProps",
+                "fileName": "src/components/DataGrid/DataGrid.tsx"
+              }
+            ]
+          },
+          "getIsRowClickable": {
+            "name": "getIsRowClickable",
+            "required": false,
+            "type": {
+              "name": "(item: Resource, index: number) => boolean"
+            },
+            "description": "With `onRowClick`: whether a row opens.",
+            "defaultValue": {
+              "value": "every row"
+            },
+            "parent": {
+              "name": "DataGridProps",
+              "fileName": "src/components/DataGrid/DataGrid.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DataGridProps",
+                "fileName": "src/components/DataGrid/DataGrid.tsx"
+              }
+            ]
+          },
+          "getRowClickLabel": {
+            "name": "getRowClickLabel",
+            "required": false,
+            "type": {
+              "name": "(item: Resource, index: number) => string"
+            },
+            "description": "Accessible name of the button that opens a row.",
+            "defaultValue": {
+              "value": "the catalog's uic.DataGrid.openRow (\"Open row {position}\")"
+            },
+            "parent": {
+              "name": "DataGridProps",
+              "fileName": "src/components/DataGrid/DataGrid.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DataGridProps",
+                "fileName": "src/components/DataGrid/DataGrid.tsx"
+              }
+            ]
+          },
+          "scrollWidth": {
+            "name": "scrollWidth",
+            "required": false,
+            "type": {
+              "name": "string | number | undefined"
+            },
+            "description": "Scrolls horizontally with the table at this width (at least the\ncontainer's). Columns without a width then size to their content.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DataGridProps",
+              "fileName": "src/components/DataGrid/DataGrid.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DataGridProps",
+                "fileName": "src/components/DataGrid/DataGrid.tsx"
+              }
+            ]
+          },
+          "maxHeight": {
+            "name": "maxHeight",
+            "required": false,
+            "type": {
+              "name": "string | number | undefined"
+            },
+            "description": "Caps the rows' height and makes the header sticky.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DataGridProps",
+              "fileName": "src/components/DataGrid/DataGrid.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DataGridProps",
+                "fileName": "src/components/DataGrid/DataGrid.tsx"
+              }
+            ]
+          },
+          "isHeaderHidden": {
+            "name": "isHeaderHidden",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Hides the header row, and with it sorting and select-all.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "DataGridProps",
+              "fileName": "src/components/DataGrid/DataGrid.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DataGridProps",
+                "fileName": "src/components/DataGrid/DataGrid.tsx"
+              }
+            ]
+          },
+          "expandRowLabel": {
+            "name": "expandRowLabel",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Accessible name of the expand buttons. Default: the catalog's `uic.DataGrid.expandRow`",
+            "defaultValue": null,
+            "parent": {
+              "name": "DataGridProps",
+              "fileName": "src/components/DataGrid/DataGrid.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DataGridProps",
+                "fileName": "src/components/DataGrid/DataGrid.tsx"
+              }
+            ]
+          },
+          "selectionColumnLabel": {
+            "name": "selectionColumnLabel",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Accessible name of the selection column's header when `selection.isSelectAllHidden`\nis set. Default: the catalog's `uic.DataGrid.selectionColumn`",
+            "defaultValue": null,
+            "parent": {
+              "name": "DataGridProps",
+              "fileName": "src/components/DataGrid/DataGrid.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DataGridProps",
+                "fileName": "src/components/DataGrid/DataGrid.tsx"
+              }
+            ]
+          },
+          "invalidPageText": {
+            "name": "invalidPageText",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Shown when the page lies past the last one. Default: the catalog's `uic.DataGrid.invalidPage`",
+            "defaultValue": null,
+            "parent": {
+              "name": "DataGridProps",
+              "fileName": "src/components/DataGrid/DataGrid.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DataGridProps",
+                "fileName": "src/components/DataGrid/DataGrid.tsx"
+              }
+            ]
+          },
+          "goToFirstPageLabel": {
+            "name": "goToFirstPageLabel",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Default: the catalog's `uic.DataGrid.goToFirstPage`",
+            "defaultValue": null,
+            "parent": {
+              "name": "DataGridProps",
+              "fileName": "src/components/DataGrid/DataGrid.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DataGridProps",
+                "fileName": "src/components/DataGrid/DataGrid.tsx"
+              }
+            ]
+          },
+          "paginationLabel": {
+            "name": "paginationLabel",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Accessible name of the page navigation. Default: the catalog's `uic.DataGrid.pagination`",
+            "defaultValue": null,
+            "parent": {
+              "name": "DataGridProps",
+              "fileName": "src/components/DataGrid/DataGrid.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DataGridProps",
+                "fileName": "src/components/DataGrid/DataGrid.tsx"
+              }
+            ]
+          },
+          "renderRange": {
+            "name": "renderRange",
+            "required": false,
+            "type": {
+              "name": "(range: { start: number; end: number; total: number; }) => ReactNode"
+            },
+            "description": "The range line beside the page navigation. Default: the catalog's `uic.DataGrid.range`",
+            "defaultValue": null,
+            "parent": {
+              "name": "DataGridProps",
+              "fileName": "src/components/DataGrid/DataGrid.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DataGridProps",
+                "fileName": "src/components/DataGrid/DataGrid.tsx"
+              }
+            ]
+          },
+          "settingsLabel": {
+            "name": "settingsLabel",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Default: the catalog's `uic.DataGrid.settings`",
+            "defaultValue": null,
+            "parent": {
+              "name": "DataGridProps",
+              "fileName": "src/components/DataGrid/DataGrid.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DataGridProps",
+                "fileName": "src/components/DataGrid/DataGrid.tsx"
+              }
+            ]
+          },
+          "exportLabel": {
+            "name": "exportLabel",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Default: the catalog's `uic.DataGrid.exportCsv`",
+            "defaultValue": null,
+            "parent": {
+              "name": "DataGridProps",
+              "fileName": "src/components/DataGrid/DataGrid.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DataGridProps",
+                "fileName": "src/components/DataGrid/DataGrid.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DataGridProps",
+              "fileName": "src/components/DataGrid/DataGrid.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DataGridProps",
+                "fileName": "src/components/DataGrid/DataGrid.tsx"
+              }
+            ]
+          },
+          "style": {
+            "name": "style",
+            "required": false,
+            "type": {
+              "name": "CSSProperties"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DataGridProps",
+              "fileName": "src/components/DataGrid/DataGrid.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DataGridProps",
+                "fileName": "src/components/DataGrid/DataGrid.tsx"
+              }
+            ]
+          },
+          "xstyle": {
+            "name": "xstyle",
+            "required": false,
+            "type": {
+              "name": "StyleXStyles"
+            },
+            "description": "StyleX styles created via `stylex.create()`. Merged with the component's\nbase styles inside a single `stylex.props()` call for optimal deduplication.",
+            "defaultValue": null,
+            "parent": {
+              "name": "BaseProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/BaseProps.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "BaseProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/BaseProps.d.ts"
+              }
+            ]
+          },
+          "density": {
+            "name": "density",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"compact\" | \"balanced\" | \"spacious\"",
+              "value": [
+                {
+                  "value": "\"compact\""
+                },
+                {
+                  "value": "\"balanced\""
+                },
+                {
+                  "value": "\"spacious\""
+                }
+              ]
+            },
+            "description": "Row density.",
+            "defaultValue": {
+              "value": "\"compact\""
+            },
+            "parent": {
+              "name": "TableAppearanceProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Table/Table.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TableAppearanceProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Table/Table.d.ts"
+              }
+            ]
+          },
+          "dividers": {
+            "name": "dividers",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"rows\" | \"columns\" | \"grid\" | \"none\"",
+              "value": [
+                {
+                  "value": "\"rows\""
+                },
+                {
+                  "value": "\"columns\""
+                },
+                {
+                  "value": "\"grid\""
+                },
+                {
+                  "value": "\"none\""
+                }
+              ]
+            },
+            "description": "Divider style.",
+            "defaultValue": {
+              "value": "\"rows\""
+            },
+            "parent": {
+              "name": "TableAppearanceProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Table/Table.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TableAppearanceProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Table/Table.d.ts"
+              }
+            ]
+          },
+          "isStriped": {
+            "name": "isStriped",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Striped even rows.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "TableAppearanceProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Table/Table.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TableAppearanceProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Table/Table.d.ts"
+              }
+            ]
+          },
+          "hasHover": {
+            "name": "hasHover",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Hover highlight on rows.",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "TableAppearanceProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Table/Table.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TableAppearanceProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Table/Table.d.ts"
+              }
+            ]
+          },
+          "verticalAlign": {
+            "name": "verticalAlign",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"middle\" | \"top\" | \"bottom\"",
+              "value": [
+                {
+                  "value": "\"middle\""
+                },
+                {
+                  "value": "\"top\""
+                },
+                {
+                  "value": "\"bottom\""
+                }
+              ]
+            },
+            "description": "Vertical alignment for body row cells.\nControls `vertical-align` on `<td>` elements.",
+            "defaultValue": {
+              "value": "'middle'"
+            },
+            "parent": {
+              "name": "TableAppearanceProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Table/Table.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TableAppearanceProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Table/Table.d.ts"
+              }
+            ]
+          },
+          "textOverflow": {
+            "name": "textOverflow",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"wrap\" | \"truncate\"",
+              "value": [
+                {
+                  "value": "\"wrap\""
+                },
+                {
+                  "value": "\"truncate\""
+                }
+              ]
+            },
+            "description": "How cell text behaves when it exceeds the column width.\n\n- `'wrap'` — text wraps and the row grows taller. No content is hidden.\n- `'truncate'` — text is clipped with an ellipsis. Default-rendered cells\n  show a tooltip on hover when truncated.\n\nHeader cells follow the same mode: under `'wrap'` a long heading wraps in\na data-driven table, and in children mode its column grows to fit it.",
+            "defaultValue": {
+              "value": "\"truncate\""
+            },
+            "parent": {
+              "name": "TableAppearanceProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Table/Table.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TableAppearanceProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Table/Table.d.ts"
+              }
+            ]
+          },
+          "virtualization": {
+            "name": "virtualization",
+            "required": false,
+            "type": {
+              "name": "TableVirtualizationCapability | readonly TableVirtualizationCapability[] | undefined"
+            },
+            "description": "Windowing opt-in: a rows or columns capability, or a list with at most one\nof each. Requires data and explicit idKey; invalid combinations fall back\nwith diagnostics.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TableProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Table/Table.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TableProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Table/Table.d.ts"
+              }
+            ]
+          }
+        }
+      },
+      "subcomponents": {
+        "DataGridSettingsModal": {
+          "name": "DataGridSettingsModal",
+          "path": "./src/components/DataGrid/DataGridSettingsModal.tsx",
+          "import": "import { DataGridSettingsModal } from '@lablup/ui-common';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "DataGridSettingsModal",
+            "exportName": "DataGridSettingsModal",
+            "filePath": "src/components/DataGrid/DataGridSettingsModal.tsx",
+            "props": {
+              "columns": {
+                "name": "columns",
+                "required": true,
+                "type": {
+                  "name": "readonly DataGridSettingsColumn[]",
+                  "element": {
+                    "name": "DataGridSettingsColumn"
+                  }
+                },
+                "description": "",
+                "defaultValue": null,
+                "parent": {
+                  "name": "DataGridSettingsModalProps",
+                  "fileName": "src/components/DataGrid/DataGridSettingsModal.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "DataGridSettingsModalProps",
+                    "fileName": "src/components/DataGrid/DataGridSettingsModal.tsx"
+                  }
+                ]
+              },
+              "visibleColumnKeys": {
+                "name": "visibleColumnKeys",
+                "required": true,
+                "type": {
+                  "name": "readonly string[]",
+                  "element": {
+                    "name": "string"
+                  }
+                },
+                "description": "The keys shown now, in display order.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "DataGridSettingsModalProps",
+                  "fileName": "src/components/DataGrid/DataGridSettingsModal.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "DataGridSettingsModalProps",
+                    "fileName": "src/components/DataGrid/DataGridSettingsModal.tsx"
+                  }
+                ]
+              },
+              "isReorderable": {
+                "name": "isReorderable",
+                "required": false,
+                "type": {
+                  "name": "boolean"
+                },
+                "description": "Whether rows can be dragged into a new order. Default: true",
+                "defaultValue": {
+                  "value": "true"
+                },
+                "parent": {
+                  "name": "DataGridSettingsModalProps",
+                  "fileName": "src/components/DataGrid/DataGridSettingsModal.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "DataGridSettingsModalProps",
+                    "fileName": "src/components/DataGrid/DataGridSettingsModal.tsx"
+                  }
+                ]
+              },
+              "onApply": {
+                "name": "onApply",
+                "required": true,
+                "type": {
+                  "name": "(result: DataGridSettingsResult) => void"
+                },
+                "description": "Called with the new settings on Apply. It does not close the dialog.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "DataGridSettingsModalProps",
+                  "fileName": "src/components/DataGrid/DataGridSettingsModal.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "DataGridSettingsModalProps",
+                    "fileName": "src/components/DataGrid/DataGridSettingsModal.tsx"
+                  }
+                ]
+              },
+              "title": {
+                "name": "title",
+                "required": false,
+                "type": {
+                  "name": "string"
+                },
+                "description": "Default: the catalog's `uic.DataGrid.settings`",
+                "defaultValue": null,
+                "parent": {
+                  "name": "DataGridSettingsModalProps",
+                  "fileName": "src/components/DataGrid/DataGridSettingsModal.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "DataGridSettingsModalProps",
+                    "fileName": "src/components/DataGrid/DataGridSettingsModal.tsx"
+                  }
+                ]
+              },
+              "subtitle": {
+                "name": "subtitle",
+                "required": false,
+                "type": {
+                  "name": "string"
+                },
+                "description": "Default: the catalog's `uic.DataGrid.selectColumns`",
+                "defaultValue": null,
+                "parent": {
+                  "name": "DataGridSettingsModalProps",
+                  "fileName": "src/components/DataGrid/DataGridSettingsModal.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "DataGridSettingsModalProps",
+                    "fileName": "src/components/DataGrid/DataGridSettingsModal.tsx"
+                  }
+                ]
+              },
+              "searchLabel": {
+                "name": "searchLabel",
+                "required": false,
+                "type": {
+                  "name": "string"
+                },
+                "description": "Label and placeholder of the search field. Default: the catalog's `uic.DataGrid.searchColumns`",
+                "defaultValue": null,
+                "parent": {
+                  "name": "DataGridSettingsModalProps",
+                  "fileName": "src/components/DataGrid/DataGridSettingsModal.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "DataGridSettingsModalProps",
+                    "fileName": "src/components/DataGrid/DataGridSettingsModal.tsx"
+                  }
+                ]
+              },
+              "noMatchText": {
+                "name": "noMatchText",
+                "required": false,
+                "type": {
+                  "name": "ReactNode"
+                },
+                "description": "Shown when no column matches the search. Default: the catalog's `uic.DataGrid.searchColumns`",
+                "defaultValue": null,
+                "parent": {
+                  "name": "DataGridSettingsModalProps",
+                  "fileName": "src/components/DataGrid/DataGridSettingsModal.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "DataGridSettingsModalProps",
+                    "fileName": "src/components/DataGrid/DataGridSettingsModal.tsx"
+                  }
+                ]
+              },
+              "applyLabel": {
+                "name": "applyLabel",
+                "required": false,
+                "type": {
+                  "name": "string"
+                },
+                "description": "Default: the catalog's `uic.common.apply`",
+                "defaultValue": null,
+                "parent": {
+                  "name": "DataGridSettingsModalProps",
+                  "fileName": "src/components/DataGrid/DataGridSettingsModal.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "DataGridSettingsModalProps",
+                    "fileName": "src/components/DataGrid/DataGridSettingsModal.tsx"
+                  }
+                ]
+              },
+              "cancelLabel": {
+                "name": "cancelLabel",
+                "required": false,
+                "type": {
+                  "name": "string"
+                },
+                "description": "Default: the catalog's `uic.common.cancel`",
+                "defaultValue": null,
+                "parent": {
+                  "name": "DataGridSettingsModalProps",
+                  "fileName": "src/components/DataGrid/DataGridSettingsModal.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "DataGridSettingsModalProps",
+                    "fileName": "src/components/DataGrid/DataGridSettingsModal.tsx"
+                  }
+                ]
+              },
+              "isOpen": {
+                "name": "isOpen",
+                "required": true,
+                "type": {
+                  "name": "boolean"
+                },
+                "description": "Whether the dialog is open.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "DialogProps",
+                  "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Dialog/Dialog.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "DialogProps",
+                    "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Dialog/Dialog.d.ts"
+                  }
+                ]
+              },
+              "onOpenChange": {
+                "name": "onOpenChange",
+                "required": true,
+                "type": {
+                  "name": "(isOpen: boolean) => unknown"
+                },
+                "description": "Callback fired when the dialog visibility changes.\nCalled with `false` when the dialog requests to be hidden.\nBehavior depends on the `purpose` prop:\n- required: Never called automatically\n- form: Called on Escape key only\n- info: Called on Escape key and backdrop click",
+                "defaultValue": null,
+                "parent": {
+                  "name": "DialogProps",
+                  "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Dialog/Dialog.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "DialogProps",
+                    "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Dialog/Dialog.d.ts"
+                  }
+                ]
+              },
+              "afterOpenChange": {
+                "name": "afterOpenChange",
+                "required": false,
+                "type": {
+                  "name": "(isOpen: boolean) => void"
+                },
+                "description": "Called with the new visibility right after `isOpen` changes, never on\nmount. There is no exit animation, so a close edge is the end of the\nclose.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "ModalProps",
+                  "fileName": "src/components/Modal/Modal.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "ModalProps",
+                    "fileName": "src/components/Modal/Modal.tsx"
+                  }
+                ]
+              }
+            }
+          },
+          "argTypes": {
+            "columns": {
+              "name": "columns",
+              "description": "",
+              "type": {
+                "required": true,
+                "raw": "readonly DataGridSettingsColumn[]",
+                "name": "array",
+                "value": {
+                  "name": "other",
+                  "value": "DataGridSettingsColumn"
+                }
+              },
+              "table": {
+                "type": {
+                  "summary": "readonly DataGridSettingsColumn[]"
+                }
+              }
+            },
+            "visibleColumnKeys": {
+              "name": "visibleColumnKeys",
+              "description": "The keys shown now, in display order.",
+              "type": {
+                "required": true,
+                "raw": "readonly string[]",
+                "name": "array",
+                "value": {
+                  "name": "string"
+                }
+              },
+              "table": {
+                "type": {
+                  "summary": "readonly string[]"
+                }
+              }
+            },
+            "isReorderable": {
+              "name": "isReorderable",
+              "description": "Whether rows can be dragged into a new order. Default: true",
+              "type": {
+                "required": false,
+                "name": "boolean"
+              },
+              "table": {
+                "type": {
+                  "summary": "boolean"
+                },
+                "defaultValue": {
+                  "summary": "true"
+                }
+              }
+            },
+            "onApply": {
+              "name": "onApply",
+              "description": "Called with the new settings on Apply. It does not close the dialog.",
+              "type": {
+                "required": true,
+                "name": "function",
+                "value": "(result: DataGridSettingsResult) => void"
+              },
+              "table": {
+                "type": {
+                  "summary": "(result: DataGridSettingsResult) => void"
+                }
+              }
+            },
+            "title": {
+              "name": "title",
+              "description": "Default: the catalog's `uic.DataGrid.settings`",
+              "type": {
+                "required": false,
+                "name": "string"
+              },
+              "table": {
+                "type": {
+                  "summary": "string"
+                }
+              }
+            },
+            "subtitle": {
+              "name": "subtitle",
+              "description": "Default: the catalog's `uic.DataGrid.selectColumns`",
+              "type": {
+                "required": false,
+                "name": "string"
+              },
+              "table": {
+                "type": {
+                  "summary": "string"
+                }
+              }
+            },
+            "searchLabel": {
+              "name": "searchLabel",
+              "description": "Label and placeholder of the search field. Default: the catalog's `uic.DataGrid.searchColumns`",
+              "type": {
+                "required": false,
+                "name": "string"
+              },
+              "table": {
+                "type": {
+                  "summary": "string"
+                }
+              }
+            },
+            "noMatchText": {
+              "name": "noMatchText",
+              "description": "Shown when no column matches the search. Default: the catalog's `uic.DataGrid.searchColumns`",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "ReactNode"
+              },
+              "table": {
+                "type": {
+                  "summary": "ReactNode"
+                }
+              }
+            },
+            "applyLabel": {
+              "name": "applyLabel",
+              "description": "Default: the catalog's `uic.common.apply`",
+              "type": {
+                "required": false,
+                "name": "string"
+              },
+              "table": {
+                "type": {
+                  "summary": "string"
+                }
+              }
+            },
+            "cancelLabel": {
+              "name": "cancelLabel",
+              "description": "Default: the catalog's `uic.common.cancel`",
+              "type": {
+                "required": false,
+                "name": "string"
+              },
+              "table": {
+                "type": {
+                  "summary": "string"
+                }
+              }
+            },
+            "isOpen": {
+              "name": "isOpen",
+              "description": "Whether the dialog is open.",
+              "type": {
+                "required": true,
+                "name": "boolean"
+              },
+              "table": {
+                "type": {
+                  "summary": "boolean"
+                }
+              }
+            },
+            "onOpenChange": {
+              "name": "onOpenChange",
+              "description": "Callback fired when the dialog visibility changes.\nCalled with `false` when the dialog requests to be hidden.\nBehavior depends on the `purpose` prop:\n- required: Never called automatically\n- form: Called on Escape key only\n- info: Called on Escape key and backdrop click",
+              "type": {
+                "required": true,
+                "name": "function",
+                "value": "(isOpen: boolean) => unknown"
+              },
+              "table": {
+                "type": {
+                  "summary": "(isOpen: boolean) => unknown"
+                }
+              }
+            },
+            "afterOpenChange": {
+              "name": "afterOpenChange",
+              "description": "Called with the new visibility right after `isOpen` changes, never on\nmount. There is no exit animation, so a close edge is the end of the\nclose.",
+              "type": {
+                "required": false,
+                "name": "function",
+                "value": "(isOpen: boolean) => void"
+              },
+              "table": {
+                "type": {
+                  "summary": "(isOpen: boolean) => void"
+                }
+              }
+            }
+          }
+        },
+        "DataGridExportModal": {
+          "name": "DataGridExportModal",
+          "path": "./src/components/DataGrid/DataGridExportModal.tsx",
+          "import": "import { DataGridExportModal } from '@lablup/ui-common';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "DataGridExportModal",
+            "exportName": "DataGridExportModal",
+            "filePath": "src/components/DataGrid/DataGridExportModal.tsx",
+            "props": {
+              "columns": {
+                "name": "columns",
+                "required": true,
+                "type": {
+                  "name": "readonly DataGridExportColumn[]",
+                  "element": {
+                    "name": "DataGridExportColumn"
+                  }
+                },
+                "description": "",
+                "defaultValue": null,
+                "parent": {
+                  "name": "DataGridExportModalProps",
+                  "fileName": "src/components/DataGrid/DataGridExportModal.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "DataGridExportModalProps",
+                    "fileName": "src/components/DataGrid/DataGridExportModal.tsx"
+                  }
+                ]
+              },
+              "supportedKeys": {
+                "name": "supportedKeys",
+                "required": true,
+                "type": {
+                  "name": "readonly string[]",
+                  "element": {
+                    "name": "string"
+                  }
+                },
+                "description": "Export keys that can be produced.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "DataGridExportModalProps",
+                  "fileName": "src/components/DataGrid/DataGridExportModal.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "DataGridExportModalProps",
+                    "fileName": "src/components/DataGrid/DataGridExportModal.tsx"
+                  }
+                ]
+              },
+              "onExport": {
+                "name": "onExport",
+                "required": true,
+                "type": {
+                  "name": "(keys: string[]) => void | Promise<void>"
+                },
+                "description": "Runs the export. The Export button stays pending until it settles.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "DataGridExportModalProps",
+                  "fileName": "src/components/DataGrid/DataGridExportModal.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "DataGridExportModalProps",
+                    "fileName": "src/components/DataGrid/DataGridExportModal.tsx"
+                  }
+                ]
+              },
+              "notice": {
+                "name": "notice",
+                "required": false,
+                "type": {
+                  "name": "ReactNode"
+                },
+                "description": "A warning above the list, e.g. that the export is truncated.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "DataGridExportModalProps",
+                  "fileName": "src/components/DataGrid/DataGridExportModal.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "DataGridExportModalProps",
+                    "fileName": "src/components/DataGrid/DataGridExportModal.tsx"
+                  }
+                ]
+              },
+              "title": {
+                "name": "title",
+                "required": false,
+                "type": {
+                  "name": "string"
+                },
+                "description": "Default: the catalog's `uic.DataGrid.exportCsv`",
+                "defaultValue": null,
+                "parent": {
+                  "name": "DataGridExportModalProps",
+                  "fileName": "src/components/DataGrid/DataGridExportModal.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "DataGridExportModalProps",
+                    "fileName": "src/components/DataGrid/DataGridExportModal.tsx"
+                  }
+                ]
+              },
+              "subtitle": {
+                "name": "subtitle",
+                "required": false,
+                "type": {
+                  "name": "string"
+                },
+                "description": "Default: the catalog's `uic.DataGrid.selectColumns`",
+                "defaultValue": null,
+                "parent": {
+                  "name": "DataGridExportModalProps",
+                  "fileName": "src/components/DataGrid/DataGridExportModal.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "DataGridExportModalProps",
+                    "fileName": "src/components/DataGrid/DataGridExportModal.tsx"
+                  }
+                ]
+              },
+              "searchLabel": {
+                "name": "searchLabel",
+                "required": false,
+                "type": {
+                  "name": "string"
+                },
+                "description": "Label and placeholder of the search field. Default: the catalog's `uic.DataGrid.searchColumns`",
+                "defaultValue": null,
+                "parent": {
+                  "name": "DataGridExportModalProps",
+                  "fileName": "src/components/DataGrid/DataGridExportModal.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "DataGridExportModalProps",
+                    "fileName": "src/components/DataGrid/DataGridExportModal.tsx"
+                  }
+                ]
+              },
+              "noMatchText": {
+                "name": "noMatchText",
+                "required": false,
+                "type": {
+                  "name": "ReactNode"
+                },
+                "description": "Shown when no column matches the search. Default: the catalog's `uic.DataGrid.searchColumns`",
+                "defaultValue": null,
+                "parent": {
+                  "name": "DataGridExportModalProps",
+                  "fileName": "src/components/DataGrid/DataGridExportModal.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "DataGridExportModalProps",
+                    "fileName": "src/components/DataGrid/DataGridExportModal.tsx"
+                  }
+                ]
+              },
+              "exportLabel": {
+                "name": "exportLabel",
+                "required": false,
+                "type": {
+                  "name": "string"
+                },
+                "description": "Default: the catalog's `uic.DataGrid.export`",
+                "defaultValue": null,
+                "parent": {
+                  "name": "DataGridExportModalProps",
+                  "fileName": "src/components/DataGrid/DataGridExportModal.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "DataGridExportModalProps",
+                    "fileName": "src/components/DataGrid/DataGridExportModal.tsx"
+                  }
+                ]
+              },
+              "cancelLabel": {
+                "name": "cancelLabel",
+                "required": false,
+                "type": {
+                  "name": "string"
+                },
+                "description": "Default: the catalog's `uic.common.cancel`",
+                "defaultValue": null,
+                "parent": {
+                  "name": "DataGridExportModalProps",
+                  "fileName": "src/components/DataGrid/DataGridExportModal.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "DataGridExportModalProps",
+                    "fileName": "src/components/DataGrid/DataGridExportModal.tsx"
+                  }
+                ]
+              },
+              "isOpen": {
+                "name": "isOpen",
+                "required": true,
+                "type": {
+                  "name": "boolean"
+                },
+                "description": "Whether the dialog is open.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "DialogProps",
+                  "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Dialog/Dialog.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "DialogProps",
+                    "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Dialog/Dialog.d.ts"
+                  }
+                ]
+              },
+              "onOpenChange": {
+                "name": "onOpenChange",
+                "required": true,
+                "type": {
+                  "name": "(isOpen: boolean) => unknown"
+                },
+                "description": "Callback fired when the dialog visibility changes.\nCalled with `false` when the dialog requests to be hidden.\nBehavior depends on the `purpose` prop:\n- required: Never called automatically\n- form: Called on Escape key only\n- info: Called on Escape key and backdrop click",
+                "defaultValue": null,
+                "parent": {
+                  "name": "DialogProps",
+                  "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Dialog/Dialog.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "DialogProps",
+                    "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Dialog/Dialog.d.ts"
+                  }
+                ]
+              },
+              "afterOpenChange": {
+                "name": "afterOpenChange",
+                "required": false,
+                "type": {
+                  "name": "(isOpen: boolean) => void"
+                },
+                "description": "Called with the new visibility right after `isOpen` changes, never on\nmount. There is no exit animation, so a close edge is the end of the\nclose.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "ModalProps",
+                  "fileName": "src/components/Modal/Modal.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "ModalProps",
+                    "fileName": "src/components/Modal/Modal.tsx"
+                  }
+                ]
+              }
+            }
+          },
+          "argTypes": {
+            "columns": {
+              "name": "columns",
+              "description": "",
+              "type": {
+                "required": true,
+                "raw": "readonly DataGridExportColumn[]",
+                "name": "array",
+                "value": {
+                  "name": "other",
+                  "value": "DataGridExportColumn"
+                }
+              },
+              "table": {
+                "type": {
+                  "summary": "readonly DataGridExportColumn[]"
+                }
+              }
+            },
+            "supportedKeys": {
+              "name": "supportedKeys",
+              "description": "Export keys that can be produced.",
+              "type": {
+                "required": true,
+                "raw": "readonly string[]",
+                "name": "array",
+                "value": {
+                  "name": "string"
+                }
+              },
+              "table": {
+                "type": {
+                  "summary": "readonly string[]"
+                }
+              }
+            },
+            "onExport": {
+              "name": "onExport",
+              "description": "Runs the export. The Export button stays pending until it settles.",
+              "type": {
+                "required": true,
+                "name": "function",
+                "value": "(keys: string[]) => void | Promise<void>"
+              },
+              "table": {
+                "type": {
+                  "summary": "(keys: string[]) => void | Promise<void>"
+                }
+              }
+            },
+            "notice": {
+              "name": "notice",
+              "description": "A warning above the list, e.g. that the export is truncated.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "ReactNode"
+              },
+              "table": {
+                "type": {
+                  "summary": "ReactNode"
+                }
+              }
+            },
+            "title": {
+              "name": "title",
+              "description": "Default: the catalog's `uic.DataGrid.exportCsv`",
+              "type": {
+                "required": false,
+                "name": "string"
+              },
+              "table": {
+                "type": {
+                  "summary": "string"
+                }
+              }
+            },
+            "subtitle": {
+              "name": "subtitle",
+              "description": "Default: the catalog's `uic.DataGrid.selectColumns`",
+              "type": {
+                "required": false,
+                "name": "string"
+              },
+              "table": {
+                "type": {
+                  "summary": "string"
+                }
+              }
+            },
+            "searchLabel": {
+              "name": "searchLabel",
+              "description": "Label and placeholder of the search field. Default: the catalog's `uic.DataGrid.searchColumns`",
+              "type": {
+                "required": false,
+                "name": "string"
+              },
+              "table": {
+                "type": {
+                  "summary": "string"
+                }
+              }
+            },
+            "noMatchText": {
+              "name": "noMatchText",
+              "description": "Shown when no column matches the search. Default: the catalog's `uic.DataGrid.searchColumns`",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "ReactNode"
+              },
+              "table": {
+                "type": {
+                  "summary": "ReactNode"
+                }
+              }
+            },
+            "exportLabel": {
+              "name": "exportLabel",
+              "description": "Default: the catalog's `uic.DataGrid.export`",
+              "type": {
+                "required": false,
+                "name": "string"
+              },
+              "table": {
+                "type": {
+                  "summary": "string"
+                }
+              }
+            },
+            "cancelLabel": {
+              "name": "cancelLabel",
+              "description": "Default: the catalog's `uic.common.cancel`",
+              "type": {
+                "required": false,
+                "name": "string"
+              },
+              "table": {
+                "type": {
+                  "summary": "string"
+                }
+              }
+            },
+            "isOpen": {
+              "name": "isOpen",
+              "description": "Whether the dialog is open.",
+              "type": {
+                "required": true,
+                "name": "boolean"
+              },
+              "table": {
+                "type": {
+                  "summary": "boolean"
+                }
+              }
+            },
+            "onOpenChange": {
+              "name": "onOpenChange",
+              "description": "Callback fired when the dialog visibility changes.\nCalled with `false` when the dialog requests to be hidden.\nBehavior depends on the `purpose` prop:\n- required: Never called automatically\n- form: Called on Escape key only\n- info: Called on Escape key and backdrop click",
+              "type": {
+                "required": true,
+                "name": "function",
+                "value": "(isOpen: boolean) => unknown"
+              },
+              "table": {
+                "type": {
+                  "summary": "(isOpen: boolean) => unknown"
+                }
+              }
+            },
+            "afterOpenChange": {
+              "name": "afterOpenChange",
+              "description": "Called with the new visibility right after `isOpen` changes, never on\nmount. There is no exit animation, so a close edge is the end of the\nclose.",
+              "type": {
+                "required": false,
+                "name": "function",
+                "value": "(isOpen: boolean) => void"
+              },
+              "table": {
+                "type": {
+                  "summary": "(isOpen: boolean) => void"
+                }
+              }
+            }
+          }
+        }
+      },
+      "argTypes": {
+        "data": {
+          "name": "data",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "readonly Resource[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "Resource"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "readonly Resource[]"
+            }
+          }
+        },
+        "columns": {
+          "name": "columns",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "readonly DataGridColumn<Resource>[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "DataGridColumn<Resource>"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "readonly DataGridColumn<Resource>[]"
+            },
+            "defaultValue": {
+              "summary": "[]"
+            }
+          }
+        },
+        "idKey": {
+          "name": "idKey",
+          "description": "Row identity: a field name or a function. A missing field falls back to\nthe row's `key`, then its `id`, then its position.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | ((item: Resource) => Key) | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | ((item: Resource) => Key) | undefined"
+            },
+            "defaultValue": {
+              "summary": "\"id\""
+            }
+          }
+        },
+        "isLoading": {
+          "name": "isLoading",
+          "description": "Dims the rows and blocks input while data is refetched.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "isResizable": {
+          "name": "isResizable",
+          "description": "Drag-to-resize column borders. Default: true",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        },
+        "sort": {
+          "name": "sort",
+          "description": "Controlled sort; `null` for none.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "DataGridSort | null | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "DataGridSort | null | undefined"
+            }
+          }
+        },
+        "defaultSort": {
+          "name": "defaultSort",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "DataGridSort | null | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "DataGridSort | null | undefined"
+            }
+          }
+        },
+        "onSortChange": {
+          "name": "onSortChange",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(sort: DataGridSort | null) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(sort: DataGridSort | null) => void"
+            }
+          }
+        },
+        "selection": {
+          "name": "selection",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "DataGridSelection<Resource>"
+          },
+          "table": {
+            "type": {
+              "summary": "DataGridSelection<Resource>"
+            }
+          }
+        },
+        "pagination": {
+          "name": "pagination",
+          "description": "The page bar. `false` shows every row and no bar.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "false | DataGridPagination | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "false | DataGridPagination | undefined"
+            }
+          }
+        },
+        "columnSettings": {
+          "name": "columnSettings",
+          "description": "Enables the column settings button and persists resized widths.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "DataGridColumnSettings"
+          },
+          "table": {
+            "type": {
+              "summary": "DataGridColumnSettings"
+            }
+          }
+        },
+        "csvExport": {
+          "name": "csvExport",
+          "description": "Enables the CSV export button.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "DataGridCsvExport"
+          },
+          "table": {
+            "type": {
+              "summary": "DataGridCsvExport"
+            }
+          }
+        },
+        "expansion": {
+          "name": "expansion",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "DataGridExpansion<Resource>"
+          },
+          "table": {
+            "type": {
+              "summary": "DataGridExpansion<Resource>"
+            }
+          }
+        },
+        "emptyState": {
+          "name": "emptyState",
+          "description": "Shown in place of the rows when there are none. A string gets the default\nicon and layout, a node is rendered as is, `false` shows nothing. Default:\nthe catalog's `uic.DataGrid.noData`.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "getRowProps": {
+          "name": "getRowProps",
+          "description": "Extra attributes for a body row.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(item: Resource, index: number | undefined) => HTMLAttributes<HTMLTableRowElement>"
+          },
+          "table": {
+            "type": {
+              "summary": "(item: Resource, index: number | undefined) => HTMLAttributes<HTMLTableRowElement>"
+            }
+          }
+        },
+        "onRowClick": {
+          "name": "onRowClick",
+          "description": "Opens a row. A click on the row that is not on a control inside it calls\nthis with the item and its page index. Keyboard and screen readers use a\nvisually hidden button in the row's first cell, as Astryx's\n`ClickableCard` does, so the row keeps its table semantics.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(item: Resource, index: number) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(item: Resource, index: number) => void"
+            }
+          }
+        },
+        "getIsRowClickable": {
+          "name": "getIsRowClickable",
+          "description": "With `onRowClick`: whether a row opens.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(item: Resource, index: number) => boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "(item: Resource, index: number) => boolean"
+            },
+            "defaultValue": {
+              "summary": "every row"
+            }
+          }
+        },
+        "getRowClickLabel": {
+          "name": "getRowClickLabel",
+          "description": "Accessible name of the button that opens a row.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(item: Resource, index: number) => string"
+          },
+          "table": {
+            "type": {
+              "summary": "(item: Resource, index: number) => string"
+            },
+            "defaultValue": {
+              "summary": "the catalog's uic.DataGrid.openRow (\"Open row {position}\")"
+            }
+          }
+        },
+        "scrollWidth": {
+          "name": "scrollWidth",
+          "description": "Scrolls horizontally with the table at this width (at least the\ncontainer's). Columns without a width then size to their content.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | number | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | number | undefined"
+            }
+          }
+        },
+        "maxHeight": {
+          "name": "maxHeight",
+          "description": "Caps the rows' height and makes the header sticky.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | number | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | number | undefined"
+            }
+          }
+        },
+        "isHeaderHidden": {
+          "name": "isHeaderHidden",
+          "description": "Hides the header row, and with it sorting and select-all.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "expandRowLabel": {
+          "name": "expandRowLabel",
+          "description": "Accessible name of the expand buttons. Default: the catalog's `uic.DataGrid.expandRow`",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "selectionColumnLabel": {
+          "name": "selectionColumnLabel",
+          "description": "Accessible name of the selection column's header when `selection.isSelectAllHidden`\nis set. Default: the catalog's `uic.DataGrid.selectionColumn`",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "invalidPageText": {
+          "name": "invalidPageText",
+          "description": "Shown when the page lies past the last one. Default: the catalog's `uic.DataGrid.invalidPage`",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "goToFirstPageLabel": {
+          "name": "goToFirstPageLabel",
+          "description": "Default: the catalog's `uic.DataGrid.goToFirstPage`",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "paginationLabel": {
+          "name": "paginationLabel",
+          "description": "Accessible name of the page navigation. Default: the catalog's `uic.DataGrid.pagination`",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "renderRange": {
+          "name": "renderRange",
+          "description": "The range line beside the page navigation. Default: the catalog's `uic.DataGrid.range`",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(range: { start: number; end: number; total: number; }) => ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "(range: { start: number; end: number; total: number; }) => ReactNode"
+            }
+          }
+        },
+        "settingsLabel": {
+          "name": "settingsLabel",
+          "description": "Default: the catalog's `uic.DataGrid.settings`",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "exportLabel": {
+          "name": "exportLabel",
+          "description": "Default: the catalog's `uic.DataGrid.exportCsv`",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "style": {
+          "name": "style",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "CSSProperties"
+          },
+          "table": {
+            "type": {
+              "summary": "CSSProperties"
+            }
+          }
+        },
+        "xstyle": {
+          "name": "xstyle",
+          "description": "StyleX styles created via `stylex.create()`. Merged with the component's\nbase styles inside a single `stylex.props()` call for optimal deduplication.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "StyleXStyles"
+          },
+          "table": {
+            "type": {
+              "summary": "StyleXStyles"
+            }
+          }
+        },
+        "density": {
+          "name": "density",
+          "description": "Row density.",
+          "type": {
+            "required": false,
+            "raw": "\"compact\" | \"balanced\" | \"spacious\"",
+            "name": "enum",
+            "value": [
+              "compact",
+              "balanced",
+              "spacious"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"compact\" | \"balanced\" | \"spacious\""
+            },
+            "defaultValue": {
+              "summary": "\"compact\""
+            }
+          }
+        },
+        "dividers": {
+          "name": "dividers",
+          "description": "Divider style.",
+          "type": {
+            "required": false,
+            "raw": "\"rows\" | \"columns\" | \"grid\" | \"none\"",
+            "name": "enum",
+            "value": [
+              "rows",
+              "columns",
+              "grid",
+              "none"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"rows\" | \"columns\" | \"grid\" | \"none\""
+            },
+            "defaultValue": {
+              "summary": "\"rows\""
+            }
+          }
+        },
+        "isStriped": {
+          "name": "isStriped",
+          "description": "Striped even rows.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "hasHover": {
+          "name": "hasHover",
+          "description": "Hover highlight on rows.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        },
+        "verticalAlign": {
+          "name": "verticalAlign",
+          "description": "Vertical alignment for body row cells.\nControls `vertical-align` on `<td>` elements.",
+          "type": {
+            "required": false,
+            "raw": "\"middle\" | \"top\" | \"bottom\"",
+            "name": "enum",
+            "value": [
+              "middle",
+              "top",
+              "bottom"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"middle\" | \"top\" | \"bottom\""
+            },
+            "defaultValue": {
+              "summary": "'middle'"
+            }
+          }
+        },
+        "textOverflow": {
+          "name": "textOverflow",
+          "description": "How cell text behaves when it exceeds the column width.\n\n- `'wrap'` — text wraps and the row grows taller. No content is hidden.\n- `'truncate'` — text is clipped with an ellipsis. Default-rendered cells\n  show a tooltip on hover when truncated.\n\nHeader cells follow the same mode: under `'wrap'` a long heading wraps in\na data-driven table, and in children mode its column grows to fit it.",
+          "type": {
+            "required": false,
+            "raw": "\"wrap\" | \"truncate\"",
+            "name": "enum",
+            "value": [
+              "wrap",
+              "truncate"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"wrap\" | \"truncate\""
+            },
+            "defaultValue": {
+              "summary": "\"truncate\""
+            }
+          }
+        },
+        "virtualization": {
+          "name": "virtualization",
+          "description": "Windowing opt-in: a rows or columns capability, or a list with at most one\nof each. Requires data and explicit idKey; invalid combinations fall back\nwith diagnostics.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "TableVirtualizationCapability | readonly TableVirtualizationCapability[] | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "TableVirtualizationCapability | readonly TableVirtualizationCapability[] | undefined"
+            }
+          }
+        }
+      }
+    }
+  }
+}
