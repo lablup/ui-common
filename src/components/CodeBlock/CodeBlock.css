@@ -1,6 +1,0 @@
-/* The resting glyph's colour, as Astryx tints its own Copy. */
-@layer ui-common {
-  .uic-code-block__copy {
-    color: var(--color-syntax-comment);
-  }
-}

@@ -105,16 +105,15 @@ describe("CodeBlock without the Clipboard API", () => {
     expect(header).toHaveAttribute("aria-expanded", wasExpanded);
   });
 
-  it("renders Copy as Astryx's does, its colour from ui-common's stylesheet", () => {
-    const markup = () => {
-      const button = copyButton();
-      button.classList.remove("uic-code-block__copy", ...copyColorClasses);
-      return button.outerHTML.replace(/_r_\w+_/g, "id");
-    };
-    // Astryx's default ghost colour, and its own Copy's tint.
-    const copyColorClasses = ["x1tgivj0", "x1mjzq1q"];
+  it("renders Copy as Astryx's does, apart from the colour", () => {
+    // Astryx tints the button, this one its icon.
+    const markup = () =>
+      copyButton()
+        .outerHTML.replace(/_r_\w+_/g, "id")
+        .replace(/ (class|data-color)="[^"]*"/g, "");
     const own = render(<CodeBlock code={CODE} title="Install" />);
     const html = markup();
+    expect(copyButton()).toHaveClass("astryx-code-block-copy-button");
     own.unmount();
     render(<AstryxCodeBlock code={CODE} title="Install" />);
     expect(html).toBe(markup());

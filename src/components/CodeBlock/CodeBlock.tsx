@@ -14,7 +14,6 @@ import { IconButton } from "@astryxdesign/core/IconButton";
 import { themeProps } from "@astryxdesign/core/utils";
 
 import { useCopyCommand, useHasClipboardApi } from "../../hooks/copyCommand";
-import "./CodeBlock.css";
 
 export type { CodeBlockProps };
 
@@ -49,7 +48,6 @@ function CopyCommandButton({
   });
   const idleLabel = t("@astryx.codeBlock.copyCode");
   const failedLabel = t("@astryx.codeBlock.copyFailed");
-  const themed = themeProps("code-block-copy-button");
   return (
     <IconButton
       variant="ghost"
@@ -58,7 +56,7 @@ function CopyCommandButton({
         <Icon
           icon={isFailed ? "close" : isCopied ? "check" : "copy"}
           size="sm"
-          color="inherit"
+          color="secondary"
         />
       }
       tooltip={isFailed ? failedLabel : idleLabel}
@@ -71,8 +69,7 @@ function CopyCommandButton({
         if (copy(code)) onCopy?.();
         else onCopyError?.(new Error("The browser did not copy the text."));
       }}
-      {...themed}
-      className={`${themed.className} uic-code-block__copy`}
+      {...themeProps("code-block-copy-button")}
     />
   );
 }
