@@ -408,6 +408,16 @@
         "$ref": "../services/core/story-docs/components-statistic.json#/components/components-statistic"
       }
     },
+    "components-statuslabel": {
+      "id": "components-statuslabel",
+      "name": "StatusLabel",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-statuslabel.json#/components/components-statuslabel"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-statuslabel.json#/components/components-statuslabel"
+      }
+    },
     "components-stepnumberinput": {
       "id": "components-stepnumberinput",
       "name": "StepNumberInput",
@@ -416,6 +426,16 @@
       },
       "stories": {
         "$ref": "../services/core/story-docs/components-stepnumberinput.json#/components/components-stepnumberinput"
+      }
+    },
+    "components-tabview": {
+      "id": "components-tabview",
+      "name": "TabView",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-tabview.json#/components/components-tabview"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-tabview.json#/components/components-tabview"
       }
     },
     "components-texthighlighter": {

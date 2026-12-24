@@ -620,7 +620,7 @@
 <header>
   <div class="wrap">
     <h1>Manifest Debugger</h1>
-    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><span class="filter-pill ok" aria-disabled="true">71 components ok</span><a class="filter-pill info" data-k="infos" href="#filter-infos">39/71 infos</a><span class="filter-pill ok" aria-disabled="true">448 stories ok</span><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">85/448 incomplete snippets</a><a class="filter-pill ok" data-k="docs" href="#filter-docs">1 doc ok</a></div>
+    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><span class="filter-pill ok" aria-disabled="true">73 components ok</span><a class="filter-pill info" data-k="infos" href="#filter-infos">41/73 infos</a><span class="filter-pill ok" aria-disabled="true">457 stories ok</span><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">86/457 incomplete snippets</a><a class="filter-pill ok" data-k="docs" href="#filter-docs">1 doc ok</a></div>
   </div>
 </header>
 <main>
@@ -5304,9 +5304,9 @@ import { RotateCw } from 'lucide-react';</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> DataGrid&lt;Resource&gt;</h2>
       <div class="badges">
-        <label for="c-16-components-datagrid-props" class="badge ok as-toggle">36 prop types</label>
+        <label for="c-16-components-datagrid-props" class="badge ok as-toggle">39 prop types</label>
         <label for="c-16-components-datagrid-info" class="badge info as-toggle">1 info</label>
-        <label for="c-16-components-datagrid-stories" class="badge ok as-toggle">20 stories · 20 incomplete</label>
+        <label for="c-16-components-datagrid-stories" class="badge ok as-toggle">21 stories · 21 incomplete</label>
         
         <label for="c-16-components-datagrid-subcomponents" class="badge ok as-toggle">2 subcomponents</label>
       </div>
@@ -5340,7 +5340,7 @@ import { RotateCw } from 'lucide-react';</code></pre>
           <div class="note ok">
             <div class="row">
               <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
-              <span class="badge ok">36 prop types</span>
+              <span class="badge ok">39 prop types</span>
             </div>
             <pre><code>Component: src/components/DataGrid/DataGrid.tsx::DataGrid</code></pre>
             <pre><code>Props:</code></pre>
@@ -5392,6 +5392,16 @@ expansion?: DataGridExpansion&lt;Resource&gt;
 exportLabel?: string
 
 /**
+ * With `onRowClick`: whether a row opens.
+ */
+getIsRowClickable?: (item: Resource, index: number) =&gt; boolean = every row
+
+/**
+ * Accessible name of the button that opens a row.
+ */
+getRowClickLabel?: (item: Resource, index: number) =&gt; string = the catalog&#39;s uic.DataGrid.openRow (&quot;Open row {position}&quot;)
+
+/**
  * Extra attributes for a body row.
  */
 getRowProps?: (item: Resource, index: number | undefined) =&gt; HTMLAttributes&lt;HTMLTableRowElement&gt;
@@ -5441,6 +5451,14 @@ isStriped?: boolean = false
  * Caps the rows&#39; height and makes the header sticky.
  */
 maxHeight?: string | number | undefined
+
+/**
+ * Opens a row. A click on the row that is not on a control inside it calls
+ * this with the item and its page index. Keyboard and screen readers use a
+ * visually hidden button in the row&#39;s first cell, as Astryx&#39;s
+ * `ClickableCard` does, so the row keeps its table semantics.
+ */
+onRowClick?: (item: Resource, index: number) =&gt; void
 
 onSortChange?: (sort: DataGridSort | null) =&gt; void
 
@@ -6846,6 +6864,85 @@ import { fn } from 'storybook/test';</code></pre>
     &lt;/&gt;
   );
 };</code></pre>
+              <div class="snippet-warning">Incomplete snippet: `makeResources`, `byString`, `byNumber` could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Clickable Rows</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              <div class="hint">Rows open on click; Tab reaches each row&#39;s visually hidden button.</div>
+              <pre><code>const ClickableRows = () =&gt; (
+  &lt;DataGrid
+    data={makeResources(30)}
+    columns={[
+      {
+        key: &quot;name&quot;,
+        header: &quot;Name&quot;,
+        renderCell: (r) =&gt; r.name,
+        sortKey: &quot;name&quot;,
+        compare: byString(&quot;name&quot;),
+        isAlwaysVisible: true,
+        exportKeys: [&quot;name&quot;],
+      },
+      {
+        key: &quot;kind&quot;,
+        header: &quot;Kind&quot;,
+        renderCell: (r) =&gt; r.kind,
+        sortKey: &quot;kind&quot;,
+        compare: byString(&quot;kind&quot;),
+        exportKeys: [&quot;kind&quot;],
+      },
+      {
+        key: &quot;status&quot;,
+        header: &quot;Status&quot;,
+        renderCell: (r) =&gt; r.status,
+        sortKey: &quot;status&quot;,
+        compare: byString(&quot;status&quot;),
+        exportKeys: [&quot;status&quot;],
+      },
+      {
+        key: &quot;region&quot;,
+        header: &quot;Region&quot;,
+        renderCell: (r) =&gt; r.region,
+        exportKeys: [&quot;region&quot;],
+      },
+      {
+        key: &quot;cpu&quot;,
+        header: &quot;CPU&quot;,
+        renderCell: (r) =&gt; r.cpu,
+        align: &quot;end&quot;,
+        width: 90,
+        sortKey: &quot;cpu&quot;,
+        compare: byNumber(&quot;cpu&quot;),
+        exportKeys: [&quot;cpu&quot;],
+      },
+      {
+        key: &quot;memory&quot;,
+        header: &quot;Memory&quot;,
+        renderCell: (r) =&gt; `${r.memoryGiB} GiB`,
+        align: &quot;end&quot;,
+        width: 110,
+        sortKey: &quot;memory&quot;,
+        compare: byNumber(&quot;memoryGiB&quot;),
+        exportKeys: [&quot;memory_gib&quot;],
+      },
+      {
+        key: &quot;createdAt&quot;,
+        header: &quot;Created&quot;,
+        renderCell: (r) =&gt; r.createdAt,
+        width: 130,
+        sortKey: &quot;createdAt&quot;,
+        compare: byString(&quot;createdAt&quot;),
+        exportKeys: [&quot;created_at&quot;],
+      },
+    ]}
+    idKey=&quot;id&quot;
+    onSortChange={fn()}
+    onRowClick={fn()}
+  /&gt;
+);</code></pre>
               <div class="snippet-warning">Incomplete snippet: `makeResources`, `byString`, `byNumber` could not be resolved statically.</div>
             </div>
             <div class="note ok">
@@ -18811,6 +18908,139 @@ value?: number</code></pre>
   </div>
 </article>
 <article
+  id="components-statuslabel"
+  class="card 
+  no-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="StatusLabel">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> StatusLabel</h2>
+      <div class="badges">
+        <label for="c-56-components-statuslabel-props" class="badge ok as-toggle">6 prop types</label>
+        <label for="c-56-components-statuslabel-info" class="badge info as-toggle">1 info</label>
+        <label for="c-56-components-statuslabel-stories" class="badge ok as-toggle">2 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/components/StatusLabel/StatusLabel.stories.tsx">components-statuslabel · ./src/components/StatusLabel/StatusLabel.stories.tsx</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="c-56-components-statuslabel-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-56-components-statuslabel-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-56-components-statuslabel-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+        </div>
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
+              <span class="badge ok">6 prop types</span>
+            </div>
+            <pre><code>Component: src/components/StatusLabel/StatusLabel.tsx::StatusLabel</code></pre>
+            <pre><code>Props:</code></pre>
+            <pre><code>/**
+ * Whether the dot shows.
+ */
+hasDot?: boolean = true
+
+/**
+ * Pulses the dot, for a status that is about to change.
+ */
+isPulsing?: boolean = false
+
+/**
+ * The status, in words.
+ */
+label: string
+
+/**
+ * Ref forwarded to the root element
+ */
+ref?: Ref&lt;HTMLSpanElement&gt; | undefined
+
+/**
+ * Colour of the badge.
+ */
+variant: &quot;accent&quot; | &quot;error&quot; | &quot;neutral&quot; | &quot;success&quot; | &quot;warning&quot;
+
+/**
+ * StyleX styles created via `stylex.create()`. Merged with the component&#39;s
+ * base styles inside a single `stylex.props()` call for optimal deduplication.
+ */
+xstyle?: StyleXStyles</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { StatusLabel } from '@lablup/ui-common';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Default</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Default = () =&gt; &lt;StatusLabel variant=&quot;success&quot; label=&quot;Running&quot; /&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Variants</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Variants = () =&gt; (
+  &lt;div style={{ display: &quot;flex&quot;, gap: 8 }}&gt;
+    &lt;StatusLabel variant=&quot;success&quot; label=&quot;Running&quot; /&gt;
+    &lt;StatusLabel variant=&quot;accent&quot; label=&quot;Preparing&quot; isPulsing /&gt;
+    &lt;StatusLabel variant=&quot;warning&quot; label=&quot;Stopping&quot; isPulsing /&gt;
+    &lt;StatusLabel variant=&quot;error&quot; label=&quot;Failed&quot; /&gt;
+    &lt;StatusLabel variant=&quot;neutral&quot; label=&quot;Terminated&quot; /&gt;
+  &lt;/div&gt;
+);</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
   id="components-stepnumberinput"
   class="card 
   no-error
@@ -18825,11 +19055,11 @@ value?: number</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> StepNumberInput</h2>
       <div class="badges">
-        <label for="c-56-components-stepnumberinput-props" class="badge ok as-toggle">15 prop types</label>
-        <label for="c-56-components-stepnumberinput-info" class="badge info as-toggle">1 info</label>
-        <label for="c-56-components-stepnumberinput-stories" class="badge ok as-toggle">4 stories</label>
+        <label for="c-57-components-stepnumberinput-props" class="badge ok as-toggle">15 prop types</label>
+        <label for="c-57-components-stepnumberinput-info" class="badge info as-toggle">1 info</label>
+        <label for="c-57-components-stepnumberinput-stories" class="badge ok as-toggle">4 stories</label>
         
-        <label for="c-56-components-stepnumberinput-subcomponents" class="badge ok as-toggle">1 subcomponent</label>
+        <label for="c-57-components-stepnumberinput-subcomponents" class="badge ok as-toggle">1 subcomponent</label>
       </div>
     </div>
     <div class="meta" title="./src/components/StepNumberInput/StepNumberInput.stories.tsx">components-stepnumberinput · ./src/components/StepNumberInput/StepNumberInput.stories.tsx</div>
@@ -18840,11 +19070,11 @@ value?: number</code></pre>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-56-components-stepnumberinput-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-56-components-stepnumberinput-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-57-components-stepnumberinput-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-57-components-stepnumberinput-stories" class="tg tg-stories" type="checkbox" hidden />
   
-  <input id="c-56-components-stepnumberinput-subcomponents" class="tg tg-subcomponents" type="checkbox" hidden />
-  <input id="c-56-components-stepnumberinput-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-57-components-stepnumberinput-subcomponents" class="tg tg-subcomponents" type="checkbox" hidden />
+  <input id="c-57-components-stepnumberinput-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -19065,9 +19295,9 @@ onStep: (direction: StepDirection) =&gt; void</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Switch</h2>
       <div class="badges">
-        <label for="c-57-forks-switch-props" class="badge ok as-toggle">23 prop types</label>
+        <label for="c-58-forks-switch-props" class="badge ok as-toggle">23 prop types</label>
         
-        <label for="c-57-forks-switch-stories" class="badge ok as-toggle">5 stories</label>
+        <label for="c-58-forks-switch-stories" class="badge ok as-toggle">5 stories</label>
         
         
       </div>
@@ -19093,10 +19323,10 @@ onStep: (direction: StepDirection) =&gt; void</code></pre>
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-57-forks-switch-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-58-forks-switch-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-57-forks-switch-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-58-forks-switch-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -19347,9 +19577,9 @@ import { fn } from 'storybook/test';</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Switch</h2>
       <div class="badges">
-        <label for="c-58-form-controls-switch-props" class="badge ok as-toggle">20 prop types</label>
+        <label for="c-59-form-controls-switch-props" class="badge ok as-toggle">20 prop types</label>
         
-        <label for="c-58-form-controls-switch-stories" class="badge ok as-toggle">6 stories</label>
+        <label for="c-59-form-controls-switch-stories" class="badge ok as-toggle">6 stories</label>
         
         
       </div>
@@ -19369,10 +19599,10 @@ none: an error shows as the item&#39;s message, and as `aria-invalid`.</div>
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-58-form-controls-switch-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-59-form-controls-switch-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-58-form-controls-switch-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-59-form-controls-switch-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -19627,6 +19857,268 @@ the value back.</div>
   </div>
 </article>
 <article
+  id="components-tabview"
+  class="card 
+  no-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="TabView">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> TabView</h2>
+      <div class="badges">
+        <label for="c-60-components-tabview-props" class="badge ok as-toggle">13 prop types</label>
+        <label for="c-60-components-tabview-info" class="badge info as-toggle">1 info</label>
+        <label for="c-60-components-tabview-stories" class="badge ok as-toggle">6 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/components/TabView/TabView.stories.tsx">components-tabview · ./src/components/TabView/TabView.stories.tsx</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="c-60-components-tabview-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-60-components-tabview-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-60-components-tabview-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+        </div>
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
+              <span class="badge ok">13 prop types</span>
+            </div>
+            <pre><code>Component: src/components/TabView/TabView.tsx::TabView</code></pre>
+            <pre><code>Props:</code></pre>
+            <pre><code>/**
+ * Accessible name of the tab strip.
+ */
+aria-label?: string
+
+/**
+ * Id of the element that names the tab strip, instead of `aria-label`.
+ */
+aria-labelledby?: string
+
+/**
+ * The tab selected first while `value` is not set.
+ */
+defaultValue?: string = the first item
+
+/**
+ * `false` renders the strip alone: the caller renders the panels and gives each item its `panelId`.
+ */
+hasPanel?: boolean = true
+
+/**
+ * Fills the container&#39;s height, the panel scrolling in what the strip leaves.
+ */
+isFullHeight?: boolean = false
+
+items: readonly TabViewItem[]
+
+/**
+ * `fill` shares the strip&#39;s width among the tabs.
+ */
+layout?: &quot;fill&quot; | &quot;hug&quot; = &quot;hug&quot;
+
+onChange?: (value: string) =&gt; void
+
+/**
+ * Class of the selected panel.
+ */
+panelClassName?: string
+
+/**
+ * Size of the tabs.
+ */
+size?: &quot;lg&quot; | &quot;md&quot; | &quot;sm&quot;
+
+/**
+ * Class of the strip.
+ */
+stripClassName?: string
+
+/**
+ * The selected tab. Leave it out to let the view keep its own.
+ */
+value?: string
+
+variant?: &quot;underlined&quot; | &quot;segmented&quot; = &quot;underlined&quot;</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { Badge } from '@astryxdesign/core/Badge';
+import { File, Settings } from 'lucide-react';
+import { TabView } from '@lablup/ui-common';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Default</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Default = () =&gt; (
+  &lt;TabView
+    aria-label=&quot;Model details&quot;
+    items={[
+      { value: &quot;overview&quot;, label: &quot;Overview&quot;, content: &quot;What this model does.&quot; },
+      { value: &quot;files&quot;, label: &quot;Files&quot;, content: &quot;Twelve files.&quot; },
+      { value: &quot;settings&quot;, label: &quot;Settings&quot;, content: &quot;Nothing to configure.&quot; },
+    ]}
+  /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Segmented</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Segmented = () =&gt; (
+  &lt;TabView
+    aria-label=&quot;Model details&quot;
+    items={[
+      { value: &quot;overview&quot;, label: &quot;Overview&quot;, content: &quot;What this model does.&quot; },
+      { value: &quot;files&quot;, label: &quot;Files&quot;, content: &quot;Twelve files.&quot; },
+      { value: &quot;settings&quot;, label: &quot;Settings&quot;, content: &quot;Nothing to configure.&quot; },
+    ]}
+    variant=&quot;segmented&quot;
+  /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Segmented Small</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const SegmentedSmall = () =&gt; (
+  &lt;TabView
+    aria-label=&quot;Model details&quot;
+    items={[
+      { value: &quot;overview&quot;, label: &quot;Overview&quot;, content: &quot;What this model does.&quot; },
+      { value: &quot;files&quot;, label: &quot;Files&quot;, content: &quot;Twelve files.&quot; },
+      { value: &quot;settings&quot;, label: &quot;Settings&quot;, content: &quot;Nothing to configure.&quot; },
+    ]}
+    variant=&quot;segmented&quot;
+    size=&quot;sm&quot;
+  /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">With Icons And Counts</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const WithIconsAndCounts = () =&gt; (
+  &lt;TabView
+    aria-label=&quot;Model details&quot;
+    items={[
+      { value: &quot;files&quot;, label: &quot;Files&quot;, icon: &lt;File /&gt;, content: &quot;Twelve files.&quot; },
+      {
+        value: &quot;settings&quot;,
+        label: &quot;Settings&quot;,
+        icon: &lt;Settings /&gt;,
+        endContent: &lt;Badge label=&quot;3&quot; /&gt;,
+        content: &quot;Three changes.&quot;,
+      },
+    ]}
+  /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Full Height</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const FullHeight = () =&gt; &lt;div style={{ height: 240, display: &quot;flex&quot; }}&gt;
+  &lt;TabView
+    aria-label=&quot;Model details&quot;
+    items={[
+      { value: &quot;overview&quot;, label: &quot;Overview&quot;, content: &quot;What this model does.&quot; },
+      { value: &quot;files&quot;, label: &quot;Files&quot;, content: &quot;Twelve files.&quot; },
+      { value: &quot;settings&quot;, label: &quot;Settings&quot;, content: &quot;Nothing to configure.&quot; },
+    ]}
+    isFullHeight
+  /&gt;
+&lt;/div&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Strip Only</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const StripOnly = () =&gt; {
+  const [value, setValue] = useState(&quot;overview&quot;);
+  return (
+    &lt;&gt;
+      &lt;TabView
+        aria-label=&quot;Model details&quot;
+        hasPanel={false}
+        items={ITEMS.map((item) =&gt; ({ ...item, panelId: &quot;strip-only-panel&quot; }))}
+        value={value}
+        onChange={setValue}
+      /&gt;
+      &lt;div id=&quot;strip-only-panel&quot; role=&quot;tabpanel&quot; aria-label={value}&gt;
+        {ITEMS.find((item) =&gt; item.value === value)?.content}
+      &lt;/div&gt;
+    &lt;/&gt;
+  );
+};</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
   id="form-controls-tagsinput"
   class="card 
   no-error
@@ -19641,9 +20133,9 @@ the value back.</div>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> TagsInput</h2>
       <div class="badges">
-        <label for="c-59-form-controls-tagsinput-props" class="badge ok as-toggle">40 prop types</label>
+        <label for="c-61-form-controls-tagsinput-props" class="badge ok as-toggle">40 prop types</label>
         
-        <label for="c-59-form-controls-tagsinput-stories" class="badge ok as-toggle">8 stories</label>
+        <label for="c-61-form-controls-tagsinput-stories" class="badge ok as-toggle">8 stories</label>
         
         
       </div>
@@ -19660,10 +20152,10 @@ message, and supplies the value (src/formControls).</div>
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-59-form-controls-tagsinput-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-61-form-controls-tagsinput-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-59-form-controls-tagsinput-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-61-form-controls-tagsinput-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -20125,9 +20617,9 @@ then move focus away to see the message. `InFormItem` validates on change.</div>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> TextArea</h2>
       <div class="badges">
-        <label for="c-60-form-controls-textarea-props" class="badge ok as-toggle">34 prop types</label>
+        <label for="c-62-form-controls-textarea-props" class="badge ok as-toggle">34 prop types</label>
         
-        <label for="c-60-form-controls-textarea-stories" class="badge ok as-toggle">8 stories</label>
+        <label for="c-62-form-controls-textarea-stories" class="badge ok as-toggle">8 stories</label>
         
         
       </div>
@@ -20144,10 +20636,10 @@ message, and supplies the value (src/formControls).</div>
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-60-form-controls-textarea-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-62-form-controls-textarea-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-60-form-controls-textarea-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-62-form-controls-textarea-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -20542,9 +21034,9 @@ then move focus away to see the message. `InFormItem` validates on change.</div>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> TextHighlighter</h2>
       <div class="badges">
-        <label for="c-61-components-texthighlighter-props" class="badge ok as-toggle">4 prop types</label>
-        <label for="c-61-components-texthighlighter-info" class="badge info as-toggle">1 info</label>
-        <label for="c-61-components-texthighlighter-stories" class="badge ok as-toggle">6 stories</label>
+        <label for="c-63-components-texthighlighter-props" class="badge ok as-toggle">4 prop types</label>
+        <label for="c-63-components-texthighlighter-info" class="badge info as-toggle">1 info</label>
+        <label for="c-63-components-texthighlighter-stories" class="badge ok as-toggle">6 stories</label>
         
         
       </div>
@@ -20557,11 +21049,11 @@ then move focus away to see the message. `InFormItem` validates on change.</div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-61-components-texthighlighter-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-61-components-texthighlighter-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-63-components-texthighlighter-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-63-components-texthighlighter-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-61-components-texthighlighter-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-63-components-texthighlighter-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -20726,9 +21218,9 @@ keyword?: string</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> TextInput</h2>
       <div class="badges">
-        <label for="c-62-form-controls-textinput-props" class="badge ok as-toggle">33 prop types</label>
+        <label for="c-64-form-controls-textinput-props" class="badge ok as-toggle">33 prop types</label>
         
-        <label for="c-62-form-controls-textinput-stories" class="badge ok as-toggle">8 stories</label>
+        <label for="c-64-form-controls-textinput-stories" class="badge ok as-toggle">8 stories</label>
         
         
       </div>
@@ -20745,10 +21237,10 @@ message, and supplies the value (src/formControls).</div>
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-62-form-controls-textinput-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-64-form-controls-textinput-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-62-form-controls-textinput-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-64-form-controls-textinput-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -21124,9 +21616,9 @@ then move focus away to see the message. `InFormItem` validates on change.</div>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> TimeInput</h2>
       <div class="badges">
-        <label for="c-63-form-controls-timeinput-props" class="badge ok as-toggle">29 prop types</label>
+        <label for="c-65-form-controls-timeinput-props" class="badge ok as-toggle">29 prop types</label>
         
-        <label for="c-63-form-controls-timeinput-stories" class="badge ok as-toggle">8 stories</label>
+        <label for="c-65-form-controls-timeinput-stories" class="badge ok as-toggle">8 stories</label>
         
         
       </div>
@@ -21143,10 +21635,10 @@ message, and supplies the value (src/formControls).</div>
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-63-form-controls-timeinput-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-65-form-controls-timeinput-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-63-form-controls-timeinput-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-65-form-controls-timeinput-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -21525,9 +22017,9 @@ then move focus away to see the message. `InFormItem` validates on change.</div>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Tokenizer</h2>
       <div class="badges">
-        <label for="c-64-form-controls-tokenizer-props" class="badge ok as-toggle">41 prop types</label>
+        <label for="c-66-form-controls-tokenizer-props" class="badge ok as-toggle">41 prop types</label>
         
-        <label for="c-64-form-controls-tokenizer-stories" class="badge ok as-toggle">8 stories · 8 incomplete</label>
+        <label for="c-66-form-controls-tokenizer-stories" class="badge ok as-toggle">8 stories · 8 incomplete</label>
         
         
       </div>
@@ -21544,10 +22036,10 @@ message, and supplies the value (src/formControls).</div>
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-64-form-controls-tokenizer-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-66-form-controls-tokenizer-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-64-form-controls-tokenizer-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-66-form-controls-tokenizer-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -22004,9 +22496,9 @@ then move focus away to see the message. `InFormItem` validates on change.</div>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> TokenList</h2>
       <div class="badges">
-        <label for="c-65-components-tokenlist-props" class="badge ok as-toggle">5 prop types</label>
-        <label for="c-65-components-tokenlist-info" class="badge info as-toggle">1 info</label>
-        <label for="c-65-components-tokenlist-stories" class="badge ok as-toggle">7 stories · 1 incomplete</label>
+        <label for="c-67-components-tokenlist-props" class="badge ok as-toggle">5 prop types</label>
+        <label for="c-67-components-tokenlist-info" class="badge info as-toggle">1 info</label>
+        <label for="c-67-components-tokenlist-stories" class="badge ok as-toggle">7 stories · 1 incomplete</label>
         
         
       </div>
@@ -22019,11 +22511,11 @@ then move focus away to see the message. `InFormItem` validates on change.</div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-65-components-tokenlist-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-65-components-tokenlist-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-67-components-tokenlist-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-67-components-tokenlist-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-65-components-tokenlist-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-67-components-tokenlist-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -22213,9 +22705,9 @@ variant?: &quot;token&quot; | &quot;text&quot; = &quot;token&quot;</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> TokenRow</h2>
       <div class="badges">
-        <label for="c-66-components-tokenrow-props" class="badge ok as-toggle">6 prop types</label>
-        <label for="c-66-components-tokenrow-info" class="badge info as-toggle">1 info</label>
-        <label for="c-66-components-tokenrow-stories" class="badge ok as-toggle">6 stories · 2 incomplete</label>
+        <label for="c-68-components-tokenrow-props" class="badge ok as-toggle">6 prop types</label>
+        <label for="c-68-components-tokenrow-info" class="badge info as-toggle">1 info</label>
+        <label for="c-68-components-tokenrow-stories" class="badge ok as-toggle">6 stories · 2 incomplete</label>
         
         
       </div>
@@ -22228,11 +22720,11 @@ variant?: &quot;token&quot; | &quot;text&quot; = &quot;token&quot;</code></pre>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-66-components-tokenrow-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-66-components-tokenrow-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-68-components-tokenrow-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-68-components-tokenrow-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-66-components-tokenrow-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-68-components-tokenrow-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -22398,9 +22890,9 @@ totalCount?: number = items.length</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Tooltip</h2>
       <div class="badges">
-        <label for="c-67-components-tooltip-props" class="badge ok as-toggle">14 prop types</label>
+        <label for="c-69-components-tooltip-props" class="badge ok as-toggle">14 prop types</label>
         
-        <label for="c-67-components-tooltip-stories" class="badge ok as-toggle">9 stories · 1 incomplete</label>
+        <label for="c-69-components-tooltip-stories" class="badge ok as-toggle">9 stories · 1 incomplete</label>
         
         
       </div>
@@ -22421,10 +22913,10 @@ stays open while the pointer is over the bubble.</div>
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-67-components-tooltip-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-69-components-tooltip-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-67-components-tooltip-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-69-components-tooltip-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -22744,9 +23236,9 @@ its `light-dark()` follows the page: here a step lighter on the dark page.</div>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Typeahead</h2>
       <div class="badges">
-        <label for="c-68-form-controls-typeahead-props" class="badge ok as-toggle">31 prop types</label>
+        <label for="c-70-form-controls-typeahead-props" class="badge ok as-toggle">31 prop types</label>
         
-        <label for="c-68-form-controls-typeahead-stories" class="badge ok as-toggle">8 stories · 8 incomplete</label>
+        <label for="c-70-form-controls-typeahead-stories" class="badge ok as-toggle">8 stories · 8 incomplete</label>
         
         
       </div>
@@ -22763,10 +23255,10 @@ message, and supplies the value (src/formControls).</div>
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-68-form-controls-typeahead-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-70-form-controls-typeahead-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-68-form-controls-typeahead-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-70-form-controls-typeahead-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -23132,9 +23624,9 @@ then move focus away to see the message. `InFormItem` validates on change.</div>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> UncontrolledInput</h2>
       <div class="badges">
-        <label for="c-69-components-uncontrolledinput-props" class="badge ok as-toggle">13 prop types</label>
-        <label for="c-69-components-uncontrolledinput-info" class="badge info as-toggle">1 info</label>
-        <label for="c-69-components-uncontrolledinput-stories" class="badge ok as-toggle">6 stories</label>
+        <label for="c-71-components-uncontrolledinput-props" class="badge ok as-toggle">13 prop types</label>
+        <label for="c-71-components-uncontrolledinput-info" class="badge info as-toggle">1 info</label>
+        <label for="c-71-components-uncontrolledinput-stories" class="badge ok as-toggle">6 stories</label>
         
         
       </div>
@@ -23147,11 +23639,11 @@ then move focus away to see the message. `InFormItem` validates on change.</div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-69-components-uncontrolledinput-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-69-components-uncontrolledinput-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-71-components-uncontrolledinput-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-71-components-uncontrolledinput-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-69-components-uncontrolledinput-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-71-components-uncontrolledinput-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -23371,11 +23863,11 @@ import { fn } from 'storybook/test';</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> UnitGrid</h2>
       <div class="badges">
-        <label for="c-70-components-unitgrid-props" class="badge ok as-toggle">13 prop types</label>
-        <label for="c-70-components-unitgrid-info" class="badge info as-toggle">1 info</label>
-        <label for="c-70-components-unitgrid-stories" class="badge ok as-toggle">12 stories · 11 incomplete</label>
+        <label for="c-72-components-unitgrid-props" class="badge ok as-toggle">13 prop types</label>
+        <label for="c-72-components-unitgrid-info" class="badge info as-toggle">1 info</label>
+        <label for="c-72-components-unitgrid-stories" class="badge ok as-toggle">12 stories · 11 incomplete</label>
         
-        <label for="c-70-components-unitgrid-subcomponents" class="badge ok as-toggle">1 subcomponent</label>
+        <label for="c-72-components-unitgrid-subcomponents" class="badge ok as-toggle">1 subcomponent</label>
       </div>
     </div>
     <div class="meta" title="./src/components/UnitGrid/UnitGrid.stories.tsx">components-unitgrid · ./src/components/UnitGrid/UnitGrid.stories.tsx</div>
@@ -23386,11 +23878,11 @@ import { fn } from 'storybook/test';</code></pre>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-70-components-unitgrid-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-70-components-unitgrid-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-72-components-unitgrid-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-72-components-unitgrid-stories" class="tg tg-stories" type="checkbox" hidden />
   
-  <input id="c-70-components-unitgrid-subcomponents" class="tg tg-subcomponents" type="checkbox" hidden />
-  <input id="c-70-components-unitgrid-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-72-components-unitgrid-subcomponents" class="tg tg-subcomponents" type="checkbox" hidden />
+  <input id="c-72-components-unitgrid-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     

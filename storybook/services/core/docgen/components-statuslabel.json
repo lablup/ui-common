@@ -1,0 +1,249 @@
+{
+  "components": {
+    "components-statuslabel": {
+      "id": "components-statuslabel",
+      "path": "./src/components/StatusLabel/StatusLabel.stories.tsx",
+      "name": "StatusLabel",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "StatusLabel",
+        "exportName": "StatusLabel",
+        "filePath": "src/components/StatusLabel/StatusLabel.tsx",
+        "props": {
+          "variant": {
+            "name": "variant",
+            "required": true,
+            "type": {
+              "name": "enum",
+              "raw": "\"accent\" | \"error\" | \"neutral\" | \"success\" | \"warning\"",
+              "value": [
+                {
+                  "value": "\"accent\""
+                },
+                {
+                  "value": "\"error\""
+                },
+                {
+                  "value": "\"neutral\""
+                },
+                {
+                  "value": "\"success\""
+                },
+                {
+                  "value": "\"warning\""
+                }
+              ]
+            },
+            "description": "Colour of the badge.",
+            "defaultValue": null,
+            "parent": {
+              "name": "StatusLabelProps",
+              "fileName": "src/components/StatusLabel/StatusLabel.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StatusLabelProps",
+                "fileName": "src/components/StatusLabel/StatusLabel.tsx"
+              }
+            ]
+          },
+          "label": {
+            "name": "label",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "The status, in words.",
+            "defaultValue": null,
+            "parent": {
+              "name": "StatusLabelProps",
+              "fileName": "src/components/StatusLabel/StatusLabel.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StatusLabelProps",
+                "fileName": "src/components/StatusLabel/StatusLabel.tsx"
+              }
+            ]
+          },
+          "isPulsing": {
+            "name": "isPulsing",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Pulses the dot, for a status that is about to change.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "StatusLabelProps",
+              "fileName": "src/components/StatusLabel/StatusLabel.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StatusLabelProps",
+                "fileName": "src/components/StatusLabel/StatusLabel.tsx"
+              }
+            ]
+          },
+          "hasDot": {
+            "name": "hasDot",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the dot shows.",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "StatusLabelProps",
+              "fileName": "src/components/StatusLabel/StatusLabel.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StatusLabelProps",
+                "fileName": "src/components/StatusLabel/StatusLabel.tsx"
+              }
+            ]
+          },
+          "ref": {
+            "name": "ref",
+            "required": false,
+            "type": {
+              "name": "Ref<HTMLSpanElement> | undefined"
+            },
+            "description": "Ref forwarded to the root element",
+            "defaultValue": null,
+            "parent": {
+              "name": "BadgeProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Badge/Badge.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "BadgeProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Badge/Badge.d.ts"
+              }
+            ]
+          },
+          "xstyle": {
+            "name": "xstyle",
+            "required": false,
+            "type": {
+              "name": "StyleXStyles"
+            },
+            "description": "StyleX styles created via `stylex.create()`. Merged with the component's\nbase styles inside a single `stylex.props()` call for optimal deduplication.",
+            "defaultValue": null,
+            "parent": {
+              "name": "BaseProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/BaseProps.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "BaseProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/BaseProps.d.ts"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "variant": {
+          "name": "variant",
+          "description": "Colour of the badge.",
+          "type": {
+            "required": true,
+            "raw": "\"accent\" | \"error\" | \"neutral\" | \"success\" | \"warning\"",
+            "name": "enum",
+            "value": [
+              "accent",
+              "error",
+              "neutral",
+              "success",
+              "warning"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"accent\" | \"error\" | \"neutral\" | \"success\" | \"warning\""
+            }
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "The status, in words.",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "isPulsing": {
+          "name": "isPulsing",
+          "description": "Pulses the dot, for a status that is about to change.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "hasDot": {
+          "name": "hasDot",
+          "description": "Whether the dot shows.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        },
+        "ref": {
+          "name": "ref",
+          "description": "Ref forwarded to the root element",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "Ref<HTMLSpanElement> | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "Ref<HTMLSpanElement> | undefined"
+            }
+          }
+        },
+        "xstyle": {
+          "name": "xstyle",
+          "description": "StyleX styles created via `stylex.create()`. Merged with the component's\nbase styles inside a single `stylex.props()` call for optimal deduplication.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "StyleXStyles"
+          },
+          "table": {
+            "type": {
+              "summary": "StyleXStyles"
+            }
+          }
+        }
+      }
+    }
+  }
+}

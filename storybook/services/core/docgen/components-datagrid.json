@@ -309,6 +309,67 @@
               }
             ]
           },
+          "onRowClick": {
+            "name": "onRowClick",
+            "required": false,
+            "type": {
+              "name": "(item: Resource, index: number) => void"
+            },
+            "description": "Opens a row. A click on the row that is not on a control inside it calls\nthis with the item and its page index. Keyboard and screen readers use a\nvisually hidden button in the row's first cell, as Astryx's\n`ClickableCard` does, so the row keeps its table semantics.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DataGridProps",
+              "fileName": "src/components/DataGrid/DataGrid.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DataGridProps",
+                "fileName": "src/components/DataGrid/DataGrid.tsx"
+              }
+            ]
+          },
+          "getIsRowClickable": {
+            "name": "getIsRowClickable",
+            "required": false,
+            "type": {
+              "name": "(item: Resource, index: number) => boolean"
+            },
+            "description": "With `onRowClick`: whether a row opens.",
+            "defaultValue": {
+              "value": "every row"
+            },
+            "parent": {
+              "name": "DataGridProps",
+              "fileName": "src/components/DataGrid/DataGrid.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DataGridProps",
+                "fileName": "src/components/DataGrid/DataGrid.tsx"
+              }
+            ]
+          },
+          "getRowClickLabel": {
+            "name": "getRowClickLabel",
+            "required": false,
+            "type": {
+              "name": "(item: Resource, index: number) => string"
+            },
+            "description": "Accessible name of the button that opens a row.",
+            "defaultValue": {
+              "value": "the catalog's uic.DataGrid.openRow (\"Open row {position}\")"
+            },
+            "parent": {
+              "name": "DataGridProps",
+              "fileName": "src/components/DataGrid/DataGrid.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DataGridProps",
+                "fileName": "src/components/DataGrid/DataGrid.tsx"
+              }
+            ]
+          },
           "scrollWidth": {
             "name": "scrollWidth",
             "required": false,
@@ -1906,6 +1967,54 @@
           "table": {
             "type": {
               "summary": "(item: Resource, index: number | undefined) => HTMLAttributes<HTMLTableRowElement>"
+            }
+          }
+        },
+        "onRowClick": {
+          "name": "onRowClick",
+          "description": "Opens a row. A click on the row that is not on a control inside it calls\nthis with the item and its page index. Keyboard and screen readers use a\nvisually hidden button in the row's first cell, as Astryx's\n`ClickableCard` does, so the row keeps its table semantics.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(item: Resource, index: number) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(item: Resource, index: number) => void"
+            }
+          }
+        },
+        "getIsRowClickable": {
+          "name": "getIsRowClickable",
+          "description": "With `onRowClick`: whether a row opens.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(item: Resource, index: number) => boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "(item: Resource, index: number) => boolean"
+            },
+            "defaultValue": {
+              "summary": "every row"
+            }
+          }
+        },
+        "getRowClickLabel": {
+          "name": "getRowClickLabel",
+          "description": "Accessible name of the button that opens a row.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(item: Resource, index: number) => string"
+          },
+          "table": {
+            "type": {
+              "summary": "(item: Resource, index: number) => string"
+            },
+            "defaultValue": {
+              "summary": "the catalog's uic.DataGrid.openRow (\"Open row {position}\")"
             }
           }
         },
