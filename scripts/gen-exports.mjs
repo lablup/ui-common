@@ -639,6 +639,20 @@ export async function generate() {
       ]);
     }
   }
+  // Names excluded from a mirror that core's root exports too: the root takes
+  // the same replacement, or drops them with the mirror.
+  const nameExclusionInRoot = (e) => {
+    const s = mirrored.find((m) => m.subpath === e.name);
+    if (s?.package !== "@astryxdesign/core" || !typesPath(s)) return [];
+    const mirror = sourceOf(typesPath(s));
+    return e.exports.filter((n) => {
+      const target = exportTarget(checker, sourceOf(coreRootTypes), n);
+      return target !== undefined && target === exportTarget(checker, mirror, n);
+    });
+  };
+  for (const e of nameExclusions) {
+    for (const n of nameExclusionInRoot(e)) droppedFromRoot.add(n);
+  }
   report.droppedFromRoot = [...droppedFromRoot].sort();
 
   /**
@@ -671,9 +685,30 @@ export async function generate() {
   const reinstatedTargets = new Map();
 
   for (const custom of customs) {
-    // Emitted into the mirror whose names it replaces, above.
-    if (mirrorForks.has(custom.name)) continue;
     const names = customExportsOf(custom);
+    // Emitted into the mirror whose names it replaces, above; here only the
+    // names core's root exports as well.
+    if (mirrorForks.has(custom.name)) {
+      const inRoot = nameExclusionInRoot(mirrorForks.get(custom.name));
+      if (inRoot.length === 0) continue;
+      for (const n of inRoot) rootNames.add(n);
+      forkedInRoot.push(...inRoot);
+      const from = customSpecifier(custom.source);
+      customBlocks.push(
+        `// ${custom.name}: ui-common's ${custom.wraps ? "wrapper, same API" : "own copy"}, in place of Astryx's.\n` +
+          exportList(
+            "export",
+            names.values.filter((n) => inRoot.includes(n)),
+            from,
+          ) +
+          exportList(
+            "export type",
+            names.types.filter((n) => inRoot.includes(n)),
+            from,
+          ),
+      );
+      continue;
+    }
     const fork = subpathForkOf(custom);
     if (fork) {
       const upstream = excludedSubpathNames.get(fork.name) ?? [];
@@ -759,7 +794,7 @@ export async function generate() {
         exportList("export type", keep.types, from),
     );
   }
-  report.replaced = [...forkedInRoot, ...report.replaced].sort();
+  report.replaced = [...new Set([...forkedInRoot, ...report.replaced])].sort();
 
   // Names forked in the root barrel are no longer "left out": they are back,
   // as ui-common's.

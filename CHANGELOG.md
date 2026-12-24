@@ -5,6 +5,15 @@ Versioning follows the policy in [CONTRIBUTING.md](CONTRIBUTING.md#versioning).
 
 ## [Unreleased]
 
+### Fixed
+
+- **`CodeBlock`'s copy button and `useClipboard` copy on a page served over
+  http.** Browsers offer the Clipboard API only on HTTPS and localhost; without
+  it, both now copy plain text with the browser's copy command, and show the
+  copied state only when the browser copied. Same import paths (the package root
+  too) and API; with the Clipboard API nothing changes. The code block inside
+  Astryx's `Markdown` is still Astryx's.
+
 ## [0.3.1] - 2026-12-24 (Astryx 0.7.26)
 
 ### Added

@@ -233,10 +233,6 @@
       "types": "./dist/astryx/Code.d.ts",
       "import": "./dist/astryx/Code.js"
     },
-    "./CodeBlock": {
-      "types": "./dist/astryx/CodeBlock.d.ts",
-      "import": "./dist/astryx/CodeBlock.js"
-    },
     "./Collapsible": {
       "types": "./dist/astryx/Collapsible.d.ts",
       "import": "./dist/astryx/Collapsible.js"
@@ -663,6 +659,10 @@
     "./CheckboxList": {
       "types": "./dist/formControls/CheckboxList/index.d.ts",
       "import": "./dist/formControls/CheckboxList/index.js"
+    },
+    "./CodeBlock": {
+      "types": "./dist/components/CodeBlock/index.d.ts",
+      "import": "./dist/components/CodeBlock/index.js"
     },
     "./CommandPalette": {
       "types": "./dist/components/CommandPalette/index.d.ts",

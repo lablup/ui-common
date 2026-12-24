@@ -5,6 +5,11 @@
     "reason": "Dialog-based surfaces go through Modal's level stack; a raw AlertDialog bypasses it."
   },
   {
+    "name": "CodeBlock",
+    "replacedBy": "CodeBlock",
+    "reason": "The copy button also copies on a page served over http, where the browser has no Clipboard API. The API is Astryx's."
+  },
+  {
     "name": "ComplexSelector",
     "replacedBy": "ComplexSelector",
     "reason": "Adds hasClear and onClear, a clear button as Selector has (facebook/astryx#6362)."
@@ -18,6 +23,12 @@
     "name": "Drawer",
     "replacedBy": "Drawer",
     "reason": "A scrimless drawer stays out of the top layer (show() and a z-index), so ui-common's Modal and notification stack paint above it; a Modal inside a scrimmed drawer opens above it; aria-modal passes through. DrawerHeader is Astryx's, re-exported unchanged."
+  },
+  {
+    "name": "hooks",
+    "exports": ["useClipboard", "UseClipboardOptions", "UseClipboardReturn"],
+    "replacedBy": "useClipboard",
+    "reason": "Also copies on a page served over http, where the browser has no Clipboard API. The API is Astryx's."
   },
   {
     "name": "lab",
