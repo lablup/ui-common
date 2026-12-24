@@ -719,7 +719,8 @@ describe("DataGrid chrome", () => {
         getRowProps: () => ({ onClick, className: "mine" }),
       });
       fireEvent.click(screen.getByText("row-1"));
-      expect(onClick).toHaveBeenCalledOnce();
+      fireEvent.click(screen.getByRole("button", { name: "Open row 1" }));
+      expect(onClick).toHaveBeenCalledTimes(2);
       expect(onRowClick).not.toHaveBeenCalled();
       expect(rowOf("row-1")).toHaveClass("mine", "uic-data-grid__row--clickable");
     });

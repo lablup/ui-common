@@ -690,11 +690,8 @@ export function DataGrid<T extends object = AnyRow>({
     const position = (pager ? (activePage - 1) * pageSize : 0) + index + 1;
     return (
       <VisuallyHidden as="span">
-        <button
-          type="button"
-          className="uic-data-grid__row-button"
-          onClick={() => openRow(item)}
-        >
+        {/* No handler: its click bubbles to the row, so getRowProps' onClick runs first. */}
+        <button type="button" className="uic-data-grid__row-button">
           {getRowClickLabel?.(item, index) ?? t("uic.DataGrid.openRow", { position })}
         </button>
       </VisuallyHidden>
@@ -878,13 +875,13 @@ export function DataGrid<T extends object = AnyRow>({
                 htmlProps.onClick?.(event);
                 const row = event.currentTarget;
                 const target = event.target as Element;
+                // A portal's click bubbles through React, not the DOM.
+                if (event.defaultPrevented || !row.contains(target)) return;
                 if (
-                  event.defaultPrevented ||
-                  // A portal's click bubbles through React, not the DOM.
-                  !row.contains(target) ||
-                  target.closest("label") ||
-                  hasInteractiveAncestor(target, row) ||
-                  hasTextSelection(row)
+                  !target.closest(".uic-data-grid__row-button") &&
+                  (target.closest("label") ||
+                    hasInteractiveAncestor(target, row) ||
+                    hasTextSelection(row))
                 )
                   return;
                 openRow(item);
