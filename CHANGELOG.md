@@ -5,6 +5,19 @@ Versioning follows the policy in [CONTRIBUTING.md](CONTRIBUTING.md#versioning).
 
 ## [Unreleased]
 
+### Added
+
+- **`TabView`** (#216): a tab strip with its panels, for code moving from 0.1's
+  `Tabs`. Built on `TabList` and `Tab`: it adds the panels and their ids, an
+  uncontrolled mode, a `segmented` look and `hasPanel={false}`. Arrow keys move
+  focus and Enter or Space selects, as in `TabList`; 0.1 selected on arrow.
+- **`StatusLabel`** (#216): a `Badge` with a `StatusDot`, for code moving from
+  0.1's `StatusTag`. The status is read once.
+- **`DataGrid`** (#216): `onRowClick`, `getIsRowClickable` and
+  `getRowClickLabel` open a row (0.1's `DataTable` `onRowClick` and
+  `isRowClickable`). Keyboard and screen readers get a visually hidden button
+  in the first cell, so the row keeps its table semantics.
+
 ## [0.3.0] - 2026-12-16 (Astryx 0.7.26)
 
 Astryx 0.7.17 → 0.7.26 (`@astryxdesign/lab` 0.7.26-canary.g7dfb1fb), taken inside its first day ahead of the repository's release-age quarantine (`pnpm-workspace.yaml` exempts the four exact versions). Astryx's own release notes: https://github.com/facebook/astryx/releases/tag/v0.7.18 through https://github.com/facebook/astryx/releases/tag/v0.7.26. `ui-common upgrade` across this version runs Astryx's one codemod for the span, `migrate-tablist-full-bleed-to-edge` (0.7.23), and moves the lab pin and its core override. **Breaking:** lab drops names that moved to core or were removed, lab's `Tour` has a new API, rendering defaults change (see Changed), and consumers set the `@astryxdesign/lab` core override to `0.7.26`.

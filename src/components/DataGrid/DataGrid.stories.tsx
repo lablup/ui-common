@@ -332,6 +332,11 @@ export const SettingsModal: Story = {
   },
 };
 
+/** Rows open on click; Tab reaches each row's visually hidden button. */
+export const ClickableRows: Story = {
+  args: { onRowClick: fn() },
+};
+
 export const ExportModal: Story = {
   render: function Render() {
     const [isOpen, setIsOpen] = useState(false);

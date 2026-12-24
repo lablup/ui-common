@@ -289,6 +289,8 @@ ui-common's own components keep importing Astryx's controls from
 | `CountdownBorder`                                              | `src/components/CountdownBorder/`    | SVG, plain CSS                                      |
 | `DoubleToken`                                                  | `src/components/DoubleToken/`        | `Token`, `HStack`, `TextHighlighter`                |
 | `ListBanner`                                                   | `src/components/ListBanner/`         | `Banner`                                            |
+| `TabView`                                                      | `src/components/TabView/`            | `TabList`, `Tab`                                    |
+| `StatusLabel`                                                  | `src/components/StatusLabel/`        | `Badge`, `StatusDot`                                |
 
 Each has tests beside it. `src/components/componentStyles.test.ts` holds every
 stylesheet to the styling rules below.
@@ -470,7 +472,8 @@ A string with no prop is a bug. So is a prop with no catalog default.
   comment saying so.
 - `light-dark()` ships as is, as Astryx's does: the build keeps it, and
   `check:pack` fails on any `--lightningcss-*` variable in the tarball.
-- No focus styling. Astryx primitives draw focus.
+- No focus styling. Astryx primitives draw focus. One exception: a clickable
+  `DataGrid` row outlines itself while its visually hidden button has focus.
 - Restyle an Astryx primitive through a `uic-` class you pass it, never through
   its `astryx-` class. The Tooltip bubble takes no class, so `Tooltip.css`
   finds it by its role and the `uic-` host ui-common renders inside it, and

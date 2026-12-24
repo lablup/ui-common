@@ -732,6 +732,10 @@
       "types": "./dist/formControls/Slider/index.d.ts",
       "import": "./dist/formControls/Slider/index.js"
     },
+    "./StatusLabel": {
+      "types": "./dist/components/StatusLabel/index.d.ts",
+      "import": "./dist/components/StatusLabel/index.js"
+    },
     "./Switch": {
       "types": "./dist/formControls/Switch/index.d.ts",
       "import": "./dist/formControls/Switch/index.js"
@@ -739,6 +743,10 @@
     "./TagsInput": {
       "types": "./dist/formControls/TagsInput/index.d.ts",
       "import": "./dist/formControls/TagsInput/index.js"
+    },
+    "./TabView": {
+      "types": "./dist/components/TabView/index.d.ts",
+      "import": "./dist/components/TabView/index.js"
     },
     "./TextArea": {
       "types": "./dist/formControls/TextArea/index.d.ts",
