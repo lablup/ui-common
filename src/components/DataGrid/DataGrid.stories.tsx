@@ -202,6 +202,18 @@ export const NotResizable: Story = {
   args: { isResizable: false },
 };
 
+/** One column keeps its width while the others can be resized. */
+export const FixedWidthColumn: Story = {
+  args: {
+    isResizable: true,
+    columns: COLUMNS.map((column) => ({
+      ...column,
+      width: column.width ?? 160,
+      isResizable: column.key !== "createdAt",
+    })),
+  },
+};
+
 export const PinnedColumns: Story = {
   args: {
     scrollWidth: 1400,
@@ -243,6 +255,17 @@ export const Expansion: Story = {
 export const ColumnSettings: Story = {
   args: {
     columnSettings: {
+      defaultOverrides: { region: { hidden: true } },
+      onOverridesChange: fn(),
+    },
+  },
+};
+
+/** The overrides apply, and the grid shows no settings button of its own. */
+export const ColumnSettingsWithoutButton: Story = {
+  args: {
+    columnSettings: {
+      hasButton: false,
       defaultOverrides: { region: { hidden: true } },
       onOverridesChange: fn(),
     },
