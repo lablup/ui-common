@@ -220,7 +220,7 @@
             "type": {
               "name": "DataGridColumnSettings"
             },
-            "description": "Enables the column settings button and persists resized widths.",
+            "description": "Per-user columns: the settings button, and resized widths kept in the overrides.",
             "defaultValue": null,
             "parent": {
               "name": "DataGridProps",
@@ -1902,7 +1902,7 @@
         },
         "columnSettings": {
           "name": "columnSettings",
-          "description": "Enables the column settings button and persists resized widths.",
+          "description": "Per-user columns: the settings button, and resized widths kept in the overrides.",
           "type": {
             "required": false,
             "name": "other",

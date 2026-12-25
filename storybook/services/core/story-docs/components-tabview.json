@@ -4,7 +4,7 @@
       "id": "components-tabview",
       "name": "TabView",
       "path": "./src/components/TabView/TabView.stories.tsx",
-      "import": "import { Badge } from '@astryxdesign/core/Badge';\nimport { File, Settings } from 'lucide-react';\nimport { TabView } from '@lablup/ui-common';",
+      "import": "import { Badge } from '@astryxdesign/core/Badge';\nimport { File, Settings } from 'lucide-react';\nimport { MoreMenu } from '@astryxdesign/core/MoreMenu';\nimport { TabView } from '@lablup/ui-common';",
       "stories": {
         "components-tabview--default": {
           "id": "components-tabview--default",
@@ -221,6 +221,41 @@
               "space": " "
             },
             "\n        hasPanel={false}\n        items={ITEMS.map((item) => ({ ...item, panelId: \"strip-only-panel\" }))}\n        value={value}\n        onChange={setValue}\n      />\n      <div id=\"strip-only-panel\" role=\"tabpanel\" aria-label={value}>\n        {ITEMS.find((item) => item.value === value)?.content}\n      </div>\n    </>\n  );\n};"
+          ]
+        },
+        "components-tabview--with-all-tabs-menu": {
+          "id": "components-tabview--with-all-tabs-menu",
+          "name": "With All Tabs Menu",
+          "snippet": "const WithAllTabsMenu = () => {\n  const [value, setValue] = useState(\"overview\");\n  return (\n    <div style={{ width: 240 }}>\n      <TabView\n        aria-label=\"Model details\" items={[\n          { value: \"overview\", label: \"Overview\", content: \"What this model does.\" },\n          { value: \"files\", label: \"Files\", content: \"Twelve files.\" },\n          { value: \"settings\", label: \"Settings\", content: \"Nothing to configure.\" },\n        ]}\n        value={value}\n        onChange={setValue}\n        stripEndContent={\n          <MoreMenu\n            label=\"All tabs\"\n            size=\"sm\"\n            items={ITEMS.map((item) => ({\n              label: item.label,\n              onClick: () => {\n                setValue(item.value);\n              },\n            }))}\n          />\n        }\n      />\n    </div>\n  );\n};",
+          "template": [
+            "const WithAllTabsMenu = () => {\n  const [value, setValue] = useState(\"overview\");\n  return (\n    <div style={{ width: 240 }}>\n      <TabView",
+            {
+              "kind": "attr",
+              "arg": "aria-label",
+              "text": "\n        aria-label=\"Model details\"",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "items",
+              "text": " items={[\n          { value: \"overview\", label: \"Overview\", content: \"What this model does.\" },\n          { value: \"files\", label: \"Files\", content: \"Twelve files.\" },\n          { value: \"settings\", label: \"Settings\", content: \"Nothing to configure.\" },\n        ]}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "value",
+                "onChange",
+                "stripEndContent",
+                "aria-label",
+                "items"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n        value={value}\n        onChange={setValue}\n        stripEndContent={\n          <MoreMenu\n            label=\"All tabs\"\n            size=\"sm\"\n            items={ITEMS.map((item) => ({\n              label: item.label,\n              onClick: () => {\n                setValue(item.value);\n              },\n            }))}\n          />\n        }\n      />\n    </div>\n  );\n};"
           ]
         }
       }
