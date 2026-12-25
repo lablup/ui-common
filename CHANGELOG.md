@@ -5,6 +5,8 @@ Versioning follows the policy in [CONTRIBUTING.md](CONTRIBUTING.md#versioning).
 
 ## [Unreleased]
 
+## [0.3.2] - 2026-12-25 (Astryx 0.7.26)
+
 ### Added
 
 - **`TabView`**: `stripEndContent`, a slot on the strip's line for a menu of
@@ -2735,7 +2737,8 @@ mid-migration.
   validation, and a clean external React install fixture.
 - Apache-2.0 license and the initial public boundary rules.
 
-[Unreleased]: https://github.com/lablup/ui-common/compare/v0.3.1...HEAD
+[Unreleased]: https://github.com/lablup/ui-common/compare/v0.3.2...HEAD
+[0.3.2]: https://github.com/lablup/ui-common/compare/v0.3.1...v0.3.2
 [0.3.1]: https://github.com/lablup/ui-common/compare/v0.3.0...v0.3.1
 [0.3.0]: https://github.com/lablup/ui-common/compare/v0.2.2...v0.3.0
 [0.2.2]: https://github.com/lablup/ui-common/compare/v0.2.1...v0.2.2
