@@ -1,0 +1,280 @@
+{
+  "components": {
+    "forks-drawer": {
+      "id": "forks-drawer",
+      "name": "Drawer",
+      "path": "./src/forks/Drawer/Drawer.stories.tsx",
+      "import": "import { Button, Drawer, Modal, Text } from '@lablup/ui-common';\nimport { DrawerHeader } from '@astryxdesign/core/Drawer';\nimport { fn } from 'storybook/test';",
+      "stories": {
+        "forks-drawer--default": {
+          "id": "forks-drawer--default",
+          "name": "Default",
+          "snippet": "const Default = () => <DrawerDemo\n  label=\"Item details\"\n  isOpen={false}\n  onOpenChange={fn()}\n>\n  {null}\n</DrawerDemo>;",
+          "template": [
+            "const Default = () => <DrawerDemo",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n  label=\"Item details\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "isOpen",
+              "text": "\n  isOpen={false}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "onOpenChange",
+              "text": "\n  onOpenChange={fn()}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "isOpen",
+                "onOpenChange",
+                "children"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n>",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n  {null}",
+              "space": "\n  "
+            },
+            "\n</DrawerDemo>;"
+          ]
+        },
+        "forks-drawer--start-side": {
+          "id": "forks-drawer--start-side",
+          "name": "Start Side",
+          "snippet": "const StartSide = () => <DrawerDemo\n  label=\"Item details\"\n  isOpen={false}\n  onOpenChange={fn()}\n  side=\"start\"\n  width={320}\n>\n  {null}\n</DrawerDemo>;",
+          "template": [
+            "const StartSide = () => <DrawerDemo",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n  label=\"Item details\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "isOpen",
+              "text": "\n  isOpen={false}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "onOpenChange",
+              "text": "\n  onOpenChange={fn()}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "side",
+              "text": "\n  side=\"start\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "width",
+              "text": "\n  width={320}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "isOpen",
+                "onOpenChange",
+                "side",
+                "width",
+                "children"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n>",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n  {null}",
+              "space": "\n  "
+            },
+            "\n</DrawerDemo>;"
+          ]
+        },
+        "forks-drawer--without-scrim": {
+          "id": "forks-drawer--without-scrim",
+          "name": "Without Scrim",
+          "snippet": "const WithoutScrim = () => <DrawerDemo\n  label=\"Item details\"\n  isOpen={false}\n  onOpenChange={fn()}\n  hasScrim={false}\n  hasModalInside\n>\n  {null}\n</DrawerDemo>;",
+          "template": [
+            "const WithoutScrim = () => <DrawerDemo",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n  label=\"Item details\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "isOpen",
+              "text": "\n  isOpen={false}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "onOpenChange",
+              "text": "\n  onOpenChange={fn()}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "hasScrim",
+              "text": "\n  hasScrim={false}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "hasModalInside",
+                "label",
+                "isOpen",
+                "onOpenChange",
+                "hasScrim",
+                "children"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n  hasModalInside\n>",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n  {null}",
+              "space": "\n  "
+            },
+            "\n</DrawerDemo>;"
+          ],
+          "description": "Non-modal: the page behind stays interactive. The fork opens it with\n`show()` and a z-index instead of lab's top-layer popover, so a `Modal`\nopened while it is up paints above it."
+        },
+        "forks-drawer--with-modal-inside": {
+          "id": "forks-drawer--with-modal-inside",
+          "name": "With Modal Inside",
+          "snippet": "const WithModalInside = () => <DrawerDemo\n  label=\"Item details\"\n  isOpen={false}\n  onOpenChange={fn()}\n  hasModalInside\n>\n  {null}\n</DrawerDemo>;",
+          "template": [
+            "const WithModalInside = () => <DrawerDemo",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n  label=\"Item details\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "isOpen",
+              "text": "\n  isOpen={false}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "onOpenChange",
+              "text": "\n  onOpenChange={fn()}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "hasModalInside",
+                "label",
+                "isOpen",
+                "onOpenChange",
+                "children"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n  hasModalInside\n>",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n  {null}",
+              "space": "\n  "
+            },
+            "\n</DrawerDemo>;"
+          ],
+          "description": "The fork's `Modal` support: a `Modal` opened from inside a scrimmed drawer\nrenders into the drawer's dialog and stays reachable above it."
+        },
+        "forks-drawer--required": {
+          "id": "forks-drawer--required",
+          "name": "Required",
+          "snippet": "const Required = () => <DrawerDemo\n  label=\"Item details\"\n  isOpen={false}\n  onOpenChange={fn()}\n  purpose=\"required\"\n>\n  {null}\n</DrawerDemo>;",
+          "template": [
+            "const Required = () => <DrawerDemo",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n  label=\"Item details\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "isOpen",
+              "text": "\n  isOpen={false}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "onOpenChange",
+              "text": "\n  onOpenChange={fn()}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "purpose",
+              "text": "\n  purpose=\"required\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "isOpen",
+                "onOpenChange",
+                "purpose",
+                "children"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n>",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n  {null}",
+              "space": "\n  "
+            },
+            "\n</DrawerDemo>;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

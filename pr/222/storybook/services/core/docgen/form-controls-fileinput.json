@@ -1,0 +1,786 @@
+{
+  "components": {
+    "form-controls-fileinput": {
+      "id": "form-controls-fileinput",
+      "path": "./src/formControls/FileInput/FileInput.stories.tsx",
+      "name": "FileInput",
+      "description": "FileInput on its own and inside `Form.Item`. On its own it is named by\n`aria-label` and, without `value`, keeps its own state, as antd's\ncontrols do. Inside an item, the item owns the label, the help text and the\nmessage, and supplies the value (src/formControls).",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "FileInput",
+        "exportName": "FileInput",
+        "filePath": "src/formControls/FileInput/index.ts",
+        "props": {
+          "ref": {
+            "name": "ref",
+            "required": false,
+            "type": {
+              "name": "Ref<HTMLInputElement> | undefined"
+            },
+            "description": "Ref to the native file input.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FileInputProps",
+              "fileName": "src/forks/FileInput/FileInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FileInputProps",
+                "fileName": "src/forks/FileInput/FileInput.tsx"
+              }
+            ]
+          },
+          "changeAction": {
+            "name": "changeAction",
+            "required": false,
+            "type": {
+              "name": "(files: File | File[] | null) => Promise<void>"
+            },
+            "description": "Async change action (React 19 transitions pattern).\nUse for immediate upload on file selection.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FileInputProps",
+              "fileName": "src/forks/FileInput/FileInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FileInputProps",
+                "fileName": "src/forks/FileInput/FileInput.tsx"
+              }
+            ]
+          },
+          "accept": {
+            "name": "accept",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Accepted file types. Uses the HTML accept attribute format.\nExamples: \"image/*\", \".pdf,.doc,.docx\", \"image/png,image/jpeg\"",
+            "defaultValue": null,
+            "parent": {
+              "name": "FileInputProps",
+              "fileName": "src/forks/FileInput/FileInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FileInputProps",
+                "fileName": "src/forks/FileInput/FileInput.tsx"
+              }
+            ]
+          },
+          "isMultiple": {
+            "name": "isMultiple",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether multiple files can be selected.\nWhen true, `value` and `onChange` use `File[]` instead of `File`.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "FileInputProps",
+              "fileName": "src/forks/FileInput/FileInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FileInputProps",
+                "fileName": "src/forks/FileInput/FileInput.tsx"
+              }
+            ]
+          },
+          "maxSize": {
+            "name": "maxSize",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Maximum file size in bytes. Files exceeding this are rejected\nwith an error status.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FileInputProps",
+              "fileName": "src/forks/FileInput/FileInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FileInputProps",
+                "fileName": "src/forks/FileInput/FileInput.tsx"
+              }
+            ]
+          },
+          "maxFiles": {
+            "name": "maxFiles",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Maximum number of files (only applies when `isMultiple` is true).",
+            "defaultValue": null,
+            "parent": {
+              "name": "FileInputProps",
+              "fileName": "src/forks/FileInput/FileInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FileInputProps",
+                "fileName": "src/forks/FileInput/FileInput.tsx"
+              }
+            ]
+          },
+          "disabledMessage": {
+            "name": "disabledMessage",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Explains why the input is disabled. When set together with `isDisabled`,\nthe file input shows a tooltip with this text on hover and keyboard focus,\nand its trigger stays focusable (via `aria-disabled`) so the reason is\ndiscoverable by keyboard and assistive technology. Opening the file picker\nstays blocked.\n\nUse this instead of wrapping a disabled input in `Tooltip` — disabled\ncontrols don't emit the pointer events an external tooltip needs.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FileInputProps",
+              "fileName": "src/forks/FileInput/FileInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FileInputProps",
+                "fileName": "src/forks/FileInput/FileInput.tsx"
+              }
+            ]
+          },
+          "isLoading": {
+            "name": "isLoading",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the input is in a loading state (e.g. uploading).",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "FileInputProps",
+              "fileName": "src/forks/FileInput/FileInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FileInputProps",
+                "fileName": "src/forks/FileInput/FileInput.tsx"
+              }
+            ]
+          },
+          "placeholder": {
+            "name": "placeholder",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Placeholder text shown when no file is selected.",
+            "defaultValue": {
+              "value": "\"Choose file\" or \"Choose files\""
+            },
+            "parent": {
+              "name": "FileInputProps",
+              "fileName": "src/forks/FileInput/FileInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FileInputProps",
+                "fileName": "src/forks/FileInput/FileInput.tsx"
+              }
+            ]
+          },
+          "mode": {
+            "name": "mode",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"dropzone\" | \"input\"",
+              "value": [
+                {
+                  "value": "\"dropzone\""
+                },
+                {
+                  "value": "\"input\""
+                }
+              ]
+            },
+            "description": "Visual mode for the file input.\n- 'input': compact inline style, similar to a text input\n- 'dropzone': larger area with dashed border and drag-and-drop support",
+            "defaultValue": {
+              "value": "'input'"
+            },
+            "parent": {
+              "name": "FileInputProps",
+              "fileName": "src/forks/FileInput/FileInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FileInputProps",
+                "fileName": "src/forks/FileInput/FileInput.tsx"
+              }
+            ]
+          },
+          "width": {
+            "name": "width",
+            "required": false,
+            "type": {
+              "name": "SizeValue | undefined"
+            },
+            "description": "Width of the field. Numbers are treated as pixels, strings are used as-is\n(e.g. `'100%'`). Sizes the whole field (label, control, and status) so they\nstay aligned, unlike setting width via `controlXstyle`/`controlClassName`/`controlStyle`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FileInputProps",
+              "fileName": "src/forks/FileInput/FileInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FileInputProps",
+                "fileName": "src/forks/FileInput/FileInput.tsx"
+              }
+            ]
+          },
+          "containerXstyle": {
+            "name": "containerXstyle",
+            "required": false,
+            "type": {
+              "name": "StyleXStyles"
+            },
+            "description": "StyleX styles for the field container (the Field box around the label,\ncontrol, and status). Has no effect where no Field box renders: inside\nInputGroup (style the InputGroup instead) and in a `horizontal-labels`\nFormLayout.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FieldContainerStyleProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "FieldContainerStyleProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
+              }
+            ]
+          },
+          "containerClassName": {
+            "name": "containerClassName",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Class name for the field container. Same targeting as `containerXstyle`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FieldContainerStyleProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "FieldContainerStyleProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
+              }
+            ]
+          },
+          "containerStyle": {
+            "name": "containerStyle",
+            "required": false,
+            "type": {
+              "name": "CSSProperties"
+            },
+            "description": "Inline styles for the field container. Same targeting as `containerXstyle`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FieldContainerStyleProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "FieldContainerStyleProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
+              }
+            ]
+          },
+          "controlXstyle": {
+            "name": "controlXstyle",
+            "required": false,
+            "type": {
+              "name": "StyleXStyles"
+            },
+            "description": "StyleX styles for the visual control box: the element that paints the\nfield border and background and holds its icons and end controls. Never\nthe native input.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FieldControlStyleProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "FieldControlStyleProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
+              }
+            ]
+          },
+          "controlClassName": {
+            "name": "controlClassName",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Class name for the visual control box.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FieldControlStyleProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "FieldControlStyleProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
+              }
+            ]
+          },
+          "controlStyle": {
+            "name": "controlStyle",
+            "required": false,
+            "type": {
+              "name": "CSSProperties"
+            },
+            "description": "Inline styles for the visual control box.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FieldControlStyleProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "FieldControlStyleProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
+              }
+            ]
+          },
+          "status": {
+            "name": "status",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"error\" | \"warning\" | \"\"",
+              "value": [
+                {
+                  "value": "\"error\""
+                },
+                {
+                  "value": "\"warning\""
+                },
+                {
+                  "value": "\"\""
+                }
+              ]
+            },
+            "description": "The border state. Inside a `Form.Item` it follows the item's validation\nunless set here.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormControlProps",
+              "fileName": "src/formControls/formControl.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FormControlProps",
+                "fileName": "src/formControls/formControl.tsx"
+              }
+            ]
+          },
+          "disabled": {
+            "name": "disabled",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Set by `<Form disabled>` through `Form.Item`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormControlProps",
+              "fileName": "src/formControls/formControl.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FormControlProps",
+                "fileName": "src/formControls/formControl.tsx"
+              }
+            ]
+          },
+          "value": {
+            "name": "value",
+            "required": false,
+            "type": {
+              "name": "File | File[] | null | undefined"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "FileInputProps",
+              "fileName": "src/formControls/FileInput/FileInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/formControls/FileInput/FileInput.tsx"
+              }
+            ]
+          },
+          "defaultValue": {
+            "name": "defaultValue",
+            "required": false,
+            "type": {
+              "name": "File | File[] | null | undefined"
+            },
+            "description": "The starting value when `value` is not set (uncontrolled), as in antd.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FileInputProps",
+              "fileName": "src/formControls/FileInput/FileInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/formControls/FileInput/FileInput.tsx"
+              }
+            ]
+          },
+          "onChange": {
+            "name": "onChange",
+            "required": false,
+            "type": {
+              "name": "(files: File | File[] | null) => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "FileInputProps",
+              "fileName": "src/formControls/FileInput/FileInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/formControls/FileInput/FileInput.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "ref": {
+          "name": "ref",
+          "description": "Ref to the native file input.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "Ref<HTMLInputElement> | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "Ref<HTMLInputElement> | undefined"
+            }
+          }
+        },
+        "changeAction": {
+          "name": "changeAction",
+          "description": "Async change action (React 19 transitions pattern).\nUse for immediate upload on file selection.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(files: File | File[] | null) => Promise<void>"
+          },
+          "table": {
+            "type": {
+              "summary": "(files: File | File[] | null) => Promise<void>"
+            }
+          }
+        },
+        "accept": {
+          "name": "accept",
+          "description": "Accepted file types. Uses the HTML accept attribute format.\nExamples: \"image/*\", \".pdf,.doc,.docx\", \"image/png,image/jpeg\"",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "isMultiple": {
+          "name": "isMultiple",
+          "description": "Whether multiple files can be selected.\nWhen true, `value` and `onChange` use `File[]` instead of `File`.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "maxSize": {
+          "name": "maxSize",
+          "description": "Maximum file size in bytes. Files exceeding this are rejected\nwith an error status.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "maxFiles": {
+          "name": "maxFiles",
+          "description": "Maximum number of files (only applies when `isMultiple` is true).",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "disabledMessage": {
+          "name": "disabledMessage",
+          "description": "Explains why the input is disabled. When set together with `isDisabled`,\nthe file input shows a tooltip with this text on hover and keyboard focus,\nand its trigger stays focusable (via `aria-disabled`) so the reason is\ndiscoverable by keyboard and assistive technology. Opening the file picker\nstays blocked.\n\nUse this instead of wrapping a disabled input in `Tooltip` — disabled\ncontrols don't emit the pointer events an external tooltip needs.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "isLoading": {
+          "name": "isLoading",
+          "description": "Whether the input is in a loading state (e.g. uploading).",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "placeholder": {
+          "name": "placeholder",
+          "description": "Placeholder text shown when no file is selected.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"Choose file\" or \"Choose files\""
+            }
+          }
+        },
+        "mode": {
+          "name": "mode",
+          "description": "Visual mode for the file input.\n- 'input': compact inline style, similar to a text input\n- 'dropzone': larger area with dashed border and drag-and-drop support",
+          "type": {
+            "required": false,
+            "raw": "\"dropzone\" | \"input\"",
+            "name": "enum",
+            "value": [
+              "dropzone",
+              "input"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"dropzone\" | \"input\""
+            },
+            "defaultValue": {
+              "summary": "'input'"
+            }
+          }
+        },
+        "width": {
+          "name": "width",
+          "description": "Width of the field. Numbers are treated as pixels, strings are used as-is\n(e.g. `'100%'`). Sizes the whole field (label, control, and status) so they\nstay aligned, unlike setting width via `controlXstyle`/`controlClassName`/`controlStyle`.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "SizeValue | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "SizeValue | undefined"
+            }
+          }
+        },
+        "containerXstyle": {
+          "name": "containerXstyle",
+          "description": "StyleX styles for the field container (the Field box around the label,\ncontrol, and status). Has no effect where no Field box renders: inside\nInputGroup (style the InputGroup instead) and in a `horizontal-labels`\nFormLayout.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "StyleXStyles"
+          },
+          "table": {
+            "type": {
+              "summary": "StyleXStyles"
+            }
+          }
+        },
+        "containerClassName": {
+          "name": "containerClassName",
+          "description": "Class name for the field container. Same targeting as `containerXstyle`.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "containerStyle": {
+          "name": "containerStyle",
+          "description": "Inline styles for the field container. Same targeting as `containerXstyle`.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "CSSProperties"
+          },
+          "table": {
+            "type": {
+              "summary": "CSSProperties"
+            }
+          }
+        },
+        "controlXstyle": {
+          "name": "controlXstyle",
+          "description": "StyleX styles for the visual control box: the element that paints the\nfield border and background and holds its icons and end controls. Never\nthe native input.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "StyleXStyles"
+          },
+          "table": {
+            "type": {
+              "summary": "StyleXStyles"
+            }
+          }
+        },
+        "controlClassName": {
+          "name": "controlClassName",
+          "description": "Class name for the visual control box.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "controlStyle": {
+          "name": "controlStyle",
+          "description": "Inline styles for the visual control box.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "CSSProperties"
+          },
+          "table": {
+            "type": {
+              "summary": "CSSProperties"
+            }
+          }
+        },
+        "status": {
+          "name": "status",
+          "description": "The border state. Inside a `Form.Item` it follows the item's validation\nunless set here.",
+          "type": {
+            "required": false,
+            "raw": "\"error\" | \"warning\" | \"\"",
+            "name": "enum",
+            "value": [
+              "error",
+              "warning",
+              ""
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"error\" | \"warning\" | \"\""
+            }
+          }
+        },
+        "disabled": {
+          "name": "disabled",
+          "description": "Set by `<Form disabled>` through `Form.Item`.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "value": {
+          "name": "value",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "File | File[] | null | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "File | File[] | null | undefined"
+            }
+          }
+        },
+        "defaultValue": {
+          "name": "defaultValue",
+          "description": "The starting value when `value` is not set (uncontrolled), as in antd.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "File | File[] | null | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "File | File[] | null | undefined"
+            }
+          }
+        },
+        "onChange": {
+          "name": "onChange",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(files: File | File[] | null) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(files: File | File[] | null) => void"
+            }
+          }
+        }
+      }
+    }
+  }
+}

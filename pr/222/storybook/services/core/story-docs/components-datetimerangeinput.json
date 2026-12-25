@@ -1,0 +1,398 @@
+{
+  "components": {
+    "components-datetimerangeinput": {
+      "id": "components-datetimerangeinput",
+      "name": "DateTimeRangeInput",
+      "path": "./src/components/DateTimeRangeInput/DateTimeRangeInput.stories.tsx",
+      "import": "import { DateTimeRangeInput, FormItemDemo, StatusesDemo, TimeRangeInput, ValueReadout } from '@lablup/ui-common';\nimport { fn } from 'storybook/test';",
+      "stories": {
+        "components-datetimerangeinput--default": {
+          "id": "components-datetimerangeinput--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <DateTimeRangeInput aria-label=\"Period\" onChange={fn()} />\n);",
+          "template": [
+            "const Default = () => (\n  <DateTimeRangeInput",
+            {
+              "kind": "attr",
+              "arg": "aria-label",
+              "text": " aria-label=\"Period\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "onChange",
+              "text": " onChange={fn()}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "aria-label",
+                "onChange"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ],
+          "description": "On its own and uncontrolled, dates only: two day clicks commit."
+        },
+        "components-datetimerangeinput--with-time": {
+          "id": "components-datetimerangeinput--with-time",
+          "name": "With Time",
+          "snippet": "const WithTime = () => (\n  <DateTimeRangeInput aria-label=\"Period\" onChange={fn()} showTime />\n);",
+          "template": [
+            "const WithTime = () => (\n  <DateTimeRangeInput",
+            {
+              "kind": "attr",
+              "arg": "aria-label",
+              "text": " aria-label=\"Period\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "onChange",
+              "text": " onChange={fn()}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "showTime",
+              "text": " showTime",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "aria-label",
+                "onChange",
+                "showTime"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ],
+          "description": "With hour and minute columns; confirm moves to the end, then commits."
+        },
+        "components-datetimerangeinput--controlled": {
+          "id": "components-datetimerangeinput--controlled",
+          "name": "Controlled",
+          "snippet": "const Controlled = () => <ControlledRange\n  aria-label=\"Period\"\n  onChange={fn()}\n  value={last(6 * HOUR)}\n  showTime\n/>;",
+          "template": [
+            "const Controlled = () => <ControlledRange",
+            {
+              "kind": "attr",
+              "arg": "aria-label",
+              "text": "\n  aria-label=\"Period\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "onChange",
+              "text": "\n  onChange={fn()}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "value",
+              "text": "\n  value={last(6 * HOUR)}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "showTime",
+              "text": "\n  showTime",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "aria-label",
+                "onChange",
+                "value",
+                "showTime"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n/>;"
+          ],
+          "description": "Controlled through `value` and `onChange`.",
+          "warning": "Incomplete snippet: `last`, `HOUR` could not be resolved statically."
+        },
+        "components-datetimerangeinput--with-presets": {
+          "id": "components-datetimerangeinput--with-presets",
+          "name": "With Presets",
+          "snippet": "const WithPresets = () => <ControlledRange\n  aria-label=\"Period\"\n  onChange={fn()}\n  presets={[\n    { label: \"Last 1 hour\", getRange: () => last(HOUR), isRelative: true },\n    { label: \"Last 24 hours\", getRange: () => last(DAY), isRelative: true },\n    { label: \"Last 7 days\", getRange: () => last(7 * DAY), isRelative: true },\n    { label: \"Last 30 days\", getRange: () => last(30 * DAY), isRelative: true },\n  ]}\n  showTime\n  max={now()}\n  maxDuration={7 * DAY}\n/>;",
+          "template": [
+            "const WithPresets = () => <ControlledRange",
+            {
+              "kind": "attr",
+              "arg": "aria-label",
+              "text": "\n  aria-label=\"Period\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "onChange",
+              "text": "\n  onChange={fn()}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "presets",
+              "text": "\n  presets={[\n    { label: \"Last 1 hour\", getRange: () => last(HOUR), isRelative: true },\n    { label: \"Last 24 hours\", getRange: () => last(DAY), isRelative: true },\n    { label: \"Last 7 days\", getRange: () => last(7 * DAY), isRelative: true },\n    { label: \"Last 30 days\", getRange: () => last(30 * DAY), isRelative: true },\n  ]}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "showTime",
+              "text": "\n  showTime",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "max",
+              "text": "\n  max={now()}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "maxDuration",
+              "text": "\n  maxDuration={7 * DAY}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "aria-label",
+                "onChange",
+                "presets",
+                "showTime",
+                "max",
+                "maxDuration"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n/>;"
+          ],
+          "description": "Relative presets, up to now and at most 7 days long: \"Last 30 days\" is\ndisabled, days after now are off, and once a start is picked so are days\nmore than 7 days after it.",
+          "warning": "Incomplete snippet: `last`, `HOUR`, `DAY`, `now` could not be resolved statically."
+        },
+        "components-datetimerangeinput--compact-label": {
+          "id": "components-datetimerangeinput--compact-label",
+          "name": "Compact Label",
+          "snippet": "const CompactLabel = () => <ControlledRange\n  aria-label=\"Period\"\n  onChange={fn()}\n  presets={[\n    { label: \"Last 1 hour\", getRange: () => last(HOUR), isRelative: true },\n    { label: \"Last 24 hours\", getRange: () => last(DAY), isRelative: true },\n    { label: \"Last 7 days\", getRange: () => last(7 * DAY), isRelative: true },\n    { label: \"Last 30 days\", getRange: () => last(30 * DAY), isRelative: true },\n  ]}\n  showTime\n  size=\"sm\"\n  isCompactLabel\n  max={now()}\n  maxDuration={7 * DAY}\n/>;",
+          "template": [
+            "const CompactLabel = () => <ControlledRange",
+            {
+              "kind": "attr",
+              "arg": "aria-label",
+              "text": "\n  aria-label=\"Period\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "onChange",
+              "text": "\n  onChange={fn()}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "presets",
+              "text": "\n  presets={[\n    { label: \"Last 1 hour\", getRange: () => last(HOUR), isRelative: true },\n    { label: \"Last 24 hours\", getRange: () => last(DAY), isRelative: true },\n    { label: \"Last 7 days\", getRange: () => last(7 * DAY), isRelative: true },\n    { label: \"Last 30 days\", getRange: () => last(30 * DAY), isRelative: true },\n  ]}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "showTime",
+              "text": "\n  showTime",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": "\n  size=\"sm\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "isCompactLabel",
+              "text": "\n  isCompactLabel",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "max",
+              "text": "\n  max={now()}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "maxDuration",
+              "text": "\n  maxDuration={7 * DAY}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "aria-label",
+                "onChange",
+                "presets",
+                "showTime",
+                "size",
+                "isCompactLabel",
+                "max",
+                "maxDuration"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n/>;"
+          ],
+          "description": "Small, for a card header: a relative preset shows its label instead of\nthe dates.",
+          "warning": "Incomplete snippet: `last`, `HOUR`, `DAY`, `now` could not be resolved statically."
+        },
+        "components-datetimerangeinput--sizes": {
+          "id": "components-datetimerangeinput--sizes",
+          "name": "Sizes",
+          "snippet": "const Sizes = (args) => (\n  <div style={{ display: \"grid\", gap: 12, justifyItems: \"start\" }}>\n    {([\"sm\", \"md\"] as const).map((size) => (\n      <DateTimeRangeInput\n        key={size}\n        {...args}\n        aria-label={`Period (${size})`}\n        size={size}\n        showTime\n        defaultValue={last(DAY)}\n      />\n    ))}\n  </div>\n);",
+          "template": [
+            "const Sizes = (args) => (\n  <div style={{ display: \"grid\", gap: 12, justifyItems: \"start\" }}>\n    {([\"sm\", \"md\"] as const).map((size) => (\n      <DateTimeRangeInput\n        key={size}\n        {...args}\n        aria-label={`Period (${size})`}\n        size={size}\n        showTime\n        defaultValue={last(DAY)}\n      />\n    ))}\n  </div>\n);"
+          ],
+          "description": "The two sizes."
+        },
+        "components-datetimerangeinput--statuses": {
+          "id": "components-datetimerangeinput--statuses",
+          "name": "Statuses",
+          "snippet": "const Statuses = (args) => (\n  <StatusesDemo\n    render={(status) => (\n      <DateTimeRangeInput\n        {...args}\n        aria-label={`Period (${status})`}\n        status={status}\n      />\n    )}\n  />\n);",
+          "template": [
+            "const Statuses = (args) => (\n  <StatusesDemo\n    render={(status) => (\n      <DateTimeRangeInput\n        {...args}\n        aria-label={`Period (${status})`}\n        status={status}\n      />\n    )}\n  />\n);"
+          ],
+          "description": "A border status, with no message: the message belongs to `Form.Item`."
+        },
+        "components-datetimerangeinput--disabled": {
+          "id": "components-datetimerangeinput--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = () => (\n  <DateTimeRangeInput\n    aria-label=\"Period\"\n    onChange={fn()}\n    isDisabled\n    showTime\n    defaultValue={last(DAY)}\n  />\n);",
+          "template": [
+            "const Disabled = () => (\n  <DateTimeRangeInput",
+            {
+              "kind": "attr",
+              "arg": "aria-label",
+              "text": "\n    aria-label=\"Period\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onChange",
+              "text": "\n    onChange={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "isDisabled",
+              "text": "\n    isDisabled",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "showTime",
+              "text": "\n    showTime",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": "\n    defaultValue={last(DAY)}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "aria-label",
+                "onChange",
+                "isDisabled",
+                "showTime",
+                "defaultValue"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "warning": "Incomplete snippet: `last`, `DAY` could not be resolved statically."
+        },
+        "components-datetimerangeinput--in-form-item": {
+          "id": "components-datetimerangeinput--in-form-item",
+          "name": "In Form Item",
+          "snippet": "const InFormItem = () => (\n  <FormItemDemo label=\"Period\">\n    <DateTimeRangeInput presets={PRESETS} showTime />\n  </FormItemDemo>\n);",
+          "template": [
+            "const InFormItem = () => (\n  <FormItemDemo label=\"Period\">\n    <DateTimeRangeInput presets={PRESETS} showTime />\n  </FormItemDemo>\n);"
+          ],
+          "description": "Inside a `Form.Item`: the item's label names it, a required rule checks it."
+        },
+        "components-datetimerangeinput--in-form-item-with-value": {
+          "id": "components-datetimerangeinput--in-form-item-with-value",
+          "name": "In Form Item With Value",
+          "snippet": "const InFormItemWithValue = () => (\n  <FormItemDemo label=\"Period\" initialValue={last(DAY)}>\n    <DateTimeRangeInput presets={PRESETS} showTime />\n  </FormItemDemo>\n);",
+          "template": [
+            "const InFormItemWithValue = () => (\n  <FormItemDemo label=\"Period\" initialValue={last(DAY)}>\n    <DateTimeRangeInput presets={PRESETS} showTime />\n  </FormItemDemo>\n);"
+          ],
+          "description": "Inside a `Form.Item`, starting from the form's `initialValues`."
+        },
+        "components-datetimerangeinput--form-disabled": {
+          "id": "components-datetimerangeinput--form-disabled",
+          "name": "Form Disabled",
+          "snippet": "const FormDisabled = () => (\n  <FormItemDemo label=\"Period\" disabled initialValue={last(DAY)}>\n    <DateTimeRangeInput showTime />\n  </FormItemDemo>\n);",
+          "template": [
+            "const FormDisabled = () => (\n  <FormItemDemo label=\"Period\" disabled initialValue={last(DAY)}>\n    <DateTimeRangeInput showTime />\n  </FormItemDemo>\n);"
+          ],
+          "description": "Inside a disabled form."
+        },
+        "components-datetimerangeinput--time-range": {
+          "id": "components-datetimerangeinput--time-range",
+          "name": "Time Range",
+          "snippet": "const TimeRange = () => <ControlledTimeRange />;",
+          "template": [
+            "const TimeRange = () => <ControlledTimeRange />;"
+          ],
+          "description": "`TimeRangeInput`, the time-only sibling (antd's `TimePicker.RangePicker`):\nhour and minute columns and a confirm button, no calendar. While the end\nis edited, times not after the start are greyed."
+        },
+        "components-datetimerangeinput--time-range-12-hour": {
+          "id": "components-datetimerangeinput--time-range-12-hour",
+          "name": "Time Range 12 Hour",
+          "snippet": "const TimeRange12Hour = () => <ControlledTimeRange hourFormat=\"12h\" />;",
+          "template": [
+            "const TimeRange12Hour = () => <ControlledTimeRange hourFormat=\"12h\" />;"
+          ],
+          "description": "`TimeRangeInput` on a 12-hour clock, with an AM / PM column."
+        },
+        "components-datetimerangeinput--time-range-in-form-item": {
+          "id": "components-datetimerangeinput--time-range-in-form-item",
+          "name": "Time Range In Form Item",
+          "snippet": "const TimeRangeInFormItem = () => (\n  <FormItemDemo label=\"Working hours\">\n    <TimeRangeInput />\n  </FormItemDemo>\n);",
+          "template": [
+            "const TimeRangeInFormItem = () => (\n  <FormItemDemo label=\"Working hours\">\n    <TimeRangeInput />\n  </FormItemDemo>\n);"
+          ],
+          "description": "`TimeRangeInput` inside a `Form.Item`."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

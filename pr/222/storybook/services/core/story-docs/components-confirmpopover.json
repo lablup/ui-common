@@ -1,0 +1,443 @@
+{
+  "components": {
+    "components-confirmpopover": {
+      "id": "components-confirmpopover",
+      "name": "ConfirmPopover",
+      "path": "./src/components/ConfirmPopover/ConfirmPopover.stories.tsx",
+      "import": "import { Button, ConfirmPopover, Icon } from '@lablup/ui-common';\nimport { fn } from 'storybook/test';",
+      "stories": {
+        "components-confirmpopover--default": {
+          "id": "components-confirmpopover--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <ConfirmPopover\n    title=\"Deactivate this key?\"\n    description=\"It can be restored later.\"\n    actionLabel=\"Deactivate\"\n    onAction={fn()}\n    onCancel={fn()}\n    onOpenChange={fn()}\n  >\n    <Button label=\"Deactivate\" />\n  </ConfirmPopover>\n);",
+          "template": [
+            "const Default = () => (\n  <ConfirmPopover",
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": "\n    title=\"Deactivate this key?\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "description",
+              "text": "\n    description=\"It can be restored later.\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "actionLabel",
+              "text": "\n    actionLabel=\"Deactivate\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onAction",
+              "text": "\n    onAction={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onCancel",
+              "text": "\n    onCancel={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onOpenChange",
+              "text": "\n    onOpenChange={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "title",
+                "description",
+                "actionLabel",
+                "onAction",
+                "onCancel",
+                "onOpenChange",
+                "children"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  >",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    <Button label=\"Deactivate\" />",
+              "space": "\n    "
+            },
+            "\n  </ConfirmPopover>\n);"
+          ]
+        },
+        "components-confirmpopover--destructive": {
+          "id": "components-confirmpopover--destructive",
+          "name": "Destructive",
+          "snippet": "const Destructive = () => (\n  <ConfirmPopover\n    title=\"Deactivate this key?\"\n    description=\"It can be restored later.\"\n    actionLabel=\"Deactivate\"\n    onAction={fn()}\n    onCancel={fn()}\n    onOpenChange={fn()}\n    actionVariant=\"destructive\"\n  >\n    <Button label=\"Deactivate\" />\n  </ConfirmPopover>\n);",
+          "template": [
+            "const Destructive = () => (\n  <ConfirmPopover",
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": "\n    title=\"Deactivate this key?\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "description",
+              "text": "\n    description=\"It can be restored later.\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "actionLabel",
+              "text": "\n    actionLabel=\"Deactivate\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onAction",
+              "text": "\n    onAction={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onCancel",
+              "text": "\n    onCancel={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onOpenChange",
+              "text": "\n    onOpenChange={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "actionVariant",
+              "text": "\n    actionVariant=\"destructive\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "title",
+                "description",
+                "actionLabel",
+                "onAction",
+                "onCancel",
+                "onOpenChange",
+                "actionVariant",
+                "children"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  >",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    <Button label=\"Deactivate\" />",
+              "space": "\n    "
+            },
+            "\n  </ConfirmPopover>\n);"
+          ]
+        },
+        "components-confirmpopover--with-icon": {
+          "id": "components-confirmpopover--with-icon",
+          "name": "With Icon",
+          "snippet": "const WithIcon = () => (\n  <ConfirmPopover\n    title=\"Deactivate this key?\"\n    description=\"It can be restored later.\"\n    actionLabel=\"Deactivate\"\n    onAction={fn()}\n    onCancel={fn()}\n    onOpenChange={fn()}\n    icon={<Icon icon=\"warning\" size=\"sm\" />}\n  >\n    <Button label=\"Deactivate\" />\n  </ConfirmPopover>\n);",
+          "template": [
+            "const WithIcon = () => (\n  <ConfirmPopover",
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": "\n    title=\"Deactivate this key?\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "description",
+              "text": "\n    description=\"It can be restored later.\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "actionLabel",
+              "text": "\n    actionLabel=\"Deactivate\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onAction",
+              "text": "\n    onAction={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onCancel",
+              "text": "\n    onCancel={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onOpenChange",
+              "text": "\n    onOpenChange={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "icon",
+              "text": "\n    icon={<Icon icon=\"warning\" size=\"sm\" />}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "title",
+                "description",
+                "actionLabel",
+                "onAction",
+                "onCancel",
+                "onOpenChange",
+                "icon",
+                "children"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  >",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    <Button label=\"Deactivate\" />",
+              "space": "\n    "
+            },
+            "\n  </ConfirmPopover>\n);"
+          ]
+        },
+        "components-confirmpopover--title-only": {
+          "id": "components-confirmpopover--title-only",
+          "name": "Title Only",
+          "snippet": "const TitleOnly = () => (\n  <ConfirmPopover\n    title=\"Reset the form?\"\n    description={undefined}\n    actionLabel=\"Reset\"\n    onAction={fn()}\n    onCancel={fn()}\n    onOpenChange={fn()}\n  >\n    <Button label=\"Reset\" variant=\"secondary\" />\n  </ConfirmPopover>\n);",
+          "template": [
+            "const TitleOnly = () => (\n  <ConfirmPopover",
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": "\n    title=\"Reset the form?\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "description",
+              "text": "\n    description={undefined}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "actionLabel",
+              "text": "\n    actionLabel=\"Reset\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onAction",
+              "text": "\n    onAction={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onCancel",
+              "text": "\n    onCancel={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onOpenChange",
+              "text": "\n    onOpenChange={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "title",
+                "description",
+                "actionLabel",
+                "onAction",
+                "onCancel",
+                "onOpenChange",
+                "children"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  >",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    <Button label=\"Reset\" variant=\"secondary\" />",
+              "space": "\n    "
+            },
+            "\n  </ConfirmPopover>\n);"
+          ]
+        },
+        "components-confirmpopover--pending-action": {
+          "id": "components-confirmpopover--pending-action",
+          "name": "Pending Action",
+          "snippet": "const PendingAction = () => (\n  <ConfirmPopover\n    title=\"Deactivate this key?\"\n    description=\"It can be restored later.\"\n    actionLabel=\"Deactivate\"\n    onAction={fn(() => new Promise<void>((resolve) => setTimeout(resolve, 1500)))}\n    onCancel={fn()}\n    onOpenChange={fn()}\n  >\n    <Button label=\"Deactivate\" />\n  </ConfirmPopover>\n);",
+          "template": [
+            "const PendingAction = () => (\n  <ConfirmPopover",
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": "\n    title=\"Deactivate this key?\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "description",
+              "text": "\n    description=\"It can be restored later.\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "actionLabel",
+              "text": "\n    actionLabel=\"Deactivate\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onAction",
+              "text": "\n    onAction={fn(() => new Promise<void>((resolve) => setTimeout(resolve, 1500)))}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onCancel",
+              "text": "\n    onCancel={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onOpenChange",
+              "text": "\n    onOpenChange={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "title",
+                "description",
+                "actionLabel",
+                "onAction",
+                "onCancel",
+                "onOpenChange",
+                "children"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  >",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    <Button label=\"Deactivate\" />",
+              "space": "\n    "
+            },
+            "\n  </ConfirmPopover>\n);"
+          ],
+          "description": "A returned promise keeps the popover open, and the button pending, until it settles."
+        },
+        "components-confirmpopover--action-disabled": {
+          "id": "components-confirmpopover--action-disabled",
+          "name": "Action Disabled",
+          "snippet": "const ActionDisabled = () => (\n  <ConfirmPopover\n    title=\"Deactivate this key?\"\n    description=\"It can be restored later.\"\n    actionLabel=\"Deactivate\"\n    onAction={fn()}\n    onCancel={fn()}\n    onOpenChange={fn()}\n    isActionDisabled\n  >\n    <Button label=\"Deactivate\" />\n  </ConfirmPopover>\n);",
+          "template": [
+            "const ActionDisabled = () => (\n  <ConfirmPopover",
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": "\n    title=\"Deactivate this key?\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "description",
+              "text": "\n    description=\"It can be restored later.\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "actionLabel",
+              "text": "\n    actionLabel=\"Deactivate\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onAction",
+              "text": "\n    onAction={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onCancel",
+              "text": "\n    onCancel={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onOpenChange",
+              "text": "\n    onOpenChange={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "isActionDisabled",
+              "text": "\n    isActionDisabled",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "title",
+                "description",
+                "actionLabel",
+                "onAction",
+                "onCancel",
+                "onOpenChange",
+                "isActionDisabled",
+                "children"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  >",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    <Button label=\"Deactivate\" />",
+              "space": "\n    "
+            },
+            "\n  </ConfirmPopover>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}
