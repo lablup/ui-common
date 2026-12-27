@@ -5,6 +5,11 @@ Versioning follows the policy in [CONTRIBUTING.md](CONTRIBUTING.md#versioning).
 
 ## [Unreleased]
 
+### Fixed
+
+- **CLI** (#198): the generated agent block describes how to remove its own
+  UI-COMMON markers, rather than Astryx's markers and removal command.
+
 ## [0.3.2] - 2026-12-25 (Astryx 0.7.26)
 
 ### Added
