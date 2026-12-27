@@ -172,6 +172,14 @@ export function transformBlock(astryxBlock, ctx) {
   // Markers.
   lines = lines.filter((l) => l !== ASTRYX_START && l !== ASTRYX_END);
 
+  // Astryx's project-level --remove-agents command removes ASTRYX blocks,
+  // not ours. Keep the removal instruction in terms of our own markers.
+  lines = lines.map((l) =>
+    l.startsWith("To remove this block,") && l.includes("ASTRYX:START to ASTRYX:END")
+      ? "To remove this block from a file, delete everything from UI-COMMON:START to UI-COMMON:END, including both markers."
+      : l,
+  );
+
   // Header.
   lines = lines.map((l) => {
     const header = /^Astryx v(\S+) · (\S+) components$/.exec(l);
