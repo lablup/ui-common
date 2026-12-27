@@ -228,6 +228,8 @@ describe("agents", { timeout: 60_000 }, () => {
     "",
     "INTEGRATIONS:",
     "- `@lablup/ui-common`: Use Modal, not Dialog.",
+    "",
+    "To remove this block, run `astryx init --remove-agents`, which removes it from the agent files at the project root and in the folder you run it in; from any other file it leaves, delete everything from ASTRYX:START to ASTRYX:END.",
     "<!-- ASTRYX:END -->",
   ].join("\n");
 
@@ -241,6 +243,10 @@ describe("agents", { timeout: 60_000 }, () => {
     expect(block.startsWith(MARKER_START)).toBe(true);
     expect(block.endsWith(MARKER_END)).toBe(true);
     expect(block).not.toContain("ASTRYX:");
+    expect(block).toContain(
+      "To remove this block from a file, delete everything from UI-COMMON:START to UI-COMMON:END, including both markers.",
+    );
+    expect(block).not.toContain("--remove-agents");
     expect(block).not.toContain("@astryxdesign/core");
     expect(block).toContain(
       "@lablup/ui-common v0.2.0 · Astryx v0.6.2 · 164 components",
@@ -291,6 +297,11 @@ describe("agents", { timeout: 60_000 }, () => {
     const written = readFileSync(join(dir, "AGENTS.md"), "utf8");
     expect(written.startsWith("# Agents\n\nProject rules stay.\n")).toBe(true);
     expect(written).toContain(MARKER_START);
+    expect(written).toContain(
+      "To remove this block from a file, delete everything from UI-COMMON:START to UI-COMMON:END, including both markers.",
+    );
+    expect(written).not.toContain("ASTRYX:START to ASTRYX:END");
+    expect(written).not.toContain("--remove-agents");
     expect(written).toContain("CLI: run every command as `npx ui-common <cmd>`");
 
     expect(run(["agents", "--check"], dir).code).toBe(0);
