@@ -1,0 +1,105 @@
+{
+  "components": {
+    "components-pagelayout": {
+      "id": "components-pagelayout",
+      "name": "PageLayout",
+      "path": "./src/components/PageLayout/PageLayout.stories.tsx",
+      "import": "import { Button, PageHeader, PageLayout, StatCard } from '@lablup/ui-common';",
+      "stories": {
+        "components-pagelayout--default": {
+          "id": "components-pagelayout--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <PageLayout>\n    <>\n      <PageHeader\n        title=\"Dashboard\"\n        description=\"An overview of the resources in this project.\"\n        actions={<Button variant=\"primary\" label=\"New project\" />}\n      />\n      <div\n        style={{\n          display: \"grid\",\n          gap: 12,\n          gridTemplateColumns: \"repeat(auto-fill, minmax(200px, 1fr))\",\n        }}\n      >\n        <StatCard label=\"Active sessions\" value={1284} />\n        <StatCard label=\"Running jobs\" value={42} />\n        <StatCard label=\"Storage used\" value={3.2} valueSuffix=\"TiB\" />\n        <StatCard label=\"Members\" value={18} />\n      </div>\n    </>\n  </PageLayout>\n);",
+          "template": [
+            "const Default = () => (\n  <PageLayout",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    <>\n      <PageHeader\n        title=\"Dashboard\"\n        description=\"An overview of the resources in this project.\"\n        actions={<Button variant=\"primary\" label=\"New project\" />}\n      />\n      <div\n        style={{\n          display: \"grid\",\n          gap: 12,\n          gridTemplateColumns: \"repeat(auto-fill, minmax(200px, 1fr))\",\n        }}\n      >\n        <StatCard label=\"Active sessions\" value={1284} />\n        <StatCard label=\"Running jobs\" value={42} />\n        <StatCard label=\"Storage used\" value={3.2} valueSuffix=\"TiB\" />\n        <StatCard label=\"Members\" value={18} />\n      </div>\n    </>",
+              "space": "\n    "
+            },
+            "\n  </PageLayout>\n);"
+          ]
+        },
+        "components-pagelayout--wide": {
+          "id": "components-pagelayout--wide",
+          "name": "Wide",
+          "snippet": "const Wide = () => (\n  <PageLayout variant=\"wide\">\n    <>\n      <PageHeader\n        title=\"Dashboard\"\n        description=\"An overview of the resources in this project.\"\n        actions={<Button variant=\"primary\" label=\"New project\" />}\n      />\n      <div\n        style={{\n          display: \"grid\",\n          gap: 12,\n          gridTemplateColumns: \"repeat(auto-fill, minmax(200px, 1fr))\",\n        }}\n      >\n        <StatCard label=\"Active sessions\" value={1284} />\n        <StatCard label=\"Running jobs\" value={42} />\n        <StatCard label=\"Storage used\" value={3.2} valueSuffix=\"TiB\" />\n        <StatCard label=\"Members\" value={18} />\n      </div>\n    </>\n  </PageLayout>\n);",
+          "template": [
+            "const Wide = () => (\n  <PageLayout",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"wide\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    <>\n      <PageHeader\n        title=\"Dashboard\"\n        description=\"An overview of the resources in this project.\"\n        actions={<Button variant=\"primary\" label=\"New project\" />}\n      />\n      <div\n        style={{\n          display: \"grid\",\n          gap: 12,\n          gridTemplateColumns: \"repeat(auto-fill, minmax(200px, 1fr))\",\n        }}\n      >\n        <StatCard label=\"Active sessions\" value={1284} />\n        <StatCard label=\"Running jobs\" value={42} />\n        <StatCard label=\"Storage used\" value={3.2} valueSuffix=\"TiB\" />\n        <StatCard label=\"Members\" value={18} />\n      </div>\n    </>",
+              "space": "\n    "
+            },
+            "\n  </PageLayout>\n);"
+          ]
+        },
+        "components-pagelayout--full": {
+          "id": "components-pagelayout--full",
+          "name": "Full",
+          "snippet": "const Full = () => (\n  <PageLayout variant=\"full\">\n    <>\n      <PageHeader\n        title=\"Dashboard\"\n        description=\"An overview of the resources in this project.\"\n        actions={<Button variant=\"primary\" label=\"New project\" />}\n      />\n      <div\n        style={{\n          display: \"grid\",\n          gap: 12,\n          gridTemplateColumns: \"repeat(auto-fill, minmax(200px, 1fr))\",\n        }}\n      >\n        <StatCard label=\"Active sessions\" value={1284} />\n        <StatCard label=\"Running jobs\" value={42} />\n        <StatCard label=\"Storage used\" value={3.2} valueSuffix=\"TiB\" />\n        <StatCard label=\"Members\" value={18} />\n      </div>\n    </>\n  </PageLayout>\n);",
+          "template": [
+            "const Full = () => (\n  <PageLayout",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"full\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    <>\n      <PageHeader\n        title=\"Dashboard\"\n        description=\"An overview of the resources in this project.\"\n        actions={<Button variant=\"primary\" label=\"New project\" />}\n      />\n      <div\n        style={{\n          display: \"grid\",\n          gap: 12,\n          gridTemplateColumns: \"repeat(auto-fill, minmax(200px, 1fr))\",\n        }}\n      >\n        <StatCard label=\"Active sessions\" value={1284} />\n        <StatCard label=\"Running jobs\" value={42} />\n        <StatCard label=\"Storage used\" value={3.2} valueSuffix=\"TiB\" />\n        <StatCard label=\"Members\" value={18} />\n      </div>\n    </>",
+              "space": "\n    "
+            },
+            "\n  </PageLayout>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

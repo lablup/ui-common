@@ -1,0 +1,557 @@
+{
+  "components": {
+    "components-unitgrid": {
+      "id": "components-unitgrid",
+      "path": "./src/components/UnitGrid/UnitGrid.stories.tsx",
+      "name": "UnitGrid",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "UnitGrid",
+        "exportName": "UnitGrid",
+        "filePath": "src/components/UnitGrid/UnitGrid.tsx",
+        "props": {
+          "groups": {
+            "name": "groups",
+            "required": true,
+            "type": {
+              "name": "UnitGridGroup[]",
+              "element": {
+                "name": "UnitGridGroup"
+              }
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "UnitGridProps",
+              "fileName": "src/components/UnitGrid/UnitGrid.tsx"
+            },
+            "declarations": [
+              {
+                "name": "UnitGridProps",
+                "fileName": "src/components/UnitGrid/UnitGrid.tsx"
+              }
+            ]
+          },
+          "layout": {
+            "name": "layout",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"serpentine\" | \"wordwrap\"",
+              "value": [
+                {
+                  "value": "\"serpentine\""
+                },
+                {
+                  "value": "\"wordwrap\""
+                }
+              ]
+            },
+            "description": "How groups flow along the lattice.",
+            "defaultValue": {
+              "value": "\"serpentine\""
+            },
+            "parent": {
+              "name": "UnitGridProps",
+              "fileName": "src/components/UnitGrid/UnitGrid.tsx"
+            },
+            "declarations": [
+              {
+                "name": "UnitGridProps",
+                "fileName": "src/components/UnitGrid/UnitGrid.tsx"
+              }
+            ]
+          },
+          "groupPalette": {
+            "name": "groupPalette",
+            "required": false,
+            "type": {
+              "name": "string[]",
+              "element": {
+                "name": "string"
+              }
+            },
+            "description": "Group hues, cycled in flow order.",
+            "defaultValue": {
+              "value": "the seven --unit-grid-group-N hues"
+            },
+            "parent": {
+              "name": "UnitGridProps",
+              "fileName": "src/components/UnitGrid/UnitGrid.tsx"
+            },
+            "declarations": [
+              {
+                "name": "UnitGridProps",
+                "fileName": "src/components/UnitGrid/UnitGrid.tsx"
+              }
+            ]
+          },
+          "hueOverrides": {
+            "name": "hueOverrides",
+            "required": false,
+            "type": {
+              "name": "Record<string, number>"
+            },
+            "description": "Controlled palette-index overrides, keyed by group key.",
+            "defaultValue": null,
+            "parent": {
+              "name": "UnitGridProps",
+              "fileName": "src/components/UnitGrid/UnitGrid.tsx"
+            },
+            "declarations": [
+              {
+                "name": "UnitGridProps",
+                "fileName": "src/components/UnitGrid/UnitGrid.tsx"
+              }
+            ]
+          },
+          "onHueOverrideChange": {
+            "name": "onHueOverrideChange",
+            "required": false,
+            "type": {
+              "name": "(key: string, paletteIndex: number) => void"
+            },
+            "description": "Shows the palette picker in the hover card.",
+            "defaultValue": null,
+            "parent": {
+              "name": "UnitGridProps",
+              "fileName": "src/components/UnitGrid/UnitGrid.tsx"
+            },
+            "declarations": [
+              {
+                "name": "UnitGridProps",
+                "fileName": "src/components/UnitGrid/UnitGrid.tsx"
+              }
+            ]
+          },
+          "legendItems": {
+            "name": "legendItems",
+            "required": false,
+            "type": {
+              "name": "UnitGridLegendItem[]",
+              "element": {
+                "name": "UnitGridLegendItem"
+              }
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "UnitGridProps",
+              "fileName": "src/components/UnitGrid/UnitGrid.tsx"
+            },
+            "declarations": [
+              {
+                "name": "UnitGridProps",
+                "fileName": "src/components/UnitGrid/UnitGrid.tsx"
+              }
+            ]
+          },
+          "renderGroupPopover": {
+            "name": "renderGroupPopover",
+            "required": false,
+            "type": {
+              "name": "(group: UnitGridGroup, context: { hue: string; closePopover: () => void; }) => ReactNode"
+            },
+            "description": "The hover card body for a group.",
+            "defaultValue": null,
+            "parent": {
+              "name": "UnitGridProps",
+              "fileName": "src/components/UnitGrid/UnitGrid.tsx"
+            },
+            "declarations": [
+              {
+                "name": "UnitGridProps",
+                "fileName": "src/components/UnitGrid/UnitGrid.tsx"
+              }
+            ]
+          },
+          "onClickGroup": {
+            "name": "onClickGroup",
+            "required": false,
+            "type": {
+              "name": "(key: string) => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "UnitGridProps",
+              "fileName": "src/components/UnitGrid/UnitGrid.tsx"
+            },
+            "declarations": [
+              {
+                "name": "UnitGridProps",
+                "fileName": "src/components/UnitGrid/UnitGrid.tsx"
+              }
+            ]
+          },
+          "emptyFallback": {
+            "name": "emptyFallback",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Rendered instead of the grid when no group has a unit.",
+            "defaultValue": null,
+            "parent": {
+              "name": "UnitGridProps",
+              "fileName": "src/components/UnitGrid/UnitGrid.tsx"
+            },
+            "declarations": [
+              {
+                "name": "UnitGridProps",
+                "fileName": "src/components/UnitGrid/UnitGrid.tsx"
+              }
+            ]
+          },
+          "maxUnitsPerGroup": {
+            "name": "maxUnitsPerGroup",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Units drawn per group at most.",
+            "defaultValue": {
+              "value": "256"
+            },
+            "parent": {
+              "name": "UnitGridProps",
+              "fileName": "src/components/UnitGrid/UnitGrid.tsx"
+            },
+            "declarations": [
+              {
+                "name": "UnitGridProps",
+                "fileName": "src/components/UnitGrid/UnitGrid.tsx"
+              }
+            ]
+          },
+          "columns": {
+            "name": "columns",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Fixed lattice column count. Without it the count follows the measured\nwidth (ResizeObserver); pass it for fixed layouts and in jsdom.",
+            "defaultValue": null,
+            "parent": {
+              "name": "UnitGridProps",
+              "fileName": "src/components/UnitGrid/UnitGrid.tsx"
+            },
+            "declarations": [
+              {
+                "name": "UnitGridProps",
+                "fileName": "src/components/UnitGrid/UnitGrid.tsx"
+              }
+            ]
+          },
+          "changeGroupColorLabel": {
+            "name": "changeGroupColorLabel",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "the catalog's uic.UnitGrid.changeGroupColor (\"Change group color\")"
+            },
+            "parent": {
+              "name": "UnitGridProps",
+              "fileName": "src/components/UnitGrid/UnitGrid.tsx"
+            },
+            "declarations": [
+              {
+                "name": "UnitGridProps",
+                "fileName": "src/components/UnitGrid/UnitGrid.tsx"
+              }
+            ]
+          },
+          "colorSwatchLabel": {
+            "name": "colorSwatchLabel",
+            "required": false,
+            "type": {
+              "name": "(index: number) => string"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "the catalog's uic.UnitGrid.useColor (\"Use color {index}\")"
+            },
+            "parent": {
+              "name": "UnitGridProps",
+              "fileName": "src/components/UnitGrid/UnitGrid.tsx"
+            },
+            "declarations": [
+              {
+                "name": "UnitGridProps",
+                "fileName": "src/components/UnitGrid/UnitGrid.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "subcomponents": {
+        "UnitGridSkeleton": {
+          "name": "UnitGridSkeleton",
+          "path": "./src/components/UnitGrid/UnitGridSkeleton.tsx",
+          "import": "import { UnitGridSkeleton } from '@lablup/ui-common';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "UnitGridSkeleton",
+            "exportName": "UnitGridSkeleton",
+            "filePath": "src/components/UnitGrid/UnitGridSkeleton.tsx",
+            "props": {
+              "rows": {
+                "name": "rows",
+                "required": false,
+                "type": {
+                  "name": "number"
+                },
+                "description": "Lattice rows, two blocks each.",
+                "defaultValue": {
+                  "value": "3"
+                },
+                "parent": {
+                  "name": "UnitGridSkeletonProps",
+                  "fileName": "src/components/UnitGrid/UnitGridSkeleton.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "UnitGridSkeletonProps",
+                    "fileName": "src/components/UnitGrid/UnitGridSkeleton.tsx"
+                  }
+                ]
+              }
+            }
+          },
+          "argTypes": {
+            "rows": {
+              "name": "rows",
+              "description": "Lattice rows, two blocks each.",
+              "type": {
+                "required": false,
+                "name": "number"
+              },
+              "table": {
+                "type": {
+                  "summary": "number"
+                },
+                "defaultValue": {
+                  "summary": "3"
+                }
+              }
+            }
+          }
+        }
+      },
+      "argTypes": {
+        "groups": {
+          "name": "groups",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "UnitGridGroup[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "UnitGridGroup"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "UnitGridGroup[]"
+            }
+          }
+        },
+        "layout": {
+          "name": "layout",
+          "description": "How groups flow along the lattice.",
+          "type": {
+            "required": false,
+            "raw": "\"serpentine\" | \"wordwrap\"",
+            "name": "enum",
+            "value": [
+              "serpentine",
+              "wordwrap"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"serpentine\" | \"wordwrap\""
+            },
+            "defaultValue": {
+              "summary": "\"serpentine\""
+            }
+          }
+        },
+        "groupPalette": {
+          "name": "groupPalette",
+          "description": "Group hues, cycled in flow order.",
+          "type": {
+            "required": false,
+            "raw": "string[]",
+            "name": "array",
+            "value": {
+              "name": "string"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "string[]"
+            },
+            "defaultValue": {
+              "summary": "the seven --unit-grid-group-N hues"
+            }
+          }
+        },
+        "hueOverrides": {
+          "name": "hueOverrides",
+          "description": "Controlled palette-index overrides, keyed by group key.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "Record<string, number>"
+          },
+          "table": {
+            "type": {
+              "summary": "Record<string, number>"
+            }
+          }
+        },
+        "onHueOverrideChange": {
+          "name": "onHueOverrideChange",
+          "description": "Shows the palette picker in the hover card.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(key: string, paletteIndex: number) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(key: string, paletteIndex: number) => void"
+            }
+          }
+        },
+        "legendItems": {
+          "name": "legendItems",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "UnitGridLegendItem[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "UnitGridLegendItem"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "UnitGridLegendItem[]"
+            }
+          }
+        },
+        "renderGroupPopover": {
+          "name": "renderGroupPopover",
+          "description": "The hover card body for a group.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(group: UnitGridGroup, context: { hue: string; closePopover: () => void; }) => ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "(group: UnitGridGroup, context: { hue: string; closePopover: () => void; }) => ReactNode"
+            }
+          }
+        },
+        "onClickGroup": {
+          "name": "onClickGroup",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(key: string) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(key: string) => void"
+            }
+          }
+        },
+        "emptyFallback": {
+          "name": "emptyFallback",
+          "description": "Rendered instead of the grid when no group has a unit.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "maxUnitsPerGroup": {
+          "name": "maxUnitsPerGroup",
+          "description": "Units drawn per group at most.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "256"
+            }
+          }
+        },
+        "columns": {
+          "name": "columns",
+          "description": "Fixed lattice column count. Without it the count follows the measured\nwidth (ResizeObserver); pass it for fixed layouts and in jsdom.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "changeGroupColorLabel": {
+          "name": "changeGroupColorLabel",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "the catalog's uic.UnitGrid.changeGroupColor (\"Change group color\")"
+            }
+          }
+        },
+        "colorSwatchLabel": {
+          "name": "colorSwatchLabel",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(index: number) => string"
+          },
+          "table": {
+            "type": {
+              "summary": "(index: number) => string"
+            },
+            "defaultValue": {
+              "summary": "the catalog's uic.UnitGrid.useColor (\"Use color {index}\")"
+            }
+          }
+        }
+      }
+    }
+  }
+}

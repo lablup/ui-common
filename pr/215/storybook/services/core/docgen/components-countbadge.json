@@ -1,0 +1,481 @@
+{
+  "components": {
+    "components-countbadge": {
+      "id": "components-countbadge",
+      "path": "./src/components/CountBadge/CountBadge.stories.tsx",
+      "name": "CountBadge",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "CountBadge",
+        "exportName": "CountBadge",
+        "filePath": "src/components/CountBadge/CountBadge.tsx",
+        "props": {
+          "count": {
+            "name": "count",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "The number, or node, shown in the overlay.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CountBadgeProps",
+              "fileName": "src/components/CountBadge/CountBadge.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CountBadgeProps",
+                "fileName": "src/components/CountBadge/CountBadge.tsx"
+              }
+            ]
+          },
+          "hasDot": {
+            "name": "hasDot",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Render a bare dot instead of the count.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "CountBadgeProps",
+              "fileName": "src/components/CountBadge/CountBadge.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CountBadgeProps",
+                "fileName": "src/components/CountBadge/CountBadge.tsx"
+              }
+            ]
+          },
+          "max": {
+            "name": "max",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "A numeric count above this renders as `${max}+`.",
+            "defaultValue": {
+              "value": "99"
+            },
+            "parent": {
+              "name": "CountBadgeProps",
+              "fileName": "src/components/CountBadge/CountBadge.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CountBadgeProps",
+                "fileName": "src/components/CountBadge/CountBadge.tsx"
+              }
+            ]
+          },
+          "isZeroShown": {
+            "name": "isZeroShown",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Keep the overlay when `count` is 0.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "CountBadgeProps",
+              "fileName": "src/components/CountBadge/CountBadge.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CountBadgeProps",
+                "fileName": "src/components/CountBadge/CountBadge.tsx"
+              }
+            ]
+          },
+          "offset": {
+            "name": "offset",
+            "required": false,
+            "type": {
+              "name": "[number, number]"
+            },
+            "description": "`[x, y]` pixel nudge of the overlay: +x moves it right, +y down.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CountBadgeProps",
+              "fileName": "src/components/CountBadge/CountBadge.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CountBadgeProps",
+                "fileName": "src/components/CountBadge/CountBadge.tsx"
+              }
+            ]
+          },
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"sm\" | \"md\"",
+              "value": [
+                {
+                  "value": "\"sm\""
+                },
+                {
+                  "value": "\"md\""
+                }
+              ]
+            },
+            "description": "`sm` is a denser pill for tab rails and table headers.",
+            "defaultValue": {
+              "value": "\"md\""
+            },
+            "parent": {
+              "name": "CountBadgeProps",
+              "fileName": "src/components/CountBadge/CountBadge.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CountBadgeProps",
+                "fileName": "src/components/CountBadge/CountBadge.tsx"
+              }
+            ]
+          },
+          "label": {
+            "name": "label",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Accessible name of the overlay, e.g. \"3 unread notifications\".",
+            "defaultValue": null,
+            "parent": {
+              "name": "CountBadgeProps",
+              "fileName": "src/components/CountBadge/CountBadge.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CountBadgeProps",
+                "fileName": "src/components/CountBadge/CountBadge.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "The element the overlay is anchored to.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CountBadgeProps",
+              "fileName": "src/components/CountBadge/CountBadge.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CountBadgeProps",
+                "fileName": "src/components/CountBadge/CountBadge.tsx"
+              }
+            ]
+          },
+          "ref": {
+            "name": "ref",
+            "required": false,
+            "type": {
+              "name": "Ref<HTMLSpanElement> | undefined"
+            },
+            "description": "Ref forwarded to the root element",
+            "defaultValue": null,
+            "parent": {
+              "name": "BadgeProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Badge/Badge.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "BadgeProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Badge/Badge.d.ts"
+              }
+            ]
+          },
+          "variant": {
+            "name": "variant",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"blue\" | \"cyan\" | \"error\" | \"gray\" | \"green\" | \"info\" | \"neutral\" | \"orange\" | \"pink\" | \"purple\" | \"red\" | \"success\" | \"teal\" | \"warning\" | \"yellow\"",
+              "value": [
+                {
+                  "value": "\"blue\""
+                },
+                {
+                  "value": "\"cyan\""
+                },
+                {
+                  "value": "\"error\""
+                },
+                {
+                  "value": "\"gray\""
+                },
+                {
+                  "value": "\"green\""
+                },
+                {
+                  "value": "\"info\""
+                },
+                {
+                  "value": "\"neutral\""
+                },
+                {
+                  "value": "\"orange\""
+                },
+                {
+                  "value": "\"pink\""
+                },
+                {
+                  "value": "\"purple\""
+                },
+                {
+                  "value": "\"red\""
+                },
+                {
+                  "value": "\"success\""
+                },
+                {
+                  "value": "\"teal\""
+                },
+                {
+                  "value": "\"warning\""
+                },
+                {
+                  "value": "\"yellow\""
+                }
+              ]
+            },
+            "description": "The visual style variant of the badge.",
+            "defaultValue": {
+              "value": "'neutral'"
+            },
+            "parent": {
+              "name": "BadgeProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Badge/Badge.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "BadgeProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Badge/Badge.d.ts"
+              }
+            ]
+          },
+          "xstyle": {
+            "name": "xstyle",
+            "required": false,
+            "type": {
+              "name": "StyleXStyles"
+            },
+            "description": "StyleX styles created via `stylex.create()`. Merged with the component's\nbase styles inside a single `stylex.props()` call for optimal deduplication.",
+            "defaultValue": null,
+            "parent": {
+              "name": "BaseProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/BaseProps.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "BaseProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/BaseProps.d.ts"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "count": {
+          "name": "count",
+          "description": "The number, or node, shown in the overlay.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "hasDot": {
+          "name": "hasDot",
+          "description": "Render a bare dot instead of the count.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "max": {
+          "name": "max",
+          "description": "A numeric count above this renders as `${max}+`.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "99"
+            }
+          }
+        },
+        "isZeroShown": {
+          "name": "isZeroShown",
+          "description": "Keep the overlay when `count` is 0.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "offset": {
+          "name": "offset",
+          "description": "`[x, y]` pixel nudge of the overlay: +x moves it right, +y down.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "[number, number]"
+          },
+          "table": {
+            "type": {
+              "summary": "[number, number]"
+            }
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "`sm` is a denser pill for tab rails and table headers.",
+          "type": {
+            "required": false,
+            "raw": "\"sm\" | \"md\"",
+            "name": "enum",
+            "value": [
+              "sm",
+              "md"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"sm\" | \"md\""
+            },
+            "defaultValue": {
+              "summary": "\"md\""
+            }
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "Accessible name of the overlay, e.g. \"3 unread notifications\".",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "The element the overlay is anchored to.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "ref": {
+          "name": "ref",
+          "description": "Ref forwarded to the root element",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "Ref<HTMLSpanElement> | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "Ref<HTMLSpanElement> | undefined"
+            }
+          }
+        },
+        "variant": {
+          "name": "variant",
+          "description": "The visual style variant of the badge.",
+          "type": {
+            "required": false,
+            "raw": "\"blue\" | \"cyan\" | \"error\" | \"gray\" | \"green\" | \"info\" | \"neutral\" | \"orange\" | \"pink\" | \"purple\" | \"red\" | \"success\" | \"teal\" | \"warning\" | \"yellow\"",
+            "name": "enum",
+            "value": [
+              "blue",
+              "cyan",
+              "error",
+              "gray",
+              "green",
+              "info",
+              "neutral",
+              "orange",
+              "pink",
+              "purple",
+              "red",
+              "success",
+              "teal",
+              "warning",
+              "yellow"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"blue\" | \"cyan\" | \"error\" | \"gray\" | \"green\" | \"info\" | \"neutral\" | \"orange\" | \"pink\" | \"purple\" | \"red\" | \"success\" | \"teal\" | \"warning\" | \"yellow\""
+            },
+            "defaultValue": {
+              "summary": "'neutral'"
+            }
+          }
+        },
+        "xstyle": {
+          "name": "xstyle",
+          "description": "StyleX styles created via `stylex.create()`. Merged with the component's\nbase styles inside a single `stylex.props()` call for optimal deduplication.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "StyleXStyles"
+          },
+          "table": {
+            "type": {
+              "summary": "StyleXStyles"
+            }
+          }
+        }
+      }
+    }
+  }
+}

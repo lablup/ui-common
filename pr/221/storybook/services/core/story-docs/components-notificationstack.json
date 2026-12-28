@@ -1,0 +1,183 @@
+{
+  "components": {
+    "components-notificationstack": {
+      "id": "components-notificationstack",
+      "name": "NotificationStack",
+      "path": "./src/components/NotificationStack/NotificationStack.stories.tsx",
+      "import": "import { NotificationItem, NotificationStack } from '@lablup/ui-common';\nimport { fn } from 'storybook/test';",
+      "stories": {
+        "components-notificationstack--default": {
+          "id": "components-notificationstack--default",
+          "name": "Default",
+          "snippet": "const Default = (args) => {\n  const [notifications, setNotifications] = useArgState(args.notifications);\n  const onClose = (key: Key) => {\n    args.onClose?.(key);\n    setNotifications((items) => items.filter((item) => item.key !== key));\n  };\n  return (\n    <NotificationStack notifications={notifications} onClose={onClose} />\n  );\n};",
+          "template": [
+            "const Default = (args) => {\n  const [notifications, setNotifications] = useArgState(args.notifications);\n  const onClose = (key: Key) => {\n    args.onClose?.(key);\n    setNotifications((items) => items.filter((item) => item.key !== key));\n  };\n  return (\n    <NotificationStack",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "notifications",
+                "onClose"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " notifications={notifications} onClose={onClose} />\n  );\n};"
+          ]
+        },
+        "components-notificationstack--statuses": {
+          "id": "components-notificationstack--statuses",
+          "name": "Statuses",
+          "snippet": "const Statuses = (args) => {\n  const [notifications, setNotifications] = useArgState(args.notifications);\n  const onClose = (key: Key) => {\n    args.onClose?.(key);\n    setNotifications((items) => items.filter((item) => item.key !== key));\n  };\n  return (\n    <NotificationStack notifications={notifications} onClose={onClose} />\n  );\n};",
+          "template": [
+            "const Statuses = (args) => {\n  const [notifications, setNotifications] = useArgState(args.notifications);\n  const onClose = (key: Key) => {\n    args.onClose?.(key);\n    setNotifications((items) => items.filter((item) => item.key !== key));\n  };\n  return (\n    <NotificationStack",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "notifications",
+                "onClose"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " notifications={notifications} onClose={onClose} />\n  );\n};"
+          ]
+        },
+        "components-notificationstack--progress": {
+          "id": "components-notificationstack--progress",
+          "name": "Progress",
+          "snippet": "const Progress = (args) => {\n  const [notifications, setNotifications] = useArgState(args.notifications);\n  const onClose = (key: Key) => {\n    args.onClose?.(key);\n    setNotifications((items) => items.filter((item) => item.key !== key));\n  };\n  return (\n    <NotificationStack notifications={notifications} onClose={onClose} />\n  );\n};",
+          "template": [
+            "const Progress = (args) => {\n  const [notifications, setNotifications] = useArgState(args.notifications);\n  const onClose = (key: Key) => {\n    args.onClose?.(key);\n    setNotifications((items) => items.filter((item) => item.key !== key));\n  };\n  return (\n    <NotificationStack",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "notifications",
+                "onClose"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " notifications={notifications} onClose={onClose} />\n  );\n};"
+          ]
+        },
+        "components-notificationstack--error-with-detail": {
+          "id": "components-notificationstack--error-with-detail",
+          "name": "Error With Detail",
+          "snippet": "const ErrorWithDetail = (args) => {\n  const [notifications, setNotifications] = useArgState(args.notifications);\n  const onClose = (key: Key) => {\n    args.onClose?.(key);\n    setNotifications((items) => items.filter((item) => item.key !== key));\n  };\n  return (\n    <NotificationStack notifications={notifications} onClose={onClose} />\n  );\n};",
+          "template": [
+            "const ErrorWithDetail = (args) => {\n  const [notifications, setNotifications] = useArgState(args.notifications);\n  const onClose = (key: Key) => {\n    args.onClose?.(key);\n    setNotifications((items) => items.filter((item) => item.key !== key));\n  };\n  return (\n    <NotificationStack",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "notifications",
+                "onClose"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " notifications={notifications} onClose={onClose} />\n  );\n};"
+          ],
+          "description": "An error notice opens its detail (`children`) up front."
+        },
+        "components-notificationstack--with-action": {
+          "id": "components-notificationstack--with-action",
+          "name": "With Action",
+          "snippet": "const WithAction = (args) => {\n  const [notifications, setNotifications] = useArgState(args.notifications);\n  const onClose = (key: Key) => {\n    args.onClose?.(key);\n    setNotifications((items) => items.filter((item) => item.key !== key));\n  };\n  return (\n    <NotificationStack notifications={notifications} onClose={onClose} />\n  );\n};",
+          "template": [
+            "const WithAction = (args) => {\n  const [notifications, setNotifications] = useArgState(args.notifications);\n  const onClose = (key: Key) => {\n    args.onClose?.(key);\n    setNotifications((items) => items.filter((item) => item.key !== key));\n  };\n  return (\n    <NotificationStack",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "notifications",
+                "onClose"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " notifications={notifications} onClose={onClose} />\n  );\n};"
+          ]
+        },
+        "components-notificationstack--auto-close": {
+          "id": "components-notificationstack--auto-close",
+          "name": "Auto Close",
+          "snippet": "const AutoClose = (args) => {\n  const [notifications, setNotifications] = useArgState(args.notifications);\n  const onClose = (key: Key) => {\n    args.onClose?.(key);\n    setNotifications((items) => items.filter((item) => item.key !== key));\n  };\n  return (\n    <NotificationStack notifications={notifications} onClose={onClose} />\n  );\n};",
+          "template": [
+            "const AutoClose = (args) => {\n  const [notifications, setNotifications] = useArgState(args.notifications);\n  const onClose = (key: Key) => {\n    args.onClose?.(key);\n    setNotifications((items) => items.filter((item) => item.key !== key));\n  };\n  return (\n    <NotificationStack",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "notifications",
+                "onClose"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " notifications={notifications} onClose={onClose} />\n  );\n};"
+          ],
+          "description": "Closes itself after five seconds; hovering or focusing it pauses the countdown."
+        },
+        "components-notificationstack--max-visible": {
+          "id": "components-notificationstack--max-visible",
+          "name": "Max Visible",
+          "snippet": "const MaxVisible = (args) => {\n  const [notifications, setNotifications] = useArgState(args.notifications);\n  const onClose = (key: Key) => {\n    args.onClose?.(key);\n    setNotifications((items) => items.filter((item) => item.key !== key));\n  };\n  return (\n    <NotificationStack\n      maxVisible={3}\n      notifications={notifications}\n      onClose={onClose}\n    />\n  );\n};",
+          "template": [
+            "const MaxVisible = (args) => {\n  const [notifications, setNotifications] = useArgState(args.notifications);\n  const onClose = (key: Key) => {\n    args.onClose?.(key);\n    setNotifications((items) => items.filter((item) => item.key !== key));\n  };\n  return (\n    <NotificationStack",
+            {
+              "kind": "attr",
+              "arg": "maxVisible",
+              "text": "\n      maxVisible={3}",
+              "space": "\n      "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "notifications",
+                "onClose",
+                "maxVisible"
+              ],
+              "separator": "\n      ",
+              "text": "",
+              "space": "\n      "
+            },
+            "\n      notifications={notifications}\n      onClose={onClose}\n    />\n  );\n};"
+          ]
+        },
+        "components-notificationstack--custom-content": {
+          "id": "components-notificationstack--custom-content",
+          "name": "Custom Content",
+          "snippet": "const CustomContent = (args) => {\n  const [notifications, setNotifications] = useArgState(args.notifications);\n  const onClose = (key: Key) => {\n    args.onClose?.(key);\n    setNotifications((items) => items.filter((item) => item.key !== key));\n  };\n  return (\n    <NotificationStack notifications={notifications} onClose={onClose} />\n  );\n};",
+          "template": [
+            "const CustomContent = (args) => {\n  const [notifications, setNotifications] = useArgState(args.notifications);\n  const onClose = (key: Key) => {\n    args.onClose?.(key);\n    setNotifications((items) => items.filter((item) => item.key !== key));\n  };\n  return (\n    <NotificationStack",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "notifications",
+                "onClose"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " notifications={notifications} onClose={onClose} />\n  );\n};"
+          ],
+          "description": "`content` replaces the title, description and progress with a body of the caller's own."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

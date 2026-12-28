@@ -1,0 +1,116 @@
+{
+  "components": {
+    "components-smoothheight": {
+      "id": "components-smoothheight",
+      "path": "./src/components/SmoothHeight/SmoothHeight.stories.tsx",
+      "name": "SmoothHeight",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "SmoothHeight",
+        "exportName": "SmoothHeight",
+        "filePath": "src/components/SmoothHeight/SmoothHeight.tsx",
+        "props": {
+          "active": {
+            "name": "active",
+            "required": true,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether height changes should currently be animated",
+            "defaultValue": null,
+            "parent": {
+              "name": "SmoothHeightProps",
+              "fileName": "src/components/SmoothHeight/SmoothHeight.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SmoothHeightProps",
+                "fileName": "src/components/SmoothHeight/SmoothHeight.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "SmoothHeightProps",
+              "fileName": "src/components/SmoothHeight/SmoothHeight.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SmoothHeightProps",
+                "fileName": "src/components/SmoothHeight/SmoothHeight.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Additional class for the outer wrapper",
+            "defaultValue": null,
+            "parent": {
+              "name": "SmoothHeightProps",
+              "fileName": "src/components/SmoothHeight/SmoothHeight.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SmoothHeightProps",
+                "fileName": "src/components/SmoothHeight/SmoothHeight.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "active": {
+          "name": "active",
+          "description": "Whether height changes should currently be animated",
+          "type": {
+            "required": true,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "Additional class for the outer wrapper",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

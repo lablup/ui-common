@@ -1,0 +1,1288 @@
+{
+  "components": {
+    "form-controls-textarea": {
+      "id": "form-controls-textarea",
+      "path": "./src/formControls/TextArea/TextArea.stories.tsx",
+      "name": "TextArea",
+      "description": "TextArea on its own and inside `Form.Item`. On its own it is named by\n`aria-label` and, without `value`, keeps its own state, as antd's\ncontrols do. Inside an item, the item owns the label, the help text and the\nmessage, and supplies the value (src/formControls).",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "TextArea",
+        "exportName": "TextArea",
+        "filePath": "src/formControls/TextArea/index.ts",
+        "props": {
+          "ref": {
+            "name": "ref",
+            "required": false,
+            "type": {
+              "name": "Ref<HTMLTextAreaElement> | undefined"
+            },
+            "description": "Ref forwarded to the root element",
+            "defaultValue": null,
+            "parent": {
+              "name": "TextAreaProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/TextArea/TextArea.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TextAreaProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/TextArea/TextArea.d.ts"
+              }
+            ]
+          },
+          "changeAction": {
+            "name": "changeAction",
+            "required": false,
+            "type": {
+              "name": "(value: string, e: ChangeEvent<HTMLTextAreaElement, Element>) => void | Promise<void>"
+            },
+            "description": "Async action on change. Fires after onChange if not prevented.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TextAreaProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/TextArea/TextArea.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TextAreaProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/TextArea/TextArea.d.ts"
+              }
+            ]
+          },
+          "isLoading": {
+            "name": "isLoading",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the input is in a loading state.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "TextAreaProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/TextArea/TextArea.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TextAreaProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/TextArea/TextArea.d.ts"
+              }
+            ]
+          },
+          "placeholder": {
+            "name": "placeholder",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Placeholder text shown when the textarea is empty.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TextAreaProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/TextArea/TextArea.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TextAreaProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/TextArea/TextArea.d.ts"
+              }
+            ]
+          },
+          "rows": {
+            "name": "rows",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "The number of visible text rows.",
+            "defaultValue": {
+              "value": "3"
+            },
+            "parent": {
+              "name": "TextAreaProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/TextArea/TextArea.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TextAreaProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/TextArea/TextArea.d.ts"
+              }
+            ]
+          },
+          "isReadOnly": {
+            "name": "isReadOnly",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the textarea is read-only.\nThe value is shown at full opacity and still submits with the form, but\ncannot be edited. Unlike `isDisabled`, a read-only textarea is not dimmed\nand keeps its form value — use it for a value the user should see and\nsend but not change. `isDisabled` takes precedence when both are set.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "TextAreaProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/TextArea/TextArea.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TextAreaProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/TextArea/TextArea.d.ts"
+              }
+            ]
+          },
+          "disabledMessage": {
+            "name": "disabledMessage",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Explains why the textarea is disabled. When set together with\n`isDisabled`, the textarea shows a tooltip with this text on hover and\nkeyboard focus, and stays focusable (via `aria-disabled`) so the reason is\ndiscoverable by keyboard and assistive technology. The field cannot be\nedited (it becomes read-only) while disabled.\n\nUse this instead of wrapping a disabled textarea in `Tooltip`, so the\nreason is attached to the field itself.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TextAreaProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/TextArea/TextArea.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TextAreaProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/TextArea/TextArea.d.ts"
+              }
+            ]
+          },
+          "width": {
+            "name": "width",
+            "required": false,
+            "type": {
+              "name": "SizeValue | undefined"
+            },
+            "description": "Width of the field. Numbers are treated as pixels, strings are used as-is\n(e.g. `'100%'`). Sizes the whole field (label, control, and status) so they\nstay aligned, unlike setting width via `controlXstyle`/`controlClassName`/`controlStyle`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TextAreaProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/TextArea/TextArea.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TextAreaProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/TextArea/TextArea.d.ts"
+              }
+            ]
+          },
+          "startIcon": {
+            "name": "startIcon",
+            "required": false,
+            "type": {
+              "name": "ReactNode | IconType"
+            },
+            "description": "Icon to display at the start of the textarea.\nAccepts a ReactNode (e.g. `<Icon icon={SearchIcon} />`) or an SVG icon component directly.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TextAreaProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/TextArea/TextArea.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TextAreaProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/TextArea/TextArea.d.ts"
+              }
+            ]
+          },
+          "hasSpellCheck": {
+            "name": "hasSpellCheck",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to enable browser spell checking.",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "TextAreaProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/TextArea/TextArea.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TextAreaProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/TextArea/TextArea.d.ts"
+              }
+            ]
+          },
+          "onPaste": {
+            "name": "onPaste",
+            "required": false,
+            "type": {
+              "name": "(e: ClipboardEvent<HTMLTextAreaElement>) => void"
+            },
+            "description": "Callback fired when content is pasted into the textarea.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TextAreaProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/TextArea/TextArea.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TextAreaProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/TextArea/TextArea.d.ts"
+              }
+            ]
+          },
+          "maxLength": {
+            "name": "maxLength",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Maximum number of characters allowed, counted as user-perceived\ncharacters — an emoji or flag sequence counts as one. When set,\ndisplays a character counter below the textarea.\nDoes not enforce the limit natively — the counter shows error styling\nwhen exceeded, and the consumer can validate via onChange. Validate with\n`characterCount` (exported from this package) rather than `value.length`\nso enforcement matches the displayed count.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TextAreaProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/TextArea/TextArea.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TextAreaProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/TextArea/TextArea.d.ts"
+              }
+            ]
+          },
+          "htmlMaxLength": {
+            "name": "htmlMaxLength",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "The native `maxlength` attribute of the textarea. The browser stops typing\npast this many UTF-16 code units. An emoji can take two or more code\nunits. This limit is separate from `maxLength`, which counts\nuser-perceived characters. Set either one, or both. TextArea adds no\ntruncation or validation of its own. A longer `value` stays as the caller\nsets it.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TextAreaProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/TextArea/TextArea.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TextAreaProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/TextArea/TextArea.d.ts"
+              }
+            ]
+          },
+          "hasAutoFocus": {
+            "name": "hasAutoFocus",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to automatically focus the textarea on mount.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "TextAreaProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/TextArea/TextArea.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TextAreaProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/TextArea/TextArea.d.ts"
+              }
+            ]
+          },
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"sm\" | \"md\" | \"lg\"",
+              "value": [
+                {
+                  "value": "\"sm\""
+                },
+                {
+                  "value": "\"md\""
+                },
+                {
+                  "value": "\"lg\""
+                }
+              ]
+            },
+            "description": "The size of the textarea, affecting internal padding.\nHeight is controlled by `rows`, not size.",
+            "defaultValue": {
+              "value": "'md'"
+            },
+            "parent": {
+              "name": "TextAreaProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/TextArea/TextArea.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TextAreaProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/TextArea/TextArea.d.ts"
+              }
+            ]
+          },
+          "htmlName": {
+            "name": "htmlName",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "The HTML name attribute for the textarea.\nUseful for form submissions.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TextAreaProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/TextArea/TextArea.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TextAreaProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/TextArea/TextArea.d.ts"
+              }
+            ]
+          },
+          "onFocus": {
+            "name": "onFocus",
+            "required": false,
+            "type": {
+              "name": "(e: FocusEvent<HTMLTextAreaElement, Element>) => void"
+            },
+            "description": "Callback fired when the textarea receives focus.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TextAreaProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/TextArea/TextArea.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TextAreaProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/TextArea/TextArea.d.ts"
+              }
+            ]
+          },
+          "onBlur": {
+            "name": "onBlur",
+            "required": false,
+            "type": {
+              "name": "(e: FocusEvent<HTMLTextAreaElement, Element>) => void"
+            },
+            "description": "Callback fired when the textarea loses focus.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TextAreaProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/TextArea/TextArea.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TextAreaProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/TextArea/TextArea.d.ts"
+              }
+            ]
+          },
+          "autoComplete": {
+            "name": "autoComplete",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "The native `autocomplete` attribute, forwarded to the textarea unchanged.\nThe value stays React-controlled regardless — this only hints the\nbrowser/password manager's suggestion behavior (e.g. `'off'` for a\nsession-scoped field that must not reuse a prior value).",
+            "defaultValue": null,
+            "parent": {
+              "name": "TextAreaProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/TextArea/TextArea.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TextAreaProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/TextArea/TextArea.d.ts"
+              }
+            ]
+          },
+          "enterKeyHint": {
+            "name": "enterKeyHint",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"enter\" | \"done\" | \"go\" | \"next\" | \"previous\" | \"search\" | \"send\"",
+              "value": [
+                {
+                  "value": "\"enter\""
+                },
+                {
+                  "value": "\"done\""
+                },
+                {
+                  "value": "\"go\""
+                },
+                {
+                  "value": "\"next\""
+                },
+                {
+                  "value": "\"previous\""
+                },
+                {
+                  "value": "\"search\""
+                },
+                {
+                  "value": "\"send\""
+                }
+              ]
+            },
+            "description": "What the Return key of a touch keyboard says (the native `enterkeyhint`).\nIt only labels the key: what Enter does stays with the field's own\nhandlers.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TextEntryTraitProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/textEntryTraits.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TextEntryTraitProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/textEntryTraits.d.ts"
+              }
+            ]
+          },
+          "inputMode": {
+            "name": "inputMode",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"none\" | \"text\" | \"tel\" | \"url\" | \"email\" | \"numeric\" | \"decimal\" | \"search\"",
+              "value": [
+                {
+                  "value": "\"none\""
+                },
+                {
+                  "value": "\"text\""
+                },
+                {
+                  "value": "\"tel\""
+                },
+                {
+                  "value": "\"url\""
+                },
+                {
+                  "value": "\"email\""
+                },
+                {
+                  "value": "\"numeric\""
+                },
+                {
+                  "value": "\"decimal\""
+                },
+                {
+                  "value": "\"search\""
+                }
+              ]
+            },
+            "description": "Which touch keyboard the field asks for (the native `inputmode`),\nwithout changing what the field accepts.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TextEntryTraitProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/textEntryTraits.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TextEntryTraitProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/textEntryTraits.d.ts"
+              }
+            ]
+          },
+          "autoCapitalize": {
+            "name": "autoCapitalize",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"off\" | \"none\" | \"on\" | \"sentences\" | \"words\" | \"characters\"",
+              "value": [
+                {
+                  "value": "\"off\""
+                },
+                {
+                  "value": "\"none\""
+                },
+                {
+                  "value": "\"on\""
+                },
+                {
+                  "value": "\"sentences\""
+                },
+                {
+                  "value": "\"words\""
+                },
+                {
+                  "value": "\"characters\""
+                }
+              ]
+            },
+            "description": "When a touch keyboard capitalizes as you type (the native\n`autocapitalize`).",
+            "defaultValue": null,
+            "parent": {
+              "name": "TextEntryTraitProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/textEntryTraits.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TextEntryTraitProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/textEntryTraits.d.ts"
+              }
+            ]
+          },
+          "hasAutoCorrect": {
+            "name": "hasAutoCorrect",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether a touch keyboard corrects words as you type (the native\n`autocorrect`).",
+            "defaultValue": null,
+            "parent": {
+              "name": "TextEntryTraitProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/textEntryTraits.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TextEntryTraitProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/textEntryTraits.d.ts"
+              }
+            ]
+          },
+          "containerXstyle": {
+            "name": "containerXstyle",
+            "required": false,
+            "type": {
+              "name": "StyleXStyles"
+            },
+            "description": "StyleX styles for the field container (the Field box around the label,\ncontrol, and status). Has no effect where no Field box renders: inside\nInputGroup (style the InputGroup instead) and in a `horizontal-labels`\nFormLayout.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FieldContainerStyleProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "FieldContainerStyleProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
+              }
+            ]
+          },
+          "containerClassName": {
+            "name": "containerClassName",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Class name for the field container. Same targeting as `containerXstyle`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FieldContainerStyleProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "FieldContainerStyleProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
+              }
+            ]
+          },
+          "containerStyle": {
+            "name": "containerStyle",
+            "required": false,
+            "type": {
+              "name": "CSSProperties"
+            },
+            "description": "Inline styles for the field container. Same targeting as `containerXstyle`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FieldContainerStyleProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "FieldContainerStyleProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
+              }
+            ]
+          },
+          "controlXstyle": {
+            "name": "controlXstyle",
+            "required": false,
+            "type": {
+              "name": "StyleXStyles"
+            },
+            "description": "StyleX styles for the visual control box: the element that paints the\nfield border and background and holds its icons and end controls. Never\nthe native input.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FieldControlStyleProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "FieldControlStyleProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
+              }
+            ]
+          },
+          "controlClassName": {
+            "name": "controlClassName",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Class name for the visual control box.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FieldControlStyleProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "FieldControlStyleProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
+              }
+            ]
+          },
+          "controlStyle": {
+            "name": "controlStyle",
+            "required": false,
+            "type": {
+              "name": "CSSProperties"
+            },
+            "description": "Inline styles for the visual control box.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FieldControlStyleProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "FieldControlStyleProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
+              }
+            ]
+          },
+          "status": {
+            "name": "status",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"error\" | \"warning\" | \"\"",
+              "value": [
+                {
+                  "value": "\"error\""
+                },
+                {
+                  "value": "\"warning\""
+                },
+                {
+                  "value": "\"\""
+                }
+              ]
+            },
+            "description": "The border state. Inside a `Form.Item` it follows the item's validation\nunless set here.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormControlProps",
+              "fileName": "src/formControls/formControl.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FormControlProps",
+                "fileName": "src/formControls/formControl.tsx"
+              }
+            ]
+          },
+          "disabled": {
+            "name": "disabled",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Set by `<Form disabled>` through `Form.Item`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormControlProps",
+              "fileName": "src/formControls/formControl.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FormControlProps",
+                "fileName": "src/formControls/formControl.tsx"
+              }
+            ]
+          },
+          "value": {
+            "name": "value",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "TextAreaProps",
+              "fileName": "src/formControls/TextArea/TextArea.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/formControls/TextArea/TextArea.tsx"
+              }
+            ]
+          },
+          "defaultValue": {
+            "name": "defaultValue",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "The starting value when `value` is not set (uncontrolled), as in antd.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TextAreaProps",
+              "fileName": "src/formControls/TextArea/TextArea.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/formControls/TextArea/TextArea.tsx"
+              }
+            ]
+          },
+          "onChange": {
+            "name": "onChange",
+            "required": false,
+            "type": {
+              "name": "(value: string, e: ChangeEvent<HTMLTextAreaElement, Element>) => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "TextAreaProps",
+              "fileName": "src/formControls/TextArea/TextArea.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/formControls/TextArea/TextArea.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "ref": {
+          "name": "ref",
+          "description": "Ref forwarded to the root element",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "Ref<HTMLTextAreaElement> | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "Ref<HTMLTextAreaElement> | undefined"
+            }
+          }
+        },
+        "changeAction": {
+          "name": "changeAction",
+          "description": "Async action on change. Fires after onChange if not prevented.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(value: string, e: ChangeEvent<HTMLTextAreaElement, Element>) => void | Promise<void>"
+          },
+          "table": {
+            "type": {
+              "summary": "(value: string, e: ChangeEvent<HTMLTextAreaElement, Element>) => void | Promise<void>"
+            }
+          }
+        },
+        "isLoading": {
+          "name": "isLoading",
+          "description": "Whether the input is in a loading state.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "placeholder": {
+          "name": "placeholder",
+          "description": "Placeholder text shown when the textarea is empty.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "rows": {
+          "name": "rows",
+          "description": "The number of visible text rows.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "3"
+            }
+          }
+        },
+        "isReadOnly": {
+          "name": "isReadOnly",
+          "description": "Whether the textarea is read-only.\nThe value is shown at full opacity and still submits with the form, but\ncannot be edited. Unlike `isDisabled`, a read-only textarea is not dimmed\nand keeps its form value — use it for a value the user should see and\nsend but not change. `isDisabled` takes precedence when both are set.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "disabledMessage": {
+          "name": "disabledMessage",
+          "description": "Explains why the textarea is disabled. When set together with\n`isDisabled`, the textarea shows a tooltip with this text on hover and\nkeyboard focus, and stays focusable (via `aria-disabled`) so the reason is\ndiscoverable by keyboard and assistive technology. The field cannot be\nedited (it becomes read-only) while disabled.\n\nUse this instead of wrapping a disabled textarea in `Tooltip`, so the\nreason is attached to the field itself.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "width": {
+          "name": "width",
+          "description": "Width of the field. Numbers are treated as pixels, strings are used as-is\n(e.g. `'100%'`). Sizes the whole field (label, control, and status) so they\nstay aligned, unlike setting width via `controlXstyle`/`controlClassName`/`controlStyle`.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "SizeValue | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "SizeValue | undefined"
+            }
+          }
+        },
+        "startIcon": {
+          "name": "startIcon",
+          "description": "Icon to display at the start of the textarea.\nAccepts a ReactNode (e.g. `<Icon icon={SearchIcon} />`) or an SVG icon component directly.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode | IconType"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode | IconType"
+            }
+          }
+        },
+        "hasSpellCheck": {
+          "name": "hasSpellCheck",
+          "description": "Whether to enable browser spell checking.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        },
+        "onPaste": {
+          "name": "onPaste",
+          "description": "Callback fired when content is pasted into the textarea.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(e: ClipboardEvent<HTMLTextAreaElement>) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(e: ClipboardEvent<HTMLTextAreaElement>) => void"
+            }
+          }
+        },
+        "maxLength": {
+          "name": "maxLength",
+          "description": "Maximum number of characters allowed, counted as user-perceived\ncharacters — an emoji or flag sequence counts as one. When set,\ndisplays a character counter below the textarea.\nDoes not enforce the limit natively — the counter shows error styling\nwhen exceeded, and the consumer can validate via onChange. Validate with\n`characterCount` (exported from this package) rather than `value.length`\nso enforcement matches the displayed count.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "htmlMaxLength": {
+          "name": "htmlMaxLength",
+          "description": "The native `maxlength` attribute of the textarea. The browser stops typing\npast this many UTF-16 code units. An emoji can take two or more code\nunits. This limit is separate from `maxLength`, which counts\nuser-perceived characters. Set either one, or both. TextArea adds no\ntruncation or validation of its own. A longer `value` stays as the caller\nsets it.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "hasAutoFocus": {
+          "name": "hasAutoFocus",
+          "description": "Whether to automatically focus the textarea on mount.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "The size of the textarea, affecting internal padding.\nHeight is controlled by `rows`, not size.",
+          "type": {
+            "required": false,
+            "raw": "\"sm\" | \"md\" | \"lg\"",
+            "name": "enum",
+            "value": [
+              "sm",
+              "md",
+              "lg"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"sm\" | \"md\" | \"lg\""
+            },
+            "defaultValue": {
+              "summary": "'md'"
+            }
+          }
+        },
+        "htmlName": {
+          "name": "htmlName",
+          "description": "The HTML name attribute for the textarea.\nUseful for form submissions.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "onFocus": {
+          "name": "onFocus",
+          "description": "Callback fired when the textarea receives focus.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(e: FocusEvent<HTMLTextAreaElement, Element>) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(e: FocusEvent<HTMLTextAreaElement, Element>) => void"
+            }
+          }
+        },
+        "onBlur": {
+          "name": "onBlur",
+          "description": "Callback fired when the textarea loses focus.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(e: FocusEvent<HTMLTextAreaElement, Element>) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(e: FocusEvent<HTMLTextAreaElement, Element>) => void"
+            }
+          }
+        },
+        "autoComplete": {
+          "name": "autoComplete",
+          "description": "The native `autocomplete` attribute, forwarded to the textarea unchanged.\nThe value stays React-controlled regardless — this only hints the\nbrowser/password manager's suggestion behavior (e.g. `'off'` for a\nsession-scoped field that must not reuse a prior value).",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "enterKeyHint": {
+          "name": "enterKeyHint",
+          "description": "What the Return key of a touch keyboard says (the native `enterkeyhint`).\nIt only labels the key: what Enter does stays with the field's own\nhandlers.",
+          "type": {
+            "required": false,
+            "raw": "\"enter\" | \"done\" | \"go\" | \"next\" | \"previous\" | \"search\" | \"send\"",
+            "name": "enum",
+            "value": [
+              "enter",
+              "done",
+              "go",
+              "next",
+              "previous",
+              "search",
+              "send"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"enter\" | \"done\" | \"go\" | \"next\" | \"previous\" | \"search\" | \"send\""
+            }
+          }
+        },
+        "inputMode": {
+          "name": "inputMode",
+          "description": "Which touch keyboard the field asks for (the native `inputmode`),\nwithout changing what the field accepts.",
+          "type": {
+            "required": false,
+            "raw": "\"none\" | \"text\" | \"tel\" | \"url\" | \"email\" | \"numeric\" | \"decimal\" | \"search\"",
+            "name": "enum",
+            "value": [
+              "none",
+              "text",
+              "tel",
+              "url",
+              "email",
+              "numeric",
+              "decimal",
+              "search"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"none\" | \"text\" | \"tel\" | \"url\" | \"email\" | \"numeric\" | \"decimal\" | \"search\""
+            }
+          }
+        },
+        "autoCapitalize": {
+          "name": "autoCapitalize",
+          "description": "When a touch keyboard capitalizes as you type (the native\n`autocapitalize`).",
+          "type": {
+            "required": false,
+            "raw": "\"off\" | \"none\" | \"on\" | \"sentences\" | \"words\" | \"characters\"",
+            "name": "enum",
+            "value": [
+              "off",
+              "none",
+              "on",
+              "sentences",
+              "words",
+              "characters"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"off\" | \"none\" | \"on\" | \"sentences\" | \"words\" | \"characters\""
+            }
+          }
+        },
+        "hasAutoCorrect": {
+          "name": "hasAutoCorrect",
+          "description": "Whether a touch keyboard corrects words as you type (the native\n`autocorrect`).",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "containerXstyle": {
+          "name": "containerXstyle",
+          "description": "StyleX styles for the field container (the Field box around the label,\ncontrol, and status). Has no effect where no Field box renders: inside\nInputGroup (style the InputGroup instead) and in a `horizontal-labels`\nFormLayout.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "StyleXStyles"
+          },
+          "table": {
+            "type": {
+              "summary": "StyleXStyles"
+            }
+          }
+        },
+        "containerClassName": {
+          "name": "containerClassName",
+          "description": "Class name for the field container. Same targeting as `containerXstyle`.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "containerStyle": {
+          "name": "containerStyle",
+          "description": "Inline styles for the field container. Same targeting as `containerXstyle`.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "CSSProperties"
+          },
+          "table": {
+            "type": {
+              "summary": "CSSProperties"
+            }
+          }
+        },
+        "controlXstyle": {
+          "name": "controlXstyle",
+          "description": "StyleX styles for the visual control box: the element that paints the\nfield border and background and holds its icons and end controls. Never\nthe native input.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "StyleXStyles"
+          },
+          "table": {
+            "type": {
+              "summary": "StyleXStyles"
+            }
+          }
+        },
+        "controlClassName": {
+          "name": "controlClassName",
+          "description": "Class name for the visual control box.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "controlStyle": {
+          "name": "controlStyle",
+          "description": "Inline styles for the visual control box.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "CSSProperties"
+          },
+          "table": {
+            "type": {
+              "summary": "CSSProperties"
+            }
+          }
+        },
+        "status": {
+          "name": "status",
+          "description": "The border state. Inside a `Form.Item` it follows the item's validation\nunless set here.",
+          "type": {
+            "required": false,
+            "raw": "\"error\" | \"warning\" | \"\"",
+            "name": "enum",
+            "value": [
+              "error",
+              "warning",
+              ""
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"error\" | \"warning\" | \"\""
+            }
+          }
+        },
+        "disabled": {
+          "name": "disabled",
+          "description": "Set by `<Form disabled>` through `Form.Item`.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "value": {
+          "name": "value",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "defaultValue": {
+          "name": "defaultValue",
+          "description": "The starting value when `value` is not set (uncontrolled), as in antd.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "onChange": {
+          "name": "onChange",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(value: string, e: ChangeEvent<HTMLTextAreaElement, Element>) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(value: string, e: ChangeEvent<HTMLTextAreaElement, Element>) => void"
+            }
+          }
+        }
+      }
+    }
+  }
+}

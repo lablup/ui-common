@@ -1,0 +1,641 @@
+{
+  "components": {
+    "components-statcard": {
+      "id": "components-statcard",
+      "path": "./src/components/StatCard/StatCard.stories.tsx",
+      "name": "StatCard",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "StatCard",
+        "exportName": "StatCard",
+        "filePath": "src/components/StatCard/StatCard.tsx",
+        "props": {
+          "label": {
+            "name": "label",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "Short label rendered above the value (uppercase)",
+            "defaultValue": null,
+            "parent": {
+              "name": "StatCardProps",
+              "fileName": "src/components/StatCard/StatCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StatCardProps",
+                "fileName": "src/components/StatCard/StatCard.tsx"
+              }
+            ]
+          },
+          "labelNode": {
+            "name": "labelNode",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Rendered in place of `label` when the label is not plain text: a glossary\nterm carrying its definition, a unit badge, an info affordance.\n\n`label` stays required and stays the accessible name. Pass the same words\nin both.",
+            "defaultValue": null,
+            "parent": {
+              "name": "StatCardProps",
+              "fileName": "src/components/StatCard/StatCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StatCardProps",
+                "fileName": "src/components/StatCard/StatCard.tsx"
+              }
+            ]
+          },
+          "value": {
+            "name": "value",
+            "required": true,
+            "type": {
+              "name": "string | number"
+            },
+            "description": "Primary metric value (a number is formatted with `toLocaleString`)",
+            "defaultValue": null,
+            "parent": {
+              "name": "StatCardProps",
+              "fileName": "src/components/StatCard/StatCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StatCardProps",
+                "fileName": "src/components/StatCard/StatCard.tsx"
+              }
+            ]
+          },
+          "valueSuffix": {
+            "name": "valueSuffix",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Optional suffix appended to the value (e.g. \"/ 4\", \"GB\")",
+            "defaultValue": null,
+            "parent": {
+              "name": "StatCardProps",
+              "fileName": "src/components/StatCard/StatCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StatCardProps",
+                "fileName": "src/components/StatCard/StatCard.tsx"
+              }
+            ]
+          },
+          "hint": {
+            "name": "hint",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Optional helper line under the value",
+            "defaultValue": null,
+            "parent": {
+              "name": "StatCardProps",
+              "fileName": "src/components/StatCard/StatCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StatCardProps",
+                "fileName": "src/components/StatCard/StatCard.tsx"
+              }
+            ]
+          },
+          "icon": {
+            "name": "icon",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Optional leading icon node, rendered inside an accent badge",
+            "defaultValue": null,
+            "parent": {
+              "name": "StatCardProps",
+              "fileName": "src/components/StatCard/StatCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StatCardProps",
+                "fileName": "src/components/StatCard/StatCard.tsx"
+              }
+            ]
+          },
+          "tone": {
+            "name": "tone",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"default\" | \"success\" | \"warning\" | \"danger\" | \"info\"",
+              "value": [
+                {
+                  "value": "\"default\""
+                },
+                {
+                  "value": "\"success\""
+                },
+                {
+                  "value": "\"warning\""
+                },
+                {
+                  "value": "\"danger\""
+                },
+                {
+                  "value": "\"info\""
+                }
+              ]
+            },
+            "description": "Visual tone. Default: \"default\"",
+            "defaultValue": {
+              "value": "\"default\""
+            },
+            "parent": {
+              "name": "StatCardProps",
+              "fileName": "src/components/StatCard/StatCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StatCardProps",
+                "fileName": "src/components/StatCard/StatCard.tsx"
+              }
+            ]
+          },
+          "trend": {
+            "name": "trend",
+            "required": false,
+            "type": {
+              "name": "StatCardTrend"
+            },
+            "description": "Optional trend indicator under the value",
+            "defaultValue": null,
+            "parent": {
+              "name": "StatCardProps",
+              "fileName": "src/components/StatCard/StatCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StatCardProps",
+                "fileName": "src/components/StatCard/StatCard.tsx"
+              }
+            ]
+          },
+          "onClick": {
+            "name": "onClick",
+            "required": false,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "Click handler. Renders the card as Astryx `ClickableCard`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "StatCardProps",
+              "fileName": "src/components/StatCard/StatCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StatCardProps",
+                "fileName": "src/components/StatCard/StatCard.tsx"
+              }
+            ]
+          },
+          "loading": {
+            "name": "loading",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Render skeletons instead of the value while loading",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "StatCardProps",
+              "fileName": "src/components/StatCard/StatCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StatCardProps",
+                "fileName": "src/components/StatCard/StatCard.tsx"
+              }
+            ]
+          },
+          "ariaLabel": {
+            "name": "ariaLabel",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Optional aria label override (defaults to label + value)",
+            "defaultValue": null,
+            "parent": {
+              "name": "StatCardProps",
+              "fileName": "src/components/StatCard/StatCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StatCardProps",
+                "fileName": "src/components/StatCard/StatCard.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Extra class name applied to the root",
+            "defaultValue": {
+              "value": "\"\""
+            },
+            "parent": {
+              "name": "StatCardProps",
+              "fileName": "src/components/StatCard/StatCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StatCardProps",
+                "fileName": "src/components/StatCard/StatCard.tsx"
+              }
+            ]
+          },
+          "testId": {
+            "name": "testId",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Test id for unit tests",
+            "defaultValue": null,
+            "parent": {
+              "name": "StatCardProps",
+              "fileName": "src/components/StatCard/StatCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StatCardProps",
+                "fileName": "src/components/StatCard/StatCard.tsx"
+              }
+            ]
+          },
+          "format": {
+            "name": "format",
+            "required": false,
+            "type": {
+              "name": "(value: number) => string"
+            },
+            "description": "Formatter for numeric values (e.g. abbreviate to \"1.2K\", append \"%\").\nDefaults to `toLocaleString`. Ignored when `value` is a string.",
+            "defaultValue": null,
+            "parent": {
+              "name": "StatCardProps",
+              "fileName": "src/components/StatCard/StatCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StatCardProps",
+                "fileName": "src/components/StatCard/StatCard.tsx"
+              }
+            ]
+          },
+          "animate": {
+            "name": "animate",
+            "required": false,
+            "type": {
+              "name": "boolean | StatCardAnimation | undefined"
+            },
+            "description": "Animate a numeric value on mount and on change. `true` or `\"count\"`\ncounts up to it; `\"digits\"` pops each character of the formatted value\nin. Suppressed under `prefers-reduced-motion`, and ignored for string\nvalues and while loading.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "StatCardProps",
+              "fileName": "src/components/StatCard/StatCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StatCardProps",
+                "fileName": "src/components/StatCard/StatCard.tsx"
+              }
+            ]
+          },
+          "sparkline": {
+            "name": "sparkline",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Optional trailing visual on the value line (e.g. a sparkline)",
+            "defaultValue": null,
+            "parent": {
+              "name": "StatCardProps",
+              "fileName": "src/components/StatCard/StatCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StatCardProps",
+                "fileName": "src/components/StatCard/StatCard.tsx"
+              }
+            ]
+          },
+          "emphasis": {
+            "name": "emphasis",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"compact\" | \"default\" | \"prominent\"",
+              "value": [
+                {
+                  "value": "\"compact\""
+                },
+                {
+                  "value": "\"default\""
+                },
+                {
+                  "value": "\"prominent\""
+                }
+              ]
+            },
+            "description": "Visual weight. Default: \"default\"",
+            "defaultValue": {
+              "value": "\"default\""
+            },
+            "parent": {
+              "name": "StatCardProps",
+              "fileName": "src/components/StatCard/StatCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StatCardProps",
+                "fileName": "src/components/StatCard/StatCard.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "label": {
+          "name": "label",
+          "description": "Short label rendered above the value (uppercase)",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "labelNode": {
+          "name": "labelNode",
+          "description": "Rendered in place of `label` when the label is not plain text: a glossary\nterm carrying its definition, a unit badge, an info affordance.\n\n`label` stays required and stays the accessible name. Pass the same words\nin both.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "value": {
+          "name": "value",
+          "description": "Primary metric value (a number is formatted with `toLocaleString`)",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "string | number"
+          },
+          "table": {
+            "type": {
+              "summary": "string | number"
+            }
+          }
+        },
+        "valueSuffix": {
+          "name": "valueSuffix",
+          "description": "Optional suffix appended to the value (e.g. \"/ 4\", \"GB\")",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "hint": {
+          "name": "hint",
+          "description": "Optional helper line under the value",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "icon": {
+          "name": "icon",
+          "description": "Optional leading icon node, rendered inside an accent badge",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "tone": {
+          "name": "tone",
+          "description": "Visual tone. Default: \"default\"",
+          "type": {
+            "required": false,
+            "raw": "\"default\" | \"success\" | \"warning\" | \"danger\" | \"info\"",
+            "name": "enum",
+            "value": [
+              "default",
+              "success",
+              "warning",
+              "danger",
+              "info"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"default\" | \"success\" | \"warning\" | \"danger\" | \"info\""
+            },
+            "defaultValue": {
+              "summary": "\"default\""
+            }
+          }
+        },
+        "trend": {
+          "name": "trend",
+          "description": "Optional trend indicator under the value",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "StatCardTrend"
+          },
+          "table": {
+            "type": {
+              "summary": "StatCardTrend"
+            }
+          }
+        },
+        "onClick": {
+          "name": "onClick",
+          "description": "Click handler. Renders the card as Astryx `ClickableCard`.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        },
+        "loading": {
+          "name": "loading",
+          "description": "Render skeletons instead of the value while loading",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "ariaLabel": {
+          "name": "ariaLabel",
+          "description": "Optional aria label override (defaults to label + value)",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "Extra class name applied to the root",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            }
+          }
+        },
+        "testId": {
+          "name": "testId",
+          "description": "Test id for unit tests",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "format": {
+          "name": "format",
+          "description": "Formatter for numeric values (e.g. abbreviate to \"1.2K\", append \"%\").\nDefaults to `toLocaleString`. Ignored when `value` is a string.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(value: number) => string"
+          },
+          "table": {
+            "type": {
+              "summary": "(value: number) => string"
+            }
+          }
+        },
+        "animate": {
+          "name": "animate",
+          "description": "Animate a numeric value on mount and on change. `true` or `\"count\"`\ncounts up to it; `\"digits\"` pops each character of the formatted value\nin. Suppressed under `prefers-reduced-motion`, and ignored for string\nvalues and while loading.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "boolean | StatCardAnimation | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean | StatCardAnimation | undefined"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "sparkline": {
+          "name": "sparkline",
+          "description": "Optional trailing visual on the value line (e.g. a sparkline)",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "emphasis": {
+          "name": "emphasis",
+          "description": "Visual weight. Default: \"default\"",
+          "type": {
+            "required": false,
+            "raw": "\"compact\" | \"default\" | \"prominent\"",
+            "name": "enum",
+            "value": [
+              "compact",
+              "default",
+              "prominent"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"compact\" | \"default\" | \"prominent\""
+            },
+            "defaultValue": {
+              "summary": "\"default\""
+            }
+          }
+        }
+      }
+    }
+  }
+}

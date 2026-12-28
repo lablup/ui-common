@@ -1,0 +1,1 @@
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{fi as t}from"./iframe-BR3D-ynJ.js";import{n,t as r}from"./translatingContext-57Dc54eq.js";import{n as i,t as a}from"./fullEnglishFallback-D_pBJu61.js";function o(){return(0,s.use)(r).translate}var s;function c(){return(c=e((()=>{s=t(),n(),a(),i()})))()}export{o as n,c as t};

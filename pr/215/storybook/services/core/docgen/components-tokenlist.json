@@ -1,0 +1,236 @@
+{
+  "components": {
+    "components-tokenlist": {
+      "id": "components-tokenlist",
+      "path": "./src/components/TokenList/TokenList.stories.tsx",
+      "name": "TokenList",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "TokenList",
+        "exportName": "TokenList",
+        "filePath": "src/components/TokenList/TokenList.tsx",
+        "props": {
+          "items": {
+            "name": "items",
+            "required": true,
+            "type": {
+              "name": "readonly TokenListItem[]",
+              "element": {
+                "name": "TokenListItem"
+              }
+            },
+            "description": "The values.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TokenListProps",
+              "fileName": "src/components/TokenList/TokenList.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TokenListProps",
+                "fileName": "src/components/TokenList/TokenList.tsx"
+              }
+            ]
+          },
+          "maxInline": {
+            "name": "maxInline",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "How many items show inline before `+N`.",
+            "defaultValue": {
+              "value": "3"
+            },
+            "parent": {
+              "name": "TokenListProps",
+              "fileName": "src/components/TokenList/TokenList.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TokenListProps",
+                "fileName": "src/components/TokenList/TokenList.tsx"
+              }
+            ]
+          },
+          "emptyText": {
+            "name": "emptyText",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Rendered instead of the list when `items` is empty.",
+            "defaultValue": {
+              "value": "\"-\""
+            },
+            "parent": {
+              "name": "TokenListProps",
+              "fileName": "src/components/TokenList/TokenList.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TokenListProps",
+                "fileName": "src/components/TokenList/TokenList.tsx"
+              }
+            ]
+          },
+          "variant": {
+            "name": "variant",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"token\" | \"text\"",
+              "value": [
+                {
+                  "value": "\"token\""
+                },
+                {
+                  "value": "\"text\""
+                }
+              ]
+            },
+            "description": "`token` for Tokens and a `+N` link, `text` for plain text and a `+N` badge.",
+            "defaultValue": {
+              "value": "\"token\""
+            },
+            "parent": {
+              "name": "TokenListProps",
+              "fileName": "src/components/TokenList/TokenList.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TokenListProps",
+                "fileName": "src/components/TokenList/TokenList.tsx"
+              }
+            ]
+          },
+          "trigger": {
+            "name": "trigger",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"hover\" | \"click\"",
+              "value": [
+                {
+                  "value": "\"hover\""
+                },
+                {
+                  "value": "\"click\""
+                }
+              ]
+            },
+            "description": "How the overflow opens.",
+            "defaultValue": {
+              "value": "\"hover\""
+            },
+            "parent": {
+              "name": "TokenListProps",
+              "fileName": "src/components/TokenList/TokenList.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TokenListProps",
+                "fileName": "src/components/TokenList/TokenList.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "items": {
+          "name": "items",
+          "description": "The values.",
+          "type": {
+            "required": true,
+            "raw": "readonly TokenListItem[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "TokenListItem"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "readonly TokenListItem[]"
+            }
+          }
+        },
+        "maxInline": {
+          "name": "maxInline",
+          "description": "How many items show inline before `+N`.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "3"
+            }
+          }
+        },
+        "emptyText": {
+          "name": "emptyText",
+          "description": "Rendered instead of the list when `items` is empty.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            },
+            "defaultValue": {
+              "summary": "\"-\""
+            }
+          }
+        },
+        "variant": {
+          "name": "variant",
+          "description": "`token` for Tokens and a `+N` link, `text` for plain text and a `+N` badge.",
+          "type": {
+            "required": false,
+            "raw": "\"token\" | \"text\"",
+            "name": "enum",
+            "value": [
+              "token",
+              "text"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"token\" | \"text\""
+            },
+            "defaultValue": {
+              "summary": "\"token\""
+            }
+          }
+        },
+        "trigger": {
+          "name": "trigger",
+          "description": "How the overflow opens.",
+          "type": {
+            "required": false,
+            "raw": "\"hover\" | \"click\"",
+            "name": "enum",
+            "value": [
+              "hover",
+              "click"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"hover\" | \"click\""
+            },
+            "defaultValue": {
+              "summary": "\"hover\""
+            }
+          }
+        }
+      }
+    }
+  }
+}

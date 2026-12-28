@@ -1,0 +1,851 @@
+{
+  "components": {
+    "forks-switch": {
+      "id": "forks-switch",
+      "path": "./src/forks/Switch/Switch.stories.tsx",
+      "name": "Switch",
+      "description": "A toggle switch component for boolean values.",
+      "jsDocTags": {
+        "example": [
+          "```\n<Switch\n  label=\"Enable notifications\"\n  value={enabled}\n  onChange={setEnabled}\n/>\n<Switch\n  label=\"Dark mode\"\n  description=\"Switch to a darker color scheme\"\n  value={darkMode}\n  onChange={setDarkMode}\n/>\n```"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "Switch",
+        "exportName": "Switch",
+        "filePath": "src/forks/Switch/Switch.tsx",
+        "props": {
+          "ref": {
+            "name": "ref",
+            "required": false,
+            "type": {
+              "name": "Ref<HTMLInputElement> | undefined"
+            },
+            "description": "Ref forwarded to the root element",
+            "defaultValue": null,
+            "parent": {
+              "name": "SwitchProps",
+              "fileName": "src/forks/Switch/Switch.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SwitchProps",
+                "fileName": "src/forks/Switch/Switch.tsx"
+              }
+            ]
+          },
+          "label": {
+            "name": "label",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "Label text for the switch (always rendered for accessibility).",
+            "defaultValue": null,
+            "parent": {
+              "name": "SwitchProps",
+              "fileName": "src/forks/Switch/Switch.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SwitchProps",
+                "fileName": "src/forks/Switch/Switch.tsx"
+              }
+            ]
+          },
+          "isLabelHidden": {
+            "name": "isLabelHidden",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to visually hide the label (still accessible to screen readers).",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "SwitchProps",
+              "fileName": "src/forks/Switch/Switch.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SwitchProps",
+                "fileName": "src/forks/Switch/Switch.tsx"
+              }
+            ]
+          },
+          "description": {
+            "name": "description",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Description text displayed below the label.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SwitchProps",
+              "fileName": "src/forks/Switch/Switch.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SwitchProps",
+                "fileName": "src/forks/Switch/Switch.tsx"
+              }
+            ]
+          },
+          "onChange": {
+            "name": "onChange",
+            "required": false,
+            "type": {
+              "name": "(checked: boolean, e: ChangeEvent<HTMLInputElement, Element>) => void"
+            },
+            "description": "Callback fired when the switch state changes.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SwitchProps",
+              "fileName": "src/forks/Switch/Switch.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SwitchProps",
+                "fileName": "src/forks/Switch/Switch.tsx"
+              }
+            ]
+          },
+          "changeAction": {
+            "name": "changeAction",
+            "required": false,
+            "type": {
+              "name": "(checked: boolean, e: ChangeEvent<HTMLInputElement, Element>) => void | Promise<void>"
+            },
+            "description": "Async action on change. Fires after onChange if not prevented.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SwitchProps",
+              "fileName": "src/forks/Switch/Switch.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SwitchProps",
+                "fileName": "src/forks/Switch/Switch.tsx"
+              }
+            ]
+          },
+          "isLoading": {
+            "name": "isLoading",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the switch is in a loading state.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "SwitchProps",
+              "fileName": "src/forks/Switch/Switch.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SwitchProps",
+                "fileName": "src/forks/Switch/Switch.tsx"
+              }
+            ]
+          },
+          "value": {
+            "name": "value",
+            "required": true,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the switch is on or off.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SwitchProps",
+              "fileName": "src/forks/Switch/Switch.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SwitchProps",
+                "fileName": "src/forks/Switch/Switch.tsx"
+              }
+            ]
+          },
+          "isDisabled": {
+            "name": "isDisabled",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the switch is disabled.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "SwitchProps",
+              "fileName": "src/forks/Switch/Switch.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SwitchProps",
+                "fileName": "src/forks/Switch/Switch.tsx"
+              }
+            ]
+          },
+          "htmlName": {
+            "name": "htmlName",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "The HTML name attribute for the underlying checkbox input.\nUseful for form submissions.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SwitchProps",
+              "fileName": "src/forks/Switch/Switch.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SwitchProps",
+                "fileName": "src/forks/Switch/Switch.tsx"
+              }
+            ]
+          },
+          "disabledMessage": {
+            "name": "disabledMessage",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Explains why the switch is disabled. When set together with `isDisabled`,\nthe switch shows a tooltip with this text on hover and keyboard focus, and\nthe control stays focusable (via `aria-disabled`) so the reason is\ndiscoverable by keyboard and assistive technology. Activation stays\nblocked.\n\nUse this instead of wrapping a disabled switch in `Tooltip` — disabled\ncontrols don't emit the pointer events an external tooltip needs.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SwitchProps",
+              "fileName": "src/forks/Switch/Switch.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SwitchProps",
+                "fileName": "src/forks/Switch/Switch.tsx"
+              }
+            ]
+          },
+          "isOptional": {
+            "name": "isOptional",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the field is optional. Mutually exclusive with isRequired.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "SwitchProps",
+              "fileName": "src/forks/Switch/Switch.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SwitchProps",
+                "fileName": "src/forks/Switch/Switch.tsx"
+              }
+            ]
+          },
+          "isRequired": {
+            "name": "isRequired",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the switch is required. Mutually exclusive with isOptional.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "SwitchProps",
+              "fileName": "src/forks/Switch/Switch.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SwitchProps",
+                "fileName": "src/forks/Switch/Switch.tsx"
+              }
+            ]
+          },
+          "onFocus": {
+            "name": "onFocus",
+            "required": false,
+            "type": {
+              "name": "(e: FocusEvent<HTMLInputElement, Element>) => void"
+            },
+            "description": "Callback fired when the switch receives focus.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SwitchProps",
+              "fileName": "src/forks/Switch/Switch.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SwitchProps",
+                "fileName": "src/forks/Switch/Switch.tsx"
+              }
+            ]
+          },
+          "onBlur": {
+            "name": "onBlur",
+            "required": false,
+            "type": {
+              "name": "(e: FocusEvent<HTMLInputElement, Element>) => void"
+            },
+            "description": "Callback fired when the switch loses focus.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SwitchProps",
+              "fileName": "src/forks/Switch/Switch.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SwitchProps",
+                "fileName": "src/forks/Switch/Switch.tsx"
+              }
+            ]
+          },
+          "labelIcon": {
+            "name": "labelIcon",
+            "required": false,
+            "type": {
+              "name": "ReactNode | IconType"
+            },
+            "description": "Icon to display before the label text.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SwitchProps",
+              "fileName": "src/forks/Switch/Switch.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SwitchProps",
+                "fileName": "src/forks/Switch/Switch.tsx"
+              }
+            ]
+          },
+          "width": {
+            "name": "width",
+            "required": false,
+            "type": {
+              "name": "SizeValue | undefined"
+            },
+            "description": "Width of the field. Numbers are treated as pixels, strings are used as-is\n(e.g. `'100%'`). Sizes the whole field (label, control, and status) so they\nstay aligned, unlike setting width via `xstyle`/`className`/`style`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SwitchProps",
+              "fileName": "src/forks/Switch/Switch.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SwitchProps",
+                "fileName": "src/forks/Switch/Switch.tsx"
+              }
+            ]
+          },
+          "labelTooltip": {
+            "name": "labelTooltip",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Tooltip text to display in an info icon at the end of the label.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SwitchProps",
+              "fileName": "src/forks/Switch/Switch.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SwitchProps",
+                "fileName": "src/forks/Switch/Switch.tsx"
+              }
+            ]
+          },
+          "labelPosition": {
+            "name": "labelPosition",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"start\" | \"end\"",
+              "value": [
+                {
+                  "value": "\"start\""
+                },
+                {
+                  "value": "\"end\""
+                }
+              ]
+            },
+            "description": "Which side of the switch the label appears on.\n- 'start': Label appears before the switch\n- 'end': Label appears after the switch",
+            "defaultValue": {
+              "value": "\"end\""
+            },
+            "parent": {
+              "name": "SwitchProps",
+              "fileName": "src/forks/Switch/Switch.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SwitchProps",
+                "fileName": "src/forks/Switch/Switch.tsx"
+              }
+            ]
+          },
+          "labelSpacing": {
+            "name": "labelSpacing",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"hug\" | \"spread\"",
+              "value": [
+                {
+                  "value": "\"hug\""
+                },
+                {
+                  "value": "\"spread\""
+                }
+              ]
+            },
+            "description": "Spacing behavior between label and switch.\n- 'hug': Label and switch are positioned next to each other\n- 'spread': Label and switch are pushed to opposite ends",
+            "defaultValue": {
+              "value": "\"hug\""
+            },
+            "parent": {
+              "name": "SwitchProps",
+              "fileName": "src/forks/Switch/Switch.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SwitchProps",
+                "fileName": "src/forks/Switch/Switch.tsx"
+              }
+            ]
+          },
+          "status": {
+            "name": "status",
+            "required": false,
+            "type": {
+              "name": "InputStatus"
+            },
+            "description": "Status indicator for the switch.\nWhen set with a message, displays a colored message box below the switch.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SwitchProps",
+              "fileName": "src/forks/Switch/Switch.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SwitchProps",
+                "fileName": "src/forks/Switch/Switch.tsx"
+              }
+            ]
+          },
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"sm\" | \"md\"",
+              "value": [
+                {
+                  "value": "\"sm\""
+                },
+                {
+                  "value": "\"md\""
+                }
+              ]
+            },
+            "description": "Size variant controlling track and thumb dimensions.\n- 'sm': 32x20px (matches sm checkbox/radio vertical rhythm)\n- 'md': 40x24px (default, matches md checkbox/radio vertical rhythm)",
+            "defaultValue": {
+              "value": "\"md\""
+            },
+            "parent": {
+              "name": "SwitchProps",
+              "fileName": "src/forks/Switch/Switch.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SwitchProps",
+                "fileName": "src/forks/Switch/Switch.tsx"
+              }
+            ]
+          },
+          "xstyle": {
+            "name": "xstyle",
+            "required": false,
+            "type": {
+              "name": "StyleXStyles"
+            },
+            "description": "StyleX styles created via `stylex.create()`. Merged with the component's\nbase styles inside a single `stylex.props()` call for optimal deduplication.",
+            "defaultValue": null,
+            "parent": {
+              "name": "BaseProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/BaseProps.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "BaseProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/BaseProps.d.ts"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "ref": {
+          "name": "ref",
+          "description": "Ref forwarded to the root element",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "Ref<HTMLInputElement> | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "Ref<HTMLInputElement> | undefined"
+            }
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "Label text for the switch (always rendered for accessibility).",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "isLabelHidden": {
+          "name": "isLabelHidden",
+          "description": "Whether to visually hide the label (still accessible to screen readers).",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "description": {
+          "name": "description",
+          "description": "Description text displayed below the label.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "onChange": {
+          "name": "onChange",
+          "description": "Callback fired when the switch state changes.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(checked: boolean, e: ChangeEvent<HTMLInputElement, Element>) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(checked: boolean, e: ChangeEvent<HTMLInputElement, Element>) => void"
+            }
+          }
+        },
+        "changeAction": {
+          "name": "changeAction",
+          "description": "Async action on change. Fires after onChange if not prevented.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(checked: boolean, e: ChangeEvent<HTMLInputElement, Element>) => void | Promise<void>"
+          },
+          "table": {
+            "type": {
+              "summary": "(checked: boolean, e: ChangeEvent<HTMLInputElement, Element>) => void | Promise<void>"
+            }
+          }
+        },
+        "isLoading": {
+          "name": "isLoading",
+          "description": "Whether the switch is in a loading state.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "value": {
+          "name": "value",
+          "description": "Whether the switch is on or off.",
+          "type": {
+            "required": true,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "isDisabled": {
+          "name": "isDisabled",
+          "description": "Whether the switch is disabled.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "htmlName": {
+          "name": "htmlName",
+          "description": "The HTML name attribute for the underlying checkbox input.\nUseful for form submissions.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "disabledMessage": {
+          "name": "disabledMessage",
+          "description": "Explains why the switch is disabled. When set together with `isDisabled`,\nthe switch shows a tooltip with this text on hover and keyboard focus, and\nthe control stays focusable (via `aria-disabled`) so the reason is\ndiscoverable by keyboard and assistive technology. Activation stays\nblocked.\n\nUse this instead of wrapping a disabled switch in `Tooltip` — disabled\ncontrols don't emit the pointer events an external tooltip needs.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "isOptional": {
+          "name": "isOptional",
+          "description": "Whether the field is optional. Mutually exclusive with isRequired.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "isRequired": {
+          "name": "isRequired",
+          "description": "Whether the switch is required. Mutually exclusive with isOptional.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "onFocus": {
+          "name": "onFocus",
+          "description": "Callback fired when the switch receives focus.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(e: FocusEvent<HTMLInputElement, Element>) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(e: FocusEvent<HTMLInputElement, Element>) => void"
+            }
+          }
+        },
+        "onBlur": {
+          "name": "onBlur",
+          "description": "Callback fired when the switch loses focus.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(e: FocusEvent<HTMLInputElement, Element>) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(e: FocusEvent<HTMLInputElement, Element>) => void"
+            }
+          }
+        },
+        "labelIcon": {
+          "name": "labelIcon",
+          "description": "Icon to display before the label text.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode | IconType"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode | IconType"
+            }
+          }
+        },
+        "width": {
+          "name": "width",
+          "description": "Width of the field. Numbers are treated as pixels, strings are used as-is\n(e.g. `'100%'`). Sizes the whole field (label, control, and status) so they\nstay aligned, unlike setting width via `xstyle`/`className`/`style`.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "SizeValue | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "SizeValue | undefined"
+            }
+          }
+        },
+        "labelTooltip": {
+          "name": "labelTooltip",
+          "description": "Tooltip text to display in an info icon at the end of the label.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "labelPosition": {
+          "name": "labelPosition",
+          "description": "Which side of the switch the label appears on.\n- 'start': Label appears before the switch\n- 'end': Label appears after the switch",
+          "type": {
+            "required": false,
+            "raw": "\"start\" | \"end\"",
+            "name": "enum",
+            "value": [
+              "start",
+              "end"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"start\" | \"end\""
+            },
+            "defaultValue": {
+              "summary": "\"end\""
+            }
+          }
+        },
+        "labelSpacing": {
+          "name": "labelSpacing",
+          "description": "Spacing behavior between label and switch.\n- 'hug': Label and switch are positioned next to each other\n- 'spread': Label and switch are pushed to opposite ends",
+          "type": {
+            "required": false,
+            "raw": "\"hug\" | \"spread\"",
+            "name": "enum",
+            "value": [
+              "hug",
+              "spread"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"hug\" | \"spread\""
+            },
+            "defaultValue": {
+              "summary": "\"hug\""
+            }
+          }
+        },
+        "status": {
+          "name": "status",
+          "description": "Status indicator for the switch.\nWhen set with a message, displays a colored message box below the switch.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "InputStatus"
+          },
+          "table": {
+            "type": {
+              "summary": "InputStatus"
+            }
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "Size variant controlling track and thumb dimensions.\n- 'sm': 32x20px (matches sm checkbox/radio vertical rhythm)\n- 'md': 40x24px (default, matches md checkbox/radio vertical rhythm)",
+          "type": {
+            "required": false,
+            "raw": "\"sm\" | \"md\"",
+            "name": "enum",
+            "value": [
+              "sm",
+              "md"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"sm\" | \"md\""
+            },
+            "defaultValue": {
+              "summary": "\"md\""
+            }
+          }
+        },
+        "xstyle": {
+          "name": "xstyle",
+          "description": "StyleX styles created via `stylex.create()`. Merged with the component's\nbase styles inside a single `stylex.props()` call for optimal deduplication.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "StyleXStyles"
+          },
+          "table": {
+            "type": {
+              "summary": "StyleXStyles"
+            }
+          }
+        }
+      }
+    }
+  }
+}

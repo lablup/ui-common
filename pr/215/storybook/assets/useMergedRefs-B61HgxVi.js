@@ -1,0 +1,1 @@
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{si as t}from"./iframe-BM9fJ3ip.js";import{n}from"./mergeRefs-Cxz0JfX_.js";function r(e,t,r,a,o,s){return(0,i.useMemo)(()=>n(e,t,r,a,o,s),[e,t,r,a,o,s])}var i;function a(){return(a=e((()=>{i=t()})))()}export{r as n,a as t};

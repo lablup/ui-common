@@ -1,0 +1,1459 @@
+{
+  "components": {
+    "forks-complexselector": {
+      "id": "forks-complexselector",
+      "path": "./src/forks/ComplexSelector/ComplexSelector.stories.tsx",
+      "name": "ComplexSelector<Value>",
+      "description": "A selector shell for rich, custom selection surfaces.\n\nComplexSelector owns the field, trigger, popover, focus restore, and async\nchange action flow. Consumers provide the dialog content as a render function,\nusing the supplied `value`, `onChange`, and `close` helpers to compose the\nright accessible structure for the custom selector.",
+      "jsDocTags": {
+        "example": [
+          "```\n<ComplexSelector\n  label=\"Fruit\"\n  value={value}\n  onChange={setValue}\n  triggerLabel={`${value.fruit} ${value.ripeness}`}>\n  {(value, onChange, close) => (\n    <FruitGrid\n      value={value}\n      onChange={nextValue => {\n        onChange(nextValue);\n        close();\n      }}\n    />\n  )}\n</ComplexSelector>\n```"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "ComplexSelector",
+        "exportName": "ComplexSelector",
+        "filePath": "src/forks/ComplexSelector/ComplexSelector.tsx",
+        "props": {
+          "label": {
+            "name": "label",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "Label text for accessibility and the field label.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ComplexSelectorProps",
+              "fileName": "src/forks/ComplexSelector/ComplexSelector.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ComplexSelectorProps",
+                "fileName": "src/forks/ComplexSelector/ComplexSelector.tsx"
+              }
+            ]
+          },
+          "ref": {
+            "name": "ref",
+            "required": false,
+            "type": {
+              "name": "Ref<HTMLElement> | undefined"
+            },
+            "description": "Ref to the trigger: the button that opens the popup and carries the\naccessible name — or, with `renderTrigger`, the caller's control.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ComplexSelectorProps",
+              "fileName": "src/forks/ComplexSelector/ComplexSelector.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ComplexSelectorProps",
+                "fileName": "src/forks/ComplexSelector/ComplexSelector.tsx"
+              }
+            ]
+          },
+          "onClick": {
+            "name": "onClick",
+            "required": false,
+            "type": {
+              "name": "MouseEventHandler<HTMLElement>"
+            },
+            "description": "Click handler on the trigger. It runs before the popup opens; call\n`preventDefault()` to keep the popup closed. A press elsewhere in the\ncontrol box goes through the trigger, so it reaches this handler too.\nWith `renderTrigger` it lands on the caller's control and runs after the\nbuilt-in toggle, which it cannot cancel.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ComplexSelectorProps",
+              "fileName": "src/forks/ComplexSelector/ComplexSelector.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ComplexSelectorProps",
+                "fileName": "src/forks/ComplexSelector/ComplexSelector.tsx"
+              }
+            ]
+          },
+          "onKeyDown": {
+            "name": "onKeyDown",
+            "required": false,
+            "type": {
+              "name": "KeyboardEventHandler<HTMLElement>"
+            },
+            "description": "Key handler on the trigger. It runs after the built-in handling and\nreceives every key, including the ArrowDown that opens the popup. With\n`renderTrigger` it lands on the caller's control, runs after the built-in\nhandling, and is skipped for keys that handling cancels.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ComplexSelectorProps",
+              "fileName": "src/forks/ComplexSelector/ComplexSelector.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ComplexSelectorProps",
+                "fileName": "src/forks/ComplexSelector/ComplexSelector.tsx"
+              }
+            ]
+          },
+          "value": {
+            "name": "value",
+            "required": true,
+            "type": {
+              "name": "enum",
+              "raw": "\"enterprise\" | \"starter\" | \"team\"",
+              "value": [
+                {
+                  "value": "\"enterprise\""
+                },
+                {
+                  "value": "\"starter\""
+                },
+                {
+                  "value": "\"team\""
+                }
+              ]
+            },
+            "description": "Current controlled value.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ComplexSelectorProps",
+              "fileName": "src/forks/ComplexSelector/ComplexSelector.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ComplexSelectorProps",
+                "fileName": "src/forks/ComplexSelector/ComplexSelector.tsx"
+              }
+            ]
+          },
+          "onChange": {
+            "name": "onChange",
+            "required": false,
+            "type": {
+              "name": "(value: Value) => void"
+            },
+            "description": "Called when custom content commits a new value.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ComplexSelectorProps",
+              "fileName": "src/forks/ComplexSelector/ComplexSelector.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ComplexSelectorProps",
+                "fileName": "src/forks/ComplexSelector/ComplexSelector.tsx"
+              }
+            ]
+          },
+          "changeAction": {
+            "name": "changeAction",
+            "required": false,
+            "type": {
+              "name": "(value: Value) => void | Promise<void>"
+            },
+            "description": "Optional async action after onChange; drives optimistic UI.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ComplexSelectorProps",
+              "fileName": "src/forks/ComplexSelector/ComplexSelector.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ComplexSelectorProps",
+                "fileName": "src/forks/ComplexSelector/ComplexSelector.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": true,
+            "type": {
+              "name": "(value: Value, onChange: (value: Value) => void, close: () => void, state: ComplexSelectorRenderState) => ReactNode"
+            },
+            "description": "Custom selector surface content rendered inside a dialog popover.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ComplexSelectorProps",
+              "fileName": "src/forks/ComplexSelector/ComplexSelector.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ComplexSelectorProps",
+                "fileName": "src/forks/ComplexSelector/ComplexSelector.tsx"
+              }
+            ]
+          },
+          "triggerLabel": {
+            "name": "triggerLabel",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Label/content shown in the closed trigger.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ComplexSelectorProps",
+              "fileName": "src/forks/ComplexSelector/ComplexSelector.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ComplexSelectorProps",
+                "fileName": "src/forks/ComplexSelector/ComplexSelector.tsx"
+              }
+            ]
+          },
+          "placeholder": {
+            "name": "placeholder",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Placeholder shown when triggerLabel is omitted.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ComplexSelectorProps",
+              "fileName": "src/forks/ComplexSelector/ComplexSelector.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ComplexSelectorProps",
+                "fileName": "src/forks/ComplexSelector/ComplexSelector.tsx"
+              }
+            ]
+          },
+          "isLabelHidden": {
+            "name": "isLabelHidden",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to visually hide the field label.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "ComplexSelectorProps",
+              "fileName": "src/forks/ComplexSelector/ComplexSelector.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ComplexSelectorProps",
+                "fileName": "src/forks/ComplexSelector/ComplexSelector.tsx"
+              }
+            ]
+          },
+          "description": {
+            "name": "description",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Helper text displayed below the label.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ComplexSelectorProps",
+              "fileName": "src/forks/ComplexSelector/ComplexSelector.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ComplexSelectorProps",
+                "fileName": "src/forks/ComplexSelector/ComplexSelector.tsx"
+              }
+            ]
+          },
+          "isOptional": {
+            "name": "isOptional",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Marks the field optional.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "ComplexSelectorProps",
+              "fileName": "src/forks/ComplexSelector/ComplexSelector.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ComplexSelectorProps",
+                "fileName": "src/forks/ComplexSelector/ComplexSelector.tsx"
+              }
+            ]
+          },
+          "isRequired": {
+            "name": "isRequired",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Marks the field required.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "ComplexSelectorProps",
+              "fileName": "src/forks/ComplexSelector/ComplexSelector.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ComplexSelectorProps",
+                "fileName": "src/forks/ComplexSelector/ComplexSelector.tsx"
+              }
+            ]
+          },
+          "isDisabled": {
+            "name": "isDisabled",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Blocks opening and value commits, including from an already-open popup.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "ComplexSelectorProps",
+              "fileName": "src/forks/ComplexSelector/ComplexSelector.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ComplexSelectorProps",
+                "fileName": "src/forks/ComplexSelector/ComplexSelector.tsx"
+              }
+            ]
+          },
+          "disabledMessage": {
+            "name": "disabledMessage",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Explains why the selector is disabled. With `isDisabled`, a tooltip shows\nthis text on hover and keyboard focus, and the text describes the trigger\nthrough `aria-describedby`. The disabled trigger keeps its tab stop and\nstill cannot open. With `renderTrigger`, the tooltip and the description\ngo to the control you render. Drop that control's own tooltip while the\nselector is disabled (for example `tooltip={isDisabled ? undefined :\n'Filter'}`), so it never shows two.\n\nUse this instead of wrapping a disabled selector in `Tooltip`, whose text\nwould not describe the trigger.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ComplexSelectorProps",
+              "fileName": "src/forks/ComplexSelector/ComplexSelector.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ComplexSelectorProps",
+                "fileName": "src/forks/ComplexSelector/ComplexSelector.tsx"
+              }
+            ]
+          },
+          "isLoading": {
+            "name": "isLoading",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Shows loading state on the trigger.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "ComplexSelectorProps",
+              "fileName": "src/forks/ComplexSelector/ComplexSelector.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ComplexSelectorProps",
+                "fileName": "src/forks/ComplexSelector/ComplexSelector.tsx"
+              }
+            ]
+          },
+          "hasClear": {
+            "name": "hasClear",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Shows a clear button between the loading spinner and the chevron while\n`triggerLabel` is set, as `Selector`'s `hasClear` does. Activating it\ncalls `onClear`, or `onChange(undefined)` when `onClear` is not given.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "ComplexSelectorProps",
+              "fileName": "src/forks/ComplexSelector/ComplexSelector.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ComplexSelectorProps",
+                "fileName": "src/forks/ComplexSelector/ComplexSelector.tsx"
+              }
+            ]
+          },
+          "onClear": {
+            "name": "onClear",
+            "required": false,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "Called when the clear button is activated.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ComplexSelectorProps",
+              "fileName": "src/forks/ComplexSelector/ComplexSelector.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ComplexSelectorProps",
+                "fileName": "src/forks/ComplexSelector/ComplexSelector.tsx"
+              }
+            ]
+          },
+          "status": {
+            "name": "status",
+            "required": false,
+            "type": {
+              "name": "ComplexSelectorStatus"
+            },
+            "description": "Validation status.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ComplexSelectorProps",
+              "fileName": "src/forks/ComplexSelector/ComplexSelector.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ComplexSelectorProps",
+                "fileName": "src/forks/ComplexSelector/ComplexSelector.tsx"
+              }
+            ]
+          },
+          "statusVariant": {
+            "name": "statusVariant",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"tooltip\" | \"attached\" | \"detached\"",
+              "value": [
+                {
+                  "value": "\"tooltip\""
+                },
+                {
+                  "value": "\"attached\""
+                },
+                {
+                  "value": "\"detached\""
+                }
+              ]
+            },
+            "description": "How the status message is placed relative to the input.\n- 'attached': message overlaps directly below the input (bordered treatment; detached when variant is secondary or ghost)\n- 'detached': message floats below as a separate element with spacing\n- 'tooltip': no message box; the status icon becomes a focusable info-tip button that reveals the message on hover, keyboard focus, or tap",
+            "defaultValue": {
+              "value": "\"attached\""
+            },
+            "parent": {
+              "name": "ComplexSelectorProps",
+              "fileName": "src/forks/ComplexSelector/ComplexSelector.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ComplexSelectorProps",
+                "fileName": "src/forks/ComplexSelector/ComplexSelector.tsx"
+              }
+            ]
+          },
+          "labelTooltip": {
+            "name": "labelTooltip",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Tooltip text displayed next to the label.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ComplexSelectorProps",
+              "fileName": "src/forks/ComplexSelector/ComplexSelector.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ComplexSelectorProps",
+                "fileName": "src/forks/ComplexSelector/ComplexSelector.tsx"
+              }
+            ]
+          },
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"sm\" | \"md\" | \"lg\"",
+              "value": [
+                {
+                  "value": "\"sm\""
+                },
+                {
+                  "value": "\"md\""
+                },
+                {
+                  "value": "\"lg\""
+                }
+              ]
+            },
+            "description": "Trigger and field size.",
+            "defaultValue": {
+              "value": "\"md\""
+            },
+            "parent": {
+              "name": "ComplexSelectorProps",
+              "fileName": "src/forks/ComplexSelector/ComplexSelector.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ComplexSelectorProps",
+                "fileName": "src/forks/ComplexSelector/ComplexSelector.tsx"
+              }
+            ]
+          },
+          "variant": {
+            "name": "variant",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"input\" | \"secondary\" | \"ghost\"",
+              "value": [
+                {
+                  "value": "\"input\""
+                },
+                {
+                  "value": "\"secondary\""
+                },
+                {
+                  "value": "\"ghost\""
+                }
+              ]
+            },
+            "description": "Visual trigger style. Secondary matches secondary buttons; ghost matches\nghost buttons.",
+            "defaultValue": {
+              "value": "\"input\""
+            },
+            "parent": {
+              "name": "ComplexSelectorProps",
+              "fileName": "src/forks/ComplexSelector/ComplexSelector.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ComplexSelectorProps",
+                "fileName": "src/forks/ComplexSelector/ComplexSelector.tsx"
+              }
+            ]
+          },
+          "startIcon": {
+            "name": "startIcon",
+            "required": false,
+            "type": {
+              "name": "ReactNode | IconType"
+            },
+            "description": "Icon displayed at the start of the trigger.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ComplexSelectorProps",
+              "fileName": "src/forks/ComplexSelector/ComplexSelector.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ComplexSelectorProps",
+                "fileName": "src/forks/ComplexSelector/ComplexSelector.tsx"
+              }
+            ]
+          },
+          "width": {
+            "name": "width",
+            "required": false,
+            "type": {
+              "name": "SizeValue | undefined"
+            },
+            "description": "Width of the field.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ComplexSelectorProps",
+              "fileName": "src/forks/ComplexSelector/ComplexSelector.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ComplexSelectorProps",
+                "fileName": "src/forks/ComplexSelector/ComplexSelector.tsx"
+              }
+            ]
+          },
+          "placement": {
+            "name": "placement",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"above\" | \"below\" | \"start\" | \"end\"",
+              "value": [
+                {
+                  "value": "\"above\""
+                },
+                {
+                  "value": "\"below\""
+                },
+                {
+                  "value": "\"start\""
+                },
+                {
+                  "value": "\"end\""
+                }
+              ]
+            },
+            "description": "Popup placement.",
+            "defaultValue": {
+              "value": "\"below\""
+            },
+            "parent": {
+              "name": "ComplexSelectorProps",
+              "fileName": "src/forks/ComplexSelector/ComplexSelector.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ComplexSelectorProps",
+                "fileName": "src/forks/ComplexSelector/ComplexSelector.tsx"
+              }
+            ]
+          },
+          "alignment": {
+            "name": "alignment",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"start\" | \"center\" | \"end\"",
+              "value": [
+                {
+                  "value": "\"start\""
+                },
+                {
+                  "value": "\"center\""
+                },
+                {
+                  "value": "\"end\""
+                }
+              ]
+            },
+            "description": "Popup alignment along the placement axis.",
+            "defaultValue": {
+              "value": "\"start\""
+            },
+            "parent": {
+              "name": "ComplexSelectorProps",
+              "fileName": "src/forks/ComplexSelector/ComplexSelector.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ComplexSelectorProps",
+                "fileName": "src/forks/ComplexSelector/ComplexSelector.tsx"
+              }
+            ]
+          },
+          "handleRef": {
+            "name": "handleRef",
+            "required": false,
+            "type": {
+              "name": "Ref<ComplexSelectorHandle> | undefined"
+            },
+            "description": "Imperative handle for programmatic open/close control. Exposes open,\nclose, toggle, and the isOpen query. Use this instead of mirroring open\nstate in the parent — the selector owns its visibility.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ComplexSelectorProps",
+              "fileName": "src/forks/ComplexSelector/ComplexSelector.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ComplexSelectorProps",
+                "fileName": "src/forks/ComplexSelector/ComplexSelector.tsx"
+              }
+            ]
+          },
+          "renderTrigger": {
+            "name": "renderTrigger",
+            "required": false,
+            "type": {
+              "name": "(props: ComplexSelectorRenderTriggerProps) => ReactNode"
+            },
+            "description": "Render the control the popup hangs off — a glyph in a list row, a chip,\nan icon button — instead of the selector's own field and button. Spread\nthe given props onto it; the popup is then anchored to that control and\nstill labelled by `label`. The field chrome (`Field`, status, spinner,\nchevron) is not rendered; the caller owns the opener. Pair with\n`handleRef` to open the popup from a keystroke elsewhere.\n\nHover and pressed paint stay yours. The open state reaches your control\nas `aria-expanded` on the given props, so style it from the rendered\nattribute. A pressed look keyed to `:active` is not a substitute:\n`:active` does not behave the same under a coarse pointer, which is why\nmenu rows drop coarse-pointer `:active` paint entirely.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ComplexSelectorProps",
+              "fileName": "src/forks/ComplexSelector/ComplexSelector.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ComplexSelectorProps",
+                "fileName": "src/forks/ComplexSelector/ComplexSelector.tsx"
+              }
+            ]
+          },
+          "onOpenChange": {
+            "name": "onOpenChange",
+            "required": false,
+            "type": {
+              "name": "(isOpen: boolean) => void"
+            },
+            "description": "Called whenever the selector surface opens or closes, however it happened\n— the trigger, the keyboard, a light dismiss, Escape, content that calls\n`close()`, or the imperative handle. Pair it with `handleRef` to drive the\nsurface from outside without mirroring its state.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ComplexSelectorProps",
+              "fileName": "src/forks/ComplexSelector/ComplexSelector.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ComplexSelectorProps",
+                "fileName": "src/forks/ComplexSelector/ComplexSelector.tsx"
+              }
+            ]
+          },
+          "contentXstyle": {
+            "name": "contentXstyle",
+            "required": false,
+            "type": {
+              "name": "StyleXStyles"
+            },
+            "description": "StyleX styles for the popup content container.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ComplexSelectorProps",
+              "fileName": "src/forks/ComplexSelector/ComplexSelector.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ComplexSelectorProps",
+                "fileName": "src/forks/ComplexSelector/ComplexSelector.tsx"
+              }
+            ]
+          },
+          "data-testid": {
+            "name": "data-testid",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Test ID for the trigger button.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ComplexSelectorProps",
+              "fileName": "src/forks/ComplexSelector/ComplexSelector.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ComplexSelectorProps",
+                "fileName": "src/forks/ComplexSelector/ComplexSelector.tsx"
+              }
+            ]
+          },
+          "containerXstyle": {
+            "name": "containerXstyle",
+            "required": false,
+            "type": {
+              "name": "StyleXStyles"
+            },
+            "description": "StyleX styles for the field container (the Field box around the label,\ncontrol, and status). Has no effect where no Field box renders: inside\nInputGroup (style the InputGroup instead) and in a `horizontal-labels`\nFormLayout.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FieldContainerStyleProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "FieldContainerStyleProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
+              }
+            ]
+          },
+          "containerClassName": {
+            "name": "containerClassName",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Class name for the field container. Same targeting as `containerXstyle`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FieldContainerStyleProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "FieldContainerStyleProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
+              }
+            ]
+          },
+          "containerStyle": {
+            "name": "containerStyle",
+            "required": false,
+            "type": {
+              "name": "CSSProperties"
+            },
+            "description": "Inline styles for the field container. Same targeting as `containerXstyle`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FieldContainerStyleProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "FieldContainerStyleProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
+              }
+            ]
+          },
+          "controlXstyle": {
+            "name": "controlXstyle",
+            "required": false,
+            "type": {
+              "name": "StyleXStyles"
+            },
+            "description": "StyleX styles for the visual control box: the element that paints the\nfield border and background and holds its icons and end controls. Never\nthe native input.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FieldControlStyleProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "FieldControlStyleProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
+              }
+            ]
+          },
+          "controlClassName": {
+            "name": "controlClassName",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Class name for the visual control box.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FieldControlStyleProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "FieldControlStyleProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
+              }
+            ]
+          },
+          "controlStyle": {
+            "name": "controlStyle",
+            "required": false,
+            "type": {
+              "name": "CSSProperties"
+            },
+            "description": "Inline styles for the visual control box.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FieldControlStyleProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "FieldControlStyleProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "label": {
+          "name": "label",
+          "description": "Label text for accessibility and the field label.",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "ref": {
+          "name": "ref",
+          "description": "Ref to the trigger: the button that opens the popup and carries the\naccessible name — or, with `renderTrigger`, the caller's control.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "Ref<HTMLElement> | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "Ref<HTMLElement> | undefined"
+            }
+          }
+        },
+        "onClick": {
+          "name": "onClick",
+          "description": "Click handler on the trigger. It runs before the popup opens; call\n`preventDefault()` to keep the popup closed. A press elsewhere in the\ncontrol box goes through the trigger, so it reaches this handler too.\nWith `renderTrigger` it lands on the caller's control and runs after the\nbuilt-in toggle, which it cannot cancel.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "MouseEventHandler<HTMLElement>"
+          },
+          "table": {
+            "type": {
+              "summary": "MouseEventHandler<HTMLElement>"
+            }
+          }
+        },
+        "onKeyDown": {
+          "name": "onKeyDown",
+          "description": "Key handler on the trigger. It runs after the built-in handling and\nreceives every key, including the ArrowDown that opens the popup. With\n`renderTrigger` it lands on the caller's control, runs after the built-in\nhandling, and is skipped for keys that handling cancels.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "KeyboardEventHandler<HTMLElement>"
+          },
+          "table": {
+            "type": {
+              "summary": "KeyboardEventHandler<HTMLElement>"
+            }
+          }
+        },
+        "value": {
+          "name": "value",
+          "description": "Current controlled value.",
+          "type": {
+            "required": true,
+            "raw": "\"enterprise\" | \"starter\" | \"team\"",
+            "name": "enum",
+            "value": [
+              "enterprise",
+              "starter",
+              "team"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"enterprise\" | \"starter\" | \"team\""
+            }
+          }
+        },
+        "onChange": {
+          "name": "onChange",
+          "description": "Called when custom content commits a new value.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(value: Value) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(value: Value) => void"
+            }
+          }
+        },
+        "changeAction": {
+          "name": "changeAction",
+          "description": "Optional async action after onChange; drives optimistic UI.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(value: Value) => void | Promise<void>"
+          },
+          "table": {
+            "type": {
+              "summary": "(value: Value) => void | Promise<void>"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "Custom selector surface content rendered inside a dialog popover.",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "(value: Value, onChange: (value: Value) => void, close: () => void, state: ComplexSelectorRenderState) => ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "(value: Value, onChange: (value: Value) => void, close: () => void, state: ComplexSelectorRenderState) => ReactNode"
+            }
+          }
+        },
+        "triggerLabel": {
+          "name": "triggerLabel",
+          "description": "Label/content shown in the closed trigger.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "placeholder": {
+          "name": "placeholder",
+          "description": "Placeholder shown when triggerLabel is omitted.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "isLabelHidden": {
+          "name": "isLabelHidden",
+          "description": "Whether to visually hide the field label.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "description": {
+          "name": "description",
+          "description": "Helper text displayed below the label.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "isOptional": {
+          "name": "isOptional",
+          "description": "Marks the field optional.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "isRequired": {
+          "name": "isRequired",
+          "description": "Marks the field required.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "isDisabled": {
+          "name": "isDisabled",
+          "description": "Blocks opening and value commits, including from an already-open popup.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "disabledMessage": {
+          "name": "disabledMessage",
+          "description": "Explains why the selector is disabled. With `isDisabled`, a tooltip shows\nthis text on hover and keyboard focus, and the text describes the trigger\nthrough `aria-describedby`. The disabled trigger keeps its tab stop and\nstill cannot open. With `renderTrigger`, the tooltip and the description\ngo to the control you render. Drop that control's own tooltip while the\nselector is disabled (for example `tooltip={isDisabled ? undefined :\n'Filter'}`), so it never shows two.\n\nUse this instead of wrapping a disabled selector in `Tooltip`, whose text\nwould not describe the trigger.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "isLoading": {
+          "name": "isLoading",
+          "description": "Shows loading state on the trigger.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "hasClear": {
+          "name": "hasClear",
+          "description": "Shows a clear button between the loading spinner and the chevron while\n`triggerLabel` is set, as `Selector`'s `hasClear` does. Activating it\ncalls `onClear`, or `onChange(undefined)` when `onClear` is not given.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "onClear": {
+          "name": "onClear",
+          "description": "Called when the clear button is activated.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        },
+        "status": {
+          "name": "status",
+          "description": "Validation status.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ComplexSelectorStatus"
+          },
+          "table": {
+            "type": {
+              "summary": "ComplexSelectorStatus"
+            }
+          }
+        },
+        "statusVariant": {
+          "name": "statusVariant",
+          "description": "How the status message is placed relative to the input.\n- 'attached': message overlaps directly below the input (bordered treatment; detached when variant is secondary or ghost)\n- 'detached': message floats below as a separate element with spacing\n- 'tooltip': no message box; the status icon becomes a focusable info-tip button that reveals the message on hover, keyboard focus, or tap",
+          "type": {
+            "required": false,
+            "raw": "\"tooltip\" | \"attached\" | \"detached\"",
+            "name": "enum",
+            "value": [
+              "tooltip",
+              "attached",
+              "detached"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"tooltip\" | \"attached\" | \"detached\""
+            },
+            "defaultValue": {
+              "summary": "\"attached\""
+            }
+          }
+        },
+        "labelTooltip": {
+          "name": "labelTooltip",
+          "description": "Tooltip text displayed next to the label.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "Trigger and field size.",
+          "type": {
+            "required": false,
+            "raw": "\"sm\" | \"md\" | \"lg\"",
+            "name": "enum",
+            "value": [
+              "sm",
+              "md",
+              "lg"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"sm\" | \"md\" | \"lg\""
+            },
+            "defaultValue": {
+              "summary": "\"md\""
+            }
+          }
+        },
+        "variant": {
+          "name": "variant",
+          "description": "Visual trigger style. Secondary matches secondary buttons; ghost matches\nghost buttons.",
+          "type": {
+            "required": false,
+            "raw": "\"input\" | \"secondary\" | \"ghost\"",
+            "name": "enum",
+            "value": [
+              "input",
+              "secondary",
+              "ghost"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"input\" | \"secondary\" | \"ghost\""
+            },
+            "defaultValue": {
+              "summary": "\"input\""
+            }
+          }
+        },
+        "startIcon": {
+          "name": "startIcon",
+          "description": "Icon displayed at the start of the trigger.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode | IconType"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode | IconType"
+            }
+          }
+        },
+        "width": {
+          "name": "width",
+          "description": "Width of the field.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "SizeValue | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "SizeValue | undefined"
+            }
+          }
+        },
+        "placement": {
+          "name": "placement",
+          "description": "Popup placement.",
+          "type": {
+            "required": false,
+            "raw": "\"above\" | \"below\" | \"start\" | \"end\"",
+            "name": "enum",
+            "value": [
+              "above",
+              "below",
+              "start",
+              "end"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"above\" | \"below\" | \"start\" | \"end\""
+            },
+            "defaultValue": {
+              "summary": "\"below\""
+            }
+          }
+        },
+        "alignment": {
+          "name": "alignment",
+          "description": "Popup alignment along the placement axis.",
+          "type": {
+            "required": false,
+            "raw": "\"start\" | \"center\" | \"end\"",
+            "name": "enum",
+            "value": [
+              "start",
+              "center",
+              "end"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"start\" | \"center\" | \"end\""
+            },
+            "defaultValue": {
+              "summary": "\"start\""
+            }
+          }
+        },
+        "handleRef": {
+          "name": "handleRef",
+          "description": "Imperative handle for programmatic open/close control. Exposes open,\nclose, toggle, and the isOpen query. Use this instead of mirroring open\nstate in the parent — the selector owns its visibility.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "Ref<ComplexSelectorHandle> | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "Ref<ComplexSelectorHandle> | undefined"
+            }
+          }
+        },
+        "renderTrigger": {
+          "name": "renderTrigger",
+          "description": "Render the control the popup hangs off — a glyph in a list row, a chip,\nan icon button — instead of the selector's own field and button. Spread\nthe given props onto it; the popup is then anchored to that control and\nstill labelled by `label`. The field chrome (`Field`, status, spinner,\nchevron) is not rendered; the caller owns the opener. Pair with\n`handleRef` to open the popup from a keystroke elsewhere.\n\nHover and pressed paint stay yours. The open state reaches your control\nas `aria-expanded` on the given props, so style it from the rendered\nattribute. A pressed look keyed to `:active` is not a substitute:\n`:active` does not behave the same under a coarse pointer, which is why\nmenu rows drop coarse-pointer `:active` paint entirely.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(props: ComplexSelectorRenderTriggerProps) => ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "(props: ComplexSelectorRenderTriggerProps) => ReactNode"
+            }
+          }
+        },
+        "onOpenChange": {
+          "name": "onOpenChange",
+          "description": "Called whenever the selector surface opens or closes, however it happened\n— the trigger, the keyboard, a light dismiss, Escape, content that calls\n`close()`, or the imperative handle. Pair it with `handleRef` to drive the\nsurface from outside without mirroring its state.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(isOpen: boolean) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(isOpen: boolean) => void"
+            }
+          }
+        },
+        "contentXstyle": {
+          "name": "contentXstyle",
+          "description": "StyleX styles for the popup content container.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "StyleXStyles"
+          },
+          "table": {
+            "type": {
+              "summary": "StyleXStyles"
+            }
+          }
+        },
+        "data-testid": {
+          "name": "data-testid",
+          "description": "Test ID for the trigger button.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "containerXstyle": {
+          "name": "containerXstyle",
+          "description": "StyleX styles for the field container (the Field box around the label,\ncontrol, and status). Has no effect where no Field box renders: inside\nInputGroup (style the InputGroup instead) and in a `horizontal-labels`\nFormLayout.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "StyleXStyles"
+          },
+          "table": {
+            "type": {
+              "summary": "StyleXStyles"
+            }
+          }
+        },
+        "containerClassName": {
+          "name": "containerClassName",
+          "description": "Class name for the field container. Same targeting as `containerXstyle`.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "containerStyle": {
+          "name": "containerStyle",
+          "description": "Inline styles for the field container. Same targeting as `containerXstyle`.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "CSSProperties"
+          },
+          "table": {
+            "type": {
+              "summary": "CSSProperties"
+            }
+          }
+        },
+        "controlXstyle": {
+          "name": "controlXstyle",
+          "description": "StyleX styles for the visual control box: the element that paints the\nfield border and background and holds its icons and end controls. Never\nthe native input.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "StyleXStyles"
+          },
+          "table": {
+            "type": {
+              "summary": "StyleXStyles"
+            }
+          }
+        },
+        "controlClassName": {
+          "name": "controlClassName",
+          "description": "Class name for the visual control box.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "controlStyle": {
+          "name": "controlStyle",
+          "description": "Inline styles for the visual control box.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "CSSProperties"
+          },
+          "table": {
+            "type": {
+              "summary": "CSSProperties"
+            }
+          }
+        }
+      }
+    }
+  }
+}

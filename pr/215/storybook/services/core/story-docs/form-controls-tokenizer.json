@@ -1,0 +1,209 @@
+{
+  "components": {
+    "form-controls-tokenizer": {
+      "id": "form-controls-tokenizer",
+      "name": "Tokenizer",
+      "path": "./src/formControls/Tokenizer/Tokenizer.stories.tsx",
+      "import": "import { FormItemDemo, StatusesDemo, Tokenizer, ValueReadout } from '@lablup/ui-common';\nimport { createStaticSource } from '../Typeahead';\nimport { fn } from 'storybook/test';",
+      "stories": {
+        "form-controls-tokenizer--default": {
+          "id": "form-controls-tokenizer--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <Tokenizer\n    aria-label=\"Members\"\n    searchSource={createStaticSource(PEOPLE)}\n    placeholder=\"Add people\"\n    onChange={fn()}\n  />\n);",
+          "template": [
+            "const Default = () => (\n  <Tokenizer",
+            {
+              "kind": "attr",
+              "arg": "aria-label",
+              "text": "\n    aria-label=\"Members\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "searchSource",
+              "text": "\n    searchSource={createStaticSource(PEOPLE)}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "placeholder",
+              "text": "\n    placeholder=\"Add people\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onChange",
+              "text": "\n    onChange={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "aria-label",
+                "searchSource",
+                "placeholder",
+                "onChange"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "On its own and uncontrolled: no `value`, so it keeps what the user enters.",
+          "warning": "Incomplete snippet: `PEOPLE` could not be resolved statically."
+        },
+        "form-controls-tokenizer--controlled": {
+          "id": "form-controls-tokenizer--controlled",
+          "name": "Controlled",
+          "snippet": "const Controlled = () => {\n  const [value, setValue] = useState<SearchableItem[] | undefined>([PEOPLE[0]!]);\n  return (\n    <>\n      <Tokenizer\n        aria-label=\"Members\"\n        searchSource={createStaticSource(PEOPLE)}\n        placeholder=\"Add people\"\n        value={value}\n        onChange={(next) => setValue(next)}\n      />\n      <ValueReadout value={value} />\n    </>\n  );\n};",
+          "template": [
+            "const Controlled = () => {\n  const [value, setValue] = useState<SearchableItem[] | undefined>([PEOPLE[0]!]);\n  return (\n    <>\n      <Tokenizer",
+            {
+              "kind": "attr",
+              "arg": "aria-label",
+              "text": "\n        aria-label=\"Members\"",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "searchSource",
+              "text": "\n        searchSource={createStaticSource(PEOPLE)}",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "placeholder",
+              "text": "\n        placeholder=\"Add people\"",
+              "space": "\n        "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "value",
+                "onChange",
+                "aria-label",
+                "searchSource",
+                "placeholder"
+              ],
+              "separator": "\n        ",
+              "text": "",
+              "space": "\n        "
+            },
+            "\n        value={value}\n        onChange={(next) => setValue(next)}\n      />\n      <ValueReadout value={value} />\n    </>\n  );\n};"
+          ],
+          "description": "On its own and controlled, through `value` and `onChange`.",
+          "warning": "Incomplete snippet: `PEOPLE` could not be resolved statically."
+        },
+        "form-controls-tokenizer--statuses": {
+          "id": "form-controls-tokenizer--statuses",
+          "name": "Statuses",
+          "snippet": "const Statuses = (args) => (\n  <StatusesDemo\n    render={(status) => (\n      <Tokenizer {...args} aria-label={`Members (${status})`} status={status} />\n    )}\n  />\n);",
+          "template": [
+            "const Statuses = (args) => (\n  <StatusesDemo\n    render={(status) => (\n      <Tokenizer {...args} aria-label={`Members (${status})`} status={status} />\n    )}\n  />\n);"
+          ],
+          "description": "On its own with a border status, antd's `status`: no message.",
+          "warning": "Incomplete snippet: `PEOPLE` could not be resolved statically."
+        },
+        "form-controls-tokenizer--disabled": {
+          "id": "form-controls-tokenizer--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = () => (\n  <Tokenizer\n    aria-label=\"Members\"\n    searchSource={createStaticSource(PEOPLE)}\n    placeholder=\"Add people\"\n    onChange={fn()}\n    disabled\n  />\n);",
+          "template": [
+            "const Disabled = () => (\n  <Tokenizer",
+            {
+              "kind": "attr",
+              "arg": "aria-label",
+              "text": "\n    aria-label=\"Members\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "searchSource",
+              "text": "\n    searchSource={createStaticSource(PEOPLE)}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "placeholder",
+              "text": "\n    placeholder=\"Add people\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onChange",
+              "text": "\n    onChange={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": "\n    disabled",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "aria-label",
+                "searchSource",
+                "placeholder",
+                "onChange",
+                "disabled"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "On its own, disabled.",
+          "warning": "Incomplete snippet: `PEOPLE` could not be resolved statically."
+        },
+        "form-controls-tokenizer--in-form-item": {
+          "id": "form-controls-tokenizer--in-form-item",
+          "name": "In Form Item",
+          "snippet": "const InFormItem = () => (\n  <FormItemDemo label=\"Members\">\n    <Tokenizer searchSource={source} placeholder=\"Add people\" />\n  </FormItemDemo>\n);",
+          "template": [
+            "const InFormItem = () => (\n  <FormItemDemo label=\"Members\">\n    <Tokenizer searchSource={source} placeholder=\"Add people\" />\n  </FormItemDemo>\n);"
+          ],
+          "description": "Inside a `Form.Item`: the item's label names the control, and a required\nrule shows its one message when the form is submitted empty.",
+          "warning": "Incomplete snippet: `PEOPLE` could not be resolved statically."
+        },
+        "form-controls-tokenizer--in-form-item-with-value": {
+          "id": "form-controls-tokenizer--in-form-item-with-value",
+          "name": "In Form Item With Value",
+          "snippet": "const InFormItemWithValue = () => (\n  <FormItemDemo label=\"Members\" initialValue={[PEOPLE[0]]}>\n    <Tokenizer searchSource={source} placeholder=\"Add people\" />\n  </FormItemDemo>\n);",
+          "template": [
+            "const InFormItemWithValue = () => (\n  <FormItemDemo label=\"Members\" initialValue={[PEOPLE[0]]}>\n    <Tokenizer searchSource={source} placeholder=\"Add people\" />\n  </FormItemDemo>\n);"
+          ],
+          "description": "Inside a `Form.Item`, starting from the form's `initialValues`. Reset puts\nthe value back.",
+          "warning": "Incomplete snippet: `PEOPLE` could not be resolved statically."
+        },
+        "form-controls-tokenizer--validate-on-blur": {
+          "id": "form-controls-tokenizer--validate-on-blur",
+          "name": "Validate On Blur",
+          "snippet": "const ValidateOnBlur = () => (\n  <FormItemDemo label=\"Members\" validateTrigger=\"onBlur\">\n    <Tokenizer searchSource={source} placeholder=\"Add people\" />\n  </FormItemDemo>\n);",
+          "template": [
+            "const ValidateOnBlur = () => (\n  <FormItemDemo label=\"Members\" validateTrigger=\"onBlur\">\n    <Tokenizer searchSource={source} placeholder=\"Add people\" />\n  </FormItemDemo>\n);"
+          ],
+          "description": "Inside a `Form.Item` that validates when focus leaves the control\n(`validateTrigger=\"onBlur\"`), not while it is edited: empty the field,\nthen move focus away to see the message. `InFormItem` validates on change.",
+          "warning": "Incomplete snippet: `PEOPLE` could not be resolved statically."
+        },
+        "form-controls-tokenizer--form-disabled": {
+          "id": "form-controls-tokenizer--form-disabled",
+          "name": "Form Disabled",
+          "snippet": "const FormDisabled = () => (\n  <FormItemDemo label=\"Members\" disabled initialValue={[PEOPLE[0]]}>\n    <Tokenizer searchSource={source} placeholder=\"Add people\" />\n  </FormItemDemo>\n);",
+          "template": [
+            "const FormDisabled = () => (\n  <FormItemDemo label=\"Members\" disabled initialValue={[PEOPLE[0]]}>\n    <Tokenizer searchSource={source} placeholder=\"Add people\" />\n  </FormItemDemo>\n);"
+          ],
+          "description": "Inside a disabled form: `<Form disabled>` disables the control.",
+          "warning": "Incomplete snippet: `PEOPLE` could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

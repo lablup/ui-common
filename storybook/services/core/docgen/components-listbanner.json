@@ -1,0 +1,599 @@
+{
+  "components": {
+    "components-listbanner": {
+      "id": "components-listbanner",
+      "path": "./src/components/ListBanner/ListBanner.stories.tsx",
+      "name": "ListBanner",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "ListBanner",
+        "exportName": "ListBanner",
+        "filePath": "src/components/ListBanner/ListBanner.tsx",
+        "props": {
+          "title": {
+            "name": "title",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ListBannerProps",
+              "fileName": "src/components/ListBanner/ListBanner.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ListBannerProps",
+                "fileName": "src/components/ListBanner/ListBanner.tsx"
+              }
+            ]
+          },
+          "items": {
+            "name": "items",
+            "required": true,
+            "type": {
+              "name": "readonly ListBannerItem[]",
+              "element": {
+                "name": "ListBannerItem"
+              }
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ListBannerProps",
+              "fileName": "src/components/ListBanner/ListBanner.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ListBannerProps",
+                "fileName": "src/components/ListBanner/ListBanner.tsx"
+              }
+            ]
+          },
+          "maxHeight": {
+            "name": "maxHeight",
+            "required": false,
+            "type": {
+              "name": "string | number | undefined"
+            },
+            "description": "Height at which the list scrolls. Default: 165 (about seven rows)",
+            "defaultValue": {
+              "value": "165"
+            },
+            "parent": {
+              "name": "ListBannerProps",
+              "fileName": "src/components/ListBanner/ListBanner.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ListBannerProps",
+                "fileName": "src/components/ListBanner/ListBanner.tsx"
+              }
+            ]
+          },
+          "ref": {
+            "name": "ref",
+            "required": false,
+            "type": {
+              "name": "Ref<HTMLDivElement> | undefined"
+            },
+            "description": "Ref forwarded to the root element",
+            "defaultValue": null,
+            "parent": {
+              "name": "BannerProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Banner/Banner.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "BannerProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Banner/Banner.d.ts"
+              }
+            ]
+          },
+          "status": {
+            "name": "status",
+            "required": true,
+            "type": {
+              "name": "enum",
+              "raw": "\"error\" | \"info\" | \"success\" | \"warning\"",
+              "value": [
+                {
+                  "value": "\"error\""
+                },
+                {
+                  "value": "\"info\""
+                },
+                {
+                  "value": "\"success\""
+                },
+                {
+                  "value": "\"warning\""
+                }
+              ]
+            },
+            "description": "Status type controlling the icon and color scheme.",
+            "defaultValue": null,
+            "parent": {
+              "name": "BannerProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Banner/Banner.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "BannerProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Banner/Banner.d.ts"
+              }
+            ]
+          },
+          "icon": {
+            "name": "icon",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Override the default status icon.",
+            "defaultValue": null,
+            "parent": {
+              "name": "BannerProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Banner/Banner.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "BannerProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Banner/Banner.d.ts"
+              }
+            ]
+          },
+          "isDismissable": {
+            "name": "isDismissable",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the banner can be dismissed.\nWhen true, shows a close button and manages internal dismissed state\nso the banner disappears even if `onDismiss` is not provided.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "BannerProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Banner/Banner.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "BannerProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Banner/Banner.d.ts"
+              }
+            ]
+          },
+          "onDismiss": {
+            "name": "onDismiss",
+            "required": false,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "Called when the dismiss button is clicked.\nThe banner will hide itself regardless of whether this callback is provided.",
+            "defaultValue": null,
+            "parent": {
+              "name": "BannerProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Banner/Banner.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "BannerProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Banner/Banner.d.ts"
+              }
+            ]
+          },
+          "dismissLabel": {
+            "name": "dismissLabel",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Accessible name and visible tooltip for the dismiss button, replacing the default.\nPass an already-translated string.\n\nThe default is \"Dismiss {title}\" when `title` is a string, so stacked\nbanners are told apart by a screen reader; a non-string `title` falls back\nto \"Dismiss\" and should set this.",
+            "defaultValue": null,
+            "parent": {
+              "name": "BannerProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Banner/Banner.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "BannerProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Banner/Banner.d.ts"
+              }
+            ]
+          },
+          "endContent": {
+            "name": "endContent",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Action button rendered in the header area (end-aligned).\nTypically an Button with a secondary or ghost variant.\n\nWhen the header is too narrow to hold the actions and a readable text\ncolumn, the whole end area wraps to its own row below the text.",
+            "defaultValue": null,
+            "parent": {
+              "name": "BannerProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Banner/Banner.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "BannerProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Banner/Banner.d.ts"
+              }
+            ]
+          },
+          "container": {
+            "name": "container",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"card\" | \"section\"",
+              "value": [
+                {
+                  "value": "\"card\""
+                },
+                {
+                  "value": "\"section\""
+                }
+              ]
+            },
+            "description": "Container type of the banner.\n- `card`: standalone card with border-radius\n- `section`: full-width section banner (no border-radius)",
+            "defaultValue": {
+              "value": "'card'"
+            },
+            "parent": {
+              "name": "BannerProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Banner/Banner.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "BannerProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Banner/Banner.d.ts"
+              }
+            ]
+          },
+          "elevation": {
+            "name": "elevation",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"none\" | \"low\" | \"med\" | \"high\"",
+              "value": [
+                {
+                  "value": "\"none\""
+                },
+                {
+                  "value": "\"low\""
+                },
+                {
+                  "value": "\"med\""
+                },
+                {
+                  "value": "\"high\""
+                }
+              ]
+            },
+            "description": "Resting elevation — the shadow depth the banner sits at. Use for a\nfloating banner that hovers above content. `none` is the default inline\nbanner.",
+            "defaultValue": {
+              "value": "'none'"
+            },
+            "parent": {
+              "name": "BannerProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Banner/Banner.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "BannerProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Banner/Banner.d.ts"
+              }
+            ]
+          },
+          "collapsible": {
+            "name": "collapsible",
+            "required": false,
+            "type": {
+              "name": "boolean | CollapsibleConfig | undefined"
+            },
+            "description": "Whether the content area (children) sits behind an expand/collapse toggle\nin the header. On by default, so a banner with children behaves as it\nalways has.\n\n- omitted / `true` — collapsible, starts collapsed\n- `{defaultIsOpen: true}` — collapsible, starts open\n- `{isOpen, onOpenChange}` — controlled by the consumer\n- `false` — not collapsible: children are always visible, with no toggle,\n  no `aria-expanded`, and a content region that stays mounted\n\nTakes the shared `CollapsibleConfig` so a banner's disclosure is\nconfigured exactly like `Collapsible`'s, rather than through a\nBanner-only vocabulary. Banner's default differs from the hook's on one\npoint — it starts closed, not open — because a banner's message lives in\nits header and the content is supplementary.",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "BannerProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Banner/Banner.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "BannerProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Banner/Banner.d.ts"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Extra content rendered below the header in a card-background area.\nUse for rich content like lists, links, or detailed information.\nCollapsed behind a toggle unless `collapsible={false}`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "BannerProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Banner/Banner.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "BannerProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Banner/Banner.d.ts"
+              }
+            ]
+          },
+          "xstyle": {
+            "name": "xstyle",
+            "required": false,
+            "type": {
+              "name": "StyleXStyles"
+            },
+            "description": "StyleX styles created via `stylex.create()`. Merged with the component's\nbase styles inside a single `stylex.props()` call for optimal deduplication.",
+            "defaultValue": null,
+            "parent": {
+              "name": "BaseProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/BaseProps.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "BaseProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/BaseProps.d.ts"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "title": {
+          "name": "title",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "items": {
+          "name": "items",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "readonly ListBannerItem[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "ListBannerItem"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "readonly ListBannerItem[]"
+            }
+          }
+        },
+        "maxHeight": {
+          "name": "maxHeight",
+          "description": "Height at which the list scrolls. Default: 165 (about seven rows)",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | number | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | number | undefined"
+            },
+            "defaultValue": {
+              "summary": "165"
+            }
+          }
+        },
+        "ref": {
+          "name": "ref",
+          "description": "Ref forwarded to the root element",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "Ref<HTMLDivElement> | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "Ref<HTMLDivElement> | undefined"
+            }
+          }
+        },
+        "status": {
+          "name": "status",
+          "description": "Status type controlling the icon and color scheme.",
+          "type": {
+            "required": true,
+            "raw": "\"error\" | \"info\" | \"success\" | \"warning\"",
+            "name": "enum",
+            "value": [
+              "error",
+              "info",
+              "success",
+              "warning"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"error\" | \"info\" | \"success\" | \"warning\""
+            }
+          }
+        },
+        "icon": {
+          "name": "icon",
+          "description": "Override the default status icon.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "isDismissable": {
+          "name": "isDismissable",
+          "description": "Whether the banner can be dismissed.\nWhen true, shows a close button and manages internal dismissed state\nso the banner disappears even if `onDismiss` is not provided.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "onDismiss": {
+          "name": "onDismiss",
+          "description": "Called when the dismiss button is clicked.\nThe banner will hide itself regardless of whether this callback is provided.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        },
+        "dismissLabel": {
+          "name": "dismissLabel",
+          "description": "Accessible name and visible tooltip for the dismiss button, replacing the default.\nPass an already-translated string.\n\nThe default is \"Dismiss {title}\" when `title` is a string, so stacked\nbanners are told apart by a screen reader; a non-string `title` falls back\nto \"Dismiss\" and should set this.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "endContent": {
+          "name": "endContent",
+          "description": "Action button rendered in the header area (end-aligned).\nTypically an Button with a secondary or ghost variant.\n\nWhen the header is too narrow to hold the actions and a readable text\ncolumn, the whole end area wraps to its own row below the text.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "container": {
+          "name": "container",
+          "description": "Container type of the banner.\n- `card`: standalone card with border-radius\n- `section`: full-width section banner (no border-radius)",
+          "type": {
+            "required": false,
+            "raw": "\"card\" | \"section\"",
+            "name": "enum",
+            "value": [
+              "card",
+              "section"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"card\" | \"section\""
+            },
+            "defaultValue": {
+              "summary": "'card'"
+            }
+          }
+        },
+        "elevation": {
+          "name": "elevation",
+          "description": "Resting elevation — the shadow depth the banner sits at. Use for a\nfloating banner that hovers above content. `none` is the default inline\nbanner.",
+          "type": {
+            "required": false,
+            "raw": "\"none\" | \"low\" | \"med\" | \"high\"",
+            "name": "enum",
+            "value": [
+              "none",
+              "low",
+              "med",
+              "high"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"none\" | \"low\" | \"med\" | \"high\""
+            },
+            "defaultValue": {
+              "summary": "'none'"
+            }
+          }
+        },
+        "collapsible": {
+          "name": "collapsible",
+          "description": "Whether the content area (children) sits behind an expand/collapse toggle\nin the header. On by default, so a banner with children behaves as it\nalways has.\n\n- omitted / `true` — collapsible, starts collapsed\n- `{defaultIsOpen: true}` — collapsible, starts open\n- `{isOpen, onOpenChange}` — controlled by the consumer\n- `false` — not collapsible: children are always visible, with no toggle,\n  no `aria-expanded`, and a content region that stays mounted\n\nTakes the shared `CollapsibleConfig` so a banner's disclosure is\nconfigured exactly like `Collapsible`'s, rather than through a\nBanner-only vocabulary. Banner's default differs from the hook's on one\npoint — it starts closed, not open — because a banner's message lives in\nits header and the content is supplementary.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "boolean | CollapsibleConfig | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean | CollapsibleConfig | undefined"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "Extra content rendered below the header in a card-background area.\nUse for rich content like lists, links, or detailed information.\nCollapsed behind a toggle unless `collapsible={false}`.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "xstyle": {
+          "name": "xstyle",
+          "description": "StyleX styles created via `stylex.create()`. Merged with the component's\nbase styles inside a single `stylex.props()` call for optimal deduplication.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "StyleXStyles"
+          },
+          "table": {
+            "type": {
+              "summary": "StyleXStyles"
+            }
+          }
+        }
+      }
+    }
+  }
+}

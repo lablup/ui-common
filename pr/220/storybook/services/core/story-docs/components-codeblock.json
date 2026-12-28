@@ -1,0 +1,265 @@
+{
+  "components": {
+    "components-codeblock": {
+      "id": "components-codeblock",
+      "name": "CodeBlock",
+      "path": "./src/components/CodeBlock/CodeBlock.stories.tsx",
+      "import": "import { CodeBlock } from '@lablup/ui-common';\nimport { fn } from 'storybook/test';",
+      "stories": {
+        "components-codeblock--default": {
+          "id": "components-codeblock--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <CodeBlock\n    code=\"pnpm add @lablup/ui-common\"\n    language=\"bash\"\n    title=\"Install\"\n    onCopy={fn()}\n    onCopyError={fn()}\n  />\n);",
+          "template": [
+            "const Default = () => (\n  <CodeBlock",
+            {
+              "kind": "attr",
+              "arg": "code",
+              "text": "\n    code=\"pnpm add @lablup/ui-common\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "language",
+              "text": "\n    language=\"bash\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": "\n    title=\"Install\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onCopy",
+              "text": "\n    onCopy={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onCopyError",
+              "text": "\n    onCopyError={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "code",
+                "language",
+                "title",
+                "onCopy",
+                "onCopyError"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "components-codeblock--over-http": {
+          "id": "components-codeblock--over-http",
+          "name": "Over Http",
+          "snippet": "const OverHttp = () => <div style={{ display: \"grid\", gap: 16 }}>\n  <CodeBlock\n    code=\"pnpm add @lablup/ui-common\"\n    language=\"bash\"\n    title=\"Install\"\n    onCopy={fn()}\n    onCopyError={fn()}\n  />\n  <CodeBlock\n    code=\"pnpm add @lablup/ui-common\"\n    language=\"bash\"\n    onCopy={fn()}\n    onCopyError={fn()}\n    title=\"A syntax theme of its own\"\n    syntaxTheme={oneDarkPro}\n  />\n</div>;",
+          "template": [
+            "const OverHttp = () => <div style={{ display: \"grid\", gap: 16 }}>\n  <CodeBlock",
+            {
+              "kind": "attr",
+              "arg": "code",
+              "text": "\n    code=\"pnpm add @lablup/ui-common\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "language",
+              "text": "\n    language=\"bash\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": "\n    title=\"Install\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onCopy",
+              "text": "\n    onCopy={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onCopyError",
+              "text": "\n    onCopyError={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "code",
+                "language",
+                "title",
+                "onCopy",
+                "onCopyError"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n  <CodeBlock",
+            {
+              "kind": "attr",
+              "arg": "code",
+              "text": "\n    code=\"pnpm add @lablup/ui-common\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "language",
+              "text": "\n    language=\"bash\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onCopy",
+              "text": "\n    onCopy={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onCopyError",
+              "text": "\n    onCopyError={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "title",
+                "syntaxTheme",
+                "code",
+                "language",
+                "onCopy",
+                "onCopyError"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n    title=\"A syntax theme of its own\"\n    syntaxTheme={oneDarkPro}\n  />\n</div>;"
+          ]
+        },
+        "components-codeblock--over-http-copied": {
+          "id": "components-codeblock--over-http-copied",
+          "name": "Over Http Copied",
+          "snippet": "const OverHttpCopied = () => (\n  <CodeBlock\n    code=\"pnpm add @lablup/ui-common\"\n    language=\"bash\"\n    title=\"Install\"\n    onCopy={fn()}\n    onCopyError={fn()}\n  />\n);",
+          "template": [
+            "const OverHttpCopied = () => (\n  <CodeBlock",
+            {
+              "kind": "attr",
+              "arg": "code",
+              "text": "\n    code=\"pnpm add @lablup/ui-common\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "language",
+              "text": "\n    language=\"bash\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": "\n    title=\"Install\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onCopy",
+              "text": "\n    onCopy={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onCopyError",
+              "text": "\n    onCopyError={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "code",
+                "language",
+                "title",
+                "onCopy",
+                "onCopyError"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "components-codeblock--over-http-refused": {
+          "id": "components-codeblock--over-http-refused",
+          "name": "Over Http Refused",
+          "snippet": "const OverHttpRefused = () => (\n  <CodeBlock\n    code=\"pnpm add @lablup/ui-common\"\n    language=\"bash\"\n    title=\"Install\"\n    onCopy={fn()}\n    onCopyError={fn()}\n  />\n);",
+          "template": [
+            "const OverHttpRefused = () => (\n  <CodeBlock",
+            {
+              "kind": "attr",
+              "arg": "code",
+              "text": "\n    code=\"pnpm add @lablup/ui-common\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "language",
+              "text": "\n    language=\"bash\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": "\n    title=\"Install\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onCopy",
+              "text": "\n    onCopy={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onCopyError",
+              "text": "\n    onCopyError={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "code",
+                "language",
+                "title",
+                "onCopy",
+                "onCopyError"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

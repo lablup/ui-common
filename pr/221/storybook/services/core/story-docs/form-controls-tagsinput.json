@@ -1,0 +1,201 @@
+{
+  "components": {
+    "form-controls-tagsinput": {
+      "id": "form-controls-tagsinput",
+      "name": "TagsInput",
+      "path": "./src/formControls/TagsInput/TagsInput.stories.tsx",
+      "import": "import { FormItemDemo, StatusesDemo, TagsInput, ValueReadout } from '@lablup/ui-common';\nimport { fn } from 'storybook/test';",
+      "stories": {
+        "form-controls-tagsinput--default": {
+          "id": "form-controls-tagsinput--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <TagsInput\n    aria-label=\"Ports\"\n    tokenSeparators={[\",\", \" \"]}\n    placeholder=\"8080\"\n    onChange={fn()}\n  />\n);",
+          "template": [
+            "const Default = () => (\n  <TagsInput",
+            {
+              "kind": "attr",
+              "arg": "aria-label",
+              "text": "\n    aria-label=\"Ports\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "tokenSeparators",
+              "text": "\n    tokenSeparators={[\",\", \" \"]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "placeholder",
+              "text": "\n    placeholder=\"8080\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onChange",
+              "text": "\n    onChange={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "aria-label",
+                "tokenSeparators",
+                "placeholder",
+                "onChange"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "On its own and uncontrolled: no `value`, so it keeps what the user enters."
+        },
+        "form-controls-tagsinput--controlled": {
+          "id": "form-controls-tagsinput--controlled",
+          "name": "Controlled",
+          "snippet": "const Controlled = () => {\n  const [value, setValue] = useState<string[] | undefined>([\"8080\", \"8443\"]);\n  return (\n    <>\n      <TagsInput\n        aria-label=\"Ports\"\n        tokenSeparators={[\",\", \" \"]}\n        placeholder=\"8080\"\n        value={value}\n        onChange={(next) => setValue(next)}\n      />\n      <ValueReadout value={value} />\n    </>\n  );\n};",
+          "template": [
+            "const Controlled = () => {\n  const [value, setValue] = useState<string[] | undefined>([\"8080\", \"8443\"]);\n  return (\n    <>\n      <TagsInput",
+            {
+              "kind": "attr",
+              "arg": "aria-label",
+              "text": "\n        aria-label=\"Ports\"",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "tokenSeparators",
+              "text": "\n        tokenSeparators={[\",\", \" \"]}",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "placeholder",
+              "text": "\n        placeholder=\"8080\"",
+              "space": "\n        "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "value",
+                "onChange",
+                "aria-label",
+                "tokenSeparators",
+                "placeholder"
+              ],
+              "separator": "\n        ",
+              "text": "",
+              "space": "\n        "
+            },
+            "\n        value={value}\n        onChange={(next) => setValue(next)}\n      />\n      <ValueReadout value={value} />\n    </>\n  );\n};"
+          ],
+          "description": "On its own and controlled, through `value` and `onChange`."
+        },
+        "form-controls-tagsinput--statuses": {
+          "id": "form-controls-tagsinput--statuses",
+          "name": "Statuses",
+          "snippet": "const Statuses = (args) => (\n  <StatusesDemo\n    render={(status) => (\n      <TagsInput {...args} aria-label={`Ports (${status})`} status={status} />\n    )}\n  />\n);",
+          "template": [
+            "const Statuses = (args) => (\n  <StatusesDemo\n    render={(status) => (\n      <TagsInput {...args} aria-label={`Ports (${status})`} status={status} />\n    )}\n  />\n);"
+          ],
+          "description": "On its own with a border status, antd's `status`: no message."
+        },
+        "form-controls-tagsinput--disabled": {
+          "id": "form-controls-tagsinput--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = () => (\n  <TagsInput\n    aria-label=\"Ports\"\n    tokenSeparators={[\",\", \" \"]}\n    placeholder=\"8080\"\n    onChange={fn()}\n    disabled\n  />\n);",
+          "template": [
+            "const Disabled = () => (\n  <TagsInput",
+            {
+              "kind": "attr",
+              "arg": "aria-label",
+              "text": "\n    aria-label=\"Ports\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "tokenSeparators",
+              "text": "\n    tokenSeparators={[\",\", \" \"]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "placeholder",
+              "text": "\n    placeholder=\"8080\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onChange",
+              "text": "\n    onChange={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": "\n    disabled",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "aria-label",
+                "tokenSeparators",
+                "placeholder",
+                "onChange",
+                "disabled"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "On its own, disabled."
+        },
+        "form-controls-tagsinput--in-form-item": {
+          "id": "form-controls-tagsinput--in-form-item",
+          "name": "In Form Item",
+          "snippet": "const InFormItem = () => (\n  <FormItemDemo label=\"Ports\" extra=\"Separate values with a comma or a space.\">\n    <TagsInput tokenSeparators={[\",\", \" \"]} placeholder=\"8080\" />\n  </FormItemDemo>\n);",
+          "template": [
+            "const InFormItem = () => (\n  <FormItemDemo label=\"Ports\" extra=\"Separate values with a comma or a space.\">\n    <TagsInput tokenSeparators={[\",\", \" \"]} placeholder=\"8080\" />\n  </FormItemDemo>\n);"
+          ],
+          "description": "Inside a `Form.Item`: the item's label names the control, and a required\nrule shows its one message when the form is submitted empty."
+        },
+        "form-controls-tagsinput--in-form-item-with-value": {
+          "id": "form-controls-tagsinput--in-form-item-with-value",
+          "name": "In Form Item With Value",
+          "snippet": "const InFormItemWithValue = () => (\n  <FormItemDemo\n    label=\"Ports\"\n    extra=\"Separate values with a comma or a space.\"\n    initialValue={[\"8080\", \"8443\"]}\n  >\n    <TagsInput tokenSeparators={[\",\", \" \"]} placeholder=\"8080\" />\n  </FormItemDemo>\n);",
+          "template": [
+            "const InFormItemWithValue = () => (\n  <FormItemDemo\n    label=\"Ports\"\n    extra=\"Separate values with a comma or a space.\"\n    initialValue={[\"8080\", \"8443\"]}\n  >\n    <TagsInput tokenSeparators={[\",\", \" \"]} placeholder=\"8080\" />\n  </FormItemDemo>\n);"
+          ],
+          "description": "Inside a `Form.Item`, starting from the form's `initialValues`. Reset puts\nthe value back."
+        },
+        "form-controls-tagsinput--validate-on-blur": {
+          "id": "form-controls-tagsinput--validate-on-blur",
+          "name": "Validate On Blur",
+          "snippet": "const ValidateOnBlur = () => (\n  <FormItemDemo\n    label=\"Ports\"\n    extra=\"Separate values with a comma or a space.\"\n    validateTrigger=\"onBlur\"\n  >\n    <TagsInput tokenSeparators={[\",\", \" \"]} placeholder=\"8080\" />\n  </FormItemDemo>\n);",
+          "template": [
+            "const ValidateOnBlur = () => (\n  <FormItemDemo\n    label=\"Ports\"\n    extra=\"Separate values with a comma or a space.\"\n    validateTrigger=\"onBlur\"\n  >\n    <TagsInput tokenSeparators={[\",\", \" \"]} placeholder=\"8080\" />\n  </FormItemDemo>\n);"
+          ],
+          "description": "Inside a `Form.Item` that validates when focus leaves the control\n(`validateTrigger=\"onBlur\"`), not while it is edited: empty the field,\nthen move focus away to see the message. `InFormItem` validates on change."
+        },
+        "form-controls-tagsinput--form-disabled": {
+          "id": "form-controls-tagsinput--form-disabled",
+          "name": "Form Disabled",
+          "snippet": "const FormDisabled = () => (\n  <FormItemDemo\n    label=\"Ports\"\n    extra=\"Separate values with a comma or a space.\"\n    disabled\n    initialValue={[\"8080\", \"8443\"]}\n  >\n    <TagsInput tokenSeparators={[\",\", \" \"]} placeholder=\"8080\" />\n  </FormItemDemo>\n);",
+          "template": [
+            "const FormDisabled = () => (\n  <FormItemDemo\n    label=\"Ports\"\n    extra=\"Separate values with a comma or a space.\"\n    disabled\n    initialValue={[\"8080\", \"8443\"]}\n  >\n    <TagsInput tokenSeparators={[\",\", \" \"]} placeholder=\"8080\" />\n  </FormItemDemo>\n);"
+          ],
+          "description": "Inside a disabled form: `<Form disabled>` disables the control."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,555 @@
+{
+  "components": {
+    "components-charttooltip": {
+      "id": "components-charttooltip",
+      "path": "./src/components/ChartTooltip/ChartTooltip.stories.tsx",
+      "name": "ChartTooltipSurface",
+      "description": "The dark balloon a chart tooltip draws, with two ways in.\n\n`ChartTooltipSurface` is the plain surface: a title line and series rows, or\nany children. `ChartTooltipContent` is the recharts adapter: pass it as a\n`Tooltip`'s `content` and recharts fills `active`, `payload` and `label`.\nEither way the balloon is Tooltip's: the same dark pair on a light page and\non a dark one, the same radius, font, padding and secondary text, and the\ntheme's `astryx-tooltip` class.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "ChartTooltipSurface",
+        "exportName": "ChartTooltipSurface",
+        "filePath": "src/components/ChartTooltip/ChartTooltipSurface.tsx",
+        "props": {
+          "title": {
+            "name": "title",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Heading line, usually the hovered point's axis label.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ChartTooltipSurfaceProps",
+              "fileName": "src/components/ChartTooltip/ChartTooltipSurface.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ChartTooltipSurfaceProps",
+                "fileName": "src/components/ChartTooltip/ChartTooltipSurface.tsx"
+              }
+            ]
+          },
+          "items": {
+            "name": "items",
+            "required": false,
+            "type": {
+              "name": "readonly ChartTooltipItem[]",
+              "element": {
+                "name": "ChartTooltipItem"
+              }
+            },
+            "description": "Series rows, rendered under the title.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ChartTooltipSurfaceProps",
+              "fileName": "src/components/ChartTooltip/ChartTooltipSurface.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ChartTooltipSurfaceProps",
+                "fileName": "src/components/ChartTooltip/ChartTooltipSurface.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Arbitrary content, rendered instead of `title` and `items`. Use it for a\nlayout the default two-part shape cannot express.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ChartTooltipSurfaceProps",
+              "fileName": "src/components/ChartTooltip/ChartTooltipSurface.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ChartTooltipSurfaceProps",
+                "fileName": "src/components/ChartTooltip/ChartTooltipSurface.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Extra classes on the surface. `className` stays after the surface's own.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ChartTooltipSurfaceProps",
+              "fileName": "src/components/ChartTooltip/ChartTooltipSurface.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ChartTooltipSurfaceProps",
+                "fileName": "src/components/ChartTooltip/ChartTooltipSurface.tsx"
+              }
+            ]
+          },
+          "style": {
+            "name": "style",
+            "required": false,
+            "type": {
+              "name": "CSSProperties"
+            },
+            "description": "Inline styles on the surface, e.g. a series-specific border.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ChartTooltipSurfaceProps",
+              "fileName": "src/components/ChartTooltip/ChartTooltipSurface.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ChartTooltipSurfaceProps",
+                "fileName": "src/components/ChartTooltip/ChartTooltipSurface.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "subcomponents": {
+        "ChartTooltipContent": {
+          "name": "ChartTooltipContent",
+          "path": "./src/components/ChartTooltip/ChartTooltipContent.tsx",
+          "import": "import { ChartTooltipContent } from '@lablup/ui-common';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "ChartTooltipContent",
+            "exportName": "ChartTooltipContent",
+            "filePath": "src/components/ChartTooltip/ChartTooltipContent.tsx",
+            "props": {
+              "active": {
+                "name": "active",
+                "required": false,
+                "type": {
+                  "name": "boolean"
+                },
+                "description": "recharts: whether the tooltip is shown for the hovered point. `false`\nrenders nothing; left out (used outside recharts) the content always\nrenders.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "ChartTooltipContentProps",
+                  "fileName": "src/components/ChartTooltip/ChartTooltipContent.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "ChartTooltipContentProps",
+                    "fileName": "src/components/ChartTooltip/ChartTooltipContent.tsx"
+                  }
+                ]
+              },
+              "payload": {
+                "name": "payload",
+                "required": false,
+                "type": {
+                  "name": "readonly ChartTooltipPayloadItem[]",
+                  "element": {
+                    "name": "ChartTooltipPayloadItem"
+                  }
+                },
+                "description": "recharts: one entry per series at the hovered point.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "ChartTooltipContentProps",
+                  "fileName": "src/components/ChartTooltip/ChartTooltipContent.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "ChartTooltipContentProps",
+                    "fileName": "src/components/ChartTooltip/ChartTooltipContent.tsx"
+                  }
+                ]
+              },
+              "label": {
+                "name": "label",
+                "required": false,
+                "type": {
+                  "name": "ReactNode"
+                },
+                "description": "recharts: the hovered point's axis label.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "ChartTooltipContentProps",
+                  "fileName": "src/components/ChartTooltip/ChartTooltipContent.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "ChartTooltipContentProps",
+                    "fileName": "src/components/ChartTooltip/ChartTooltipContent.tsx"
+                  }
+                ]
+              },
+              "title": {
+                "name": "title",
+                "required": false,
+                "type": {
+                  "name": "ReactNode"
+                },
+                "description": "Title line. Defaults to `formatLabel(label)`; `null` leaves the title\nout for a rows-only tooltip.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "ChartTooltipContentProps",
+                  "fileName": "src/components/ChartTooltip/ChartTooltipContent.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "ChartTooltipContentProps",
+                    "fileName": "src/components/ChartTooltip/ChartTooltipContent.tsx"
+                  }
+                ]
+              },
+              "items": {
+                "name": "items",
+                "required": false,
+                "type": {
+                  "name": "readonly ChartTooltipItem[]",
+                  "element": {
+                    "name": "ChartTooltipItem"
+                  }
+                },
+                "description": "Series rows. Default to one row per `payload` entry.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "ChartTooltipContentProps",
+                  "fileName": "src/components/ChartTooltip/ChartTooltipContent.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "ChartTooltipContentProps",
+                    "fileName": "src/components/ChartTooltip/ChartTooltipContent.tsx"
+                  }
+                ]
+              },
+              "formatLabel": {
+                "name": "formatLabel",
+                "required": false,
+                "type": {
+                  "name": "(label: ReactNode) => ReactNode"
+                },
+                "description": "Formats the title. Defaults to the label as it is.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "ChartTooltipContentProps",
+                  "fileName": "src/components/ChartTooltip/ChartTooltipContent.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "ChartTooltipContentProps",
+                    "fileName": "src/components/ChartTooltip/ChartTooltipContent.tsx"
+                  }
+                ]
+              },
+              "formatValue": {
+                "name": "formatValue",
+                "required": false,
+                "type": {
+                  "name": "(value: string | number | null | undefined, item: ChartTooltipPayloadItem) => ReactNode"
+                },
+                "description": "Formats a value. Defaults to the value and its `unit`.",
+                "defaultValue": {
+                  "value": "defaultValue"
+                },
+                "parent": {
+                  "name": "ChartTooltipContentProps",
+                  "fileName": "src/components/ChartTooltip/ChartTooltipContent.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "ChartTooltipContentProps",
+                    "fileName": "src/components/ChartTooltip/ChartTooltipContent.tsx"
+                  }
+                ]
+              },
+              "children": {
+                "name": "children",
+                "required": false,
+                "type": {
+                  "name": "ReactNode"
+                },
+                "description": "Arbitrary content, rendered instead of `title` and `items`. Use it for a\nlayout the default two-part shape cannot express.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "ChartTooltipSurfaceProps",
+                  "fileName": "src/components/ChartTooltip/ChartTooltipSurface.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "ChartTooltipSurfaceProps",
+                    "fileName": "src/components/ChartTooltip/ChartTooltipSurface.tsx"
+                  }
+                ]
+              },
+              "className": {
+                "name": "className",
+                "required": false,
+                "type": {
+                  "name": "string"
+                },
+                "description": "Extra classes on the surface. `className` stays after the surface's own.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "ChartTooltipSurfaceProps",
+                  "fileName": "src/components/ChartTooltip/ChartTooltipSurface.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "ChartTooltipSurfaceProps",
+                    "fileName": "src/components/ChartTooltip/ChartTooltipSurface.tsx"
+                  }
+                ]
+              },
+              "style": {
+                "name": "style",
+                "required": false,
+                "type": {
+                  "name": "CSSProperties"
+                },
+                "description": "Inline styles on the surface, e.g. a series-specific border.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "ChartTooltipSurfaceProps",
+                  "fileName": "src/components/ChartTooltip/ChartTooltipSurface.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "ChartTooltipSurfaceProps",
+                    "fileName": "src/components/ChartTooltip/ChartTooltipSurface.tsx"
+                  }
+                ]
+              }
+            }
+          },
+          "argTypes": {
+            "active": {
+              "name": "active",
+              "description": "recharts: whether the tooltip is shown for the hovered point. `false`\nrenders nothing; left out (used outside recharts) the content always\nrenders.",
+              "type": {
+                "required": false,
+                "name": "boolean"
+              },
+              "table": {
+                "type": {
+                  "summary": "boolean"
+                }
+              }
+            },
+            "payload": {
+              "name": "payload",
+              "description": "recharts: one entry per series at the hovered point.",
+              "type": {
+                "required": false,
+                "raw": "readonly ChartTooltipPayloadItem[]",
+                "name": "array",
+                "value": {
+                  "name": "other",
+                  "value": "ChartTooltipPayloadItem"
+                }
+              },
+              "table": {
+                "type": {
+                  "summary": "readonly ChartTooltipPayloadItem[]"
+                }
+              }
+            },
+            "label": {
+              "name": "label",
+              "description": "recharts: the hovered point's axis label.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "ReactNode"
+              },
+              "table": {
+                "type": {
+                  "summary": "ReactNode"
+                }
+              }
+            },
+            "title": {
+              "name": "title",
+              "description": "Title line. Defaults to `formatLabel(label)`; `null` leaves the title\nout for a rows-only tooltip.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "ReactNode"
+              },
+              "table": {
+                "type": {
+                  "summary": "ReactNode"
+                }
+              }
+            },
+            "items": {
+              "name": "items",
+              "description": "Series rows. Default to one row per `payload` entry.",
+              "type": {
+                "required": false,
+                "raw": "readonly ChartTooltipItem[]",
+                "name": "array",
+                "value": {
+                  "name": "other",
+                  "value": "ChartTooltipItem"
+                }
+              },
+              "table": {
+                "type": {
+                  "summary": "readonly ChartTooltipItem[]"
+                }
+              }
+            },
+            "formatLabel": {
+              "name": "formatLabel",
+              "description": "Formats the title. Defaults to the label as it is.",
+              "type": {
+                "required": false,
+                "name": "function",
+                "value": "(label: ReactNode) => ReactNode"
+              },
+              "table": {
+                "type": {
+                  "summary": "(label: ReactNode) => ReactNode"
+                }
+              }
+            },
+            "formatValue": {
+              "name": "formatValue",
+              "description": "Formats a value. Defaults to the value and its `unit`.",
+              "type": {
+                "required": false,
+                "name": "function",
+                "value": "(value: string | number | null | undefined, item: ChartTooltipPayloadItem) => ReactNode"
+              },
+              "table": {
+                "type": {
+                  "summary": "(value: string | number | null | undefined, item: ChartTooltipPayloadItem) => ReactNode"
+                },
+                "defaultValue": {
+                  "summary": "defaultValue"
+                }
+              }
+            },
+            "children": {
+              "name": "children",
+              "description": "Arbitrary content, rendered instead of `title` and `items`. Use it for a\nlayout the default two-part shape cannot express.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "ReactNode"
+              },
+              "table": {
+                "type": {
+                  "summary": "ReactNode"
+                }
+              }
+            },
+            "className": {
+              "name": "className",
+              "description": "Extra classes on the surface. `className` stays after the surface's own.",
+              "type": {
+                "required": false,
+                "name": "string"
+              },
+              "table": {
+                "type": {
+                  "summary": "string"
+                }
+              }
+            },
+            "style": {
+              "name": "style",
+              "description": "Inline styles on the surface, e.g. a series-specific border.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "CSSProperties"
+              },
+              "table": {
+                "type": {
+                  "summary": "CSSProperties"
+                }
+              }
+            }
+          }
+        }
+      },
+      "argTypes": {
+        "title": {
+          "name": "title",
+          "description": "Heading line, usually the hovered point's axis label.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "items": {
+          "name": "items",
+          "description": "Series rows, rendered under the title.",
+          "type": {
+            "required": false,
+            "raw": "readonly ChartTooltipItem[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "ChartTooltipItem"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "readonly ChartTooltipItem[]"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "Arbitrary content, rendered instead of `title` and `items`. Use it for a\nlayout the default two-part shape cannot express.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "Extra classes on the surface. `className` stays after the surface's own.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "style": {
+          "name": "style",
+          "description": "Inline styles on the surface, e.g. a series-specific border.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "CSSProperties"
+          },
+          "table": {
+            "type": {
+              "summary": "CSSProperties"
+            }
+          }
+        }
+      }
+    }
+  }
+}

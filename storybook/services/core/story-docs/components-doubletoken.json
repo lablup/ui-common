@@ -1,0 +1,128 @@
+{
+  "components": {
+    "components-doubletoken": {
+      "id": "components-doubletoken",
+      "name": "DoubleToken",
+      "path": "./src/components/DoubleToken/DoubleToken.stories.tsx",
+      "import": "import { Copy } from 'lucide-react';\nimport { DoubleToken } from '@lablup/ui-common';",
+      "stories": {
+        "components-doubletoken--default": {
+          "id": "components-doubletoken--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <DoubleToken values={[{ label: \"CUDA\", color: \"green\" }, \"12.4\"]} />\n);",
+          "template": [
+            "const Default = () => (\n  <DoubleToken",
+            {
+              "kind": "attr",
+              "arg": "values",
+              "text": " values={[{ label: \"CUDA\", color: \"green\" }, \"12.4\"]}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "values"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ]
+        },
+        "components-doubletoken--colors": {
+          "id": "components-doubletoken--colors",
+          "name": "Colors",
+          "snippet": "const Colors = () => (\n  <div style={{ display: \"grid\", gap: 8, justifyItems: \"start\" }}>\n    {([\"default\", \"green\", \"orange\", \"purple\", \"gray\"] as const).map((color) => (\n      <DoubleToken key={color} values={[{ label: \"Python\", color }, \"3.12\"]} />\n    ))}\n  </div>\n);",
+          "template": [
+            "const Colors = () => (\n  <div style={{ display: \"grid\", gap: 8, justifyItems: \"start\" }}>\n    {([\"default\", \"green\", \"orange\", \"purple\", \"gray\"] as const).map((color) => (\n      <DoubleToken key={color} values={[{ label: \"Python\", color }, \"3.12\"]} />\n    ))}\n  </div>\n);"
+          ]
+        },
+        "components-doubletoken--three-values": {
+          "id": "components-doubletoken--three-values",
+          "name": "Three Values",
+          "snippet": "const ThreeValues = () => (\n  <DoubleToken\n    values={[\n      { label: \"project\", color: \"gray\" },\n      { label: \"storage\", color: \"purple\" },\n      \"data\",\n    ]}\n  />\n);",
+          "template": [
+            "const ThreeValues = () => (\n  <DoubleToken",
+            {
+              "kind": "attr",
+              "arg": "values",
+              "text": "\n    values={[\n      { label: \"project\", color: \"gray\" },\n      { label: \"storage\", color: \"purple\" },\n      \"data\",\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "values"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "components-doubletoken--highlight-keyword": {
+          "id": "components-doubletoken--highlight-keyword",
+          "name": "Highlight Keyword",
+          "snippet": "const HighlightKeyword = () => (\n  <DoubleToken\n    values={[{ label: \"Python\", color: \"green\" }, \"3.12\"]}\n    highlightKeyword=\"py\"\n  />\n);",
+          "template": [
+            "const HighlightKeyword = () => (\n  <DoubleToken",
+            {
+              "kind": "attr",
+              "arg": "values",
+              "text": "\n    values={[{ label: \"Python\", color: \"green\" }, \"3.12\"]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "highlightKeyword",
+              "text": "\n    highlightKeyword=\"py\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "values",
+                "highlightKeyword"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "components-doubletoken--with-end-content": {
+          "id": "components-doubletoken--with-end-content",
+          "name": "With End Content",
+          "snippet": "const WithEndContent = () => (\n  <DoubleToken\n    values={[\n      { label: \"region\", color: \"gray\" },\n      {\n        label: \"example-west-1\",\n        endContent: (\n          <span style={{ display: \"inline-flex\", gap: 4, alignItems: \"center\" }}>\n            example-west-1\n            <Copy size={12} aria-hidden />\n          </span>\n        ),\n      },\n    ]}\n  />\n);",
+          "template": [
+            "const WithEndContent = () => (\n  <DoubleToken",
+            {
+              "kind": "attr",
+              "arg": "values",
+              "text": "\n    values={[\n      { label: \"region\", color: \"gray\" },\n      {\n        label: \"example-west-1\",\n        endContent: (\n          <span style={{ display: \"inline-flex\", gap: 4, alignItems: \"center\" }}>\n            example-west-1\n            <Copy size={12} aria-hidden />\n          </span>\n        ),\n      },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "values"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}
