@@ -1755,6 +1755,127 @@ describe.each(IMPLEMENTATIONS)("form engine acceptance [%s]", (_name, Form) => {
     expect(screen.getByText("only a warning")).toBeInTheDocument();
   });
 
+  // 26i. `setFields` during a run replaces only the lists it names; the run
+  //      still owns the rest. Ending the run by hand leaves nothing held.
+  it.each<[string, Record<string, unknown>, string[], string[]]>([
+    ["touched only", { touched: true }, ["old error", "old warning"], []],
+    [
+      "warnings only",
+      { warnings: ["new warning"] },
+      ["old error", "new warning"],
+      ["old warning"],
+    ],
+    [
+      "errors only",
+      { errors: ["new error"] },
+      ["new error", "old warning"],
+      ["old error"],
+    ],
+    ["cleared errors", { errors: [] }, ["old warning"], ["old error"]],
+    ["the run ended", { validating: false }, [], ["old error", "old warning"]],
+  ])("26i. `setFields` during a run: %s", async (_case, data, shown, gone) => {
+    let form!: FormInstance;
+    const captureForm = (instance: FormInstance) => {
+      form = instance;
+    };
+    let slow = false;
+    const Demo = () => {
+      const instance = useTestForm(captureForm);
+      return (
+        <Form form={instance}>
+          <Form.Item
+            name="name"
+            rules={[
+              {
+                validator: async () => {
+                  if (slow) await new Promise(() => {});
+                  throw new Error("old error");
+                },
+              },
+              {
+                warningOnly: true,
+                validator: () => Promise.reject(new Error("old warning")),
+              },
+            ]}
+          >
+            <Input />
+          </Form.Item>
+        </Form>
+      );
+    };
+    render(<Demo />);
+
+    await act(async () => {
+      await form.validateFields().catch(() => {});
+    });
+    await settle();
+    slow = true;
+    await act(async () => {
+      form.validateFields().catch(() => {});
+    });
+    await settle();
+    expect(screen.getByText("old error")).toBeInTheDocument();
+    expect(screen.getByText("old warning")).toBeInTheDocument();
+
+    act(() => form.setFields([{ name: "name", ...data }]));
+    shown.forEach((text) => expect(screen.getByText(text)).toBeInTheDocument());
+    gone.forEach((text) => expect(screen.queryByText(text)).not.toBeInTheDocument());
+  });
+
+  // 26j. A run that breaks before its rules start never publishes a result, so
+  //      it may not leave the old message behind.
+  it.each<[string, () => unknown]>([
+    [
+      "throws",
+      () => {
+        throw new Error("broken rule");
+      },
+    ],
+    ["returns nothing", () => undefined],
+  ])(
+    "26j. a function rule that %s releases the held message",
+    async (_case, broken) => {
+      let form!: FormInstance;
+      const captureForm = (instance: FormInstance) => {
+        form = instance;
+      };
+      let isBroken = false;
+      const Demo = () => {
+        const instance = useTestForm(captureForm);
+        return (
+          <Form form={instance}>
+            {/* An explicit `required` keeps the rules from running in render. */}
+            <Form.Item
+              name="name"
+              required={false}
+              rules={[
+                { validator: () => Promise.reject(new Error("old error")) },
+                () => (isBroken ? broken() : {}),
+              ]}
+            >
+              <Input />
+            </Form.Item>
+          </Form>
+        );
+      };
+      render(<Demo />);
+
+      await act(async () => {
+        await form.validateFields().catch(() => {});
+      });
+      await settle();
+      expect(screen.getByText("old error")).toBeInTheDocument();
+
+      isBroken = true;
+      await act(async () => {
+        form.validateFields().catch(() => {});
+      });
+      await settle();
+      expect(screen.queryByText("old error")).not.toBeInTheDocument();
+      expect(form.isFieldValidating("name")).toBe(true);
+    },
+  );
+
   // 27. The nine server-error injection sites: `setFields` writes errors that
   //     survive until `resetFields()` clears them.
   it("27. `setFields` injects server errors and `resetFields()` clears them", async () => {

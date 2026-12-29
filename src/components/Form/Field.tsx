@@ -303,7 +303,16 @@ class Field
           if ("warnings" in data) {
             this.warnings = data.warnings || EMPTY_ERRORS;
           }
-          this.held = null;
+          if (this.held) {
+            // Only the lists the call names; the running validation still owns
+            // the rest, unless the call ended it.
+            this.held = this.validatePromise
+              ? {
+                  errors: "errors" in data ? this.errors : this.held.errors,
+                  warnings: "warnings" in data ? this.warnings : this.held.warnings,
+                }
+              : null;
+          }
           this.dirty = true;
           this.triggerMetaEvent();
           this.reRender();
@@ -377,27 +386,38 @@ class Field
         await delayFrame();
       }
 
-      let filteredRules = this.getRules();
-      if (triggerName) {
-        filteredRules = filteredRules
-          .filter((rule) => rule)
-          .filter((rule) => {
-            const { validateTrigger } = rule;
-            if (!validateTrigger) {
-              return true;
-            }
-            return toArray(validateTrigger).includes(triggerName);
-          });
-      }
+      let promise: ReturnType<typeof validateRules>;
+      try {
+        let filteredRules = this.getRules();
+        if (triggerName) {
+          filteredRules = filteredRules
+            .filter((rule) => rule)
+            .filter((rule) => {
+              const { validateTrigger } = rule;
+              if (!validateTrigger) {
+                return true;
+              }
+              return toArray(validateTrigger).includes(triggerName);
+            });
+        }
 
-      const promise = validateRules(
-        namePath,
-        currentValue,
-        filteredRules,
-        options?.validateMessages ?? {},
-        validateFirst,
-        messageVariables,
-      );
+        promise = validateRules(
+          namePath,
+          currentValue,
+          filteredRules,
+          options?.validateMessages ?? {},
+          validateFirst,
+          messageVariables,
+        );
+      } catch (error) {
+        // A rule broke before the run could start, so nothing below publishes.
+        if (this.validatePromise === rootPromise) {
+          this.held = null;
+          this.triggerMetaEvent();
+          this.reRender();
+        }
+        throw error;
+      }
 
       promise
         .catch((e) => e)
