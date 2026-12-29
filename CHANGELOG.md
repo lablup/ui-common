@@ -13,9 +13,9 @@ Versioning follows the policy in [CONTRIBUTING.md](CONTRIBUTING.md#versioning).
   disappeared and came back on every change of the item's value or of a field
   in its `dependencies`. The item now shows the messages it had until the
   validation settles, each source on its own (a `noStyle` child included).
-  `setFields`, `resetFields` and `setFieldsValue` still clear them at once,
-  and `getFieldError()`, `getFieldWarning()`, the item's status and submitting
-  are unchanged.
+  `resetFields` and `setFieldsValue` still clear them at once, and `setFields`
+  replaces at once the lists it is given. `getFieldError()`,
+  `getFieldWarning()`, the item's status and submitting are unchanged.
 
 ## [0.3.2] - 2026-12-25 (Astryx 0.7.26)
 
