@@ -259,6 +259,15 @@ class Field
       this.errors = EMPTY_ERRORS;
       this.warnings = EMPTY_ERRORS;
       this.triggerMetaEvent();
+    } else if (
+      this.held &&
+      info.type === "valueUpdate" &&
+      !isEqual(prevValue, curValue)
+    ) {
+      // An edit need not start a run (`validateTrigger="onBlur"`), but the held
+      // message is about the old value either way.
+      this.held = null;
+      this.triggerMetaEvent();
     }
 
     switch (info.type) {

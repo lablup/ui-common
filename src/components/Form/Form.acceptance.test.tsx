@@ -1488,69 +1488,77 @@ describe.each(IMPLEMENTATIONS)("form engine acceptance [%s]", (_name, Form) => {
   // 26d. Only a `dependencies` run holds. Editing the field itself clears its
   //      message at once, as before, also while a dependency run holds it.
   it.each([
-    ["with no run pending", false],
-    ["while a dependency run holds it", true],
-  ])("26d. editing a field clears its own message at once, %s", async (_case, held) => {
-    let form!: FormInstance;
-    const captureForm = (instance: FormInstance) => {
-      form = instance;
-    };
-    let slow = false;
-    const releases: (() => void)[] = [];
-    const Demo = () => {
-      const instance = useTestForm(captureForm);
-      return (
-        <Form form={instance} initialValues={{ name: "taken" }}>
-          <Form.Item name="dep">
-            <Input aria-label="dep" />
-          </Form.Item>
-          <Form.Item
-            name="name"
-            dependencies={["dep"]}
-            rules={[
-              {
-                validator: async (_: unknown, value: string) => {
-                  if (slow)
-                    await new Promise<void>((resolve) => releases.push(resolve));
-                  if (value === "taken") throw new Error("Name taken");
+    ["with no run pending", false, "onChange"],
+    ["while a dependency run holds it", true, "onChange"],
+    ["while held, with `validateTrigger` onBlur", true, "onBlur"],
+  ])(
+    "26d. editing a field clears its own message at once, %s",
+    async (_case, held, validateTrigger) => {
+      let form!: FormInstance;
+      const captureForm = (instance: FormInstance) => {
+        form = instance;
+      };
+      let slow = false;
+      const releases: (() => void)[] = [];
+      const Demo = () => {
+        const instance = useTestForm(captureForm);
+        return (
+          <Form form={instance} initialValues={{ name: "taken" }}>
+            <Form.Item name="dep">
+              <Input aria-label="dep" />
+            </Form.Item>
+            <Form.Item
+              name="name"
+              dependencies={["dep"]}
+              validateTrigger={validateTrigger}
+              rules={[
+                {
+                  validator: async (_: unknown, value: string) => {
+                    if (slow)
+                      await new Promise<void>((resolve) => releases.push(resolve));
+                    if (value === "taken") throw new Error("Name taken");
+                  },
                 },
-              },
-            ]}
-          >
-            <Input aria-label="name" />
-          </Form.Item>
-        </Form>
-      );
-    };
-    render(<Demo />);
+              ]}
+            >
+              <Input aria-label="name" />
+            </Form.Item>
+          </Form>
+        );
+      };
+      render(<Demo />);
 
-    await act(async () => {
-      await form.validateFields().catch(() => {});
-    });
-    await settle();
-    expect(screen.getByText("Name taken")).toBeInTheDocument();
-
-    slow = true;
-    const user = userEvent.setup();
-    if (held) {
-      await user.type(screen.getByRole("textbox", { name: "dep" }), "1");
+      await act(async () => {
+        await form.validateFields().catch(() => {});
+      });
       await settle();
-      // Shown by the item, while the store reports the emptied list.
-      expect(form.isFieldValidating("name")).toBe(true);
-      expect(form.getFieldError("name")).toEqual([]);
       expect(screen.getByText("Name taken")).toBeInTheDocument();
-    }
 
-    await user.type(screen.getByRole("textbox", { name: "name" }), "2");
-    expect(form.isFieldValidating("name")).toBe(true);
-    expect(screen.queryByText("Name taken")).not.toBeInTheDocument();
+      slow = true;
+      const user = userEvent.setup();
+      if (held) {
+        await user.type(screen.getByRole("textbox", { name: "dep" }), "1");
+        await settle();
+        // Shown by the item, while the store reports the emptied list.
+        expect(form.isFieldValidating("name")).toBe(true);
+        expect(form.getFieldError("name")).toEqual([]);
+        expect(screen.getByText("Name taken")).toBeInTheDocument();
+      }
 
-    // The replaced run may not bring it back.
-    await act(async () => releases.forEach((release) => release()));
-    await settle();
-    expect(form.isFieldValidating("name")).toBe(false);
-    expect(screen.queryByText("Name taken")).not.toBeInTheDocument();
-  });
+      await user.type(screen.getByRole("textbox", { name: "name" }), "2");
+      expect(form.isFieldValidating("name")).toBe(true);
+      expect(screen.queryByText("Name taken")).not.toBeInTheDocument();
+
+      // With onBlur the edit started no run, so the dependency run still reports.
+      if (validateTrigger === "onBlur") return;
+
+      // The replaced run may not bring it back.
+      await act(async () => releases.forEach((release) => release()));
+      await settle();
+      expect(form.isFieldValidating("name")).toBe(false);
+      expect(screen.queryByText("Name taken")).not.toBeInTheDocument();
+    },
+  );
 
   // 26e. Dependency changes faster than the rules settle: the message stays
   //      through the replaced runs, and the last run decides what follows.
