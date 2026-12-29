@@ -1485,28 +1485,35 @@ describe.each(IMPLEMENTATIONS)("form engine acceptance [%s]", (_name, Form) => {
     expect(screen.getByText("warn c")).toBeInTheDocument();
   });
 
-  // 26d. Editing the field itself holds its message too, until its own rule
-  //      settles; the store still reports the emptied list meanwhile.
-  it("26d. editing a field keeps its error on screen until its async rule settles", async () => {
+  // 26d. Only a `dependencies` run holds. Editing the field itself clears its
+  //      message at once, as before, also while a dependency run holds it.
+  it.each([
+    ["with no run pending", false],
+    ["while a dependency run holds it", true],
+  ])("26d. editing a field clears its own message at once, %s", async (_case, held) => {
     let form!: FormInstance;
     const captureForm = (instance: FormInstance) => {
       form = instance;
     };
-    let release!: () => void;
+    let slow = false;
+    const releases: (() => void)[] = [];
     const Demo = () => {
       const instance = useTestForm(captureForm);
       return (
         <Form form={instance} initialValues={{ name: "taken" }}>
+          <Form.Item name="dep">
+            <Input aria-label="dep" />
+          </Form.Item>
           <Form.Item
             name="name"
+            dependencies={["dep"]}
             rules={[
               {
-                validator: (_: unknown, value: string) =>
-                  value === "taken"
-                    ? Promise.reject(new Error("Name taken"))
-                    : new Promise<void>((resolve) => {
-                        release = resolve;
-                      }),
+                validator: async (_: unknown, value: string) => {
+                  if (slow)
+                    await new Promise<void>((resolve) => releases.push(resolve));
+                  if (value === "taken") throw new Error("Name taken");
+                },
               },
             ]}
           >
@@ -1523,44 +1530,59 @@ describe.each(IMPLEMENTATIONS)("form engine acceptance [%s]", (_name, Form) => {
     await settle();
     expect(screen.getByText("Name taken")).toBeInTheDocument();
 
+    slow = true;
     const user = userEvent.setup();
-    await user.type(screen.getByRole("textbox", { name: "name" }), "2");
-    await settle();
-    expect(form.isFieldValidating("name")).toBe(true);
-    expect(form.getFieldError("name")).toEqual([]);
-    expect(screen.getByText("Name taken")).toBeInTheDocument();
+    if (held) {
+      await user.type(screen.getByRole("textbox", { name: "dep" }), "1");
+      await settle();
+      // Shown by the item, while the store reports the emptied list.
+      expect(form.isFieldValidating("name")).toBe(true);
+      expect(form.getFieldError("name")).toEqual([]);
+      expect(screen.getByText("Name taken")).toBeInTheDocument();
+    }
 
-    await act(async () => {
-      release();
-    });
+    await user.type(screen.getByRole("textbox", { name: "name" }), "2");
+    expect(form.isFieldValidating("name")).toBe(true);
+    expect(screen.queryByText("Name taken")).not.toBeInTheDocument();
+
+    // The replaced run may not bring it back.
+    await act(async () => releases.forEach((release) => release()));
     await settle();
-    expect(form.getFieldError("name")).toEqual([]);
+    expect(form.isFieldValidating("name")).toBe(false);
     expect(screen.queryByText("Name taken")).not.toBeInTheDocument();
   });
 
-  // 26e. Editing the field that carries a warning, to a value that keeps it,
-  //      never takes the warning off screen.
-  it("26e. editing a warned field to a value that keeps the warning does not flicker", async () => {
+  // 26e. Dependency changes faster than the rules settle: the message stays
+  //      through the replaced runs, and the last run decides what follows.
+  it("26e. a message is held across overlapping dependency runs", async () => {
     let form!: FormInstance;
     const captureForm = (instance: FormInstance) => {
       form = instance;
     };
+    let slow = false;
+    const releases: (() => void)[] = [];
     const Demo = () => {
       const instance = useTestForm(captureForm);
       return (
-        <Form form={instance} initialValues={{ gpu: 1 }}>
+        <Form form={instance}>
+          <Form.Item name="dep">
+            <Input aria-label="dep" />
+          </Form.Item>
           <Form.Item
-            name="gpu"
+            name="name"
+            dependencies={["dep"]}
             rules={[
-              {
-                warningOnly: true,
-                validator: async (_: unknown, value: string) => {
-                  if (Number(value) < 10) throw new Error("too few GPUs");
+              ({ getFieldValue }: FormInstance) => ({
+                validator: async () => {
+                  const dep = getFieldValue("dep");
+                  if (slow)
+                    await new Promise<void>((resolve) => releases.push(resolve));
+                  if (dep !== "12") throw new Error("old error");
                 },
-              },
+              }),
             ]}
           >
-            <Input aria-label="gpu" />
+            <Input />
           </Form.Item>
         </Form>
       );
@@ -1568,33 +1590,25 @@ describe.each(IMPLEMENTATIONS)("form engine acceptance [%s]", (_name, Form) => {
     render(<Demo />);
 
     await act(async () => {
-      await form.validateFields(["gpu"]);
+      await form.validateFields().catch(() => {});
     });
     await settle();
-    expect(screen.getByText("too few GPUs")).toBeInTheDocument();
-
-    let missing = 0;
-    const check = () => {
-      if (!document.body.textContent?.includes("too few GPUs")) missing += 1;
-    };
-    const observer = new MutationObserver(check);
-    observer.observe(document.body, {
-      childList: true,
-      subtree: true,
-      characterData: true,
-    });
+    slow = true;
     const user = userEvent.setup();
-    const input = screen.getByRole("textbox", { name: "gpu" });
-    for (const digit of ["2", "3", "4"]) {
-      await user.clear(input);
-      await user.type(input, digit);
+    for (const digit of ["1", "2"]) {
+      await user.type(screen.getByRole("textbox", { name: "dep" }), digit);
       await settle();
+      expect(screen.getByText("old error")).toBeInTheDocument();
     }
-    if (observer.takeRecords().length) check();
-    observer.disconnect();
+    expect(releases).toHaveLength(2);
 
-    expect(missing).toBe(0);
-    expect(screen.getByText("too few GPUs")).toBeInTheDocument();
+    await act(async () => releases[0]?.());
+    await settle();
+    expect(screen.getByText("old error")).toBeInTheDocument();
+
+    await act(async () => releases[1]?.());
+    await settle();
+    expect(screen.queryByText("old error")).not.toBeInTheDocument();
   });
 
   // 26f. `setFields` that clears the errors and marks the field validating
@@ -1646,8 +1660,12 @@ describe.each(IMPLEMENTATIONS)("form engine acceptance [%s]", (_name, Form) => {
       const instance = useTestForm(captureForm);
       return (
         <Form form={instance} initialValues={{ name: "taken" }}>
+          <Form.Item name="dep">
+            <Input aria-label="dep" />
+          </Form.Item>
           <Form.Item
             name="name"
+            dependencies={["dep"]}
             rules={[
               {
                 validator: async () => {
@@ -1670,9 +1688,7 @@ describe.each(IMPLEMENTATIONS)("form engine acceptance [%s]", (_name, Form) => {
     });
     await settle();
     slow = true;
-    await act(async () => {
-      form.validateFields().catch(() => {});
-    });
+    await userEvent.type(screen.getByRole("textbox", { name: "dep" }), "1");
     await settle();
     expect(form.isFieldValidating("name")).toBe(true);
     expect(screen.getByText("Name taken")).toBeInTheDocument();
@@ -1706,8 +1722,12 @@ describe.each(IMPLEMENTATIONS)("form engine acceptance [%s]", (_name, Form) => {
           onFinish={onFinish}
           onFinishFailed={onFinishFailed}
         >
+          <Form.Item name="dep">
+            <Input aria-label="dep" />
+          </Form.Item>
           <Form.Item
             name="name"
+            dependencies={["dep"]}
             rules={[
               {
                 validator: async () => {
@@ -1743,11 +1763,14 @@ describe.each(IMPLEMENTATIONS)("form engine acceptance [%s]", (_name, Form) => {
     expect(onFinishFailed).toHaveBeenCalledTimes(1);
     expect(onFinish).not.toHaveBeenCalled();
 
-    // The error is still shown while the second run is pending, but that run
-    // passes, and the remaining warning does not block.
+    // A dependency run holds the error on screen. Submitting starts its own run,
+    // which clears it, passes, and is not blocked by the remaining warning.
     outcome = "pass";
-    await submit();
+    await userEvent.type(screen.getByRole("textbox", { name: "dep" }), "1");
+    await settle();
     expect(screen.getByText("blocked")).toBeInTheDocument();
+    await submit();
+    expect(screen.queryByText("blocked")).not.toBeInTheDocument();
     await finishRun();
     expect(onFinish).toHaveBeenCalledTimes(1);
     expect(onFinishFailed).toHaveBeenCalledTimes(1);
@@ -1795,8 +1818,12 @@ describe.each(IMPLEMENTATIONS)("form engine acceptance [%s]", (_name, Form) => {
             snapshot = changed;
           }}
         >
+          <Form.Item name="dep">
+            <Input aria-label="dep" />
+          </Form.Item>
           <Form.Item
             name="name"
+            dependencies={["dep"]}
             rules={[
               {
                 validator: async () => {
@@ -1822,9 +1849,7 @@ describe.each(IMPLEMENTATIONS)("form engine acceptance [%s]", (_name, Form) => {
     });
     await settle();
     slow = true;
-    await act(async () => {
-      form.validateFields().catch(() => {});
-    });
+    await userEvent.type(screen.getByRole("textbox", { name: "dep" }), "1");
     await settle();
     expect(screen.getByText("old error")).toBeInTheDocument();
     expect(screen.getByText("old warning")).toBeInTheDocument();
@@ -1865,9 +1890,13 @@ describe.each(IMPLEMENTATIONS)("form engine acceptance [%s]", (_name, Form) => {
         const instance = useTestForm(captureForm);
         return (
           <Form form={instance}>
+            <Form.Item name="dep">
+              <Input aria-label="dep" />
+            </Form.Item>
             {/* An explicit `required` keeps the rules from running in render. */}
             <Form.Item
               name="name"
+              dependencies={["dep"]}
               required={false}
               rules={[
                 { validator: () => Promise.reject(new Error("old error")) },
@@ -1888,9 +1917,7 @@ describe.each(IMPLEMENTATIONS)("form engine acceptance [%s]", (_name, Form) => {
       expect(screen.getByText("old error")).toBeInTheDocument();
 
       isBroken = true;
-      await act(async () => {
-        form.validateFields().catch(() => {});
-      });
+      await userEvent.type(screen.getByRole("textbox", { name: "dep" }), "1");
       await settle();
       expect(screen.queryByText("old error")).not.toBeInTheDocument();
       expect(form.isFieldValidating("name")).toBe(true);
