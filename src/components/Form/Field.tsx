@@ -66,8 +66,18 @@ export interface FieldProps {
   isListField?: boolean;
   isList?: boolean;
   onReset?: () => void;
-  onMetaChange?: (meta: Meta & { destroy?: boolean }) => void;
+  onMetaChange?: (meta: FieldMetaEvent) => void;
 }
+
+/**
+ * What `onMetaChange` receives. `held` carries the lists a run started by a
+ * `dependencies` change emptied, until it settles; `FormItem` shows them
+ * meanwhile.
+ */
+export type FieldMetaEvent = Meta & {
+  destroy?: boolean;
+  held?: Pick<Meta, "errors" | "warnings">;
+};
 
 interface InternalFieldProps extends Omit<FieldProps, "name"> {
   name?: InternalNamePath;
@@ -140,7 +150,9 @@ class Field
 
   private warnings: string[] = EMPTY_ERRORS;
 
-  private metaCache: (Meta & { destroy?: boolean }) | null = null;
+  private held: Pick<Meta, "errors" | "warnings"> | null = null;
+
+  private metaCache: FieldMetaEvent | null = null;
 
   constructor(props: InternalFieldProps) {
     super(props);
@@ -208,7 +220,8 @@ class Field
   private triggerMetaEvent = (destroy?: boolean) => {
     const { onMetaChange } = this.props;
     if (onMetaChange) {
-      const meta = { ...this.getMeta(), destroy };
+      const meta: FieldMetaEvent = { ...this.getMeta(), destroy };
+      if (this.held) meta.held = this.held;
       if (!isEqual(this.metaCache, meta)) {
         onMetaChange(meta);
       }
@@ -242,8 +255,21 @@ class Field
       this.touched = true;
       this.dirty = true;
       this.validatePromise = null;
+      this.held = null;
       this.errors = EMPTY_ERRORS;
       this.warnings = EMPTY_ERRORS;
+      this.triggerMetaEvent();
+    } else if (
+      this.held &&
+      info.type === "valueUpdate" &&
+      namePathMatch &&
+      !isEqual(prevValue, curValue)
+    ) {
+      // An edit need not start a run (`validateTrigger="onBlur"`), but the held
+      // message is about the old value either way. Only an update of this very
+      // path is an edit: removing a `Form.List` row shifts the others, whose
+      // values then differ at the old index.
+      this.held = null;
       this.triggerMetaEvent();
     }
 
@@ -253,6 +279,7 @@ class Field
           this.touched = false;
           this.dirty = false;
           this.validatePromise = undefined;
+          this.held = null;
           this.errors = EMPTY_ERRORS;
           this.warnings = EMPTY_ERRORS;
           this.triggerMetaEvent();
@@ -281,13 +308,22 @@ class Field
             this.touched = data.touched as boolean;
           }
           if ("validating" in data && !("originRCField" in data)) {
+            // Either way the running validation is abandoned and settles nothing.
             this.validatePromise = data.validating ? Promise.resolve([]) : null;
+            this.held = null;
           }
           if ("errors" in data) {
             this.errors = data.errors || EMPTY_ERRORS;
           }
           if ("warnings" in data) {
             this.warnings = data.warnings || EMPTY_ERRORS;
+          }
+          if (this.held) {
+            // Only the lists the call names; the run still owns the rest.
+            this.held = {
+              errors: "errors" in data ? this.errors : this.held.errors,
+              warnings: "warnings" in data ? this.warnings : this.held.warnings,
+            };
           }
           this.dirty = true;
           this.triggerMetaEvent();
@@ -362,27 +398,38 @@ class Field
         await delayFrame();
       }
 
-      let filteredRules = this.getRules();
-      if (triggerName) {
-        filteredRules = filteredRules
-          .filter((rule) => rule)
-          .filter((rule) => {
-            const { validateTrigger } = rule;
-            if (!validateTrigger) {
-              return true;
-            }
-            return toArray(validateTrigger).includes(triggerName);
-          });
-      }
+      let promise: ReturnType<typeof validateRules>;
+      try {
+        let filteredRules = this.getRules();
+        if (triggerName) {
+          filteredRules = filteredRules
+            .filter((rule) => rule)
+            .filter((rule) => {
+              const { validateTrigger } = rule;
+              if (!validateTrigger) {
+                return true;
+              }
+              return toArray(validateTrigger).includes(triggerName);
+            });
+        }
 
-      const promise = validateRules(
-        namePath,
-        currentValue,
-        filteredRules,
-        options?.validateMessages ?? {},
-        validateFirst,
-        messageVariables,
-      );
+        promise = validateRules(
+          namePath,
+          currentValue,
+          filteredRules,
+          options?.validateMessages ?? {},
+          validateFirst,
+          messageVariables,
+        );
+      } catch (error) {
+        // A rule broke before the run could start, so nothing below publishes.
+        if (this.validatePromise === rootPromise) {
+          this.held = null;
+          this.triggerMetaEvent();
+          this.reRender();
+        }
+        throw error;
+      }
 
       promise
         .catch((e) => e)
@@ -390,6 +437,7 @@ class Field
           // Ignore a stale run: only the latest validation may publish.
           if (this.validatePromise === rootPromise) {
             this.validatePromise = null;
+            this.held = null;
             const nextErrors: string[] = [];
             const nextWarnings: string[] = [];
             ruleErrors.forEach?.(({ rule: { warningOnly }, errors = [] }) => {
@@ -413,6 +461,21 @@ class Field
       return rootPromise as Promise<RuleError[]>;
     }
 
+    // A run started by a `dependencies` change waits a frame (`delayFrame`)
+    // before its rules, so the lists emptied below would be painted empty and an
+    // unchanged message would flicker. Hold them for the item until the run
+    // settles. Any other run, such as the user editing this field, clears the
+    // message at once: it was about the old value, and without the wait a
+    // synchronous rule puts the new one up before the next paint.
+    if (showDelayFrame) {
+      // A newer run takes over what the one it replaces was holding.
+      this.held = (this.validatePromise && this.held) || {
+        errors: this.errors,
+        warnings: this.warnings,
+      };
+    } else {
+      this.held = null;
+    }
     this.validatePromise = rootPromise;
     this.dirty = true;
     this.errors = EMPTY_ERRORS;

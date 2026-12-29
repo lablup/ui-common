@@ -5,6 +5,18 @@ Versioning follows the policy in [CONTRIBUTING.md](CONTRIBUTING.md#versioning).
 
 ## [Unreleased]
 
+### Fixed
+
+- **`Form.Item`: a message no longer flickers when a field in its `dependencies`
+  changes (#164).** That change re-validates the item: its errors and warnings
+  are emptied, and the rules run a frame later, so a message that stayed the
+  same disappeared and came back. The item now shows the messages it had until
+  that validation settles, each source on its own (a `noStyle` child included).
+  Editing the item itself, submitting, `validateFields`, `resetFields` and
+  `setFieldsValue` still clear them at once, and `setFields` replaces at once
+  the lists it is given. `getFieldError()`, `getFieldWarning()`, the item's
+  status and submitting are unchanged.
+
 ## [0.3.2] - 2026-12-25 (Astryx 0.7.26)
 
 ### Added
