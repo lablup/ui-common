@@ -1756,8 +1756,9 @@ describe.each(IMPLEMENTATIONS)("form engine acceptance [%s]", (_name, Form) => {
   });
 
   // 26i. `setFields` during a run replaces only the lists it names; the run
-  //      still owns the rest. Ending the run by hand leaves nothing held.
-  it.each<[string, Record<string, unknown>, string[], string[]]>([
+  //      still owns the rest, and publishes when it settles. A call that sets
+  //      `validating` ends the run, so nothing is held and nothing comes back.
+  it.each<[string, Record<string, unknown> | "snapshot", string[], string[]]>([
     ["touched only", { touched: true }, ["old error", "old warning"], []],
     [
       "warnings only",
@@ -1772,23 +1773,34 @@ describe.each(IMPLEMENTATIONS)("form engine acceptance [%s]", (_name, Form) => {
       ["old error"],
     ],
     ["cleared errors", { errors: [] }, ["old warning"], ["old error"]],
-    ["the run ended", { validating: false }, [], ["old error", "old warning"]],
+    ["`validating: false`", { validating: false }, [], ["old error", "old warning"]],
+    ["`validating: true`", { validating: true }, [], ["old error", "old warning"]],
+    // The engine's own snapshot carries `validating` too, but does not end the
+    // run; its lists are the emptied ones.
+    ["an `onFieldsChange` snapshot", "snapshot", [], ["old error", "old warning"]],
   ])("26i. `setFields` during a run: %s", async (_case, data, shown, gone) => {
     let form!: FormInstance;
     const captureForm = (instance: FormInstance) => {
       form = instance;
     };
     let slow = false;
+    let release!: () => void;
+    let snapshot: any[] = [];
     const Demo = () => {
       const instance = useTestForm(captureForm);
       return (
-        <Form form={instance}>
+        <Form
+          form={instance}
+          onFieldsChange={(changed: any[]) => {
+            snapshot = changed;
+          }}
+        >
           <Form.Item
             name="name"
             rules={[
               {
                 validator: async () => {
-                  if (slow) await new Promise(() => {});
+                  if (slow) await new Promise<void>((resolve) => (release = resolve));
                   throw new Error("old error");
                 },
               },
@@ -1817,9 +1829,18 @@ describe.each(IMPLEMENTATIONS)("form engine acceptance [%s]", (_name, Form) => {
     expect(screen.getByText("old error")).toBeInTheDocument();
     expect(screen.getByText("old warning")).toBeInTheDocument();
 
-    act(() => form.setFields([{ name: "name", ...data }]));
+    act(() =>
+      form.setFields(data === "snapshot" ? snapshot : [{ name: "name", ...data }]),
+    );
     shown.forEach((text) => expect(screen.getByText(text)).toBeInTheDocument());
     gone.forEach((text) => expect(screen.queryByText(text)).not.toBeInTheDocument());
+
+    await act(async () => release());
+    await settle();
+    const isRunEnded = data !== "snapshot" && "validating" in data;
+    ["old error", "old warning"].forEach((text) =>
+      expect(screen.queryAllByText(text)).toHaveLength(isRunEnded ? 0 : 1),
+    );
   });
 
   // 26j. A run that breaks before its rules start never publishes a result, so

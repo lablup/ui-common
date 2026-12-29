@@ -295,7 +295,9 @@ class Field
             this.touched = data.touched as boolean;
           }
           if ("validating" in data && !("originRCField" in data)) {
+            // Either way the running validation is abandoned and settles nothing.
             this.validatePromise = data.validating ? Promise.resolve([]) : null;
+            this.held = null;
           }
           if ("errors" in data) {
             this.errors = data.errors || EMPTY_ERRORS;
@@ -304,14 +306,11 @@ class Field
             this.warnings = data.warnings || EMPTY_ERRORS;
           }
           if (this.held) {
-            // Only the lists the call names; the running validation still owns
-            // the rest, unless the call ended it.
-            this.held = this.validatePromise
-              ? {
-                  errors: "errors" in data ? this.errors : this.held.errors,
-                  warnings: "warnings" in data ? this.warnings : this.held.warnings,
-                }
-              : null;
+            // Only the lists the call names; the run still owns the rest.
+            this.held = {
+              errors: "errors" in data ? this.errors : this.held.errors,
+              warnings: "warnings" in data ? this.warnings : this.held.warnings,
+            };
           }
           this.dirty = true;
           this.triggerMetaEvent();
