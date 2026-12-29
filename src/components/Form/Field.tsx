@@ -262,10 +262,13 @@ class Field
     } else if (
       this.held &&
       info.type === "valueUpdate" &&
+      namePathMatch &&
       !isEqual(prevValue, curValue)
     ) {
       // An edit need not start a run (`validateTrigger="onBlur"`), but the held
-      // message is about the old value either way.
+      // message is about the old value either way. Only an update of this very
+      // path is an edit: removing a `Form.List` row shifts the others, whose
+      // values then differ at the old index.
       this.held = null;
       this.triggerMetaEvent();
     }

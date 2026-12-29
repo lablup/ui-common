@@ -1619,6 +1619,68 @@ describe.each(IMPLEMENTATIONS)("form engine acceptance [%s]", (_name, Form) => {
     expect(screen.queryByText("old error")).not.toBeInTheDocument();
   });
 
+  // 26k. Removing a row shifts the rows after it. That is not an edit of them,
+  //      so a message they hold stays.
+  it("26k. removing a `Form.List` row keeps the held message of another row", async () => {
+    let form!: FormInstance;
+    const captureForm = (instance: FormInstance) => {
+      form = instance;
+    };
+    let slow = false;
+    const releases: (() => void)[] = [];
+    const rules = [
+      {
+        validator: async (_: unknown, value: string) => {
+          if (slow) await new Promise<void>((resolve) => releases.push(resolve));
+          if (value === "b") throw new Error("bad row");
+        },
+      },
+    ];
+    const Demo = () => {
+      const instance = useTestForm(captureForm);
+      return (
+        <Form form={instance} initialValues={{ rows: ["a", "b", "c"] }}>
+          <Form.Item name="dep">
+            <Input aria-label="dep" />
+          </Form.Item>
+          <Form.List name="rows">
+            {(fields: any[], { remove }: any) => (
+              <>
+                {fields.map(({ key, name }) => (
+                  <Form.Item key={key} name={name} dependencies={["dep"]} rules={rules}>
+                    <Input />
+                  </Form.Item>
+                ))}
+                <button type="button" onClick={() => remove(0)}>
+                  Remove first
+                </button>
+              </>
+            )}
+          </Form.List>
+        </Form>
+      );
+    };
+    render(<Demo />);
+
+    await act(async () => {
+      await form.validateFields().catch(() => {});
+    });
+    await settle();
+    slow = true;
+    const user = userEvent.setup();
+    await user.type(screen.getByRole("textbox", { name: "dep" }), "1");
+    await settle();
+    expect(screen.getByText("bad row")).toBeInTheDocument();
+
+    await user.click(screen.getByRole("button", { name: "Remove first" }));
+    expect(form.getFieldValue("rows")).toEqual(["b", "c"]);
+    expect(screen.getByText("bad row")).toBeInTheDocument();
+
+    await act(async () => releases.forEach((release) => release()));
+    await settle();
+    expect(screen.getAllByText("bad row")).toHaveLength(1);
+  });
+
   // 26f. `setFields` that clears the errors and marks the field validating
   //      clears what is on screen too.
   it("26f. `setFields` clearing errors while validating takes them off screen", async () => {
