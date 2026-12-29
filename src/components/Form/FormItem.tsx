@@ -14,7 +14,7 @@
  *    own help does not report into an ancestor as well.
  * 4. `noStyle` is a pure passthrough: state only, no shell.
  */
-import Field, { type FieldProps } from "./Field";
+import Field, { type FieldMetaEvent, type FieldProps } from "./Field";
 import FormItemVisual from "./FormItemVisual";
 import {
   FieldContext,
@@ -233,7 +233,9 @@ const FormItem = <Values,>(props: FormItemProps<Values>) => {
   // path used to unpublish it has to be the one we published under.
   const fieldKeyPathRef = React.useRef<InternalNamePath | null>(null);
 
-  const onMetaChange = (nextMeta: Meta & { destroy?: boolean }) => {
+  const onMetaChange = ({ held, ...fieldMeta }: FieldMetaEvent) => {
+    // While the field re-validates, show what it showed before.
+    const nextMeta = held ? { ...fieldMeta, ...held } : fieldMeta;
     const keyInfo = listContext?.getKey(nextMeta.name);
     setMeta(nextMeta.destroy ? genEmptyMeta() : nextMeta);
 

@@ -1338,6 +1338,423 @@ describe.each(IMPLEMENTATIONS)("form engine acceptance [%s]", (_name, Form) => {
     expect(form.getFieldsError().some(({ errors }) => errors.length)).toBe(false);
   });
 
+  // 26b. Validation start empties the item's lists before the validator runs
+  //      again, so a dependency change must not take the warning off screen
+  //      when the re-validation ends with the same message.
+  it("26b. a dependency re-validation keeps an unchanged warning on screen", async () => {
+    let form!: FormInstance;
+    const captureForm = (instance: FormInstance) => {
+      form = instance;
+    };
+    const Demo = () => {
+      const instance = useTestForm(captureForm);
+      return (
+        <Form form={instance} initialValues={{ a: 1, b: 1 }}>
+          <Form.Item name="a">
+            <Input aria-label="a" />
+          </Form.Item>
+          <Form.Item
+            name="b"
+            dependencies={["a"]}
+            rules={[
+              ({ getFieldValue }: FormInstance) => ({
+                warningOnly: true,
+                validator: () =>
+                  Number(getFieldValue("a")) < 10
+                    ? Promise.reject(new Error("warn"))
+                    : Promise.resolve(),
+              }),
+            ]}
+          >
+            <Input />
+          </Form.Item>
+        </Form>
+      );
+    };
+    render(<Demo />);
+
+    await act(async () => {
+      await form.validateFields(["b"]);
+    });
+    await settle();
+    const warning = screen.getByText("warn");
+
+    const removed: Node[] = [];
+    const observer = new MutationObserver((records) => {
+      records.forEach((record) => removed.push(...record.removedNodes));
+    });
+    observer.observe(document.body, { childList: true, subtree: true });
+    const user = userEvent.setup();
+    const input = screen.getByRole("textbox", { name: "a" });
+    for (const digit of ["2", "3", "4"]) {
+      await user.clear(input);
+      await user.type(input, digit);
+      await settle();
+    }
+    observer.takeRecords().forEach((record) => removed.push(...record.removedNodes));
+    observer.disconnect();
+
+    expect(removed.filter((node) => node.contains(warning))).toEqual([]);
+    expect(screen.getByText("warn")).toBe(warning);
+
+    // A re-validation that clears the warning still takes it off screen.
+    await user.type(input, "0");
+    await waitFor(() => expect(screen.queryByText("warn")).not.toBeInTheDocument());
+  });
+
+  // 26c. An item showing messages from several sources holds each one: a
+  //      noStyle child re-validating by a dependency keeps its warning while a
+  //      sibling's warning stays as it is.
+  it("26c. a re-validating noStyle child keeps its warning next to a sibling's", async () => {
+    let form!: FormInstance;
+    const captureForm = (instance: FormInstance) => {
+      form = instance;
+    };
+    const Demo = () => {
+      const instance = useTestForm(captureForm);
+      return (
+        <Form form={instance} initialValues={{ a: 1, b: 1, c: 1 }}>
+          <Form.Item name="a">
+            <Input aria-label="a" />
+          </Form.Item>
+          <Form.Item label="Pair">
+            <Form.Item
+              noStyle
+              name="b"
+              dependencies={["a"]}
+              rules={[
+                ({ getFieldValue }: FormInstance) => ({
+                  warningOnly: true,
+                  validator: () =>
+                    Number(getFieldValue("a")) < 10
+                      ? Promise.reject(new Error("warn b"))
+                      : Promise.resolve(),
+                }),
+              ]}
+            >
+              <Input />
+            </Form.Item>
+            <Form.Item
+              noStyle
+              name="c"
+              rules={[
+                {
+                  warningOnly: true,
+                  validator: () => Promise.reject(new Error("warn c")),
+                },
+              ]}
+            >
+              <Input />
+            </Form.Item>
+          </Form.Item>
+        </Form>
+      );
+    };
+    render(<Demo />);
+
+    await act(async () => {
+      await form.validateFields(["b", "c"]);
+    });
+    await settle();
+    expect(screen.getByText("warn b")).toBeInTheDocument();
+
+    // A sibling's message can take over the same row, so watch the text, not
+    // the nodes: after every DOM change, is "warn b" still on screen?
+    let missing = 0;
+    const check = () => {
+      if (!document.body.textContent?.includes("warn b")) missing += 1;
+    };
+    const observer = new MutationObserver(check);
+    observer.observe(document.body, {
+      childList: true,
+      subtree: true,
+      characterData: true,
+    });
+    const user = userEvent.setup();
+    const input = screen.getByRole("textbox", { name: "a" });
+    for (const digit of ["2", "3"]) {
+      await user.clear(input);
+      await user.type(input, digit);
+      await settle();
+    }
+    if (observer.takeRecords().length) check();
+    observer.disconnect();
+
+    expect(missing).toBe(0);
+    expect(screen.getByText("warn b")).toBeInTheDocument();
+    expect(screen.getByText("warn c")).toBeInTheDocument();
+  });
+
+  // 26d. Editing the field itself holds its message too, until its own rule
+  //      settles; the store still reports the emptied list meanwhile.
+  it("26d. editing a field keeps its error on screen until its async rule settles", async () => {
+    let form!: FormInstance;
+    const captureForm = (instance: FormInstance) => {
+      form = instance;
+    };
+    let release!: () => void;
+    const Demo = () => {
+      const instance = useTestForm(captureForm);
+      return (
+        <Form form={instance} initialValues={{ name: "taken" }}>
+          <Form.Item
+            name="name"
+            rules={[
+              {
+                validator: (_: unknown, value: string) =>
+                  value === "taken"
+                    ? Promise.reject(new Error("Name taken"))
+                    : new Promise<void>((resolve) => {
+                        release = resolve;
+                      }),
+              },
+            ]}
+          >
+            <Input aria-label="name" />
+          </Form.Item>
+        </Form>
+      );
+    };
+    render(<Demo />);
+
+    await act(async () => {
+      await form.validateFields().catch(() => {});
+    });
+    await settle();
+    expect(screen.getByText("Name taken")).toBeInTheDocument();
+
+    const user = userEvent.setup();
+    await user.type(screen.getByRole("textbox", { name: "name" }), "2");
+    await settle();
+    expect(form.isFieldValidating("name")).toBe(true);
+    expect(form.getFieldError("name")).toEqual([]);
+    expect(screen.getByText("Name taken")).toBeInTheDocument();
+
+    await act(async () => {
+      release();
+    });
+    await settle();
+    expect(form.getFieldError("name")).toEqual([]);
+    expect(screen.queryByText("Name taken")).not.toBeInTheDocument();
+  });
+
+  // 26e. Editing the field that carries a warning, to a value that keeps it,
+  //      never takes the warning off screen.
+  it("26e. editing a warned field to a value that keeps the warning does not flicker", async () => {
+    let form!: FormInstance;
+    const captureForm = (instance: FormInstance) => {
+      form = instance;
+    };
+    const Demo = () => {
+      const instance = useTestForm(captureForm);
+      return (
+        <Form form={instance} initialValues={{ gpu: 1 }}>
+          <Form.Item
+            name="gpu"
+            rules={[
+              {
+                warningOnly: true,
+                validator: async (_: unknown, value: string) => {
+                  if (Number(value) < 10) throw new Error("too few GPUs");
+                },
+              },
+            ]}
+          >
+            <Input aria-label="gpu" />
+          </Form.Item>
+        </Form>
+      );
+    };
+    render(<Demo />);
+
+    await act(async () => {
+      await form.validateFields(["gpu"]);
+    });
+    await settle();
+    expect(screen.getByText("too few GPUs")).toBeInTheDocument();
+
+    let missing = 0;
+    const check = () => {
+      if (!document.body.textContent?.includes("too few GPUs")) missing += 1;
+    };
+    const observer = new MutationObserver(check);
+    observer.observe(document.body, {
+      childList: true,
+      subtree: true,
+      characterData: true,
+    });
+    const user = userEvent.setup();
+    const input = screen.getByRole("textbox", { name: "gpu" });
+    for (const digit of ["2", "3", "4"]) {
+      await user.clear(input);
+      await user.type(input, digit);
+      await settle();
+    }
+    if (observer.takeRecords().length) check();
+    observer.disconnect();
+
+    expect(missing).toBe(0);
+    expect(screen.getByText("too few GPUs")).toBeInTheDocument();
+  });
+
+  // 26f. `setFields` that clears the errors and marks the field validating
+  //      clears what is on screen too.
+  it("26f. `setFields` clearing errors while validating takes them off screen", async () => {
+    let form!: FormInstance;
+    const captureForm = (instance: FormInstance) => {
+      form = instance;
+    };
+    const Demo = () => {
+      const instance = useTestForm(captureForm);
+      return (
+        <Form form={instance}>
+          <Form.Item name="name">
+            <Input />
+          </Form.Item>
+        </Form>
+      );
+    };
+    render(<Demo />);
+
+    await act(async () => {
+      form.setFields([{ name: "name", errors: ["already exists"] }]);
+    });
+    await settle();
+    expect(screen.getByText("already exists")).toBeInTheDocument();
+
+    await act(async () => {
+      form.setFields([{ name: "name", errors: [], validating: true }]);
+    });
+    await settle();
+    expect(form.isFieldValidating("name")).toBe(true);
+    expect(screen.queryByText("already exists")).not.toBeInTheDocument();
+  });
+
+  // 26g. Resetting, or writing the value from code, clears what is on screen at
+  //      once even while a validation run is holding it.
+  it.each([
+    ["resetFields", (form: FormInstance) => form.resetFields()],
+    ["setFieldsValue", (form: FormInstance) => form.setFieldsValue({ name: "new" })],
+  ])("26g. `%s` during a validation run clears held messages", async (_api, clear) => {
+    let form!: FormInstance;
+    const captureForm = (instance: FormInstance) => {
+      form = instance;
+    };
+    const releases: (() => void)[] = [];
+    let slow = false;
+    const Demo = () => {
+      const instance = useTestForm(captureForm);
+      return (
+        <Form form={instance} initialValues={{ name: "taken" }}>
+          <Form.Item
+            name="name"
+            rules={[
+              {
+                validator: async () => {
+                  if (slow)
+                    await new Promise<void>((resolve) => releases.push(resolve));
+                  throw new Error("Name taken");
+                },
+              },
+            ]}
+          >
+            <Input />
+          </Form.Item>
+        </Form>
+      );
+    };
+    render(<Demo />);
+
+    await act(async () => {
+      await form.validateFields().catch(() => {});
+    });
+    await settle();
+    slow = true;
+    await act(async () => {
+      form.validateFields().catch(() => {});
+    });
+    await settle();
+    expect(form.isFieldValidating("name")).toBe(true);
+    expect(screen.getByText("Name taken")).toBeInTheDocument();
+
+    // Synchronous `act`: nothing but the call itself may clear the message.
+    act(() => clear(form));
+    expect(screen.queryByText("Name taken")).not.toBeInTheDocument();
+
+    // The abandoned run may not bring it back.
+    await act(async () => releases.forEach((release) => release()));
+    await settle();
+    expect(screen.queryByText("Name taken")).not.toBeInTheDocument();
+  });
+
+  // 26h. Submitting follows the rules' result, not the message on screen.
+  it("26h. a held message does not decide whether the form submits", async () => {
+    let form!: FormInstance;
+    const captureForm = (instance: FormInstance) => {
+      form = instance;
+    };
+    const onFinish = vi.fn();
+    const onFinishFailed = vi.fn();
+    let release: (() => void) | undefined;
+    let outcome: "reject" | "pass" = "reject";
+    const Demo = () => {
+      const instance = useTestForm(captureForm);
+      return (
+        <Form
+          form={instance}
+          initialValues={{ name: "x" }}
+          onFinish={onFinish}
+          onFinishFailed={onFinishFailed}
+        >
+          <Form.Item
+            name="name"
+            rules={[
+              {
+                validator: async () => {
+                  await new Promise<void>((resolve) => {
+                    release = resolve;
+                  });
+                  if (outcome === "reject") throw new Error("blocked");
+                },
+              },
+              {
+                warningOnly: true,
+                validator: () => Promise.reject(new Error("only a warning")),
+              },
+            ]}
+          >
+            <Input />
+          </Form.Item>
+        </Form>
+      );
+    };
+    render(<Demo />);
+    const submit = async () => {
+      await act(async () => form.submit());
+      await settle();
+    };
+    const finishRun = async () => {
+      await act(async () => release?.());
+      await settle();
+    };
+
+    await submit();
+    await finishRun();
+    expect(onFinishFailed).toHaveBeenCalledTimes(1);
+    expect(onFinish).not.toHaveBeenCalled();
+
+    // The error is still shown while the second run is pending, but that run
+    // passes, and the remaining warning does not block.
+    outcome = "pass";
+    await submit();
+    expect(screen.getByText("blocked")).toBeInTheDocument();
+    await finishRun();
+    expect(onFinish).toHaveBeenCalledTimes(1);
+    expect(onFinishFailed).toHaveBeenCalledTimes(1);
+    expect(screen.queryByText("blocked")).not.toBeInTheDocument();
+    expect(screen.getByText("only a warning")).toBeInTheDocument();
+  });
+
   // 27. The nine server-error injection sites: `setFields` writes errors that
   //     survive until `resetFields()` clears them.
   it("27. `setFields` injects server errors and `resetFields()` clears them", async () => {
