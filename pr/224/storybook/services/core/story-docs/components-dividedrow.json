@@ -1,0 +1,196 @@
+{
+  "components": {
+    "components-dividedrow": {
+      "id": "components-dividedrow",
+      "name": "DividedRow",
+      "path": "./src/components/DividedRow/DividedRow.stories.tsx",
+      "import": "import { DividedRow, StatCard } from '@lablup/ui-common';",
+      "stories": {
+        "components-dividedrow--default": {
+          "id": "components-dividedrow--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <DividedRow>\n    {STATS.map((stat) => (\n      <div key={stat.label}>\n        <div>{stat.label}</div>\n        <strong>{stat.value}</strong>\n      </div>\n    ))}\n  </DividedRow>\n);",
+          "template": [
+            "const Default = () => (\n  <DividedRow",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    {STATS.map((stat) => (\n      <div key={stat.label}>\n        <div>{stat.label}</div>\n        <strong>{stat.value}</strong>\n      </div>\n    ))}",
+              "space": "\n    "
+            },
+            "\n  </DividedRow>\n);"
+          ],
+          "warning": "Incomplete snippet: `STATS` could not be resolved statically."
+        },
+        "components-dividedrow--wrapped": {
+          "id": "components-dividedrow--wrapped",
+          "name": "Wrapped",
+          "snippet": "const Wrapped = () => (\n  <DividedRow>\n    {STATS.map((stat) => (\n      <div key={stat.label}>\n        <div>{stat.label}</div>\n        <strong>{stat.value}</strong>\n      </div>\n    ))}\n  </DividedRow>\n);",
+          "template": [
+            "const Wrapped = () => (\n  <DividedRow",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    {STATS.map((stat) => (\n      <div key={stat.label}>\n        <div>{stat.label}</div>\n        <strong>{stat.value}</strong>\n      </div>\n    ))}",
+              "space": "\n    "
+            },
+            "\n  </DividedRow>\n);"
+          ],
+          "warning": "Incomplete snippet: `STATS` could not be resolved statically."
+        },
+        "components-dividedrow--no-wrap": {
+          "id": "components-dividedrow--no-wrap",
+          "name": "No Wrap",
+          "snippet": "const NoWrap = () => (\n  <DividedRow wrap=\"nowrap\" columnGap={24}>\n    {STATS.map((stat) => (\n      <div key={stat.label}>\n        <div>{stat.label}</div>\n        <strong>{stat.value}</strong>\n      </div>\n    ))}\n  </DividedRow>\n);",
+          "template": [
+            "const NoWrap = () => (\n  <DividedRow",
+            {
+              "kind": "attr",
+              "arg": "wrap",
+              "text": " wrap=\"nowrap\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "columnGap",
+              "text": " columnGap={24}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "wrap",
+                "columnGap",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    {STATS.map((stat) => (\n      <div key={stat.label}>\n        <div>{stat.label}</div>\n        <strong>{stat.value}</strong>\n      </div>\n    ))}",
+              "space": "\n    "
+            },
+            "\n  </DividedRow>\n);"
+          ],
+          "warning": "Incomplete snippet: `STATS` could not be resolved statically."
+        },
+        "components-dividedrow--custom-divider": {
+          "id": "components-dividedrow--custom-divider",
+          "name": "Custom Divider",
+          "snippet": "const CustomDivider = () => (\n  <DividedRow dividerWidth={2} dividerInset={6} columnGap={32} rowGap={16}>\n    {STATS.map((stat) => (\n      <div key={stat.label}>\n        <div>{stat.label}</div>\n        <strong>{stat.value}</strong>\n      </div>\n    ))}\n  </DividedRow>\n);",
+          "template": [
+            "const CustomDivider = () => (\n  <DividedRow",
+            {
+              "kind": "attr",
+              "arg": "dividerWidth",
+              "text": " dividerWidth={2}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "dividerInset",
+              "text": " dividerInset={6}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "columnGap",
+              "text": " columnGap={32}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "rowGap",
+              "text": " rowGap={16}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "dividerWidth",
+                "dividerInset",
+                "columnGap",
+                "rowGap",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    {STATS.map((stat) => (\n      <div key={stat.label}>\n        <div>{stat.label}</div>\n        <strong>{stat.value}</strong>\n      </div>\n    ))}",
+              "space": "\n    "
+            },
+            "\n  </DividedRow>\n);"
+          ],
+          "warning": "Incomplete snippet: `STATS` could not be resolved statically."
+        },
+        "components-dividedrow--with-stat-cards": {
+          "id": "components-dividedrow--with-stat-cards",
+          "name": "With Stat Cards",
+          "snippet": "const WithStatCards = () => (\n  <DividedRow columnGap={24}>\n    {[\n      <StatCard\n        key=\"sessions\"\n        label=\"Active sessions\"\n        value={128}\n        emphasis=\"compact\"\n      />,\n      <StatCard\n        key=\"queued\"\n        label=\"Queued\"\n        value={7}\n        emphasis=\"compact\"\n        tone=\"warning\"\n      />,\n      <StatCard\n        key=\"failed\"\n        label=\"Failed\"\n        value={2}\n        emphasis=\"compact\"\n        tone=\"danger\"\n      />,\n    ]}\n  </DividedRow>\n);",
+          "template": [
+            "const WithStatCards = () => (\n  <DividedRow",
+            {
+              "kind": "attr",
+              "arg": "columnGap",
+              "text": " columnGap={24}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "columnGap",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    {[\n      <StatCard\n        key=\"sessions\"\n        label=\"Active sessions\"\n        value={128}\n        emphasis=\"compact\"\n      />,\n      <StatCard\n        key=\"queued\"\n        label=\"Queued\"\n        value={7}\n        emphasis=\"compact\"\n        tone=\"warning\"\n      />,\n      <StatCard\n        key=\"failed\"\n        label=\"Failed\"\n        value={2}\n        emphasis=\"compact\"\n        tone=\"danger\"\n      />,\n    ]}",
+              "space": "\n    "
+            },
+            "\n  </DividedRow>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

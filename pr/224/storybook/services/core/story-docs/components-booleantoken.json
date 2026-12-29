@@ -1,0 +1,145 @@
+{
+  "components": {
+    "components-booleantoken": {
+      "id": "components-booleantoken",
+      "name": "BooleanToken",
+      "path": "./src/components/BooleanToken/BooleanToken.stories.tsx",
+      "import": "import { BooleanToken } from '@lablup/ui-common';",
+      "stories": {
+        "components-booleantoken--default": {
+          "id": "components-booleantoken--default",
+          "name": "Default",
+          "snippet": "const Default = () => <BooleanToken value />;",
+          "template": [
+            "const Default = () => <BooleanToken",
+            {
+              "kind": "attr",
+              "arg": "value",
+              "text": " value",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "value"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "components-booleantoken--values": {
+          "id": "components-booleantoken--values",
+          "name": "Values",
+          "snippet": "const Values = () => <div style={{ display: \"flex\", gap: 12, alignItems: \"center\" }}>\n  <BooleanToken value={true} />\n  <BooleanToken value={false} />\n  <BooleanToken value={null} />\n</div>;",
+          "template": [
+            "const Values = () => <div style={{ display: \"flex\", gap: 12, alignItems: \"center\" }}>\n  <BooleanToken",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "value"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " value={true} />\n  <BooleanToken",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "value"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " value={false} />\n  <BooleanToken",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "value"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " value={null} />\n</div>;"
+          ]
+        },
+        "components-booleantoken--custom-labels": {
+          "id": "components-booleantoken--custom-labels",
+          "name": "Custom Labels",
+          "snippet": "const CustomLabels = () => <div style={{ display: \"flex\", gap: 12, alignItems: \"center\" }}>\n  <BooleanToken value={true} trueLabel=\"Enabled\" falseLabel=\"Disabled\" />\n  <BooleanToken value={false} trueLabel=\"Enabled\" falseLabel=\"Disabled\" />\n</div>;",
+          "template": [
+            "const CustomLabels = () => <div style={{ display: \"flex\", gap: 12, alignItems: \"center\" }}>\n  <BooleanToken",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "value",
+                "trueLabel",
+                "falseLabel"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " value={true} trueLabel=\"Enabled\" falseLabel=\"Disabled\" />\n  <BooleanToken",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "value",
+                "trueLabel",
+                "falseLabel"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " value={false} trueLabel=\"Enabled\" falseLabel=\"Disabled\" />\n</div>;"
+          ]
+        },
+        "components-booleantoken--custom-fallback": {
+          "id": "components-booleantoken--custom-fallback",
+          "name": "Custom Fallback",
+          "snippet": "const CustomFallback = () => <BooleanToken value={null} fallback=\"Not set\" />;",
+          "template": [
+            "const CustomFallback = () => <BooleanToken",
+            {
+              "kind": "attr",
+              "arg": "value",
+              "text": " value={null}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "fallback",
+              "text": " fallback=\"Not set\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "value",
+                "fallback"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

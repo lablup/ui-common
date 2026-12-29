@@ -1,0 +1,288 @@
+{
+  "components": {
+    "components-alertmodal": {
+      "id": "components-alertmodal",
+      "name": "AlertModal",
+      "path": "./src/components/AlertModal/AlertModal.stories.tsx",
+      "import": "import { AlertModal, Button } from '@lablup/ui-common';\nimport { fn } from 'storybook/test';",
+      "stories": {
+        "components-alertmodal--default": {
+          "id": "components-alertmodal--default",
+          "name": "Default",
+          "snippet": "const Default = (args) => {\n  const [isOpen, setOpen] = useOpenState(args.isOpen, args.onOpenChange);\n  return (\n    <>\n      <Button label=\"Open alert\" onClick={() => setOpen(true)} />\n      <AlertModal\n        title=\"Delete this session?\"\n        description=\"The session and its unsaved work will be lost.\"\n        actionLabel=\"Delete\"\n        onAction={fn()}\n        isOpen={isOpen}\n        onOpenChange={setOpen}\n      />\n    </>\n  );\n};",
+          "template": [
+            "const Default = (args) => {\n  const [isOpen, setOpen] = useOpenState(args.isOpen, args.onOpenChange);\n  return (\n    <>\n      <Button label=\"Open alert\" onClick={() => setOpen(true)} />\n      <AlertModal",
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": "\n        title=\"Delete this session?\"",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "description",
+              "text": "\n        description=\"The session and its unsaved work will be lost.\"",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "actionLabel",
+              "text": "\n        actionLabel=\"Delete\"",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "onAction",
+              "text": "\n        onAction={fn()}",
+              "space": "\n        "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "isOpen",
+                "onOpenChange",
+                "title",
+                "description",
+                "actionLabel",
+                "onAction"
+              ],
+              "separator": "\n        ",
+              "text": "",
+              "space": "\n        "
+            },
+            "\n        isOpen={isOpen}\n        onOpenChange={setOpen}\n      />\n    </>\n  );\n};"
+          ]
+        },
+        "components-alertmodal--non-destructive": {
+          "id": "components-alertmodal--non-destructive",
+          "name": "Non Destructive",
+          "snippet": "const NonDestructive = (args) => {\n  const [isOpen, setOpen] = useOpenState(args.isOpen, args.onOpenChange);\n  return (\n    <>\n      <Button label=\"Open alert\" onClick={() => setOpen(true)} />\n      <AlertModal\n        title=\"Restart the service?\"\n        description=\"Running requests finish first. This takes about a minute.\"\n        actionLabel=\"Restart\"\n        onAction={fn()}\n        actionVariant=\"primary\"\n        isOpen={isOpen}\n        onOpenChange={setOpen}\n      />\n    </>\n  );\n};",
+          "template": [
+            "const NonDestructive = (args) => {\n  const [isOpen, setOpen] = useOpenState(args.isOpen, args.onOpenChange);\n  return (\n    <>\n      <Button label=\"Open alert\" onClick={() => setOpen(true)} />\n      <AlertModal",
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": "\n        title=\"Restart the service?\"",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "description",
+              "text": "\n        description=\"Running requests finish first. This takes about a minute.\"",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "actionLabel",
+              "text": "\n        actionLabel=\"Restart\"",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "onAction",
+              "text": "\n        onAction={fn()}",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "actionVariant",
+              "text": "\n        actionVariant=\"primary\"",
+              "space": "\n        "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "isOpen",
+                "onOpenChange",
+                "title",
+                "description",
+                "actionLabel",
+                "onAction",
+                "actionVariant"
+              ],
+              "separator": "\n        ",
+              "text": "",
+              "space": "\n        "
+            },
+            "\n        isOpen={isOpen}\n        onOpenChange={setOpen}\n      />\n    </>\n  );\n};"
+          ]
+        },
+        "components-alertmodal--action-loading": {
+          "id": "components-alertmodal--action-loading",
+          "name": "Action Loading",
+          "snippet": "const ActionLoading = (args) => {\n  const [isOpen, setOpen] = useOpenState(args.isOpen, args.onOpenChange);\n  return (\n    <>\n      <Button label=\"Open alert\" onClick={() => setOpen(true)} />\n      <AlertModal\n        title=\"Delete this session?\"\n        description=\"The session and its unsaved work will be lost.\"\n        actionLabel=\"Delete\"\n        onAction={fn()}\n        isActionLoading\n        isCancelDisabled\n        isOpen={isOpen}\n        onOpenChange={setOpen}\n      />\n    </>\n  );\n};",
+          "template": [
+            "const ActionLoading = (args) => {\n  const [isOpen, setOpen] = useOpenState(args.isOpen, args.onOpenChange);\n  return (\n    <>\n      <Button label=\"Open alert\" onClick={() => setOpen(true)} />\n      <AlertModal",
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": "\n        title=\"Delete this session?\"",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "description",
+              "text": "\n        description=\"The session and its unsaved work will be lost.\"",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "actionLabel",
+              "text": "\n        actionLabel=\"Delete\"",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "onAction",
+              "text": "\n        onAction={fn()}",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "isActionLoading",
+              "text": "\n        isActionLoading",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "isCancelDisabled",
+              "text": "\n        isCancelDisabled",
+              "space": "\n        "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "isOpen",
+                "onOpenChange",
+                "title",
+                "description",
+                "actionLabel",
+                "onAction",
+                "isActionLoading",
+                "isCancelDisabled"
+              ],
+              "separator": "\n        ",
+              "text": "",
+              "space": "\n        "
+            },
+            "\n        isOpen={isOpen}\n        onOpenChange={setOpen}\n      />\n    </>\n  );\n};"
+          ]
+        },
+        "components-alertmodal--action-disabled": {
+          "id": "components-alertmodal--action-disabled",
+          "name": "Action Disabled",
+          "snippet": "const ActionDisabled = (args) => {\n  const [isOpen, setOpen] = useOpenState(args.isOpen, args.onOpenChange);\n  return (\n    <>\n      <Button label=\"Open alert\" onClick={() => setOpen(true)} />\n      <AlertModal\n        title=\"Delete this session?\"\n        description=\"The session and its unsaved work will be lost.\"\n        actionLabel=\"Delete\"\n        onAction={fn()}\n        isActionDisabled\n        isOpen={isOpen}\n        onOpenChange={setOpen}\n      />\n    </>\n  );\n};",
+          "template": [
+            "const ActionDisabled = (args) => {\n  const [isOpen, setOpen] = useOpenState(args.isOpen, args.onOpenChange);\n  return (\n    <>\n      <Button label=\"Open alert\" onClick={() => setOpen(true)} />\n      <AlertModal",
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": "\n        title=\"Delete this session?\"",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "description",
+              "text": "\n        description=\"The session and its unsaved work will be lost.\"",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "actionLabel",
+              "text": "\n        actionLabel=\"Delete\"",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "onAction",
+              "text": "\n        onAction={fn()}",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "isActionDisabled",
+              "text": "\n        isActionDisabled",
+              "space": "\n        "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "isOpen",
+                "onOpenChange",
+                "title",
+                "description",
+                "actionLabel",
+                "onAction",
+                "isActionDisabled"
+              ],
+              "separator": "\n        ",
+              "text": "",
+              "space": "\n        "
+            },
+            "\n        isOpen={isOpen}\n        onOpenChange={setOpen}\n      />\n    </>\n  );\n};"
+          ]
+        },
+        "components-alertmodal--custom-cancel-label": {
+          "id": "components-alertmodal--custom-cancel-label",
+          "name": "Custom Cancel Label",
+          "snippet": "const CustomCancelLabel = (args) => {\n  const [isOpen, setOpen] = useOpenState(args.isOpen, args.onOpenChange);\n  return (\n    <>\n      <Button label=\"Open alert\" onClick={() => setOpen(true)} />\n      <AlertModal\n        title=\"Delete this session?\"\n        description=\"The session and its unsaved work will be lost.\"\n        actionLabel=\"Delete\"\n        onAction={fn()}\n        cancelLabel=\"Keep session\"\n        isOpen={isOpen}\n        onOpenChange={setOpen}\n      />\n    </>\n  );\n};",
+          "template": [
+            "const CustomCancelLabel = (args) => {\n  const [isOpen, setOpen] = useOpenState(args.isOpen, args.onOpenChange);\n  return (\n    <>\n      <Button label=\"Open alert\" onClick={() => setOpen(true)} />\n      <AlertModal",
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": "\n        title=\"Delete this session?\"",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "description",
+              "text": "\n        description=\"The session and its unsaved work will be lost.\"",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "actionLabel",
+              "text": "\n        actionLabel=\"Delete\"",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "onAction",
+              "text": "\n        onAction={fn()}",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "cancelLabel",
+              "text": "\n        cancelLabel=\"Keep session\"",
+              "space": "\n        "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "isOpen",
+                "onOpenChange",
+                "title",
+                "description",
+                "actionLabel",
+                "onAction",
+                "cancelLabel"
+              ],
+              "separator": "\n        ",
+              "text": "",
+              "space": "\n        "
+            },
+            "\n        isOpen={isOpen}\n        onOpenChange={setOpen}\n      />\n    </>\n  );\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}
