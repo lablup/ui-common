@@ -1,0 +1,165 @@
+{
+  "components": {
+    "form-controls-radiolist": {
+      "id": "form-controls-radiolist",
+      "name": "RadioList",
+      "path": "./src/formControls/RadioList/RadioList.stories.tsx",
+      "import": "import { FormItemDemo, RadioList, RadioListItem, ValueReadout } from '@lablup/ui-common';\nimport { fn } from 'storybook/test';",
+      "stories": {
+        "form-controls-radiolist--default": {
+          "id": "form-controls-radiolist--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <RadioList aria-label=\"Visibility\" onChange={fn()}>\n    <>\n      <RadioListItem value=\"private\" label=\"Private\" />\n      <RadioListItem value=\"shared\" label=\"Shared\" />\n    </>\n  </RadioList>\n);",
+          "template": [
+            "const Default = () => (\n  <RadioList",
+            {
+              "kind": "attr",
+              "arg": "aria-label",
+              "text": " aria-label=\"Visibility\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "onChange",
+              "text": " onChange={fn()}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "aria-label",
+                "onChange",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    <>\n      <RadioListItem value=\"private\" label=\"Private\" />\n      <RadioListItem value=\"shared\" label=\"Shared\" />\n    </>",
+              "space": "\n    "
+            },
+            "\n  </RadioList>\n);"
+          ],
+          "description": "On its own and uncontrolled: no `value`, so it keeps what the user enters."
+        },
+        "form-controls-radiolist--controlled": {
+          "id": "form-controls-radiolist--controlled",
+          "name": "Controlled",
+          "snippet": "const Controlled = () => {\n  const [value, setValue] = useState<string | undefined>(\"private\");\n  return (\n    <>\n      <RadioList\n        aria-label=\"Visibility\"\n        value={value}\n        onChange={(next) => setValue(next)}\n      >\n        <>\n          <RadioListItem value=\"private\" label=\"Private\" />\n          <RadioListItem value=\"shared\" label=\"Shared\" />\n        </>\n      </RadioList>\n      <ValueReadout value={value} />\n    </>\n  );\n};",
+          "template": [
+            "const Controlled = () => {\n  const [value, setValue] = useState<string | undefined>(\"private\");\n  return (\n    <>\n      <RadioList",
+            {
+              "kind": "attr",
+              "arg": "aria-label",
+              "text": "\n        aria-label=\"Visibility\"",
+              "space": "\n        "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "value",
+                "onChange",
+                "aria-label",
+                "children"
+              ],
+              "separator": "\n        ",
+              "text": "",
+              "space": "\n        "
+            },
+            "\n        value={value}\n        onChange={(next) => setValue(next)}\n      >",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n        <>\n          <RadioListItem value=\"private\" label=\"Private\" />\n          <RadioListItem value=\"shared\" label=\"Shared\" />\n        </>",
+              "space": "\n        "
+            },
+            "\n      </RadioList>\n      <ValueReadout value={value} />\n    </>\n  );\n};"
+          ],
+          "description": "On its own and controlled, through `value` and `onChange`."
+        },
+        "form-controls-radiolist--disabled": {
+          "id": "form-controls-radiolist--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = () => (\n  <RadioList aria-label=\"Visibility\" onChange={fn()} disabled>\n    <>\n      <RadioListItem value=\"private\" label=\"Private\" />\n      <RadioListItem value=\"shared\" label=\"Shared\" />\n    </>\n  </RadioList>\n);",
+          "template": [
+            "const Disabled = () => (\n  <RadioList",
+            {
+              "kind": "attr",
+              "arg": "aria-label",
+              "text": " aria-label=\"Visibility\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "onChange",
+              "text": " onChange={fn()}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": " disabled",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "aria-label",
+                "onChange",
+                "disabled",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    <>\n      <RadioListItem value=\"private\" label=\"Private\" />\n      <RadioListItem value=\"shared\" label=\"Shared\" />\n    </>",
+              "space": "\n    "
+            },
+            "\n  </RadioList>\n);"
+          ],
+          "description": "On its own, disabled."
+        },
+        "form-controls-radiolist--in-form-item": {
+          "id": "form-controls-radiolist--in-form-item",
+          "name": "In Form Item",
+          "snippet": "const InFormItem = () => (\n  <FormItemDemo label=\"Visibility\">\n    <RadioList>\n      <RadioListItem value=\"private\" label=\"Private\" />\n      <RadioListItem value=\"shared\" label=\"Shared\" />\n    </RadioList>\n  </FormItemDemo>\n);",
+          "template": [
+            "const InFormItem = () => (\n  <FormItemDemo label=\"Visibility\">\n    <RadioList>\n      <RadioListItem value=\"private\" label=\"Private\" />\n      <RadioListItem value=\"shared\" label=\"Shared\" />\n    </RadioList>\n  </FormItemDemo>\n);"
+          ],
+          "description": "Inside a `Form.Item`: the item's label names the control, and a required\nrule shows its one message when the form is submitted empty."
+        },
+        "form-controls-radiolist--in-form-item-with-value": {
+          "id": "form-controls-radiolist--in-form-item-with-value",
+          "name": "In Form Item With Value",
+          "snippet": "const InFormItemWithValue = () => (\n  <FormItemDemo label=\"Visibility\" initialValue={\"private\"}>\n    <RadioList>\n      <RadioListItem value=\"private\" label=\"Private\" />\n      <RadioListItem value=\"shared\" label=\"Shared\" />\n    </RadioList>\n  </FormItemDemo>\n);",
+          "template": [
+            "const InFormItemWithValue = () => (\n  <FormItemDemo label=\"Visibility\" initialValue={\"private\"}>\n    <RadioList>\n      <RadioListItem value=\"private\" label=\"Private\" />\n      <RadioListItem value=\"shared\" label=\"Shared\" />\n    </RadioList>\n  </FormItemDemo>\n);"
+          ],
+          "description": "Inside a `Form.Item`, starting from the form's `initialValues`. Reset puts\nthe value back."
+        },
+        "form-controls-radiolist--form-disabled": {
+          "id": "form-controls-radiolist--form-disabled",
+          "name": "Form Disabled",
+          "snippet": "const FormDisabled = () => (\n  <FormItemDemo label=\"Visibility\" disabled initialValue={\"private\"}>\n    <RadioList>\n      <RadioListItem value=\"private\" label=\"Private\" />\n      <RadioListItem value=\"shared\" label=\"Shared\" />\n    </RadioList>\n  </FormItemDemo>\n);",
+          "template": [
+            "const FormDisabled = () => (\n  <FormItemDemo label=\"Visibility\" disabled initialValue={\"private\"}>\n    <RadioList>\n      <RadioListItem value=\"private\" label=\"Private\" />\n      <RadioListItem value=\"shared\" label=\"Shared\" />\n    </RadioList>\n  </FormItemDemo>\n);"
+          ],
+          "description": "Inside a disabled form: `<Form disabled>` disables the control."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

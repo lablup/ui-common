@@ -1,0 +1,666 @@
+{
+  "components": {
+    "forks-complexselector": {
+      "id": "forks-complexselector",
+      "name": "ComplexSelector<Value>",
+      "path": "./src/forks/ComplexSelector/ComplexSelector.stories.tsx",
+      "import": "import { Button, ComplexSelector } from '@lablup/ui-common';\nimport { fn } from 'storybook/test';",
+      "stories": {
+        "forks-complexselector--default": {
+          "id": "forks-complexselector--default",
+          "name": "Default",
+          "snippet": "const Default = () => <SelectorDemo\n  label=\"Plan\"\n  value=\"team\"\n  placeholder=\"Choose a plan\"\n  width={280}\n  onChange={fn()}\n  onOpenChange={fn()}\n>\n  {(value, onChange, close) => (\n    <PlanList\n      value={value}\n      onSelect={(next) => {\n        onChange(next);\n        close();\n      }}\n    />\n  )}\n</SelectorDemo>;",
+          "template": [
+            "const Default = () => <SelectorDemo",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n  label=\"Plan\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "value",
+              "text": "\n  value=\"team\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "placeholder",
+              "text": "\n  placeholder=\"Choose a plan\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "width",
+              "text": "\n  width={280}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "onChange",
+              "text": "\n  onChange={fn()}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "onOpenChange",
+              "text": "\n  onOpenChange={fn()}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "value",
+                "placeholder",
+                "width",
+                "onChange",
+                "onOpenChange",
+                "children"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n>",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n  {(value, onChange, close) => (\n    <PlanList\n      value={value}\n      onSelect={(next) => {\n        onChange(next);\n        close();\n      }}\n    />\n  )}",
+              "space": "\n  "
+            },
+            "\n</SelectorDemo>;"
+          ],
+          "warning": "Incomplete snippet: `PlanList` could not be resolved statically."
+        },
+        "forks-complexselector--with-clear": {
+          "id": "forks-complexselector--with-clear",
+          "name": "With Clear",
+          "snippet": "const WithClear = () => <SelectorDemo\n  label=\"Plan\"\n  value=\"team\"\n  placeholder=\"Choose a plan\"\n  width={280}\n  onChange={fn()}\n  onOpenChange={fn()}\n  hasClear\n  onClear={fn()}\n>\n  {(value, onChange, close) => (\n    <PlanList\n      value={value}\n      onSelect={(next) => {\n        onChange(next);\n        close();\n      }}\n    />\n  )}\n</SelectorDemo>;",
+          "template": [
+            "const WithClear = () => <SelectorDemo",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n  label=\"Plan\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "value",
+              "text": "\n  value=\"team\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "placeholder",
+              "text": "\n  placeholder=\"Choose a plan\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "width",
+              "text": "\n  width={280}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "onChange",
+              "text": "\n  onChange={fn()}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "onOpenChange",
+              "text": "\n  onOpenChange={fn()}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "hasClear",
+              "text": "\n  hasClear",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "onClear",
+              "text": "\n  onClear={fn()}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "value",
+                "placeholder",
+                "width",
+                "onChange",
+                "onOpenChange",
+                "hasClear",
+                "onClear",
+                "children"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n>",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n  {(value, onChange, close) => (\n    <PlanList\n      value={value}\n      onSelect={(next) => {\n        onChange(next);\n        close();\n      }}\n    />\n  )}",
+              "space": "\n  "
+            },
+            "\n</SelectorDemo>;"
+          ],
+          "description": "The fork's addition: `hasClear` shows a clear button while a value is\nshown. It calls `onClear`, and does not open the surface.",
+          "warning": "Incomplete snippet: `PlanList` could not be resolved statically."
+        },
+        "forks-complexselector--with-clear-fallback": {
+          "id": "forks-complexselector--with-clear-fallback",
+          "name": "With Clear Fallback",
+          "snippet": "const WithClearFallback = () => <SelectorDemo\n  label=\"Plan\"\n  value=\"team\"\n  placeholder=\"Choose a plan\"\n  width={280}\n  onChange={fn()}\n  onOpenChange={fn()}\n  hasClear\n>\n  {(value, onChange, close) => (\n    <PlanList\n      value={value}\n      onSelect={(next) => {\n        onChange(next);\n        close();\n      }}\n    />\n  )}\n</SelectorDemo>;",
+          "template": [
+            "const WithClearFallback = () => <SelectorDemo",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n  label=\"Plan\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "value",
+              "text": "\n  value=\"team\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "placeholder",
+              "text": "\n  placeholder=\"Choose a plan\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "width",
+              "text": "\n  width={280}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "onChange",
+              "text": "\n  onChange={fn()}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "onOpenChange",
+              "text": "\n  onOpenChange={fn()}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "hasClear",
+              "text": "\n  hasClear",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "value",
+                "placeholder",
+                "width",
+                "onChange",
+                "onOpenChange",
+                "hasClear",
+                "children"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n>",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n  {(value, onChange, close) => (\n    <PlanList\n      value={value}\n      onSelect={(next) => {\n        onChange(next);\n        close();\n      }}\n    />\n  )}",
+              "space": "\n  "
+            },
+            "\n</SelectorDemo>;"
+          ],
+          "description": "Without `onClear`, the clear button calls `onChange(undefined)`.",
+          "warning": "Incomplete snippet: `PlanList` could not be resolved statically."
+        },
+        "forks-complexselector--with-clear-while-loading": {
+          "id": "forks-complexselector--with-clear-while-loading",
+          "name": "With Clear While Loading",
+          "snippet": "const WithClearWhileLoading = () => <SelectorDemo\n  label=\"Plan\"\n  value=\"team\"\n  placeholder=\"Choose a plan\"\n  width={280}\n  onChange={fn()}\n  onOpenChange={fn()}\n  hasClear\n  onClear={fn()}\n  isLoading\n>\n  {(value, onChange, close) => (\n    <PlanList\n      value={value}\n      onSelect={(next) => {\n        onChange(next);\n        close();\n      }}\n    />\n  )}\n</SelectorDemo>;",
+          "template": [
+            "const WithClearWhileLoading = () => <SelectorDemo",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n  label=\"Plan\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "value",
+              "text": "\n  value=\"team\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "placeholder",
+              "text": "\n  placeholder=\"Choose a plan\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "width",
+              "text": "\n  width={280}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "onChange",
+              "text": "\n  onChange={fn()}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "onOpenChange",
+              "text": "\n  onOpenChange={fn()}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "hasClear",
+              "text": "\n  hasClear",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "onClear",
+              "text": "\n  onClear={fn()}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "isLoading",
+              "text": "\n  isLoading",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "value",
+                "placeholder",
+                "width",
+                "onChange",
+                "onOpenChange",
+                "hasClear",
+                "onClear",
+                "isLoading",
+                "children"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n>",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n  {(value, onChange, close) => (\n    <PlanList\n      value={value}\n      onSelect={(next) => {\n        onChange(next);\n        close();\n      }}\n    />\n  )}",
+              "space": "\n  "
+            },
+            "\n</SelectorDemo>;"
+          ],
+          "description": "The clear button sits between the loading spinner and the chevron.",
+          "warning": "Incomplete snippet: `PlanList` could not be resolved statically."
+        },
+        "forks-complexselector--placeholder": {
+          "id": "forks-complexselector--placeholder",
+          "name": "Placeholder",
+          "snippet": "const Placeholder = () => <SelectorDemo\n  label=\"Plan\"\n  value={undefined}\n  placeholder=\"Choose a plan\"\n  width={280}\n  onChange={fn()}\n  onOpenChange={fn()}\n  hasClear\n>\n  {(value, onChange, close) => (\n    <PlanList\n      value={value}\n      onSelect={(next) => {\n        onChange(next);\n        close();\n      }}\n    />\n  )}\n</SelectorDemo>;",
+          "template": [
+            "const Placeholder = () => <SelectorDemo",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n  label=\"Plan\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "value",
+              "text": "\n  value={undefined}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "placeholder",
+              "text": "\n  placeholder=\"Choose a plan\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "width",
+              "text": "\n  width={280}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "onChange",
+              "text": "\n  onChange={fn()}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "onOpenChange",
+              "text": "\n  onOpenChange={fn()}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "hasClear",
+              "text": "\n  hasClear",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "value",
+                "placeholder",
+                "width",
+                "onChange",
+                "onOpenChange",
+                "hasClear",
+                "children"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n>",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n  {(value, onChange, close) => (\n    <PlanList\n      value={value}\n      onSelect={(next) => {\n        onChange(next);\n        close();\n      }}\n    />\n  )}",
+              "space": "\n  "
+            },
+            "\n</SelectorDemo>;"
+          ],
+          "warning": "Incomplete snippet: `PlanList` could not be resolved statically."
+        },
+        "forks-complexselector--disabled": {
+          "id": "forks-complexselector--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = () => <SelectorDemo\n  label=\"Plan\"\n  value=\"team\"\n  placeholder=\"Choose a plan\"\n  width={280}\n  onChange={fn()}\n  onOpenChange={fn()}\n  isDisabled\n  hasClear\n>\n  {(value, onChange, close) => (\n    <PlanList\n      value={value}\n      onSelect={(next) => {\n        onChange(next);\n        close();\n      }}\n    />\n  )}\n</SelectorDemo>;",
+          "template": [
+            "const Disabled = () => <SelectorDemo",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n  label=\"Plan\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "value",
+              "text": "\n  value=\"team\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "placeholder",
+              "text": "\n  placeholder=\"Choose a plan\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "width",
+              "text": "\n  width={280}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "onChange",
+              "text": "\n  onChange={fn()}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "onOpenChange",
+              "text": "\n  onOpenChange={fn()}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "isDisabled",
+              "text": "\n  isDisabled",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "hasClear",
+              "text": "\n  hasClear",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "value",
+                "placeholder",
+                "width",
+                "onChange",
+                "onOpenChange",
+                "isDisabled",
+                "hasClear",
+                "children"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n>",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n  {(value, onChange, close) => (\n    <PlanList\n      value={value}\n      onSelect={(next) => {\n        onChange(next);\n        close();\n      }}\n    />\n  )}",
+              "space": "\n  "
+            },
+            "\n</SelectorDemo>;"
+          ],
+          "warning": "Incomplete snippet: `PlanList` could not be resolved statically."
+        },
+        "forks-complexselector--with-status": {
+          "id": "forks-complexselector--with-status",
+          "name": "With Status",
+          "snippet": "const WithStatus = () => <SelectorDemo\n  label=\"Plan\"\n  value=\"team\"\n  placeholder=\"Choose a plan\"\n  width={280}\n  onChange={fn()}\n  onOpenChange={fn()}\n  description=\"Billed monthly.\"\n  status={{ type: \"error\", message: \"This plan is not available in your region.\" }}\n>\n  {(value, onChange, close) => (\n    <PlanList\n      value={value}\n      onSelect={(next) => {\n        onChange(next);\n        close();\n      }}\n    />\n  )}\n</SelectorDemo>;",
+          "template": [
+            "const WithStatus = () => <SelectorDemo",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n  label=\"Plan\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "value",
+              "text": "\n  value=\"team\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "placeholder",
+              "text": "\n  placeholder=\"Choose a plan\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "width",
+              "text": "\n  width={280}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "onChange",
+              "text": "\n  onChange={fn()}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "onOpenChange",
+              "text": "\n  onOpenChange={fn()}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "description",
+              "text": "\n  description=\"Billed monthly.\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "status",
+              "text": "\n  status={{ type: \"error\", message: \"This plan is not available in your region.\" }}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "value",
+                "placeholder",
+                "width",
+                "onChange",
+                "onOpenChange",
+                "description",
+                "status",
+                "children"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n>",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n  {(value, onChange, close) => (\n    <PlanList\n      value={value}\n      onSelect={(next) => {\n        onChange(next);\n        close();\n      }}\n    />\n  )}",
+              "space": "\n  "
+            },
+            "\n</SelectorDemo>;"
+          ],
+          "warning": "Incomplete snippet: `PlanList` could not be resolved statically."
+        },
+        "forks-complexselector--ghost": {
+          "id": "forks-complexselector--ghost",
+          "name": "Ghost",
+          "snippet": "const Ghost = () => <SelectorDemo\n  label=\"Plan\"\n  value=\"team\"\n  placeholder=\"Choose a plan\"\n  width={280}\n  onChange={fn()}\n  onOpenChange={fn()}\n  variant=\"ghost\"\n  size=\"sm\"\n  isLabelHidden\n>\n  {(value, onChange, close) => (\n    <PlanList\n      value={value}\n      onSelect={(next) => {\n        onChange(next);\n        close();\n      }}\n    />\n  )}\n</SelectorDemo>;",
+          "template": [
+            "const Ghost = () => <SelectorDemo",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n  label=\"Plan\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "value",
+              "text": "\n  value=\"team\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "placeholder",
+              "text": "\n  placeholder=\"Choose a plan\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "width",
+              "text": "\n  width={280}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "onChange",
+              "text": "\n  onChange={fn()}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "onOpenChange",
+              "text": "\n  onOpenChange={fn()}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": "\n  variant=\"ghost\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": "\n  size=\"sm\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "isLabelHidden",
+              "text": "\n  isLabelHidden",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "value",
+                "placeholder",
+                "width",
+                "onChange",
+                "onOpenChange",
+                "variant",
+                "size",
+                "isLabelHidden",
+                "children"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n>",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n  {(value, onChange, close) => (\n    <PlanList\n      value={value}\n      onSelect={(next) => {\n        onChange(next);\n        close();\n      }}\n    />\n  )}",
+              "space": "\n  "
+            },
+            "\n</SelectorDemo>;"
+          ],
+          "warning": "Incomplete snippet: `PlanList` could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,159 @@
+{
+  "components": {
+    "form-controls-datetimeinput": {
+      "id": "form-controls-datetimeinput",
+      "name": "DateTimeInput",
+      "path": "./src/formControls/DateTimeInput/DateTimeInput.stories.tsx",
+      "import": "import { DateTimeInput, FormItemDemo, StatusesDemo, ValueReadout } from '@lablup/ui-common';\nimport { fn } from 'storybook/test';",
+      "stories": {
+        "form-controls-datetimeinput--default": {
+          "id": "form-controls-datetimeinput--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <DateTimeInput aria-label=\"Scheduled at\" onChange={fn()} />\n);",
+          "template": [
+            "const Default = () => (\n  <DateTimeInput",
+            {
+              "kind": "attr",
+              "arg": "aria-label",
+              "text": " aria-label=\"Scheduled at\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "onChange",
+              "text": " onChange={fn()}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "aria-label",
+                "onChange"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ],
+          "description": "On its own and uncontrolled: no `value`, so it keeps what the user enters."
+        },
+        "form-controls-datetimeinput--controlled": {
+          "id": "form-controls-datetimeinput--controlled",
+          "name": "Controlled",
+          "snippet": "const Controlled = () => {\n  const [value, setValue] = useState<ISODateTimeString | undefined>(\n    \"2026-10-19T09:30\" as ISODateTimeString,\n  );\n  return (\n    <>\n      <DateTimeInput\n        aria-label=\"Scheduled at\"\n        value={value}\n        onChange={(next) => setValue(next)}\n      />\n      <ValueReadout value={value} />\n    </>\n  );\n};",
+          "template": [
+            "const Controlled = () => {\n  const [value, setValue] = useState<ISODateTimeString | undefined>(\n    \"2026-10-19T09:30\" as ISODateTimeString,\n  );\n  return (\n    <>\n      <DateTimeInput",
+            {
+              "kind": "attr",
+              "arg": "aria-label",
+              "text": "\n        aria-label=\"Scheduled at\"",
+              "space": "\n        "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "value",
+                "onChange",
+                "aria-label"
+              ],
+              "separator": "\n        ",
+              "text": "",
+              "space": "\n        "
+            },
+            "\n        value={value}\n        onChange={(next) => setValue(next)}\n      />\n      <ValueReadout value={value} />\n    </>\n  );\n};"
+          ],
+          "description": "On its own and controlled, through `value` and `onChange`."
+        },
+        "form-controls-datetimeinput--statuses": {
+          "id": "form-controls-datetimeinput--statuses",
+          "name": "Statuses",
+          "snippet": "const Statuses = (args) => (\n  <StatusesDemo\n    render={(status) => (\n      <DateTimeInput\n        {...args}\n        aria-label={`Scheduled at (${status})`}\n        status={status}\n      />\n    )}\n  />\n);",
+          "template": [
+            "const Statuses = (args) => (\n  <StatusesDemo\n    render={(status) => (\n      <DateTimeInput\n        {...args}\n        aria-label={`Scheduled at (${status})`}\n        status={status}\n      />\n    )}\n  />\n);"
+          ],
+          "description": "On its own with a border status, antd's `status`: no message."
+        },
+        "form-controls-datetimeinput--disabled": {
+          "id": "form-controls-datetimeinput--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = () => (\n  <DateTimeInput aria-label=\"Scheduled at\" onChange={fn()} disabled />\n);",
+          "template": [
+            "const Disabled = () => (\n  <DateTimeInput",
+            {
+              "kind": "attr",
+              "arg": "aria-label",
+              "text": " aria-label=\"Scheduled at\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "onChange",
+              "text": " onChange={fn()}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": " disabled",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "aria-label",
+                "onChange",
+                "disabled"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ],
+          "description": "On its own, disabled."
+        },
+        "form-controls-datetimeinput--in-form-item": {
+          "id": "form-controls-datetimeinput--in-form-item",
+          "name": "In Form Item",
+          "snippet": "const InFormItem = () => (\n  <FormItemDemo label=\"Scheduled at\">\n    <DateTimeInput />\n  </FormItemDemo>\n);",
+          "template": [
+            "const InFormItem = () => (\n  <FormItemDemo label=\"Scheduled at\">\n    <DateTimeInput />\n  </FormItemDemo>\n);"
+          ],
+          "description": "Inside a `Form.Item`: the item's label names the control, and a required\nrule shows its one message when the form is submitted empty."
+        },
+        "form-controls-datetimeinput--in-form-item-with-value": {
+          "id": "form-controls-datetimeinput--in-form-item-with-value",
+          "name": "In Form Item With Value",
+          "snippet": "const InFormItemWithValue = () => (\n  <FormItemDemo label=\"Scheduled at\" initialValue={\"2026-10-19T09:30\"}>\n    <DateTimeInput />\n  </FormItemDemo>\n);",
+          "template": [
+            "const InFormItemWithValue = () => (\n  <FormItemDemo label=\"Scheduled at\" initialValue={\"2026-10-19T09:30\"}>\n    <DateTimeInput />\n  </FormItemDemo>\n);"
+          ],
+          "description": "Inside a `Form.Item`, starting from the form's `initialValues`. Reset puts\nthe value back."
+        },
+        "form-controls-datetimeinput--validate-on-blur": {
+          "id": "form-controls-datetimeinput--validate-on-blur",
+          "name": "Validate On Blur",
+          "snippet": "const ValidateOnBlur = () => (\n  <FormItemDemo label=\"Scheduled at\" validateTrigger=\"onBlur\">\n    <DateTimeInput />\n  </FormItemDemo>\n);",
+          "template": [
+            "const ValidateOnBlur = () => (\n  <FormItemDemo label=\"Scheduled at\" validateTrigger=\"onBlur\">\n    <DateTimeInput />\n  </FormItemDemo>\n);"
+          ],
+          "description": "Inside a `Form.Item` that validates when focus leaves the control\n(`validateTrigger=\"onBlur\"`), not while it is edited: empty the field,\nthen move focus away to see the message. `InFormItem` validates on change."
+        },
+        "form-controls-datetimeinput--form-disabled": {
+          "id": "form-controls-datetimeinput--form-disabled",
+          "name": "Form Disabled",
+          "snippet": "const FormDisabled = () => (\n  <FormItemDemo label=\"Scheduled at\" disabled initialValue={\"2026-10-19T09:30\"}>\n    <DateTimeInput />\n  </FormItemDemo>\n);",
+          "template": [
+            "const FormDisabled = () => (\n  <FormItemDemo label=\"Scheduled at\" disabled initialValue={\"2026-10-19T09:30\"}>\n    <DateTimeInput />\n  </FormItemDemo>\n);"
+          ],
+          "description": "Inside a disabled form: `<Form disabled>` disables the control."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}
