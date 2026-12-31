@@ -39,7 +39,7 @@ Astryx 0.7.26 → 0.7.36 (`@astryxdesign/lab` 0.7.36-canary.g0be4555). Astryx's 
 
 ### Removed
 
-- From `@lablup/ui-common/lab`, because Astryx replaced them with core's `CodeDiff`: `DiffViewer`, `createDiffFile`, `parseUnifiedDiff` and their types (`CreateDiffFileOptions`, `DiffViewerProps` and the other `DiffViewer*` types). There is no codemod: pass the diff to `CodeDiff`, and split a multi-file patch with `splitUnifiedDiff`.
+- From `@lablup/ui-common/lab`, because Astryx replaced them with core's `CodeDiff`: `DiffViewer`, `createDiffFile`, `parseUnifiedDiff` and their types (`CreateDiffFileOptions`, `DiffViewerProps` and the other `DiffViewer*` types). There is no codemod: `file={createDiffFile({ oldValue, newValue, path })}` becomes `source={{ before, after, path }}` on `CodeDiff`, a patch goes in `source={{ patch }}`, and `splitUnifiedDiff` splits a multi-file one. Their strings move from `@astryx.diffViewer.*` to `@astryx.codeDiff.*`.
 
 ### Fixed
 
