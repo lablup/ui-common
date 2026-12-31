@@ -1,1 +1,0 @@
-import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{ui as t}from"./iframe-DtZOk7qU.js";import{n,r}from"./layerScopedContext-DZPMpUBd.js";function i(){return(0,o.use)(s)!==!1}function a(){return(0,o.use)(s)===!0}var o,s;function c(){return(c=e((()=>{o=t(),r(),s=n(`InteractiveHostContext`,1,!1)})))()}export{i,c as n,a as r,s as t};
