@@ -1,1 +1,0 @@
-import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{Ur as t}from"./iframe-DtZOk7qU.js";import{i as n,t as r}from"./Tooltip-DircSYy8.js";function i({content:e,children:t}){return(0,a.jsx)(r,{content:e,placement:`above`,focusTrigger:`always`,children:t})}var a;function o(){return(o=e((()=>{n(),a=t()})))()}o();export{i as default};
