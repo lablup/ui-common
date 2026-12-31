@@ -1,7 +1,7 @@
 // Copyright (c) Meta Platforms, Inc. and affiliates.
 // Modifications copyright (c) Lablup Inc.
 //
-// Forked from @astryxdesign/core 0.7.27, src/Switch/Switch.test.tsx
+// Forked from @astryxdesign/core 0.7.36, src/Switch/Switch.test.tsx
 // (MIT; see NOTICE). Upstream's tests, run against the fork; ui-common's own tests are
 // in the *.fork.test.tsx beside it.
 // Left out: the blocks that read the CSS the StyleX dev runtime injects (pressed
@@ -755,6 +755,45 @@ describe("Switch", () => {
       expect(onKeyUp).not.toHaveBeenCalled();
     });
 
+    // spec:AST-085 FR2: a disabled control invokes no caller callback, so
+    // pointer and mouse handlers are withheld too, as on CheckboxInput.
+    it("does not run caller pointer or mouse handlers while disabled", async () => {
+      const user = userEvent.setup();
+      const onPointerDown = vi.fn();
+      const onMouseDown = vi.fn();
+      const onPointerUp = vi.fn();
+      render(
+        <Switch
+          label="Enable notifications"
+          value={false}
+          onChange={() => {}}
+          onPointerDown={onPointerDown}
+          onMouseDown={onMouseDown}
+          onPointerUp={onPointerUp}
+          isDisabled
+        />,
+      );
+      await user.click(screen.getByRole("switch"));
+      expect(onPointerDown).not.toHaveBeenCalled();
+      expect(onMouseDown).not.toHaveBeenCalled();
+      expect(onPointerUp).not.toHaveBeenCalled();
+    });
+
+    it("still runs caller pointer handlers on an enabled switch", async () => {
+      const user = userEvent.setup();
+      const onPointerDown = vi.fn();
+      render(
+        <Switch
+          label="Enable notifications"
+          value={false}
+          onChange={() => {}}
+          onPointerDown={onPointerDown}
+        />,
+      );
+      await user.click(screen.getByRole("switch"));
+      expect(onPointerDown).toHaveBeenCalledTimes(1);
+    });
+
     it("still runs caller key handlers on an enabled switch", async () => {
       const user = userEvent.setup();
       const onKeyDown = vi.fn();
@@ -919,7 +958,7 @@ describe("Switch", () => {
 
   describe("rest forwarding", () => {
     // ui-common fork: `id` names the native checkbox, not the root (the fix).
-    it("forwards data-testid and aria-* to the root element, and id to the input", () => {
+    it("forwards data-testid to the root element, and id to the input", () => {
       const { container } = render(
         <Switch
           label="Notifications"
@@ -927,14 +966,103 @@ describe("Switch", () => {
           onChange={() => {}}
           data-testid="my-switch"
           id="switch-1"
-          aria-label="Toggle notifications"
         />,
       );
       const root = container.querySelector('[data-testid="my-switch"]');
       expect(root).not.toBeNull();
       expect(root).not.toHaveAttribute("id");
       expect(screen.getByRole("switch")).toHaveAttribute("id", "switch-1");
-      expect(root).toHaveAttribute("aria-label", "Toggle notifications");
+    });
+
+    // component:Switch FR12: caller ARIA names and describes the switch, so
+    // it reaches the input (architecture:public-component-api INV5).
+    it("names the switch control from a caller aria-label and keeps other caller ARIA on it", () => {
+      const { container } = render(
+        <Switch
+          label="Notifications"
+          value={false}
+          onChange={() => {}}
+          data-testid="my-switch"
+          aria-label="Toggle notifications"
+          aria-roledescription="toggle"
+        />,
+      );
+      const control = screen.getByRole("switch");
+      expect(control).toHaveAccessibleName("Toggle notifications");
+      expect(control).toHaveAttribute("aria-roledescription", "toggle");
+      const root = container.querySelector('[data-testid="my-switch"]');
+      expect(root).not.toHaveAttribute("aria-label");
+      expect(root).not.toHaveAttribute("aria-roledescription");
+    });
+
+    it("keeps its own disabled, busy and invalid state over caller ARIA", () => {
+      render(
+        <Switch
+          label="Notifications"
+          value={false}
+          onChange={() => {}}
+          isDisabled
+          isLoading
+          isRequired
+          status={{ type: "error", message: "Required" }}
+          aria-disabled={false}
+          aria-busy={false}
+          aria-invalid={false}
+          aria-required={false}
+        />,
+      );
+      const control = screen.getByRole("switch");
+      expect(control).toHaveAttribute("aria-required", "true");
+      expect(control).toHaveAttribute("aria-disabled", "true");
+      expect(control).toHaveAttribute("aria-busy", "true");
+      expect(control).toHaveAttribute("aria-invalid", "true");
+    });
+
+    it("drops a caller aria-checked, so the native checked state alone reports on and off", () => {
+      const { container } = render(
+        <Switch
+          label="Notifications"
+          value={false}
+          onChange={() => {}}
+          data-testid="my-switch"
+          aria-checked
+        />,
+      );
+      const control = screen.getByRole("switch");
+      expect(control).not.toHaveAttribute("aria-checked");
+      expect(control).not.toBeChecked();
+      const root = container.querySelector('[data-testid="my-switch"]');
+      expect(root).not.toHaveAttribute("aria-checked");
+    });
+
+    // component:Switch ORD2: caller description, description, status
+    // message, then the disabled reason.
+    it("orders the switch description caller first, then description, status message and disabled reason", () => {
+      render(
+        <>
+          <p id="external-hint">Applies to every repository</p>
+          <Switch
+            label="Notifications"
+            description="Sends a daily digest"
+            value={false}
+            onChange={() => {}}
+            isDisabled
+            disabledMessage="Only admins can change this"
+            status={{ type: "warning", message: "Digest is paused" }}
+            aria-describedby="external-hint"
+          />
+        </>,
+      );
+      const control = screen.getByRole("switch");
+      const ids = control.getAttribute("aria-describedby")?.split(" ") ?? [];
+      expect(ids).toHaveLength(4);
+      expect(ids[0]).toBe("external-hint");
+      const texts = ids.map(
+        (describedID) => document.getElementById(describedID)?.textContent ?? "",
+      );
+      expect(texts[1]).toContain("Sends a daily digest");
+      expect(texts[2]).toContain("Digest is paused");
+      expect(texts[3]).toContain("Only admins can change this");
     });
 
     it("composes a caller aria-describedby onto the switch control", () => {

@@ -5,16 +5,39 @@ Versioning follows the policy in [CONTRIBUTING.md](CONTRIBUTING.md#versioning).
 
 ## [Unreleased]
 
-Astryx 0.7.26 → 0.7.27 (`@astryxdesign/lab` 0.7.27-canary.g6276357). Astryx's own release notes: https://github.com/facebook/astryx/releases/tag/v0.7.27. Astryx ships no codemod for this span; `ui-common upgrade` across it moves the lab pin and its core override. **Breaking:** rendering changes (see Changed), and consumers set the `@astryxdesign/lab` core override to `0.7.27`. No subpath or exported name is added or removed.
+Astryx 0.7.26 → 0.7.36 (`@astryxdesign/lab` 0.7.36-canary.g0be4555). Astryx's own release notes: https://github.com/facebook/astryx/releases/tag/v0.7.27 through https://github.com/facebook/astryx/releases/tag/v0.7.36. Astryx ships no codemod for this span; `ui-common upgrade` across it moves the lab pin and its core override. **Breaking:** lab's `DiffViewer` is gone (core's `CodeDiff` replaces it), rendering and accessibility markup change (see Changed), and consumers set the `@astryxdesign/lab` core override to `0.7.36`. No name leaves the root entry or a core subpath.
+
+### Added
+
+- **`CodeDiff`** (`@lablup/ui-common/CodeDiff` and the root entry, with `splitUnifiedDiff` and their types), Astryx's diff view, which moved from lab.
+- New Astryx exports on the root entry: `tableAccessibilityGrid` (keyboard grid for `Table`'s new `accessibility` prop), `SelectableCardIndicatorState`, and the types beside them, `FileInputSize`, `SelectorRenderTriggerProps`, `TooltipClickTrigger` and `TooltipTriggerProps`. `internal/scrollbarPresentation.stylex` is mirrored; the new `internal/characters`, `internal/component-translator`, `internal/outside-press` and `internal/text-direction` entries are not (`exports.exclude.json`). New in `@lablup/ui-common/lab`: `Rating`, `RubyAnnotation` and `segmentsToText`.
+- **Form controls take Astryx's new props:** `NumberInput` `isLoading` and `changeAction` (which gets `null` when the field is emptied, as `onChange` does), `RadioList` `isClearable` (clearing reports `null`), `Selector` `renderTrigger`, `FileInput` `size`. `Tooltip` and `useTooltip` take `maxWidth` (default 300 px), and `useTooltip` `clickTrigger` and returns `triggerProps`.
 
 ### Changed
 
-- **The Lablup theme takes Neutral's own palette** for chart (data) colors, inverted backgrounds and tracks, since the theme builds on Neutral and Neutral no longer inherits Core's values there (facebook/astryx#14948). The token names stay the same.
-- **`DropdownMenu` checkbox and radio rows are as tall as action and sub-menu rows** (28, 32 and 36 px for `sm`, `md` and `lg` with a fine pointer), so menus with such rows change height (facebook/astryx#14189).
-- `Tooltip` and `useTooltip` take Astryx's new `maxWidth` (default 300 px); ui-common's wrappers pass it through unchanged (facebook/astryx#11452).
-- `Slider` reaches its explicit `max` when dragged or pressed at the end of the track, even when step rounding would land lower (facebook/astryx#7516).
-- `SideNavHeading`'s suite link takes the pointer across a taller area in the expanded rail (facebook/astryx#14080).
-- The `ComplexSelector`, `Drawer`, `Switch`, `FileInput` and `Stat` forks are re-taken on 0.7.27; the upstream files they use are unchanged, so only their recorded versions move.
+- **Astryx 0.7.27 to 0.7.36** (see the heading above for the notes). What a consumer can see:
+  - the selected `Item`, `List`, `TreeList` and `CommandPalette` row, the current `Pagination` page and selected `Calendar` dates draw semibold; the selected `SideNav` item draws semibold and unselected `SegmentedControl` labels regular;
+  - the Lablup theme takes Neutral's own chart (data) palette and inverted error background; token names stay the same;
+  - the Lablup theme's stylesheet sets `color-scheme: light dark` on `:root`, in the `reset` layer, and its `:hover` rules apply only where the primary input can hover;
+  - `DropdownMenu` checkbox and radio rows are as tall as action rows (28, 32 and 36 px for `sm`, `md` and `lg`), with a 20 px indicator at every size;
+  - `SelectableCard` draws a radio or checkbox at its start (`renderIndicator={() => null}` for the old look);
+  - `FileInput` and `ToggleButton` without a `size` follow the nearest size provider (`SizeProvider`, `Toolbar`, `ButtonGroup`, …);
+  - a horizontal `Slider` in a container that sizes to its content takes a text field's width;
+  - a ghost or secondary `Selector`, `MultiSelector` or `ComplexSelector` trigger no longer shrinks when pressed.
+- **Markup that a test or a selector can meet:**
+  - `Skeleton` renders a `span`, not a `div`;
+  - a labelled `Spinner` has `role="progressbar"` on its outer element;
+  - a disabled `RadioList` option carries `aria-disabled`, not native `disabled`;
+  - a `StatusDot` with a tooltip is a focus stop outside another control;
+  - a caller's `aria-*` on `Switch` goes to the switch input, not the element around it;
+  - `DropdownMenu` and `MoreMenu` triggers carry `aria-controls` only while the menu is open.
+- **Astryx formats its strings with its own ICU formatter,** not `intl-messageformat`. An override without values now reads apostrophes as ICU does too, as one with values did: `Don''t save` shows "Don't save".
+- **Fewer pnpm `allowBuilds` entries:** `@astryxdesign/core` and `@astryxdesign/cli` have no install script since 0.7.35, so only `esbuild`, which the CLI brings, still needs a decision. `ui-common adopt` and `upgrade` write that one entry; entries a project already has are harmless.
+- The `ComplexSelector`, `Drawer`, `Switch`, `FileInput` and `Stat` forks follow Astryx 0.7.36 and keep their fixes; upstream has not taken any of them. The `Switch` fork also keeps a caller's `aria-required` on the switch, so a required `Form.Item` is announced on the control itself; Astryx drops it.
+
+### Removed
+
+- From `@lablup/ui-common/lab`, because Astryx replaced them with core's `CodeDiff`: `DiffViewer`, `createDiffFile`, `parseUnifiedDiff` and their types (`CreateDiffFileOptions`, `DiffViewerProps` and the other `DiffViewer*` types). There is no codemod: pass the diff to `CodeDiff`, and split a multi-file patch with `splitUnifiedDiff`.
 
 ### Fixed
 

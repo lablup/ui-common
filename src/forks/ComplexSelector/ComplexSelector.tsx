@@ -1,7 +1,7 @@
 // Copyright (c) Meta Platforms, Inc. and affiliates.
 // Modifications copyright (c) Lablup Inc.
 //
-// Forked from @astryxdesign/core 0.7.27, src/ComplexSelector/ComplexSelector.tsx
+// Forked from @astryxdesign/core 0.7.36, src/ComplexSelector/ComplexSelector.tsx
 // (MIT; see NOTICE). Provenance and the drift guard: src/forks/provenance.json.
 
 "use client";
@@ -15,8 +15,8 @@
  * only: the style namespaces are Astryx's compiled output (src/forks/compiled.ts),
  * and the internals Astryx does not export are inlined —
  * `useResolvedRequired` (read through the public `FormLayoutContext`),
- * `useFieldInputStyling`, `interactionOverlayStyles` (compiled, like the
- * rest), `devPropError` (through the public `formatDevMessage`);
+ * `useFieldInputStyling`, `InteractiveHostContext` (core's own, through its
+ * shared-context entry), `interactionOverlayStyles` (compiled, like the rest), `devPropError` (through the public `formatDevMessage`);
  * `useBusyAnnouncement` is ../useBusyAnnouncement.ts, reduced to the
  * public `useAnnounce` route. Strings come from the public `useTranslator`.
  *
@@ -43,7 +43,6 @@ import {
   inputWrapperStyles,
   type FieldInputBaseProps,
   type FieldPartStyleProps,
-  type FieldContainerStyleProps,
   type FieldStatusPlacement,
 } from "@astryxdesign/core/Field";
 import { FormLayoutContext } from "@astryxdesign/core/FormLayout";
@@ -56,6 +55,7 @@ import {
 import { Icon, renderIconSlot, type IconType } from "@astryxdesign/core/Icon";
 import { useInputGroup } from "@astryxdesign/core/InputGroup";
 import { Spinner } from "@astryxdesign/core/Spinner";
+import { createSharedContext } from "@astryxdesign/core/internal/shared-context";
 import { useTooltip } from "@astryxdesign/core/Tooltip";
 import { useTranslator } from "@astryxdesign/core/i18n";
 import {
@@ -86,7 +86,7 @@ import { useBusyAnnouncement } from "../useBusyAnnouncement";
 const styles = compiledStyles(compiled.styles);
 const interactionOverlayStyles = compiledStyles(compiled.interactionOverlayStyles);
 
-// @astryxdesign/core 0.7.27 src/utils/focusReturn.ts `isFocusLost`, which core
+// @astryxdesign/core 0.7.36 src/utils/focusReturn.ts `isFocusLost`, which core
 // does not export (`isFocusDetached`, which it uses, is public).
 function isFocusLost(surface: Element | null, doc?: Document): boolean {
   const ownerDocument = doc ?? surface?.ownerDocument ?? document;
@@ -96,7 +96,7 @@ function isFocusLost(surface: Element | null, doc?: Document): boolean {
   );
 }
 
-// @astryxdesign/core 0.7.27 src/hooks/useResolvedRequired.ts, which core does
+// @astryxdesign/core 0.7.36 src/hooks/useResolvedRequired.ts, which core does
 // not export: a field under `FormLayout defaultOptionality="required"` is
 // required unless it opts out.
 function useResolvedRequired({
@@ -110,6 +110,16 @@ function useResolvedRequired({
   return !isOptional && (isRequired || defaultOptionality === "required");
 }
 
+// @astryxdesign/core 0.7.36 src/internal/interactiveHost.ts, which core does
+// not export. A shared context is one per name and version, so this is core's
+// own: content that takes a focus stop of its own when it stands alone (a
+// StatusDot with a tooltip) gives it up inside the trigger button.
+const InteractiveHostContext = createSharedContext<boolean | "static">(
+  "InteractiveHostContext",
+  1,
+  false,
+);
+
 const ROOT_STYLING_MESSAGE =
   "`xstyle`, `className`, and `style` are not supported on Field-composed inputs and were ignored. " +
   "Style the field with `containerXstyle`/`containerClassName`/`containerStyle` and the control box with " +
@@ -119,12 +129,17 @@ const CONTAINER_WITHOUT_FIELD_MESSAGE =
   "`containerXstyle`/`containerClassName`/`containerStyle` have no effect here because no Field box renders " +
   "(inside InputGroup or a `horizontal-labels` FormLayout). Inside InputGroup, style the InputGroup.";
 
-// @astryxdesign/core 0.7.27 src/Field/fieldParts.ts `useFieldInputStyling`,
+const CALLER_CONTROL_MESSAGE =
+  "`container*` and `control*` styling props have no effect with `renderTrigger`: " +
+  "no Field box or control box renders. Style the control you render instead.";
+
+// @astryxdesign/core 0.7.36 src/Field/fieldParts.ts `useFieldInputStyling`,
 // which core does not export.
 function useFieldInputStyling<R extends object>(
   component: string,
   restProps: R,
-  containerProps: FieldContainerStyleProps,
+  partProps: FieldPartStyleProps,
+  options?: { hasCallerControl?: boolean },
 ) {
   const inputGroup = useInputGroup();
   const { direction } = use(FormLayoutContext);
@@ -149,13 +164,23 @@ function useFieldInputStyling<R extends object>(
   }
   useDevWarning(component, ROOT_STYLING_MESSAGE, hasRootStyling);
 
-  const { containerXstyle, containerClassName, containerStyle } = containerProps;
+  const { containerXstyle, containerClassName, containerStyle } = partProps;
   const hasContainerStyling =
     containerXstyle != null || containerClassName != null || containerStyle != null;
+  const hasCallerControl = options?.hasCallerControl === true;
   useDevWarning(
     component,
     CONTAINER_WITHOUT_FIELD_MESSAGE,
-    hasContainerStyling && !hasFieldBox,
+    hasContainerStyling && !hasFieldBox && !hasCallerControl,
+  );
+  useDevWarning(
+    component,
+    CALLER_CONTROL_MESSAGE,
+    hasCallerControl &&
+      (hasContainerStyling ||
+        partProps.controlXstyle != null ||
+        partProps.controlClassName != null ||
+        partProps.controlStyle != null),
   );
 
   return {
@@ -174,10 +199,6 @@ function useFieldInputStyling<R extends object>(
 export type ComplexSelectorVariant = "input" | "secondary" | "ghost";
 
 export type ComplexSelectorSize = "sm" | "md" | "lg";
-
-const RENDER_TRIGGER_PARTS_MESSAGE =
-  "`container*` and `control*` styling props have no effect with `renderTrigger`: " +
-  "no Field box or control box renders. Style the control you render instead.";
 
 /**
  * Props the `renderTrigger` render prop hands to the control the caller
@@ -229,7 +250,7 @@ export interface ComplexSelectorRenderTriggerProps extends Omit<
   "aria-required": "true" | undefined;
   /**
    * `'true'` when the selector is disabled. The control keeps its tab stop
-   * and the popup does not open (`spec:AST-085`).
+   * and the popup does not open.
    */
   "aria-disabled": "true" | undefined;
 }
@@ -519,21 +540,18 @@ export function ComplexSelector<Value>({
       ),
     );
   }
-  const { rest, container } = useFieldInputStyling("ComplexSelector", restProps, {
-    containerXstyle,
-    containerClassName,
-    containerStyle,
-  });
-  useDevWarning(
+  const { rest, container } = useFieldInputStyling(
     "ComplexSelector",
-    RENDER_TRIGGER_PARTS_MESSAGE,
-    renderTrigger != null &&
-      (containerXstyle != null ||
-        containerClassName != null ||
-        containerStyle != null ||
-        controlXstyle != null ||
-        controlClassName != null ||
-        controlStyle != null),
+    restProps,
+    {
+      containerXstyle,
+      containerClassName,
+      containerStyle,
+      controlXstyle,
+      controlClassName,
+      controlStyle,
+    },
+    { hasCallerControl: renderTrigger != null },
   );
   const t = useTranslator();
   const pressable = usePressFeedback();
@@ -585,8 +603,7 @@ export function ComplexSelector<Value>({
   const [isPending, startTransition] = useTransition();
   const [optimisticValue, setOptimisticValue] = useOptimistic(value);
   const isBusy = isLoading || isPending;
-  // The busy Spinner is decorative; this control announces its busy start
-  // (spec:AST-086 FR8).
+  // The busy Spinner is decorative; this control announces its busy start.
   useBusyAnnouncement(isBusy, t("@astryx.spinner.loading"));
 
   const handlePopoverShow = useCallback(() => {
@@ -662,14 +679,13 @@ export function ComplexSelector<Value>({
   // has already used to open the popup.
   const handleTriggerButtonKeyDown = (event: React.KeyboardEvent<HTMLElement>) => {
     handleTriggerKeyDown(event);
-    // A disabled trigger keeps its tab stop but invokes no callback
-    // (`spec:AST-085` FR2).
+    // A disabled trigger keeps its tab stop but invokes no callback.
     if (!isDisabled) {
       onKeyDownProp?.(event);
     }
   };
   // A press on a disabled control reaches no handler, the component's or an
-  // ancestor's, as with a natively disabled button (`spec:AST-085` FR2).
+  // ancestor's, as with a natively disabled button.
   const swallowDisabledPress = (event: React.MouseEvent<HTMLElement>) => {
     event.preventDefault();
     event.stopPropagation();
@@ -795,8 +811,8 @@ export function ComplexSelector<Value>({
       id: triggerId,
       // This path never forwarded caller handlers before, so the newly
       // forwarded ones compose component first and cannot cancel opening.
-      // A disabled control keeps its tab stop but invokes no callback
-      // (`spec:AST-085` FR2), as on the built-in trigger.
+      // A disabled control keeps its tab stop but invokes no callback,
+      // as on the built-in trigger.
       onClick: isDisabled
         ? swallowDisabledPress
         : composeEventHandlers(handleTriggerClick, onClickProp),
@@ -851,8 +867,7 @@ export function ComplexSelector<Value>({
             // inside it), but it must still be a KEYBOARD ring: `:focus-within`
             // matched a mouse click on the trigger and drew the outline for
             // pointer users too. It keys off the trigger alone, so the status
-            // info-tip beside it rings itself and the box does not ring too
-            // (architecture:interaction-modality INV3).
+            // info-tip beside it rings itself and the box does not ring too.
             focusOutlineStyles.focusWithinCombobox,
             variant === "secondary" && styles.triggerSecondary,
             variant === "ghost" && styles.triggerGhost,
@@ -886,7 +901,7 @@ export function ComplexSelector<Value>({
           }
           // The field's label names the trigger unless the selector was
           // given a name: a caller's `aria-label` or `aria-labelledby`
-          // replaces it (family:input-fields FR10), as on `renderTrigger`.
+          // replaces it, as on `renderTrigger`.
           aria-labelledby={
             rest["aria-labelledby"] ??
             (rest["aria-label"] != null ? undefined : labelId)
@@ -895,15 +910,19 @@ export function ComplexSelector<Value>({
           aria-invalid={status?.type === "error" ? "true" : undefined}
           aria-busy={isBusy || undefined}
           // A disabled trigger keeps its tab stop and says so through
-          // aria-disabled (`spec:AST-085` FR1). Its press runs neither the
-          // caller's handler nor the toggle (FR2). Otherwise a caller's own
+          // aria-disabled. Its press runs neither the
+          // caller's handler nor the toggle. Otherwise a caller's own
           // aria-disabled reaches the trigger.
           {...(isDisabled ? { "aria-disabled": "true" as const } : null)}
           onClick={isDisabled ? swallowDisabledPress : handleTriggerButtonClick}
           onKeyDown={handleTriggerButtonKeyDown}
           {...stylex.props(styles.trigger)}
         >
-          <span {...stylex.props(styles.triggerText)}>{triggerContent}</span>
+          <span {...stylex.props(styles.triggerText)}>
+            <InteractiveHostContext value={true}>
+              {triggerContent}
+            </InteractiveHostContext>
+          </span>
         </button>
         {isBusy && <Spinner size="sm" aria-hidden="true" />}
         {/* ui-common: the clear button (facebook/astryx#6362). */}

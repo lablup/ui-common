@@ -1,7 +1,7 @@
 // Copyright (c) Meta Platforms, Inc. and affiliates.
 // Modifications copyright (c) Lablup Inc.
 //
-// Forked from @astryxdesign/core 0.7.27, src/Switch/Switch.tsx
+// Forked from @astryxdesign/core 0.7.36, src/Switch/Switch.tsx
 // (MIT; see NOTICE). Provenance and the drift guard: src/forks/provenance.json.
 
 "use client";
@@ -14,15 +14,20 @@
  * `Form.Item`'s, points at nothing. (Its second fix, a passed
  * `aria-describedby` describing the checkbox, is upstream's since 0.7.2.)
  *
+ * Since 0.7.36 upstream hands every caller `aria-*` prop to the checkbox, but
+ * drops `aria-required` unless `isRequired` is set. `Form.Item` marks a
+ * required switch with `aria-required` alone (`isRequired` would draw
+ * Astryx's own marker), so the fork keeps the caller's.
+ *
  * Everything else is upstream's, line for line. Two things differ in form
  * only: the style namespaces and the scope markers are Astryx's
  * compiled output (src/forks/compiled.ts).
  *
  * One part of upstream is left out: 0.7.7's touch presentation
  * (`useSwitchTouch`: the iOS-style lift, drag-to-flip and spring, and the
- * hit-area observers that grow the target toward 44 px under a coarse
- * pointer). It runs on core's private gesture, motion and hit-area modules,
- * which no public subpath exports. Its touch-only CSS is left out with it
+ * 44 px target under a coarse pointer with the press check that yields it to
+ * a neighbour). It runs on core's private gesture, motion and hit-area
+ * modules. Its touch-only CSS is left out with it
  * (`TOUCH_ONLY_ATOMS`, with `touch-action: pan-y` and the press-holds-drag
  * mark), so a coarse pointer gets the mouse presentation, CSS transitions
  * included, plus a 24 px minimum target (`coarseMinTarget`), as in 0.7.3.
@@ -66,8 +71,8 @@ import * as compiled from "./Switch.styles";
  * ui-common: the atoms of upstream's touch presentation, the rules astryx.css
  * holds only under `@media (pointer: coarse)` (and not for reduced motion).
  * They position the thumb by insets for the JS animator, add the press and
- * colour-fade layers it drives, and size the input by the hit-area observers,
- * none of which the fork copies. Without them a coarse pointer gets the mouse
+ * colour-fade layers it drives, and grow the input to the 44 px target its
+ * press check guards, none of which the fork copies. Without them a coarse pointer gets the mouse
  * presentation: the thumb slides and the track fades on CSS transitions.
  * `Switch.fork.test.tsx` checks the list against astryx.css on every bump.
  */
@@ -76,9 +81,8 @@ export const TOUCH_ONLY_ATOMS: ReadonlySet<string> = new Set([
   "xskqmzm",
   "x1pxz8w1",
   "x6su2wr",
-  "x1uj43hb",
-  "xgjkl26",
-  "x1xdvw9q",
+  "xxtl14h",
+  "x130uq6a",
   "xrxqdxo",
   "xsmms64",
   "xowtp19",
@@ -87,8 +91,9 @@ export const TOUCH_ONLY_ATOMS: ReadonlySet<string> = new Set([
   "x2huugr",
   "x1ccaw7f",
   "xxhzo2e",
+  "xgfmi1h",
   "xs8z9ty",
-  "x1e7l4zx",
+  "x1rekvo3",
   "x15baseh",
   "xq2jpp1",
   "x1ep27e9",
@@ -128,7 +133,7 @@ function withoutTouchAtoms<K extends string>(
 
 /**
  * ui-common: a 24 px minimum target under a coarse pointer (WCAG 2.5.8), as
- * the 0.7.3 fork had, in place of upstream's hit-area observers. Both atoms
+ * the 0.7.3 fork had, in place of upstream's 44 px one. Both atoms
  * are core's own (`min-width` / `min-height: 24px` under `(pointer: coarse)`)
  * and already in astryx.css.
  */
@@ -169,12 +174,31 @@ const switchFocusInput = compiled.switchFocusInput as unknown as stylex.StyleXSt
 const pressOwnerStyles = compiledStyles(withoutTouchAtoms(compiled.pressOwnerStyles));
 const interactionOverlayStyles = compiledStyles(compiled.interactionOverlayStyles);
 
+// @astryxdesign/core 0.7.36 src/utils/disabledInteraction.ts, which core does
+// not export: a disabled, focusable control hands its element every caller
+// prop except the `on*` handlers, focus and blur aside.
+function withholdCallerHandlers<P extends object>(props: P, isDisabled: boolean): P {
+  if (!isDisabled) {
+    return props;
+  }
+  return Object.fromEntries(
+    Object.entries(props).filter(
+      ([key]) => !/^on[A-Z]/.test(key) || /^on(Focus|Blur)/.test(key),
+    ),
+  ) as P;
+}
+
+// @astryxdesign/core 0.7.36 src/privateAttributes/grownHitInput.stylex.ts, which
+// core does not export: core's touch press check measures a marked input by
+// its parent's box, the track the person sees, not by the input's own.
+const grownHitInputProps = { "data-astryx-grown-hit-input": "" };
+
 export type SwitchLabelPosition = "start" | "end";
 
 export type SwitchLabelSpacing = "hug" | "spread";
 
 export interface SwitchProps extends Omit<BaseProps, "onChange"> {
-  /** Ref forwarded to the root element */
+  /** Ref forwarded to the native switch input */
   ref?: React.Ref<HTMLInputElement>;
   /**
    * Label text for the switch (always rendered for accessibility).
@@ -355,6 +379,21 @@ export function Switch({
   // ui-common fix: honour a passed `id`, as TextInput does.
   const generatedID = useId();
   const id = idProp ?? generatedID;
+  // Caller ARIA names and describes the switch, so it reaches the input. The
+  // native checked state owns `aria-checked`, so a caller's is dropped. The
+  // other passthrough props reach the field root.
+  const inputAriaProps: Record<string, unknown> = {};
+  const fieldProps: Record<string, unknown> = {};
+  for (const [key, propValue] of Object.entries(rest)) {
+    if (key === "aria-checked") {
+      continue;
+    }
+    if (key.startsWith("aria-")) {
+      inputAriaProps[key] = propValue;
+    } else {
+      fieldProps[key] = propValue;
+    }
+  }
   // The row is the pressable: the input, the track and the label all sit
   // inside it, and the pressed arms above read the row's scope marker.
   const pressable = usePressFeedback();
@@ -366,9 +405,9 @@ export function Switch({
   const isBusy = isLoading || optimisticValue !== value;
 
   const announce = useAnnounce();
-  // One announcement per busy start (spec:AST-086 FR6). The ref outlives
-  // StrictMode's effect replay and rerenders, so only a new busy start (busy
-  // again after settling) speaks again.
+  // One announcement per busy start. The ref outlives StrictMode's effect
+  // replay and rerenders, so only a new busy start (busy again after settling)
+  // speaks again.
   const announcedBusyRef = useRef(false);
   useEffect(() => {
     if (!isBusy) {
@@ -419,8 +458,8 @@ export function Switch({
   const ariaDescribedBy =
     describedByParts.length > 0 ? describedByParts.join(" ") : undefined;
 
-  // ui-common: upstream's touch presentation (useSwitchTouch, the hit area
-  // observers) is not copied, and neither are its touch-only atoms
+  // ui-common: upstream's touch presentation (useSwitchTouch, the hit area)
+  // is not copied, and neither are its touch-only atoms
   // (TOUCH_ONLY_ATOMS), so its refs are gone too.
   // The track in a state: its theme target and fill. The other state's, for
   // the fade layer's colour (switchFill.ts).
@@ -447,16 +486,22 @@ export function Switch({
         id={id}
         type="checkbox"
         role="switch"
+        {...grownHitInputProps}
+        // Before the owned ARIA below, so a caller cannot replace the
+        // switch's own state.
+        {...inputAriaProps}
         // Withhold the name while disabled: the input stays focusable (not
         // natively disabled), and a disabled control must not submit.
         name={isDisabled ? undefined : htmlName}
         checked={isOn}
-        // Focusable but detached from the form while disabled (spec:AST-085).
+        // Focusable but detached from the form while disabled.
         aria-disabled={isDisabled ? "true" : undefined}
         form={isDisabled ? "" : undefined}
         required={isRequired}
         // A form's required default sets nothing here: an off switch is an answer.
-        aria-required={isRequired ? "true" : undefined}
+        // ui-common: a caller's own `aria-required` (Form.Item's) stays, where
+        // upstream's `undefined` would drop it.
+        aria-required={isRequired ? "true" : rest["aria-required"]}
         onChange={(e) => {
           if (isDisabled || isBusy) {
             return;
@@ -542,13 +587,10 @@ export function Switch({
         className,
         style,
       )}
-      {...rest}
-      // Native `disabled` suppressed clicks and key events on the switch; the
-      // switch is no longer natively disabled, so withhold the caller's
-      // handlers while disabled (spec:AST-085 FR2).
-      onClick={isDisabled ? undefined : rest.onClick}
-      onKeyDown={isDisabled ? undefined : rest.onKeyDown}
-      onKeyUp={isDisabled ? undefined : rest.onKeyUp}
+      // Native `disabled` ran no caller handler. The switch stays focusable
+      // instead, so a disabled switch drops the caller's handlers here,
+      // except focus and blur.
+      {...withholdCallerHandlers(fieldProps, isDisabled)}
     >
       <div
         ref={(el) => {

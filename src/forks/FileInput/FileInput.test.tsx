@@ -1,7 +1,7 @@
 // Copyright (c) Meta Platforms, Inc. and affiliates.
 // Modifications copyright (c) Lablup Inc.
 //
-// Forked from @astryxdesign/core 0.7.27, src/FileInput/FileInput.test.tsx
+// Forked from @astryxdesign/core 0.7.36, src/FileInput/FileInput.test.tsx
 // (MIT; see NOTICE). Upstream's tests, run against the fork; ui-common's own
 // tests are in the *.fork.test.tsx beside it.
 // Left out: "does not announce a selection when validation rejects all files",
@@ -18,6 +18,8 @@
  * SYNC: When FileInput.tsx changes, update tests to match new behavior
  */
 
+import { readFileSync } from "node:fs";
+import { createRequire } from "node:module";
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import {
   render,
@@ -32,6 +34,7 @@ import userEvent from "@testing-library/user-event";
 import { FileInput } from "./FileInput";
 import { InternationalizationProvider } from "@astryxdesign/core/i18n";
 import { Theme, defineTheme } from "@astryxdesign/core/theme";
+import { SizeProvider } from "@astryxdesign/core/SizeContext";
 import { FormLayout } from "@astryxdesign/core/FormLayout";
 import { getTooltip } from "../../test/tooltipDescription";
 
@@ -1594,4 +1597,79 @@ describe("FileInput status tooltip press", () => {
       expect(openPicker).toHaveBeenCalledTimes(1);
     },
   );
+});
+
+// =============================================================================
+// Family-aligned size (input-field family: field size sm, md, lg)
+// =============================================================================
+
+describe("FileInput size", () => {
+  function fileInputSurface(): HTMLElement {
+    const surface = document.querySelector(".astryx-file-input");
+    if (!(surface instanceof HTMLElement)) {
+      throw new Error("file input surface not found");
+    }
+    return surface;
+  }
+
+  // ui-common: upstream reads the CSS its StyleX dev runtime injects; the
+  // fork renders compiled classes, so this reads their rules in astryx.css.
+  const css = readFileSync(
+    createRequire(import.meta.url).resolve("@astryxdesign/core/astryx.css"),
+    "utf8",
+  );
+  function declaredValue(element: Element, property: string): string | null {
+    for (const atom of element.classList) {
+      const rule = css.match(
+        new RegExp(`\\.${atom}(?![\\w-])[^{}]*\\{${property}:([^;}]*)`),
+      );
+      if (rule) return rule[1]!;
+    }
+    return null;
+  }
+
+  it("defaults to md when no size is passed", () => {
+    render(<FileInput label="Resume" value={null} onChange={() => {}} />);
+    const surface = fileInputSurface();
+    expect(surface).toHaveAttribute("data-size", "md");
+    expect(declaredValue(surface, "min-height")).toBe("var(--size-element-md)");
+  });
+
+  it("inherits size sm from a wrapping SizeProvider when no size is passed", () => {
+    render(
+      <SizeProvider value="sm">
+        <FileInput label="Resume" value={null} onChange={() => {}} />
+      </SizeProvider>,
+    );
+    const surface = fileInputSurface();
+    expect(surface).toHaveAttribute("data-size", "sm");
+    expect(declaredValue(surface, "min-height")).toBe("var(--size-element-sm)");
+  });
+
+  it("explicit size lg overrides a wrapping SizeProvider size sm", () => {
+    render(
+      <SizeProvider value="sm">
+        <FileInput label="Resume" value={null} onChange={() => {}} size="lg" />
+      </SizeProvider>,
+    );
+    const surface = fileInputSurface();
+    expect(surface).toHaveAttribute("data-size", "lg");
+    expect(declaredValue(surface, "min-height")).toBe("var(--size-element-lg)");
+  });
+
+  it("keeps dropzone geometry while still reflecting size", () => {
+    render(
+      <FileInput
+        label="Resume"
+        value={null}
+        onChange={() => {}}
+        mode="dropzone"
+        size="lg"
+      />,
+    );
+    const surface = fileInputSurface();
+    expect(surface).toHaveAttribute("data-size", "lg");
+    expect(surface).toHaveAttribute("data-mode", "dropzone");
+    expect(declaredValue(surface, "min-height")).toBeNull();
+  });
 });
