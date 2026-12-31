@@ -1,0 +1,319 @@
+{
+  "components": {
+    "components-nameactioncell": {
+      "id": "components-nameactioncell",
+      "path": "./src/components/NameActionCell/NameActionCell.stories.tsx",
+      "name": "NameActionCell",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "NameActionCell",
+        "exportName": "NameActionCell",
+        "filePath": "src/components/NameActionCell/NameActionCell.tsx",
+        "props": {
+          "children": {
+            "name": "children",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "The row's name. It brings its own link, truncation and copy button.",
+            "defaultValue": null,
+            "parent": {
+              "name": "NameActionCellProps",
+              "fileName": "src/components/NameActionCell/NameActionCell.tsx"
+            },
+            "declarations": [
+              {
+                "name": "NameActionCellProps",
+                "fileName": "src/components/NameActionCell/NameActionCell.tsx"
+              }
+            ]
+          },
+          "icon": {
+            "name": "icon",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Icon before the name.",
+            "defaultValue": null,
+            "parent": {
+              "name": "NameActionCellProps",
+              "fileName": "src/components/NameActionCell/NameActionCell.tsx"
+            },
+            "declarations": [
+              {
+                "name": "NameActionCellProps",
+                "fileName": "src/components/NameActionCell/NameActionCell.tsx"
+              }
+            ]
+          },
+          "actions": {
+            "name": "actions",
+            "required": false,
+            "type": {
+              "name": "readonly (false | NameAction | null | undefined)[]",
+              "element": {
+                "name": "false | NameAction | null | undefined"
+              }
+            },
+            "description": "The row's actions, in order. Falsy entries are skipped.",
+            "defaultValue": null,
+            "parent": {
+              "name": "NameActionCellProps",
+              "fileName": "src/components/NameActionCell/NameActionCell.tsx"
+            },
+            "declarations": [
+              {
+                "name": "NameActionCellProps",
+                "fileName": "src/components/NameActionCell/NameActionCell.tsx"
+              }
+            ]
+          },
+          "actionsVisibility": {
+            "name": "actionsVisibility",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"always\" | \"hover\"",
+              "value": [
+                {
+                  "value": "\"always\""
+                },
+                {
+                  "value": "\"hover\""
+                }
+              ]
+            },
+            "description": "`hover` shows the actions while the pointer or keyboard focus is in the\ncell; their width is reserved either way. A touch screen always shows them.",
+            "defaultValue": {
+              "value": "\"always\""
+            },
+            "parent": {
+              "name": "NameActionCellProps",
+              "fileName": "src/components/NameActionCell/NameActionCell.tsx"
+            },
+            "declarations": [
+              {
+                "name": "NameActionCellProps",
+                "fileName": "src/components/NameActionCell/NameActionCell.tsx"
+              }
+            ]
+          },
+          "minNameWidth": {
+            "name": "minNameWidth",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Width (px) the name keeps before an action folds into the menu.",
+            "defaultValue": {
+              "value": "40"
+            },
+            "parent": {
+              "name": "NameActionCellProps",
+              "fileName": "src/components/NameActionCell/NameActionCell.tsx"
+            },
+            "declarations": [
+              {
+                "name": "NameActionCellProps",
+                "fileName": "src/components/NameActionCell/NameActionCell.tsx"
+              }
+            ]
+          },
+          "minVisibleActions": {
+            "name": "minVisibleActions",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Buttons kept however narrow the cell gets.",
+            "defaultValue": {
+              "value": "0"
+            },
+            "parent": {
+              "name": "NameActionCellProps",
+              "fileName": "src/components/NameActionCell/NameActionCell.tsx"
+            },
+            "declarations": [
+              {
+                "name": "NameActionCellProps",
+                "fileName": "src/components/NameActionCell/NameActionCell.tsx"
+              }
+            ]
+          },
+          "moreLabel": {
+            "name": "moreLabel",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Accessible name and tooltip of the \"more\" button.",
+            "defaultValue": {
+              "value": "the catalog's uic.NameActionCell.more (\"More actions\")"
+            },
+            "parent": {
+              "name": "NameActionCellProps",
+              "fileName": "src/components/NameActionCell/NameActionCell.tsx"
+            },
+            "declarations": [
+              {
+                "name": "NameActionCellProps",
+                "fileName": "src/components/NameActionCell/NameActionCell.tsx"
+              }
+            ]
+          },
+          "actionsClassName": {
+            "name": "actionsClassName",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Class of the group the actions sit in; `className` goes on the cell.",
+            "defaultValue": null,
+            "parent": {
+              "name": "NameActionCellProps",
+              "fileName": "src/components/NameActionCell/NameActionCell.tsx"
+            },
+            "declarations": [
+              {
+                "name": "NameActionCellProps",
+                "fileName": "src/components/NameActionCell/NameActionCell.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "children": {
+          "name": "children",
+          "description": "The row's name. It brings its own link, truncation and copy button.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "icon": {
+          "name": "icon",
+          "description": "Icon before the name.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "actions": {
+          "name": "actions",
+          "description": "The row's actions, in order. Falsy entries are skipped.",
+          "type": {
+            "required": false,
+            "raw": "readonly (false | NameAction | null | undefined)[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "false | NameAction | null | undefined"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "readonly (false | NameAction | null | undefined)[]"
+            }
+          }
+        },
+        "actionsVisibility": {
+          "name": "actionsVisibility",
+          "description": "`hover` shows the actions while the pointer or keyboard focus is in the\ncell; their width is reserved either way. A touch screen always shows them.",
+          "type": {
+            "required": false,
+            "raw": "\"always\" | \"hover\"",
+            "name": "enum",
+            "value": [
+              "always",
+              "hover"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"always\" | \"hover\""
+            },
+            "defaultValue": {
+              "summary": "\"always\""
+            }
+          }
+        },
+        "minNameWidth": {
+          "name": "minNameWidth",
+          "description": "Width (px) the name keeps before an action folds into the menu.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "40"
+            }
+          }
+        },
+        "minVisibleActions": {
+          "name": "minVisibleActions",
+          "description": "Buttons kept however narrow the cell gets.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "0"
+            }
+          }
+        },
+        "moreLabel": {
+          "name": "moreLabel",
+          "description": "Accessible name and tooltip of the \"more\" button.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "the catalog's uic.NameActionCell.more (\"More actions\")"
+            }
+          }
+        },
+        "actionsClassName": {
+          "name": "actionsClassName",
+          "description": "Class of the group the actions sit in; `className` goes on the cell.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}
