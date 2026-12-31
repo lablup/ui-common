@@ -635,7 +635,9 @@ Under pnpm 11, allow or decline `esbuild`, a dependency of
 `ERR_PNPM_IGNORED_BUILDS`. Its postinstall checks its platform binary and
 fetches it only when optional dependencies were skipped. `ui-common adopt`
 and `ui-common upgrade --from 0.1` add the entry when a pnpm project does not
-decide it yet; an upgrade from an earlier 0.2 prerelease does not:
+decide it yet, and decline `@astryxdesign/core` and `@astryxdesign/cli` with it
+for a project that still holds an Astryx older than 0.7.35; an upgrade from an
+earlier 0.2 prerelease adds nothing:
 
 ```yaml
 allowBuilds:

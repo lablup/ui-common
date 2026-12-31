@@ -8,7 +8,7 @@
  * number, and with `isIntegerOnly` a typed decimal is rounded on blur or
  * Enter instead of being rejected.
  */
-import { useTransition } from "react";
+import { useLayoutEffect, useOptimistic, useState, useTransition } from "react";
 import {
   NumberInput as AstryxNumberInput,
   type NumberInputEntryError,
@@ -80,6 +80,14 @@ export function NumberInput({
   );
   const numericValue = toNumber(mergedValue);
   const [isActionPending, startTransition] = useTransition();
+  const [shownValue, setShownValue] = useOptimistic(numericValue);
+  // Astryx keeps the text it rejected until a new value arrives in a later
+  // render. So a rounded decimal passes another value for one render, before
+  // the browser paints, and the number then replaces the text.
+  const [isReplacingText, setIsReplacingText] = useState(false);
+  useLayoutEffect(() => {
+    if (isReplacingText) setIsReplacingText(false);
+  }, [isReplacingText]);
   // Astryx rejects a decimal typed into an integer field and runs neither
   // handler for it; antd rounds it.
   const handleEntryError = (error: NumberInputEntryError | null) => {
@@ -89,11 +97,13 @@ export function NumberInput({
     const max = rest.max == null ? Infinity : Math.floor(rest.max);
     if (min > max) return;
     const rounded = Math.min(Math.max(Math.round(error.value), min), max);
-    if (rounded === numericValue) return;
+    setIsReplacingText(true);
+    if (rounded === shownValue) return;
     handleChange(rounded);
     const { changeAction } = rest;
     if (changeAction) {
       startTransition(async () => {
+        setShownValue(rounded);
         await changeAction(rounded);
       });
     }
@@ -104,7 +114,7 @@ export function NumberInput({
     statusVariant: "detached",
     width,
     hasClear,
-    value: numericValue,
+    value: isReplacingText ? (shownValue === null ? 0 : null) : shownValue,
     onChange: handleChange,
     onEntryErrorChange: handleEntryError,
     isLoading: rest.isLoading || isActionPending,

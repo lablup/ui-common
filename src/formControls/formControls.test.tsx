@@ -757,6 +757,48 @@ describe("what a host app's adapter used to add", () => {
     expect(changeAction.mock.calls).toEqual([[3]]);
   });
 
+  it.each([
+    ["changes the value", { defaultValue: 1 }],
+    ["leaves the value as it is", { defaultValue: 3 }],
+    ["fills an empty field", {}],
+  ])("show the rounded number, with no error, when it %s", async (_, props) => {
+    render(<NumberInput aria-label="Replicas" isIntegerOnly {...props} />);
+    const input = screen.getByRole("spinbutton", { name: "Replicas" });
+    for (const leave of ["{Tab}", "{Enter}"]) {
+      await userEvent.tripleClick(input);
+      await userEvent.keyboard(`2.6${leave}`);
+      expect(input).toHaveValue("3");
+      expect(input).not.toHaveAttribute("aria-invalid", "true");
+    }
+  });
+
+  it("show the rounded number while its changeAction runs", async () => {
+    let finish = () => {};
+    // Only the rounded number's action stays open; the typing's end at once.
+    const changeAction = vi.fn((next: number | null) =>
+      next === 3 ? new Promise<void>((done) => (finish = done)) : undefined,
+    );
+    render(
+      <NumberInput
+        aria-label="Replicas"
+        isIntegerOnly
+        value={1}
+        changeAction={changeAction}
+      />,
+    );
+    const input = screen.getByRole("spinbutton", { name: "Replicas" });
+    await userEvent.tripleClick(input);
+    await userEvent.keyboard("2.6{Tab}");
+    expect(input).toHaveValue("3");
+    expect(input).toHaveAttribute("aria-busy", "true");
+    await userEvent.tripleClick(input);
+    await userEvent.keyboard("3.2{Tab}");
+    expect(changeAction.mock.calls.filter(([next]) => next === 3)).toHaveLength(1);
+    // The caller kept `value`, so the field goes back to it.
+    await act(async () => finish());
+    expect(input).toHaveValue("1");
+  });
+
   it("round only a decimal the user typed, in range and in the locale", async () => {
     const onChange = vi.fn();
     const field = () => screen.getByRole("spinbutton", { name: "Replicas" });
