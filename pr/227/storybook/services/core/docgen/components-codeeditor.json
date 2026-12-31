@@ -1,0 +1,517 @@
+{
+  "components": {
+    "components-codeeditor": {
+      "id": "components-codeeditor",
+      "path": "./src/components/CodeEditor/CodeEditor.stories.tsx",
+      "name": "CodeEditor",
+      "description": "Astryx lab's CodeEditor, served from `@lablup/ui-common/lab`, with its own\nundo history (Cmd/Ctrl+Z after Tab, Enter or an auto-closed bracket), a\nreachable empty line after a final newline, Enter that keeps the line's\nindentation, typing over a closing bracket, and a first Escape that stays\nin the editor. TOML, GraphQL, Dockerfile and Astryx's other language values\nhighlight by name. The API is lab's, plus `isWrapped`.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "CodeEditor",
+        "exportName": "CodeEditor",
+        "filePath": "src/components/CodeEditor/CodeEditor.tsx",
+        "props": {
+          "isWrapped": {
+            "name": "isWrapped",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Wrap long lines instead of scrolling them sideways. The line numbers are\nnot shown while wrapped: the gutter has one row per line, not per row a\nwrapped line takes.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "CodeEditorProps",
+              "fileName": "src/components/CodeEditor/CodeEditor.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CodeEditorProps",
+                "fileName": "src/components/CodeEditor/CodeEditor.tsx"
+              }
+            ]
+          },
+          "ref": {
+            "name": "ref",
+            "required": false,
+            "type": {
+              "name": "Ref<HTMLDivElement> | undefined"
+            },
+            "description": "Ref forwarded to the root element",
+            "defaultValue": null,
+            "parent": {
+              "name": "CodeEditorProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+lab@0.7.26-canary.g7dfb1fb_@astryxdesign+core@0.7.26_@stylexjs+stylex@0.1_ff21249ca0d5cf49b100889cf9cd5460/node_modules/@astryxdesign/lab/dist/CodeEditor/CodeEditor.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "CodeEditorProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+lab@0.7.26-canary.g7dfb1fb_@astryxdesign+core@0.7.26_@stylexjs+stylex@0.1_ff21249ca0d5cf49b100889cf9cd5460/node_modules/@astryxdesign/lab/dist/CodeEditor/CodeEditor.d.ts"
+              }
+            ]
+          },
+          "value": {
+            "name": "value",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "Controlled value",
+            "defaultValue": null,
+            "parent": {
+              "name": "CodeEditorProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+lab@0.7.26-canary.g7dfb1fb_@astryxdesign+core@0.7.26_@stylexjs+stylex@0.1_ff21249ca0d5cf49b100889cf9cd5460/node_modules/@astryxdesign/lab/dist/CodeEditor/CodeEditor.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "CodeEditorProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+lab@0.7.26-canary.g7dfb1fb_@astryxdesign+core@0.7.26_@stylexjs+stylex@0.1_ff21249ca0d5cf49b100889cf9cd5460/node_modules/@astryxdesign/lab/dist/CodeEditor/CodeEditor.d.ts"
+              }
+            ]
+          },
+          "onChange": {
+            "name": "onChange",
+            "required": true,
+            "type": {
+              "name": "(value: string) => void"
+            },
+            "description": "Change handler",
+            "defaultValue": null,
+            "parent": {
+              "name": "CodeEditorProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+lab@0.7.26-canary.g7dfb1fb_@astryxdesign+core@0.7.26_@stylexjs+stylex@0.1_ff21249ca0d5cf49b100889cf9cd5460/node_modules/@astryxdesign/lab/dist/CodeEditor/CodeEditor.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "CodeEditorProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+lab@0.7.26-canary.g7dfb1fb_@astryxdesign+core@0.7.26_@stylexjs+stylex@0.1_ff21249ca0d5cf49b100889cf9cd5460/node_modules/@astryxdesign/lab/dist/CodeEditor/CodeEditor.d.ts"
+              }
+            ]
+          },
+          "language": {
+            "name": "language",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Language for highlighting.",
+            "defaultValue": {
+              "value": "\"plaintext\""
+            },
+            "parent": {
+              "name": "CodeEditorProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+lab@0.7.26-canary.g7dfb1fb_@astryxdesign+core@0.7.26_@stylexjs+stylex@0.1_ff21249ca0d5cf49b100889cf9cd5460/node_modules/@astryxdesign/lab/dist/CodeEditor/CodeEditor.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "CodeEditorProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+lab@0.7.26-canary.g7dfb1fb_@astryxdesign+core@0.7.26_@stylexjs+stylex@0.1_ff21249ca0d5cf49b100889cf9cd5460/node_modules/@astryxdesign/lab/dist/CodeEditor/CodeEditor.d.ts"
+              }
+            ]
+          },
+          "label": {
+            "name": "label",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "Label for the code editor — used as the accessible name of the editable region.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CodeEditorProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+lab@0.7.26-canary.g7dfb1fb_@astryxdesign+core@0.7.26_@stylexjs+stylex@0.1_ff21249ca0d5cf49b100889cf9cd5460/node_modules/@astryxdesign/lab/dist/CodeEditor/CodeEditor.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "CodeEditorProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+lab@0.7.26-canary.g7dfb1fb_@astryxdesign+core@0.7.26_@stylexjs+stylex@0.1_ff21249ca0d5cf49b100889cf9cd5460/node_modules/@astryxdesign/lab/dist/CodeEditor/CodeEditor.d.ts"
+              }
+            ]
+          },
+          "hasLineNumbers": {
+            "name": "hasLineNumbers",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Show line numbers.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "CodeEditorProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+lab@0.7.26-canary.g7dfb1fb_@astryxdesign+core@0.7.26_@stylexjs+stylex@0.1_ff21249ca0d5cf49b100889cf9cd5460/node_modules/@astryxdesign/lab/dist/CodeEditor/CodeEditor.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "CodeEditorProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+lab@0.7.26-canary.g7dfb1fb_@astryxdesign+core@0.7.26_@stylexjs+stylex@0.1_ff21249ca0d5cf49b100889cf9cd5460/node_modules/@astryxdesign/lab/dist/CodeEditor/CodeEditor.d.ts"
+              }
+            ]
+          },
+          "isReadOnly": {
+            "name": "isReadOnly",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Read-only mode.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "CodeEditorProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+lab@0.7.26-canary.g7dfb1fb_@astryxdesign+core@0.7.26_@stylexjs+stylex@0.1_ff21249ca0d5cf49b100889cf9cd5460/node_modules/@astryxdesign/lab/dist/CodeEditor/CodeEditor.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "CodeEditorProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+lab@0.7.26-canary.g7dfb1fb_@astryxdesign+core@0.7.26_@stylexjs+stylex@0.1_ff21249ca0d5cf49b100889cf9cd5460/node_modules/@astryxdesign/lab/dist/CodeEditor/CodeEditor.d.ts"
+              }
+            ]
+          },
+          "placeholder": {
+            "name": "placeholder",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Placeholder when empty",
+            "defaultValue": null,
+            "parent": {
+              "name": "CodeEditorProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+lab@0.7.26-canary.g7dfb1fb_@astryxdesign+core@0.7.26_@stylexjs+stylex@0.1_ff21249ca0d5cf49b100889cf9cd5460/node_modules/@astryxdesign/lab/dist/CodeEditor/CodeEditor.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "CodeEditorProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+lab@0.7.26-canary.g7dfb1fb_@astryxdesign+core@0.7.26_@stylexjs+stylex@0.1_ff21249ca0d5cf49b100889cf9cd5460/node_modules/@astryxdesign/lab/dist/CodeEditor/CodeEditor.d.ts"
+              }
+            ]
+          },
+          "maxHeight": {
+            "name": "maxHeight",
+            "required": false,
+            "type": {
+              "name": "string | number | undefined"
+            },
+            "description": "Max height before scrolling",
+            "defaultValue": null,
+            "parent": {
+              "name": "CodeEditorProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+lab@0.7.26-canary.g7dfb1fb_@astryxdesign+core@0.7.26_@stylexjs+stylex@0.1_ff21249ca0d5cf49b100889cf9cd5460/node_modules/@astryxdesign/lab/dist/CodeEditor/CodeEditor.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "CodeEditorProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+lab@0.7.26-canary.g7dfb1fb_@astryxdesign+core@0.7.26_@stylexjs+stylex@0.1_ff21249ca0d5cf49b100889cf9cd5460/node_modules/@astryxdesign/lab/dist/CodeEditor/CodeEditor.d.ts"
+              }
+            ]
+          },
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"sm\" | \"md\"",
+              "value": [
+                {
+                  "value": "\"sm\""
+                },
+                {
+                  "value": "\"md\""
+                }
+              ]
+            },
+            "description": "Text size.",
+            "defaultValue": {
+              "value": "\"md\""
+            },
+            "parent": {
+              "name": "CodeEditorProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+lab@0.7.26-canary.g7dfb1fb_@astryxdesign+core@0.7.26_@stylexjs+stylex@0.1_ff21249ca0d5cf49b100889cf9cd5460/node_modules/@astryxdesign/lab/dist/CodeEditor/CodeEditor.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "CodeEditorProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+lab@0.7.26-canary.g7dfb1fb_@astryxdesign+core@0.7.26_@stylexjs+stylex@0.1_ff21249ca0d5cf49b100889cf9cd5460/node_modules/@astryxdesign/lab/dist/CodeEditor/CodeEditor.d.ts"
+              }
+            ]
+          },
+          "tokenizer": {
+            "name": "tokenizer",
+            "required": false,
+            "type": {
+              "name": "(code: string, language: string) => TokenLine[]"
+            },
+            "description": "Custom tokenizer",
+            "defaultValue": null,
+            "parent": {
+              "name": "CodeEditorProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+lab@0.7.26-canary.g7dfb1fb_@astryxdesign+core@0.7.26_@stylexjs+stylex@0.1_ff21249ca0d5cf49b100889cf9cd5460/node_modules/@astryxdesign/lab/dist/CodeEditor/CodeEditor.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "CodeEditorProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+lab@0.7.26-canary.g7dfb1fb_@astryxdesign+core@0.7.26_@stylexjs+stylex@0.1_ff21249ca0d5cf49b100889cf9cd5460/node_modules/@astryxdesign/lab/dist/CodeEditor/CodeEditor.d.ts"
+              }
+            ]
+          },
+          "escapeHint": {
+            "name": "escapeHint",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Hint exposed to assistive technology (via aria-describedby) explaining\nhow to move focus out of the editor. English default — the lab package\nhas no i18n catalog yet, so override this prop to localize.",
+            "defaultValue": {
+              "value": "'Press Escape then Tab to move focus out of the editor.'"
+            },
+            "parent": {
+              "name": "CodeEditorProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+lab@0.7.26-canary.g7dfb1fb_@astryxdesign+core@0.7.26_@stylexjs+stylex@0.1_ff21249ca0d5cf49b100889cf9cd5460/node_modules/@astryxdesign/lab/dist/CodeEditor/CodeEditor.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "CodeEditorProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+lab@0.7.26-canary.g7dfb1fb_@astryxdesign+core@0.7.26_@stylexjs+stylex@0.1_ff21249ca0d5cf49b100889cf9cd5460/node_modules/@astryxdesign/lab/dist/CodeEditor/CodeEditor.d.ts"
+              }
+            ]
+          },
+          "xstyle": {
+            "name": "xstyle",
+            "required": false,
+            "type": {
+              "name": "StyleXStyles"
+            },
+            "description": "StyleX styles created via `stylex.create()`. Merged with the component's\nbase styles inside a single `stylex.props()` call for optimal deduplication.",
+            "defaultValue": null,
+            "parent": {
+              "name": "BaseProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/BaseProps.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "BaseProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/BaseProps.d.ts"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "isWrapped": {
+          "name": "isWrapped",
+          "description": "Wrap long lines instead of scrolling them sideways. The line numbers are\nnot shown while wrapped: the gutter has one row per line, not per row a\nwrapped line takes.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "ref": {
+          "name": "ref",
+          "description": "Ref forwarded to the root element",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "Ref<HTMLDivElement> | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "Ref<HTMLDivElement> | undefined"
+            }
+          }
+        },
+        "value": {
+          "name": "value",
+          "description": "Controlled value",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "onChange": {
+          "name": "onChange",
+          "description": "Change handler",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "(value: string) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(value: string) => void"
+            }
+          }
+        },
+        "language": {
+          "name": "language",
+          "description": "Language for highlighting.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"plaintext\""
+            }
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "Label for the code editor — used as the accessible name of the editable region.",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "hasLineNumbers": {
+          "name": "hasLineNumbers",
+          "description": "Show line numbers.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "isReadOnly": {
+          "name": "isReadOnly",
+          "description": "Read-only mode.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "placeholder": {
+          "name": "placeholder",
+          "description": "Placeholder when empty",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "maxHeight": {
+          "name": "maxHeight",
+          "description": "Max height before scrolling",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | number | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | number | undefined"
+            }
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "Text size.",
+          "type": {
+            "required": false,
+            "raw": "\"sm\" | \"md\"",
+            "name": "enum",
+            "value": [
+              "sm",
+              "md"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"sm\" | \"md\""
+            },
+            "defaultValue": {
+              "summary": "\"md\""
+            }
+          }
+        },
+        "tokenizer": {
+          "name": "tokenizer",
+          "description": "Custom tokenizer",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(code: string, language: string) => TokenLine[]"
+          },
+          "table": {
+            "type": {
+              "summary": "(code: string, language: string) => TokenLine[]"
+            }
+          }
+        },
+        "escapeHint": {
+          "name": "escapeHint",
+          "description": "Hint exposed to assistive technology (via aria-describedby) explaining\nhow to move focus out of the editor. English default — the lab package\nhas no i18n catalog yet, so override this prop to localize.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "'Press Escape then Tab to move focus out of the editor.'"
+            }
+          }
+        },
+        "xstyle": {
+          "name": "xstyle",
+          "description": "StyleX styles created via `stylex.create()`. Merged with the component's\nbase styles inside a single `stylex.props()` call for optimal deduplication.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "StyleXStyles"
+          },
+          "table": {
+            "type": {
+              "summary": "StyleXStyles"
+            }
+          }
+        }
+      }
+    }
+  }
+}

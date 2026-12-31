@@ -1,0 +1,110 @@
+{
+  "components": {
+    "components-smoothheight": {
+      "id": "components-smoothheight",
+      "name": "SmoothHeight",
+      "path": "./src/components/SmoothHeight/SmoothHeight.stories.tsx",
+      "import": "import { Button, SmoothHeight } from '@lablup/ui-common';",
+      "stories": {
+        "components-smoothheight--default": {
+          "id": "components-smoothheight--default",
+          "name": "Default",
+          "snippet": "const Default = () => <GrowingContent active>{null}</GrowingContent>;",
+          "template": [
+            "const Default = () => <GrowingContent",
+            {
+              "kind": "attr",
+              "arg": "active",
+              "text": " active",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "active",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "{null}"
+            },
+            "</GrowingContent>;"
+          ]
+        },
+        "components-smoothheight--inactive": {
+          "id": "components-smoothheight--inactive",
+          "name": "Inactive",
+          "snippet": "const Inactive = () => <GrowingContent active={false}>{null}</GrowingContent>;",
+          "template": [
+            "const Inactive = () => <GrowingContent",
+            {
+              "kind": "attr",
+              "arg": "active",
+              "text": " active={false}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "active",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "{null}"
+            },
+            "</GrowingContent>;"
+          ],
+          "description": "The same content with `active` off: the height snaps instead of animating."
+        },
+        "components-smoothheight--streaming": {
+          "id": "components-smoothheight--streaming",
+          "name": "Streaming",
+          "snippet": "const Streaming = () => <StreamingContent active>{null}</StreamingContent>;",
+          "template": [
+            "const Streaming = () => <StreamingContent",
+            {
+              "kind": "attr",
+              "arg": "active",
+              "text": " active",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "active",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "{null}"
+            },
+            "</StreamingContent>;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

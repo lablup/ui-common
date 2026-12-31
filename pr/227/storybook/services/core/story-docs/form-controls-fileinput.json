@@ -1,0 +1,150 @@
+{
+  "components": {
+    "form-controls-fileinput": {
+      "id": "form-controls-fileinput",
+      "name": "FileInput",
+      "path": "./src/formControls/FileInput/FileInput.stories.tsx",
+      "import": "import { FileInput, FormItemDemo, StatusesDemo, ValueReadout } from '@lablup/ui-common';\nimport { fn } from 'storybook/test';",
+      "stories": {
+        "form-controls-fileinput--default": {
+          "id": "form-controls-fileinput--default",
+          "name": "Default",
+          "snippet": "const Default = () => <FileInput aria-label=\"Model file\" onChange={fn()} />;",
+          "template": [
+            "const Default = () => <FileInput",
+            {
+              "kind": "attr",
+              "arg": "aria-label",
+              "text": " aria-label=\"Model file\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "onChange",
+              "text": " onChange={fn()}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "aria-label",
+                "onChange"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ],
+          "description": "On its own and uncontrolled: no `value`, so it keeps what the user enters."
+        },
+        "form-controls-fileinput--controlled": {
+          "id": "form-controls-fileinput--controlled",
+          "name": "Controlled",
+          "snippet": "const Controlled = () => {\n  const [value, setValue] = useState<File | File[] | null>(null);\n  return (\n    <>\n      <FileInput\n        aria-label=\"Model file\"\n        value={value}\n        onChange={(next) => setValue(next)}\n      />\n      <ValueReadout value={value} />\n    </>\n  );\n};",
+          "template": [
+            "const Controlled = () => {\n  const [value, setValue] = useState<File | File[] | null>(null);\n  return (\n    <>\n      <FileInput",
+            {
+              "kind": "attr",
+              "arg": "aria-label",
+              "text": "\n        aria-label=\"Model file\"",
+              "space": "\n        "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "value",
+                "onChange",
+                "aria-label"
+              ],
+              "separator": "\n        ",
+              "text": "",
+              "space": "\n        "
+            },
+            "\n        value={value}\n        onChange={(next) => setValue(next)}\n      />\n      <ValueReadout value={value} />\n    </>\n  );\n};"
+          ],
+          "description": "On its own and controlled, through `value` and `onChange`."
+        },
+        "form-controls-fileinput--statuses": {
+          "id": "form-controls-fileinput--statuses",
+          "name": "Statuses",
+          "snippet": "const Statuses = (args) => (\n  <StatusesDemo\n    render={(status) => (\n      <FileInput {...args} aria-label={`Model file (${status})`} status={status} />\n    )}\n  />\n);",
+          "template": [
+            "const Statuses = (args) => (\n  <StatusesDemo\n    render={(status) => (\n      <FileInput {...args} aria-label={`Model file (${status})`} status={status} />\n    )}\n  />\n);"
+          ],
+          "description": "On its own with a border status, antd's `status`: no message."
+        },
+        "form-controls-fileinput--disabled": {
+          "id": "form-controls-fileinput--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = () => (\n  <FileInput aria-label=\"Model file\" onChange={fn()} disabled />\n);",
+          "template": [
+            "const Disabled = () => (\n  <FileInput",
+            {
+              "kind": "attr",
+              "arg": "aria-label",
+              "text": " aria-label=\"Model file\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "onChange",
+              "text": " onChange={fn()}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": " disabled",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "aria-label",
+                "onChange",
+                "disabled"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ],
+          "description": "On its own, disabled."
+        },
+        "form-controls-fileinput--in-form-item": {
+          "id": "form-controls-fileinput--in-form-item",
+          "name": "In Form Item",
+          "snippet": "const InFormItem = () => (\n  <FormItemDemo label=\"Model file\">\n    <FileInput />\n  </FormItemDemo>\n);",
+          "template": [
+            "const InFormItem = () => (\n  <FormItemDemo label=\"Model file\">\n    <FileInput />\n  </FormItemDemo>\n);"
+          ],
+          "description": "Inside a `Form.Item`: the item's label names the control, and a required\nrule shows its one message when the form is submitted empty."
+        },
+        "form-controls-fileinput--validate-on-blur": {
+          "id": "form-controls-fileinput--validate-on-blur",
+          "name": "Validate On Blur",
+          "snippet": "const ValidateOnBlur = () => (\n  <FormItemDemo label=\"Model file\" validateTrigger=\"onBlur\">\n    <FileInput />\n  </FormItemDemo>\n);",
+          "template": [
+            "const ValidateOnBlur = () => (\n  <FormItemDemo label=\"Model file\" validateTrigger=\"onBlur\">\n    <FileInput />\n  </FormItemDemo>\n);"
+          ],
+          "description": "Inside a `Form.Item` that validates when focus leaves the control\n(`validateTrigger=\"onBlur\"`), not while it is edited: empty the field,\nthen move focus away to see the message. `InFormItem` validates on change."
+        },
+        "form-controls-fileinput--form-disabled": {
+          "id": "form-controls-fileinput--form-disabled",
+          "name": "Form Disabled",
+          "snippet": "const FormDisabled = () => (\n  <FormItemDemo label=\"Model file\" disabled>\n    <FileInput />\n  </FormItemDemo>\n);",
+          "template": [
+            "const FormDisabled = () => (\n  <FormItemDemo label=\"Model file\" disabled>\n    <FileInput />\n  </FormItemDemo>\n);"
+          ],
+          "description": "Inside a disabled form: `<Form disabled>` disables the control."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,406 @@
+{
+  "components": {
+    "components-nameactioncell": {
+      "id": "components-nameactioncell",
+      "name": "NameActionCell",
+      "path": "./src/components/NameActionCell/NameActionCell.stories.tsx",
+      "import": "import { Ban, Copy, Folder, Pencil, Share2, Trash2 } from 'lucide-react';\nimport { Link, NameActionCell, Text } from '@lablup/ui-common';\nimport { fn } from 'storybook/test';",
+      "stories": {
+        "components-nameactioncell--default": {
+          "id": "components-nameactioncell--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <NameActionCell actions={[edit, share, duplicate, remove]}>\n    <Text maxLines={1}>Quarterly report</Text>\n  </NameActionCell>\n);",
+          "template": [
+            "const Default = () => (\n  <NameActionCell",
+            {
+              "kind": "attr",
+              "arg": "actions",
+              "text": " actions={[edit, share, duplicate, remove]}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "actions",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    <Text maxLines={1}>Quarterly report</Text>",
+              "space": "\n    "
+            },
+            "\n  </NameActionCell>\n);"
+          ],
+          "warning": "Incomplete snippet: `edit`, `share`, `duplicate`, `remove` could not be resolved statically."
+        },
+        "components-nameactioncell--with-icon-and-link": {
+          "id": "components-nameactioncell--with-icon-and-link",
+          "name": "With Icon And Link",
+          "snippet": "const WithIconAndLink = () => (\n  <NameActionCell\n    actions={[edit, share, duplicate, remove]}\n    icon={<Folder size=\"1em\" />}\n  >\n    <Link href=\"#report\" maxLines={1}>\n      Quarterly report\n    </Link>\n  </NameActionCell>\n);",
+          "template": [
+            "const WithIconAndLink = () => (\n  <NameActionCell",
+            {
+              "kind": "attr",
+              "arg": "actions",
+              "text": "\n    actions={[edit, share, duplicate, remove]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "icon",
+              "text": "\n    icon={<Folder size=\"1em\" />}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "actions",
+                "icon",
+                "children"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  >",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    <Link href=\"#report\" maxLines={1}>\n      Quarterly report\n    </Link>",
+              "space": "\n    "
+            },
+            "\n  </NameActionCell>\n);"
+          ],
+          "warning": "Incomplete snippet: `edit`, `share`, `duplicate`, `remove` could not be resolved statically."
+        },
+        "components-nameactioncell--reveal-on-hover": {
+          "id": "components-nameactioncell--reveal-on-hover",
+          "name": "Reveal On Hover",
+          "snippet": "const RevealOnHover = () => (\n  <NameActionCell\n    actions={[edit, share, duplicate, remove]}\n    actionsVisibility=\"hover\"\n  >\n    <Text maxLines={1}>Quarterly report</Text>\n  </NameActionCell>\n);",
+          "template": [
+            "const RevealOnHover = () => (\n  <NameActionCell",
+            {
+              "kind": "attr",
+              "arg": "actions",
+              "text": "\n    actions={[edit, share, duplicate, remove]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "actionsVisibility",
+              "text": "\n    actionsVisibility=\"hover\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "actions",
+                "actionsVisibility",
+                "children"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  >",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    <Text maxLines={1}>Quarterly report</Text>",
+              "space": "\n    "
+            },
+            "\n  </NameActionCell>\n);"
+          ],
+          "description": "The actions take their width at rest, and show on hover or keyboard focus.",
+          "warning": "Incomplete snippet: `edit`, `share`, `duplicate`, `remove` could not be resolved statically."
+        },
+        "components-nameactioncell--tones": {
+          "id": "components-nameactioncell--tones",
+          "name": "Tones",
+          "snippet": "const Tones = () => (\n  <NameActionCell\n    actions={[edit, {\n      key: \"share\",\n      label: \"Share\",\n      icon: <Share2 size=\"1em\" />,\n      onClick: fn(),\n      tone: \"info\",\n    }, remove]}\n  >\n    <Text maxLines={1}>Quarterly report</Text>\n  </NameActionCell>\n);",
+          "template": [
+            "const Tones = () => (\n  <NameActionCell",
+            {
+              "kind": "attr",
+              "arg": "actions",
+              "text": "\n    actions={[edit, {\n      key: \"share\",\n      label: \"Share\",\n      icon: <Share2 size=\"1em\" />,\n      onClick: fn(),\n      tone: \"info\",\n    }, remove]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "actions",
+                "children"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  >",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    <Text maxLines={1}>Quarterly report</Text>",
+              "space": "\n    "
+            },
+            "\n  </NameActionCell>\n);"
+          ],
+          "warning": "Incomplete snippet: `edit`, `remove` could not be resolved statically."
+        },
+        "components-nameactioncell--folded": {
+          "id": "components-nameactioncell--folded",
+          "name": "Folded",
+          "snippet": "const Folded = () => (\n  <NameActionCell actions={[edit, share, duplicate, remove]}>\n    <Text maxLines={1}>Quarterly report for the whole organization</Text>\n  </NameActionCell>\n);",
+          "template": [
+            "const Folded = () => (\n  <NameActionCell",
+            {
+              "kind": "attr",
+              "arg": "actions",
+              "text": " actions={[edit, share, duplicate, remove]}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "actions",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    <Text maxLines={1}>Quarterly report for the whole organization</Text>",
+              "space": "\n    "
+            },
+            "\n  </NameActionCell>\n);"
+          ],
+          "description": "Two buttons fit beside the name; the rest are in the menu.",
+          "warning": "Incomplete snippet: `edit`, `share`, `duplicate`, `remove` could not be resolved statically."
+        },
+        "components-nameactioncell--folded-menu-open": {
+          "id": "components-nameactioncell--folded-menu-open",
+          "name": "Folded Menu Open",
+          "snippet": "const FoldedMenuOpen = () => (\n  <NameActionCell\n    actions={[{\n      key: \"edit\",\n      label: \"Edit\",\n      icon: <Pencil size=\"1em\" />,\n      onClick: fn(),\n      tone: \"info\",\n    }, {\n      key: \"share\",\n      label: \"Share\",\n      icon: <Share2 size=\"1em\" />,\n      onClick: fn(),\n      isDisabled: true,\n      disabledMessage: \"Only the owner can share\",\n    }, remove, {\n      key: \"duplicate\",\n      label: \"Duplicate\",\n      icon: <Copy size=\"1em\" />,\n      onClick: fn(),\n      isMenuOnly: true,\n    }]}\n  >\n    <Text maxLines={1}>Quarterly report</Text>\n  </NameActionCell>\n);",
+          "template": [
+            "const FoldedMenuOpen = () => (\n  <NameActionCell",
+            {
+              "kind": "attr",
+              "arg": "actions",
+              "text": "\n    actions={[{\n      key: \"edit\",\n      label: \"Edit\",\n      icon: <Pencil size=\"1em\" />,\n      onClick: fn(),\n      tone: \"info\",\n    }, {\n      key: \"share\",\n      label: \"Share\",\n      icon: <Share2 size=\"1em\" />,\n      onClick: fn(),\n      isDisabled: true,\n      disabledMessage: \"Only the owner can share\",\n    }, remove, {\n      key: \"duplicate\",\n      label: \"Duplicate\",\n      icon: <Copy size=\"1em\" />,\n      onClick: fn(),\n      isMenuOnly: true,\n    }]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "actions",
+                "children"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  >",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    <Text maxLines={1}>Quarterly report</Text>",
+              "space": "\n    "
+            },
+            "\n  </NameActionCell>\n);"
+          ],
+          "warning": "Incomplete snippet: `remove` could not be resolved statically."
+        },
+        "components-nameactioncell--menu-only-action": {
+          "id": "components-nameactioncell--menu-only-action",
+          "name": "Menu Only Action",
+          "snippet": "const MenuOnlyAction = () => (\n  <NameActionCell\n    actions={[edit, share, {\n      key: \"delete\",\n      label: \"Delete\",\n      icon: <Trash2 size=\"1em\" />,\n      tone: \"danger\",\n      onClick: fn(),\n      isMenuOnly: true,\n    }]}\n  >\n    <Text maxLines={1}>Quarterly report</Text>\n  </NameActionCell>\n);",
+          "template": [
+            "const MenuOnlyAction = () => (\n  <NameActionCell",
+            {
+              "kind": "attr",
+              "arg": "actions",
+              "text": "\n    actions={[edit, share, {\n      key: \"delete\",\n      label: \"Delete\",\n      icon: <Trash2 size=\"1em\" />,\n      tone: \"danger\",\n      onClick: fn(),\n      isMenuOnly: true,\n    }]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "actions",
+                "children"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  >",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    <Text maxLines={1}>Quarterly report</Text>",
+              "space": "\n    "
+            },
+            "\n  </NameActionCell>\n);"
+          ],
+          "warning": "Incomplete snippet: `edit`, `share` could not be resolved statically."
+        },
+        "components-nameactioncell--disabled-action": {
+          "id": "components-nameactioncell--disabled-action",
+          "name": "Disabled Action",
+          "snippet": "const DisabledAction = () => (\n  <NameActionCell\n    actions={[edit, {\n      key: \"share\",\n      label: \"Share\",\n      icon: <Share2 size=\"1em\" />,\n      onClick: fn(),\n      isDisabled: true,\n      disabledMessage: \"Only the owner can share\",\n    }]}\n  >\n    <Text maxLines={1}>Quarterly report</Text>\n  </NameActionCell>\n);",
+          "template": [
+            "const DisabledAction = () => (\n  <NameActionCell",
+            {
+              "kind": "attr",
+              "arg": "actions",
+              "text": "\n    actions={[edit, {\n      key: \"share\",\n      label: \"Share\",\n      icon: <Share2 size=\"1em\" />,\n      onClick: fn(),\n      isDisabled: true,\n      disabledMessage: \"Only the owner can share\",\n    }]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "actions",
+                "children"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  >",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    <Text maxLines={1}>Quarterly report</Text>",
+              "space": "\n    "
+            },
+            "\n  </NameActionCell>\n);"
+          ],
+          "warning": "Incomplete snippet: `edit` could not be resolved statically."
+        },
+        "components-nameactioncell--confirm": {
+          "id": "components-nameactioncell--confirm",
+          "name": "Confirm",
+          "snippet": "const Confirm = () => (\n  <NameActionCell actions={[edit, deactivate]}>\n    <Text maxLines={1}>Quarterly report</Text>\n  </NameActionCell>\n);",
+          "template": [
+            "const Confirm = () => (\n  <NameActionCell",
+            {
+              "kind": "attr",
+              "arg": "actions",
+              "text": " actions={[edit, deactivate]}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "actions",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    <Text maxLines={1}>Quarterly report</Text>",
+              "space": "\n    "
+            },
+            "\n  </NameActionCell>\n);"
+          ],
+          "description": "For an action that can be undone. One that cannot opens a `DeleteConfirmModal`.",
+          "warning": "Incomplete snippet: `edit`, `deactivate` could not be resolved statically."
+        },
+        "components-nameactioncell--confirm-from-menu": {
+          "id": "components-nameactioncell--confirm-from-menu",
+          "name": "Confirm From Menu",
+          "snippet": "const ConfirmFromMenu = () => (\n  <NameActionCell\n    actions={[edit, {\n      key: \"deactivate\",\n      label: \"Deactivate\",\n      icon: <Ban size=\"1em\" />,\n      tone: \"danger\",\n      confirm: {\n        title: \"Deactivate this project?\",\n        description: \"It can be activated again later.\",\n        actionLabel: \"Deactivate\",\n      },\n      clickAction: fn(() => new Promise<void>((resolve) => setTimeout(resolve, 1500))),\n      isMenuOnly: true,\n    }]}\n  >\n    <Text maxLines={1}>Quarterly report</Text>\n  </NameActionCell>\n);",
+          "template": [
+            "const ConfirmFromMenu = () => (\n  <NameActionCell",
+            {
+              "kind": "attr",
+              "arg": "actions",
+              "text": "\n    actions={[edit, {\n      key: \"deactivate\",\n      label: \"Deactivate\",\n      icon: <Ban size=\"1em\" />,\n      tone: \"danger\",\n      confirm: {\n        title: \"Deactivate this project?\",\n        description: \"It can be activated again later.\",\n        actionLabel: \"Deactivate\",\n      },\n      clickAction: fn(() => new Promise<void>((resolve) => setTimeout(resolve, 1500))),\n      isMenuOnly: true,\n    }]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "actions",
+                "children"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  >",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    <Text maxLines={1}>Quarterly report</Text>",
+              "space": "\n    "
+            },
+            "\n  </NameActionCell>\n);"
+          ],
+          "description": "The same question, asked from the menu.",
+          "warning": "Incomplete snippet: `edit` could not be resolved statically."
+        },
+        "components-nameactioncell--pending-action": {
+          "id": "components-nameactioncell--pending-action",
+          "name": "Pending Action",
+          "snippet": "const PendingAction = () => (\n  <NameActionCell\n    actions={[{\n      key: \"edit\",\n      label: \"Edit\",\n      icon: <Pencil size=\"1em\" />,\n      onClick: undefined,\n      clickAction: fn(\n        () => new Promise<void>((resolve) => setTimeout(resolve, 1500)),\n      ),\n    }, remove]}\n  >\n    <Text maxLines={1}>Quarterly report</Text>\n  </NameActionCell>\n);",
+          "template": [
+            "const PendingAction = () => (\n  <NameActionCell",
+            {
+              "kind": "attr",
+              "arg": "actions",
+              "text": "\n    actions={[{\n      key: \"edit\",\n      label: \"Edit\",\n      icon: <Pencil size=\"1em\" />,\n      onClick: undefined,\n      clickAction: fn(\n        () => new Promise<void>((resolve) => setTimeout(resolve, 1500)),\n      ),\n    }, remove]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "actions",
+                "children"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  >",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    <Text maxLines={1}>Quarterly report</Text>",
+              "space": "\n    "
+            },
+            "\n  </NameActionCell>\n);"
+          ],
+          "description": "`clickAction` keeps the button pending until its promise settles.",
+          "warning": "Incomplete snippet: `remove` could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

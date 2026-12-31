@@ -1,0 +1,189 @@
+{
+  "components": {
+    "components-listbanner": {
+      "id": "components-listbanner",
+      "name": "ListBanner",
+      "path": "./src/components/ListBanner/ListBanner.stories.tsx",
+      "import": "import { ListBanner } from '@lablup/ui-common';\nimport { fn } from 'storybook/test';",
+      "stories": {
+        "components-listbanner--default": {
+          "id": "components-listbanner--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <ListBanner\n    status=\"warning\"\n    title=\"3 users will be updated\"\n    items={users(3)}\n  />\n);",
+          "template": [
+            "const Default = () => (\n  <ListBanner",
+            {
+              "kind": "attr",
+              "arg": "status",
+              "text": "\n    status=\"warning\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": "\n    title=\"3 users will be updated\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "items",
+              "text": "\n    items={users(3)}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "status",
+                "title",
+                "items"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "warning": "Incomplete snippet: `users` could not be resolved statically."
+        },
+        "components-listbanner--many-items": {
+          "id": "components-listbanner--many-items",
+          "name": "Many Items",
+          "snippet": "const ManyItems = () => (\n  <ListBanner\n    status=\"warning\"\n    title=\"24 users will be updated\"\n    items={users(24)}\n  />\n);",
+          "template": [
+            "const ManyItems = () => (\n  <ListBanner",
+            {
+              "kind": "attr",
+              "arg": "status",
+              "text": "\n    status=\"warning\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": "\n    title=\"24 users will be updated\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "items",
+              "text": "\n    items={users(24)}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "status",
+                "title",
+                "items"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "The list scrolls once it passes `maxHeight`.",
+          "warning": "Incomplete snippet: `users` could not be resolved statically."
+        },
+        "components-listbanner--without-title": {
+          "id": "components-listbanner--without-title",
+          "name": "Without Title",
+          "snippet": "const WithoutTitle = () => (\n  <ListBanner status=\"info\" title={undefined} items={users(3)} />\n);",
+          "template": [
+            "const WithoutTitle = () => (\n  <ListBanner",
+            {
+              "kind": "attr",
+              "arg": "status",
+              "text": " status=\"info\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": " title={undefined}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "items",
+              "text": " items={users(3)}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "status",
+                "title",
+                "items"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ],
+          "description": "Without a title the list takes the title slot.",
+          "warning": "Incomplete snippet: `users` could not be resolved statically."
+        },
+        "components-listbanner--dismissable": {
+          "id": "components-listbanner--dismissable",
+          "name": "Dismissable",
+          "snippet": "const Dismissable = () => (\n  <ListBanner\n    status=\"warning\"\n    title=\"3 users will be updated\"\n    items={users(3)}\n    isDismissable\n    onDismiss={fn()}\n  />\n);",
+          "template": [
+            "const Dismissable = () => (\n  <ListBanner",
+            {
+              "kind": "attr",
+              "arg": "status",
+              "text": "\n    status=\"warning\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": "\n    title=\"3 users will be updated\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "items",
+              "text": "\n    items={users(3)}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "isDismissable",
+              "text": "\n    isDismissable",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onDismiss",
+              "text": "\n    onDismiss={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "status",
+                "title",
+                "items",
+                "isDismissable",
+                "onDismiss"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "warning": "Incomplete snippet: `users` could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}
