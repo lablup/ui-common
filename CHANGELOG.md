@@ -5,6 +5,8 @@ Versioning follows the policy in [CONTRIBUTING.md](CONTRIBUTING.md#versioning).
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-31 (Astryx 0.7.36)
+
 Astryx 0.7.26 → 0.7.36 (`@astryxdesign/lab` 0.7.36-canary.g0be4555). Astryx's own release notes: https://github.com/facebook/astryx/releases/tag/v0.7.27 through https://github.com/facebook/astryx/releases/tag/v0.7.36. Astryx ships no codemod for this span; `ui-common upgrade` across it moves the lab pin and its core override. **Breaking:** lab's `DiffViewer` is gone (core's `CodeDiff` replaces it), rendering and accessibility markup change (see Changed), and consumers set the `@astryxdesign/lab` core override to `0.7.36`. No name leaves the root entry or a core subpath.
 
 ### Added
@@ -2795,7 +2797,8 @@ mid-migration.
   validation, and a clean external React install fixture.
 - Apache-2.0 license and the initial public boundary rules.
 
-[Unreleased]: https://github.com/lablup/ui-common/compare/v0.3.2...HEAD
+[Unreleased]: https://github.com/lablup/ui-common/compare/v0.4.0...HEAD
+[0.4.0]: https://github.com/lablup/ui-common/compare/v0.3.2...v0.4.0
 [0.3.2]: https://github.com/lablup/ui-common/compare/v0.3.1...v0.3.2
 [0.3.1]: https://github.com/lablup/ui-common/compare/v0.3.0...v0.3.1
 [0.3.0]: https://github.com/lablup/ui-common/compare/v0.2.2...v0.3.0
