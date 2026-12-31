@@ -44,6 +44,7 @@ Astryx 0.7.26 → 0.7.36 (`@astryxdesign/lab` 0.7.36-canary.g0be4555). Astryx's 
 
 ### Fixed
 
+- **`NumberInput` with `isIntegerOnly` rounds a typed decimal as Astryx read it:** in the locale's format, on Enter as well as on blur, only when someone typed, and only to a whole number between `min` and `max`. In a locale that groups digits with a full stop, `1.234` was committed as 1234 and then overwritten with 1.
 - **`Form.Item`: a message no longer flickers when a field in its `dependencies`
   changes (#164).** That change re-validates the item: its errors and warnings
   are emptied, and the rules run a frame later, so a message that stayed the

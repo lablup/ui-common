@@ -5,12 +5,13 @@
  *
  * Its value model is antd InputNumber's: emptying the field reports `null`
  * (`hasClear` is on unless set to `false`), a numeric string is read as its
- * number, and with `isIntegerOnly` a typed decimal is rounded on blur instead
- * of being dropped.
+ * number, and with `isIntegerOnly` a typed decimal is rounded on blur or
+ * Enter instead of being rejected.
  */
-import { useTransition, type FocusEvent } from "react";
+import { useTransition } from "react";
 import {
   NumberInput as AstryxNumberInput,
+  type NumberInputEntryError,
   type NumberInputProps as AstryxNumberInputProps,
 } from "@astryxdesign/core/NumberInput";
 
@@ -78,27 +79,24 @@ export function NumberInput({
     undefined,
   );
   const numericValue = toNumber(mergedValue);
-  const [, startTransition] = useTransition();
-  // Astryx reverts a decimal typed into an integer field; antd rounds it.
-  // The text is still in the input when the blur reaches us. Astryx runs
-  // neither handler for a value it reverts, so changeAction runs here too.
-  const handleBlur = (event: FocusEvent<HTMLInputElement>) => {
-    const typed = event.target.value.trim() === "" ? NaN : Number(event.target.value);
-    if (rest.isIntegerOnly && Number.isFinite(typed) && !Number.isInteger(typed)) {
-      let rounded = Math.round(typed);
-      if (rest.min != null && rounded < rest.min) rounded = Math.ceil(rest.min);
-      if (rest.max != null && rounded > rest.max) rounded = Math.floor(rest.max);
-      if (rounded !== numericValue) {
-        handleChange(rounded);
-        const { changeAction } = rest;
-        if (changeAction) {
-          startTransition(async () => {
-            await changeAction(rounded);
-          });
-        }
-      }
+  const [isActionPending, startTransition] = useTransition();
+  // Astryx rejects a decimal typed into an integer field and runs neither
+  // handler for it; antd rounds it.
+  const handleEntryError = (error: NumberInputEntryError | null) => {
+    rest.onEntryErrorChange?.(error);
+    if (error?.kind !== "fractional" || error.value === undefined) return;
+    const min = rest.min == null ? -Infinity : Math.ceil(rest.min);
+    const max = rest.max == null ? Infinity : Math.floor(rest.max);
+    if (min > max) return;
+    const rounded = Math.min(Math.max(Math.round(error.value), min), max);
+    if (rounded === numericValue) return;
+    handleChange(rounded);
+    const { changeAction } = rest;
+    if (changeAction) {
+      startTransition(async () => {
+        await changeAction(rounded);
+      });
     }
-    rest.onBlur?.(event);
   };
   const props = {
     ...rest,
@@ -108,7 +106,8 @@ export function NumberInput({
     hasClear,
     value: numericValue,
     onChange: handleChange,
-    onBlur: handleBlur,
+    onEntryErrorChange: handleEntryError,
+    isLoading: rest.isLoading || isActionPending,
   } as unknown as AstryxNumberInputProps;
   return (
     <FormControlScope required={required}>

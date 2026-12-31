@@ -13,6 +13,7 @@ import {
   within,
 } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { InternationalizationProvider } from "@astryxdesign/core/i18n";
 import { cloneElement, useState, type ComponentProps, type ReactElement } from "react";
 import { beforeEach, describe, expect, expectTypeOf, it, vi } from "vitest";
 
@@ -754,6 +755,39 @@ describe("what a host app's adapter used to add", () => {
     changeAction.mockClear();
     await userEvent.tab();
     expect(changeAction.mock.calls).toEqual([[3]]);
+  });
+
+  it("round only a decimal the user typed, in range and in the locale", async () => {
+    const onChange = vi.fn();
+    const field = () => screen.getByRole("spinbutton", { name: "Replicas" });
+    const type = async (text: string) => {
+      await userEvent.tripleClick(field());
+      await userEvent.keyboard(text);
+      onChange.mockClear();
+      await userEvent.tab();
+    };
+    const base = { "aria-label": "Replicas", isIntegerOnly: true, onChange };
+
+    // A stored fraction in a field nobody typed in.
+    const { rerender } = render(<NumberInput {...base} value={2.5} isReadOnly />);
+    await userEvent.click(field());
+    await userEvent.tab();
+    expect(onChange).not.toHaveBeenCalled();
+
+    // No integer fits.
+    rerender(<NumberInput {...base} key="range" min={1} max={0} />);
+    await type("2.6");
+    expect(onChange).not.toHaveBeenCalled();
+
+    rerender(
+      <InternationalizationProvider locale="de-DE">
+        <NumberInput {...base} />
+      </InternationalizationProvider>,
+    );
+    await type("2,6");
+    expect(onChange.mock.calls).toEqual([[3]]);
+    await type("1.234");
+    expect(onChange.mock.calls).toEqual([[1234]]);
   });
 
   it("focus the first RadioList option that is not disabled", () => {
