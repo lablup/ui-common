@@ -1,0 +1,73 @@
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{Br as t,D as n,E as r,ci as i,li as a,si as o,v as s,y as ee}from"./iframe-Dm7yadZy.js";import{n as te,t as c}from"./trash-GzOZD1Zt.js";import{n as l,t as u}from"./Text-2BEz1wTq.js";import{r as ne,t as re}from"./Button-0bcCJ6NA.js";import{d,u as ie}from"./touchHitArea.stylex-D9Y9ZnNW.js";import{n as f,t as ae}from"./IconButton-BF5xl_zJ.js";import{n as oe,t as p}from"./useUicTranslator-Ck1XsRaz.js";import{n as se,t as ce}from"./AlertModal-DY_RjEAn.js";import{a as m,n as h,t as le}from"./helpers-wQqdZjmb.js";import{n as g,t as _}from"./Tooltip-DhYgSNmz.js";import{n as ue,t as de}from"./Link-CYBsuovh.js";import{n as v,t as fe}from"./DropdownMenu-DcO7P5ky.js";import{n as pe,t as me}from"./ConfirmPopover-Bu6PPj9u.js";var y,b;function he(){return(he=e((()=>{n(),y={name:`ban`,size:24,node:[[`circle`,{cx:`12`,cy:`12`,r:`10`,key:`1mglay`}],[`path`,{d:`M4.929 4.929 19.07 19.071`,key:`196cmz`}]]},y.node,b=r(y)})))()}var x,ge;function S(){return(S=e((()=>{n(),x={name:`ellipsis-vertical`,size:24,node:[[`circle`,{cx:`12`,cy:`12`,r:`1`,key:`41hilf`}],[`circle`,{cx:`12`,cy:`5`,r:`1`,key:`gxeob9`}],[`circle`,{cx:`12`,cy:`19`,r:`1`,key:`lyex9k`}]],aliases:[`more-vertical`]},x.node,ge=r(x)})))()}var C,w;function T(){return(T=e((()=>{n(),C={name:`folder`,size:24,node:[[`path`,{d:`M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z`,key:`1kt360`}]]},C.node,w=r(C)})))()}var E,D;function O(){return(O=e((()=>{n(),E={name:`pencil`,size:24,node:[[`path`,{d:`M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z`,key:`1a8usu`}],[`path`,{d:`m15 5 4 4`,key:`1mk7zo`}]]},E.node,D=r(E)})))()}var k,A;function j(){return(j=e((()=>{n(),k={name:`share-2`,size:24,node:[[`circle`,{cx:`18`,cy:`5`,r:`3`,key:`gq8acd`}],[`circle`,{cx:`6`,cy:`12`,r:`3`,key:`w7nqdw`}],[`circle`,{cx:`18`,cy:`19`,r:`3`,key:`1xt0gg`}],[`line`,{x1:`8.59`,x2:`15.42`,y1:`13.51`,y2:`17.49`,key:`47mynk`}],[`line`,{x1:`15.41`,x2:`8.59`,y1:`6.51`,y2:`10.49`,key:`1n3mei`}]]},k.node,A=r(k)})))()}function _e({widths:e,available:t,moreWidth:n,gap:r,minVisible:i,hasMenuOnly:a,isLastIconOnly:o}){let s=e.length;if(s===0)return 0;let ee=t=>e.slice(0,t).reduce((e,t)=>e+t,0)+Math.max(0,t-1)*r,te=n+r,c=a?t-te:t;if(c>0&&ee(s)<=c)return s;let l=a?c:c-te,u=0;for(;u<s&&ee(u+1)<=l;)u++;return u=Math.min(s,Math.max(u,i)),!a&&o&&s-u===1?s:u}function ve({label:e,message:t}){let n=(0,N.useRef)(null);return(0,P.jsxs)(P.Fragment,{children:[(0,P.jsx)(`span`,{ref:e=>{n.current=e?.closest(`[role="menuitem"]`)??null},children:e}),(0,P.jsx)(_,{anchorRef:n,content:t,placement:`end`})]})}function M({children:e,icon:t,actions:n,actionsVisibility:r=`always`,minNameWidth:i=40,minVisibleActions:a=0,moreLabel:o,className:s,actionsClassName:ee,...te}){let c=oe(),l=(0,N.useRef)(null),u=(0,N.useRef)(null),ne=(0,N.useRef)(null),d=(0,N.useRef)(null),f=(0,N.useRef)(ye),p=(0,N.useRef)(null),se=(0,N.useRef)(new Map),m=(n??[]).filter(e=>!!e),h=m.filter(e=>!e.isMenuOnly),le=m.filter(e=>e.isMenuOnly),g=h.length,_=le.length>0,ue=!!h[g-1]?.icon,de=JSON.stringify(h.map(e=>e.key)),[v,pe]=(0,N.useState)(g),y=h.slice(0,v),b=h.slice(v),[,he]=(0,N.useTransition)(),[x,S]=(0,N.useState)(new Set),[C,w]=(0,N.useState)(null),T=C&&m.find(e=>e.key===C.key);C&&!T?.confirm&&w(null),(0,N.useLayoutEffect)(()=>{let e=l.current;if(!e||g===0)return;let t=e=>{let t=d.current?.querySelector(`.uic-name-action-cell__icon-button`);f.current=t?.getBoundingClientRect().width||f.current;let n=se.current;d.current?.querySelectorAll(`[data-action-key]`).forEach(e=>{let{width:t}=e.getBoundingClientRect();t&&n.set(e.dataset.actionKey??``,t)});let r=u.current?be(getComputedStyle(u.current).columnGap):0,o=d.current?be(getComputedStyle(d.current).columnGap):0;pe(_e({widths:JSON.parse(de).map(e=>n.get(e)??f.current),available:e-(ne.current?.clientWidth??0)-r-i,moreWidth:f.current,gap:o,minVisible:a,hasMenuOnly:_,isLastIconOnly:ue}))};t(p.current??e.clientWidth);let n=0,r=new ResizeObserver(r=>{cancelAnimationFrame(n),n=requestAnimationFrame(()=>{p.current=r[0]?.contentRect.width??e.clientWidth,t(p.current)})});return r.observe(e),()=>{r.disconnect(),cancelAnimationFrame(n)}},[g,de,_,ue,i,a,v]);let E=e=>w(t=>t?.key===e?null:t),D=async(e,t=!1)=>{await null,S(t=>new Set(t).add(e.key));try{t&&e.onClick?.(),await new Promise((t,n)=>{(0,N.startTransition)(async()=>{try{await e.clickAction?.(),t()}catch(e){n(e)}})})}finally{let n=()=>S(t=>new Set([...t].filter(t=>t!==e.key)));t?n():(0,N.startTransition)(n)}},O=e=>e.confirm?.actionVariant??(e.tone===`danger`?`destructive`:`primary`),k=e=>{let{confirm:t,tone:n=`default`}=e,r=C?.key===e.key&&C.from===`button`,i=!!t&&(!e.isDisabled||r),a={label:e.label,tooltip:e.isDisabled&&e.disabledMessage||e.label,variant:`ghost`,size:`sm`,isDisabled:e.isDisabled,isLoading:e.isLoading||x.has(e.key)&&!r,className:L(e.isDisabled?`uic-name-action-cell__button--disabled`:n!=="default"&&`uic-name-action-cell__button--${n}`,!!e.icon&&`uic-name-action-cell__icon-button`),"data-testid":e[`data-testid`],"data-action-key":e.key,...i?void 0:{onClick:e.onClick&&(()=>e.onClick?.()),clickAction:e.clickAction&&(()=>D(e))}},o=e.icon?(0,P.jsx)(ae,{...a,icon:e.icon},e.key):(0,P.jsx)(re,{...a},e.key);return i?(0,P.jsx)(me,{label:e.label,title:t.title,description:t.description,actionLabel:t.actionLabel,actionVariant:O(e),isActionDisabled:t.isActionDisabled||e.isDisabled,cancelLabel:t.cancelLabel,onCancel:()=>t.onCancel?.(),onAction:()=>D(e,!0),isOpen:r,onOpenChange:t=>t?w({key:e.key,from:`button`}):E(e.key),children:o},e.key):o},A=e=>{let t=e.isLoading||x.has(e.key);return{id:e.key,label:e.isDisabled&&e.disabledMessage?(0,P.jsx)(ve,{label:e.label,message:e.disabledMessage}):e.label,variant:e.tone===`danger`?`destructive`:`default`,icon:t?(0,P.jsx)(ie,{size:`sm`}):e.icon?(0,P.jsx)(`span`,{className:L(`uic-name-action-cell__menu-icon`,e.tone===`info`&&`uic-name-action-cell__menu-icon--info`),children:e.icon}):void 0,isDisabled:e.isDisabled||t,onClick:()=>{e.confirm?w({key:e.key,from:`menu`}):(e.onClick?.(),e.clickAction&&he(()=>D(e)))}}},j=[...b.map(A),...b.length>0&&_?[{type:`divider`}]:[],...le.map(A)],M=o??c(`uic.NameActionCell.more`),F=T?.confirm&&(C?.from===`menu`||!y.includes(T))?{...T,confirm:T.confirm}:null;return(0,P.jsxs)(`div`,{...te,ref:l,className:L(`uic-name-action-cell`,r===`hover`&&`uic-name-action-cell--reveal`,s),children:[(0,P.jsxs)(`div`,{ref:u,className:`uic-name-action-cell__name`,children:[t?(0,P.jsx)(`span`,{ref:ne,className:`uic-name-action-cell__icon`,children:t}):null,e]}),m.length>0?(0,P.jsxs)(`div`,{...xe,ref:d,className:L(`uic-name-action-cell__actions`,ee),children:[y.map(k),j.length>0?(0,P.jsx)(fe,{items:j,hasChevron:!1,button:{variant:`ghost`,size:`sm`,isIconOnly:!0,icon:(0,P.jsx)(ge,{size:`1em`}),label:M,tooltip:M,isLoading:[...b,...le].some(e=>x.has(e.key)&&C?.key!==e.key),className:`uic-name-action-cell__icon-button`}}):null]}):null,F?(0,P.jsx)(`span`,{className:`uic-name-action-cell__modal`,...xe,children:(0,P.jsx)(ce,{isOpen:!0,onOpenChange:e=>{e||(F.confirm.onCancel?.(),E(F.key))},title:F.confirm.title,description:F.confirm.description??``,actionLabel:F.confirm.actionLabel??c(`uic.common.confirm`),actionVariant:O(F),isActionDisabled:F.confirm.isActionDisabled||F.isDisabled,isActionLoading:x.has(F.key),cancelLabel:F.confirm.cancelLabel,onAction:async()=>{try{await D(F,!0),E(F.key)}catch(e){Promise.reject(e)}}})}):null]})}var N,P,ye,be,F,I,xe,L;function Se(){return(Se=e((()=>{N=o(),ne(),v(),f(),d(),S(),p(),se(),pe(),g(),P=t(),ye=28,be=e=>Number.parseFloat(e)||0,F=()=>!0,I=e=>{e.isPropagationStopped=F},xe={onClick:I,onDoubleClick:I,onMouseDown:I,onPointerDown:I,onTouchStart:I,onKeyDown:e=>{(e.key===`Enter`||e.key===` `)&&I(e)}},L=(...e)=>e.filter(Boolean).join(` `),M.displayName=`NameActionCell`})))()}var R,Ce,z,we,B,V,Te,Ee,H,De,U,W,G,K,q,J,Y,X,Z,Q,$,Oe;function ke(){return(ke=e((()=>{i(),he(),ee(),T(),O(),j(),te(),ue(),l(),le(),Se(),R=t(),a(),{expect:Ce,fn:z,waitFor:we}=__STORYBOOK_MODULE_TEST__,B={key:`edit`,label:`Edit`,icon:(0,R.jsx)(D,{size:`1em`}),onClick:z()},V={key:`share`,label:`Share`,icon:(0,R.jsx)(A,{size:`1em`}),onClick:z()},Te={key:`duplicate`,label:`Duplicate`,icon:(0,R.jsx)(s,{size:`1em`}),onClick:z()},Ee={key:`deactivate`,label:`Deactivate`,icon:(0,R.jsx)(b,{size:`1em`}),tone:`danger`,confirm:{title:`Deactivate this project?`,description:`It can be activated again later.`,actionLabel:`Deactivate`},clickAction:z(()=>new Promise(e=>setTimeout(e,1500)))},H={key:`delete`,label:`Delete`,icon:(0,R.jsx)(c,{size:`1em`}),tone:`danger`,onClick:z()},De={title:`Components/NameActionCell`,component:M,args:{children:(0,R.jsx)(u,{maxLines:1,children:`Quarterly report`}),actions:[B,V,Te,H]},argTypes:{children:{control:!1},icon:{control:!1},actions:{control:!1},actionsVisibility:{control:`inline-radio`,options:[`always`,`hover`]}},parameters:{docs:{source:{type:`code`}}},decorators:[m(360)]},U={},W={args:{icon:(0,R.jsx)(w,{size:`1em`}),children:(0,R.jsx)(de,{href:`#report`,maxLines:1,children:`Quarterly report`})}},G={args:{actionsVisibility:`hover`}},K={args:{actions:[B,{...V,tone:`info`},H]}},q={args:{children:(0,R.jsx)(u,{maxLines:1,children:`Quarterly report for the whole organization`})},decorators:[m(144)]},J={args:{actions:[{...B,tone:`info`},{...V,isDisabled:!0,disabledMessage:`Only the owner can share`},H,{...Te,isMenuOnly:!0}]},parameters:h(`240px`),decorators:[m(72)],play:async({canvas:e,userEvent:t})=>{await t.click(e.getByRole(`button`,{name:`More actions`}))}},Y={args:{actions:[B,V,{...H,isMenuOnly:!0}]}},X={args:{actions:[B,{...V,isDisabled:!0,disabledMessage:`Only the owner can share`}]}},Z={args:{actions:[B,Ee]},parameters:h(`240px`),play:async({canvas:e,userEvent:t})=>{await t.click(e.getByRole(`button`,{name:`Deactivate`}))}},Q={args:{actions:[B,{...Ee,isMenuOnly:!0}]},parameters:h(`320px`),play:async({canvas:e,userEvent:t})=>{e.getByRole(`button`,{name:`More actions`}).focus(),await t.keyboard(`{Enter}`),await we(()=>Ce(e.getByRole(`menuitem`,{name:`Deactivate`})).toHaveFocus()),await t.keyboard(`{Enter}`)}},$={args:{actions:[{...B,onClick:void 0,clickAction:z(()=>new Promise(e=>setTimeout(e,1500)))},H]}},Oe=[`Default`,`WithIconAndLink`,`RevealOnHover`,`Tones`,`Folded`,`FoldedMenuOpen`,`MenuOnlyAction`,`DisabledAction`,`Confirm`,`ConfirmFromMenu`,`PendingAction`],U.parameters={...U.parameters,docs:{...U.parameters?.docs,source:{originalSource:`{}`,...U.parameters?.docs?.source}}},W.parameters={...W.parameters,docs:{...W.parameters?.docs,source:{originalSource:`{
+  args: {
+    icon: <Folder size="1em" />,
+    children: (
+      <Link href="#report" maxLines={1}>
+        Quarterly report
+      </Link>
+    ),
+  },
+}`,...W.parameters?.docs?.source}}},G.parameters={...G.parameters,docs:{...G.parameters?.docs,source:{originalSource:`{
+  args: { actionsVisibility: "hover" },
+}`,...G.parameters?.docs?.source},description:{story:`The actions take their width at rest, and show on hover or keyboard focus.`,...G.parameters?.docs?.description}}},K.parameters={...K.parameters,docs:{...K.parameters?.docs,source:{originalSource:`{
+  args: { actions: [edit, { ...share, tone: "info" }, remove] },
+}`,...K.parameters?.docs?.source}}},q.parameters={...q.parameters,docs:{...q.parameters?.docs,source:{originalSource:`{
+  args: {
+    children: <Text maxLines={1}>Quarterly report for the whole organization</Text>,
+  },
+  decorators: [withMaxWidth(144)],
+}`,...q.parameters?.docs?.source},description:{story:`Two buttons fit beside the name; the rest are in the menu.`,...q.parameters?.docs?.description}}},J.parameters={...J.parameters,docs:{...J.parameters?.docs,source:{originalSource:`{
+  args: {
+    actions: [
+      { ...edit, tone: "info" },
+      { ...share, isDisabled: true, disabledMessage: "Only the owner can share" },
+      remove,
+      { ...duplicate, isMenuOnly: true },
+    ],
+  },
+  parameters: overlayDocs("240px"),
+  decorators: [withMaxWidth(72)],
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole("button", { name: "More actions" }));
+  },
+}`,...J.parameters?.docs?.source}}},Y.parameters={...Y.parameters,docs:{...Y.parameters?.docs,source:{originalSource:`{
+  args: { actions: [edit, share, { ...remove, isMenuOnly: true }] },
+}`,...Y.parameters?.docs?.source}}},X.parameters={...X.parameters,docs:{...X.parameters?.docs,source:{originalSource:`{
+  args: {
+    actions: [
+      edit,
+      { ...share, isDisabled: true, disabledMessage: "Only the owner can share" },
+    ],
+  },
+}`,...X.parameters?.docs?.source}}},Z.parameters={...Z.parameters,docs:{...Z.parameters?.docs,source:{originalSource:`{
+  args: { actions: [edit, deactivate] },
+  parameters: overlayDocs("240px"),
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole("button", { name: "Deactivate" }));
+  },
+}`,...Z.parameters?.docs?.source},description:{story:"For an action that can be undone. One that cannot opens a `DeleteConfirmModal`.",...Z.parameters?.docs?.description}}},Q.parameters={...Q.parameters,docs:{...Q.parameters?.docs,source:{originalSource:`{
+  args: { actions: [edit, { ...deactivate, isMenuOnly: true }] },
+  parameters: overlayDocs("320px"),
+  play: async ({ canvas, userEvent }) => {
+    // By keyboard: the menu ignores a click this soon after the one that opened it.
+    canvas.getByRole("button", { name: "More actions" }).focus();
+    await userEvent.keyboard("{Enter}");
+    await waitFor(() =>
+      expect(canvas.getByRole("menuitem", { name: "Deactivate" })).toHaveFocus(),
+    );
+    await userEvent.keyboard("{Enter}");
+  },
+}`,...Q.parameters?.docs?.source},description:{story:`The same question, asked from the menu.`,...Q.parameters?.docs?.description}}},$.parameters={...$.parameters,docs:{...$.parameters?.docs,source:{originalSource:`{
+  args: {
+    actions: [
+      {
+        ...edit,
+        onClick: undefined,
+        clickAction: fn(
+          () => new Promise<void>((resolve) => setTimeout(resolve, 1500)),
+        ),
+      },
+      remove,
+    ],
+  },
+}`,...$.parameters?.docs?.source},description:{story:"`clickAction` keeps the button pending until its promise settles.",...$.parameters?.docs?.description}}}})))()}ke();export{Z as Confirm,Q as ConfirmFromMenu,U as Default,X as DisabledAction,q as Folded,J as FoldedMenuOpen,Y as MenuOnlyAction,$ as PendingAction,G as RevealOnHover,K as Tones,W as WithIconAndLink,Oe as __namedExportsOrder,De as default};
