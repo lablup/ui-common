@@ -85,7 +85,7 @@
                 }
               ]
             },
-            "description": "`hover` shows the actions while the pointer or keyboard focus is in the\ncell; their width is reserved either way.",
+            "description": "`hover` shows the actions while the pointer or keyboard focus is in the\ncell; their width is reserved either way. A touch screen always shows them.",
             "defaultValue": {
               "value": "\"always\""
             },
@@ -233,7 +233,7 @@
         },
         "actionsVisibility": {
           "name": "actionsVisibility",
-          "description": "`hover` shows the actions while the pointer or keyboard focus is in the\ncell; their width is reserved either way.",
+          "description": "`hover` shows the actions while the pointer or keyboard focus is in the\ncell; their width is reserved either way. A touch screen always shows them.",
           "type": {
             "required": false,
             "raw": "\"always\" | \"hover\"",
