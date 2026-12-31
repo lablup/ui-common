@@ -182,6 +182,10 @@ function DisabledRowLabel({ label, message }: { label: string; message: string }
   );
 }
 
+/** What a button's width depends on: a text button's changes with its label. */
+const widthKey = ({ key, icon, label }: NameAction) =>
+  JSON.stringify(icon ? [key] : [key, label]);
+
 const cx = (...names: Array<string | false | undefined>) =>
   names.filter(Boolean).join(" ");
 
@@ -206,7 +210,7 @@ export function NameActionCell({
   // As the observer reports it. `clientWidth` rounds and counts padding, and two
   // measures that disagree about what fits would fold and unfold for ever.
   const cellWidthRef = useRef<number | null>(null);
-  // By action key, kept while the action is folded away.
+  // By `widthKey`, kept while the action is folded away.
   const buttonWidthsRef = useRef(new Map<string, number>());
 
   const list = (actions ?? []).filter((action): action is NameAction => !!action);
@@ -215,7 +219,8 @@ export function NameActionCell({
   const foldableCount = foldable.length;
   const hasMenuOnly = menuOnly.length > 0;
   const isLastIconOnly = !!foldable[foldableCount - 1]?.icon;
-  const foldableKeys = JSON.stringify(foldable.map((action) => action.key));
+  const foldableKeys = JSON.stringify(foldable.map(widthKey));
+  const hasIcon = !!icon;
 
   const [shownCount, setShownCount] = useState(foldableCount);
   const buttons = foldable.slice(0, shownCount);
@@ -245,10 +250,10 @@ export function NameActionCell({
         iconButton?.getBoundingClientRect().width || iconButtonWidthRef.current;
       const widths = buttonWidthsRef.current;
       actionsRef.current
-        ?.querySelectorAll<HTMLElement>("[data-action-key]")
+        ?.querySelectorAll<HTMLElement>("[data-width-key]")
         .forEach((button) => {
           const { width } = button.getBoundingClientRect();
-          if (width) widths.set(button.dataset.actionKey ?? "", width);
+          if (width) widths.set(button.dataset.widthKey ?? "", width);
         });
       const cellGap = px(getComputedStyle(cell).columnGap);
       const nameGap = nameRef.current
@@ -295,6 +300,7 @@ export function NameActionCell({
   }, [
     foldableCount,
     foldableKeys,
+    hasIcon,
     hasMenuOnly,
     isLastIconOnly,
     minNameWidth,
@@ -361,7 +367,7 @@ export function NameActionCell({
         !!action.icon && "uic-name-action-cell__icon-button",
       ),
       "data-testid": action["data-testid"],
-      "data-action-key": action.key,
+      "data-width-key": widthKey(action),
       ...(asks
         ? undefined
         : {
@@ -379,7 +385,7 @@ export function NameActionCell({
     return (
       <ConfirmPopover
         key={action.key}
-        label={action.label}
+        label={typeof confirm.title === "string" ? confirm.title : action.label}
         title={confirm.title}
         description={confirm.description}
         actionLabel={confirm.actionLabel}

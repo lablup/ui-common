@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { act, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
@@ -392,6 +392,14 @@ describe("NameActionCell confirm", () => {
     await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
   });
 
+  it("names the popover by its question", async () => {
+    render(<NameActionCell actions={[asking()]}>report</NameActionCell>);
+    await userEvent.click(button("Remove"));
+    expect(
+      screen.getByRole("dialog", { name: "Remove the member?" }),
+    ).toBeInTheDocument();
+  });
+
   it("asks from the menu in an alert dialog, with the catalog's labels", async () => {
     const onClick = vi.fn();
     const onCancel = vi.fn();
@@ -732,7 +740,7 @@ it("folds text buttons by their own width", () => {
   vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockImplementation(function (
     this: HTMLElement,
   ) {
-    return { width: this.matches("[data-action-key]") ? 85 : 0 } as DOMRect;
+    return { width: this.matches("[data-width-key]") ? 85 : 0 } as DOMRect;
   });
   cellWidth = 200;
   render(
@@ -747,4 +755,41 @@ it("folds text buttons by their own width", () => {
   );
   expect(button("Deactivate")).toBeInTheDocument();
   expect(screen.queryByRole("button", { name: "Duplicate" })).toBeNull();
+});
+
+it("fits again when a label or the cell's icon changes, with no resize", () => {
+  vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockImplementation(function (
+    this: HTMLElement,
+  ) {
+    const width = this.matches("[data-width-key]") ? this.textContent.length * 10 : 0;
+    return { width } as DOMRect;
+  });
+  vi.spyOn(HTMLElement.prototype, "clientWidth", "get").mockImplementation(function (
+    this: HTMLElement,
+  ) {
+    return this.matches(".uic-name-action-cell__icon") ? 20 : 150;
+  });
+  const cell = (label: string, icon?: ReactNode) => (
+    <NameActionCell
+      icon={icon}
+      actions={[
+        { key: "state", label },
+        { key: "copy", label: "Copy" },
+      ]}
+    >
+      report
+    </NameActionCell>
+  );
+  const folds = () => screen.queryByRole("button", { name: "More actions" }) !== null;
+  // 40 for the name leaves 110 for the buttons.
+  const { rerender } = render(cell("Stop"));
+  expect(folds()).toBe(false);
+  rerender(cell("Deactivate"));
+  expect(folds()).toBe(true);
+  rerender(cell("Stop"));
+  expect(folds()).toBe(false);
+  rerender(cell("Resume"));
+  expect(folds()).toBe(false);
+  rerender(cell("Resume", <i />));
+  expect(folds()).toBe(true);
 });
