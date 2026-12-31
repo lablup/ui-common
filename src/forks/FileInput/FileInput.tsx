@@ -1,7 +1,7 @@
 // Copyright (c) Meta Platforms, Inc. and affiliates.
 // Modifications copyright (c) Lablup Inc.
 //
-// Forked from @astryxdesign/core 0.7.26, src/FileInput/FileInput.tsx
+// Forked from @astryxdesign/core 0.7.36, src/FileInput/FileInput.tsx
 // (MIT; see NOTICE). Provenance and the drift guard: src/forks/provenance.json.
 
 "use client";
@@ -23,7 +23,7 @@
  * Everything else is upstream's, line for line. Two things differ in form
  * only: the style namespaces are Astryx's compiled output
  * (src/forks/compiled.ts), with the class strings its compiler folded in
- * place; `useFieldInputStyling`, `useResolvedRequired` and
+ * place; `useFieldInputStyling`, `useResolvedRequired`, `fieldFrameProps` and
  * `useListFormatter`, which Astryx does not export, are inlined;
  * `useBusyAnnouncement` is ../useBusyAnnouncement.ts, reduced to the public
  * `useAnnounce` route; strings come from the public `useTranslator`; and
@@ -57,6 +57,7 @@ import { VisuallyHidden } from "@astryxdesign/core/VisuallyHidden";
 import { useAnnounce } from "@astryxdesign/core/hooks";
 import { useInputStatusIcon } from "@astryxdesign/core/hooks";
 import { useClickableContainer } from "@astryxdesign/core/hooks";
+import { useSize } from "@astryxdesign/core/SizeContext";
 import { useTooltip } from "@astryxdesign/core/Tooltip";
 
 export type {
@@ -82,7 +83,7 @@ import { compiledStyles } from "../compiled";
 import * as compiled from "./FileInput.styles";
 import { useBusyAnnouncement } from "../useBusyAnnouncement";
 
-// @astryxdesign/core 0.7.26 src/i18n/useListFormatter.ts, which core does not
+// @astryxdesign/core 0.7.36 src/i18n/useListFormatter.ts, which core does not
 // export: joins items as a narrow conjunction in the active locale.
 function useListFormatter(): (items: ReadonlyArray<string>) => string {
   const ctx = use(InternationalizationContext);
@@ -95,7 +96,7 @@ function useListFormatter(): (items: ReadonlyArray<string>) => string {
   }, [ctx.locale]);
 }
 
-// @astryxdesign/core 0.7.26 src/hooks/useResolvedRequired.ts, which core does
+// @astryxdesign/core 0.7.36 src/hooks/useResolvedRequired.ts, which core does
 // not export: a field under `FormLayout defaultOptionality="required"` is
 // required unless it opts out.
 function useResolvedRequired({
@@ -178,6 +179,15 @@ function validateFiles(
 // styles into class strings at their call sites; those are `folded` below.
 const styles = compiledStyles(compiled.styles);
 
+const compactSizeStyles = compiledStyles(compiled.compactSizeStyles);
+
+export type FileInputSize = "sm" | "md" | "lg";
+
+// @astryxdesign/core 0.7.36 src/privateAttributes/fieldFrame.stylex.ts, which
+// core does not export: core's touch press check gives a tap on a marked box
+// to the box's own click.
+const fieldFrameProps = { "data-astryx-field-frame": "" };
+
 const statusBorderStyles = compiledStyles(compiled.statusBorderStyles);
 
 // The class strings dist/FileInput/FileInput.js carries where its compiler
@@ -208,7 +218,7 @@ const folded = {
   },
 };
 
-// @astryxdesign/core 0.7.26 src/Field/fieldParts.ts, which core does not
+// @astryxdesign/core 0.7.36 src/Field/fieldParts.ts, which core does not
 // export: drops root styling a Field-composed input does not accept, and
 // styles the Field box only where one renders.
 const ROOT_STYLING_MESSAGE =
@@ -399,6 +409,17 @@ export interface FileInputProps extends Omit<
    */
   statusVariant?: FieldStatusPlacement;
   /**
+   * The size of the input.
+   * - 'sm': Small size
+   * - 'md': Default size
+   * - 'lg': Large size
+   *
+   * Applies to input mode, where the row height matches same-size
+   * single-line inputs. Dropzone mode keeps its own geometry.
+   * @default the surrounding SizeProvider size, else 'md'
+   */
+  size?: FileInputSize;
+  /**
    * Description text displayed below the label.
    */
   description?: string;
@@ -458,6 +479,7 @@ export function FileInput({
   description,
   placeholder,
   mode = "input",
+  size: sizeProp,
   isOptional = false,
   labelTooltip,
   width,
@@ -478,6 +500,7 @@ export function FileInput({
   });
   // ui-common fix: describe, mark and focus the trigger, not the hidden input.
   const { control: controlProps, input: rest } = splitControlProps(allRest);
+  const size = useSize(sizeProp, "md");
   const {
     "aria-describedby": ariaDescribedByProp,
     "aria-invalid": ariaInvalidProp,
@@ -904,11 +927,17 @@ export function FileInput({
         }}
         onClick={!isSelectionDisabled ? onContainerClick : undefined}
         onMouseUp={!isSelectionDisabled ? onContainerMouseUp : undefined}
+        {...fieldFrameProps}
         {...dragDropProps}
         {...mergeProps(
-          themeProps("file-input", { mode, status: status?.type ?? null }),
+          themeProps("file-input", {
+            mode,
+            size,
+            status: status?.type ?? null,
+          }),
           stylex.props(
             isDropzone ? styles.dropzone : styles.compact,
+            !isDropzone && compactSizeStyles[size],
             isDropzone && !isSelectionDisabled && styles.dropzoneHover,
             isDropzone && !isSelectionDisabled && isDragOver && styles.dropzoneActive,
             isDropzone && isDisabled && styles.dropzoneDisabled,

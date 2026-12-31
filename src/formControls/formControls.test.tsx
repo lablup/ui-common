@@ -13,6 +13,7 @@ import {
   within,
 } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { InternationalizationProvider } from "@astryxdesign/core/i18n";
 import { cloneElement, useState, type ComponentProps, type ReactElement } from "react";
 import { beforeEach, describe, expect, expectTypeOf, it, vi } from "vitest";
 
@@ -369,6 +370,28 @@ describe("form-control parts", () => {
     ).toBeInTheDocument();
   });
 
+  it("report null from a clearable RadioList, and show the group empty", async () => {
+    const onFinish = vi.fn();
+    render(
+      <Form initialValues={{ role: "a" }} onFinish={onFinish}>
+        <Form.Item name="role" label="Role">
+          <RadioList isClearable>
+            <RadioListItem value="a" label="Alpha" />
+          </RadioList>
+        </Form.Item>
+        <button type="submit">Save</button>
+      </Form>,
+    );
+    const radio = screen.getByRole("radio", { name: "Alpha" });
+    expect(radio).toBeChecked();
+    await userEvent.click(radio);
+    expect(radio).not.toBeChecked();
+    await userEvent.click(screen.getByRole("button", { name: "Save" }));
+    await waitFor(() =>
+      expect(onFinish).toHaveBeenCalledExactlyOnceWith({ role: null }),
+    );
+  });
+
   it("name NumberInput's steppers after the item's label", () => {
     renderItem(<NumberInput hasNumberSteppers />);
     expect(
@@ -715,6 +738,119 @@ describe("what a host app's adapter used to add", () => {
     await userEvent.type(screen.getByRole("spinbutton", { name: "Replicas" }), "2.6");
     await userEvent.tab();
     expect(onChange).toHaveBeenLastCalledWith(3);
+  });
+
+  it("run changeAction once for the rounded number", async () => {
+    const changeAction = vi.fn();
+    render(
+      <NumberInput
+        aria-label="Replicas"
+        isIntegerOnly
+        defaultValue={1}
+        changeAction={changeAction}
+      />,
+    );
+    await userEvent.tripleClick(screen.getByRole("spinbutton", { name: "Replicas" }));
+    await userEvent.keyboard("2.6");
+    changeAction.mockClear();
+    await userEvent.tab();
+    expect(changeAction.mock.calls).toEqual([[3]]);
+  });
+
+  it.each([
+    ["changes the value", { defaultValue: 1 }],
+    ["leaves the value as it is", { defaultValue: 3 }],
+    ["fills an empty field", {}],
+  ])("show the rounded number, with no error, when it %s", async (_, props) => {
+    render(<NumberInput aria-label="Replicas" isIntegerOnly {...props} />);
+    const input = screen.getByRole("spinbutton", { name: "Replicas" });
+    for (const leave of ["{Tab}", "{Enter}"]) {
+      await userEvent.tripleClick(input);
+      await userEvent.keyboard(`2.6${leave}`);
+      expect(input).toHaveValue("3");
+      expect(input).not.toHaveAttribute("aria-invalid", "true");
+    }
+  });
+
+  it("show the rounded number while its changeAction runs", async () => {
+    let finish = () => {};
+    // Only the rounded number's action stays open; the typing's end at once.
+    const changeAction = vi.fn((next: number | null) =>
+      next === 3 ? new Promise<void>((done) => (finish = done)) : undefined,
+    );
+    render(
+      <NumberInput
+        aria-label="Replicas"
+        isIntegerOnly
+        value={1}
+        changeAction={changeAction}
+      />,
+    );
+    const input = screen.getByRole("spinbutton", { name: "Replicas" });
+    await userEvent.tripleClick(input);
+    await userEvent.keyboard("2.6{Tab}");
+    expect(input).toHaveValue("3");
+    expect(input).toHaveAttribute("aria-busy", "true");
+    await userEvent.tripleClick(input);
+    await userEvent.keyboard("3.2{Tab}");
+    expect(changeAction.mock.calls.filter(([next]) => next === 3)).toHaveLength(1);
+    // The caller kept `value`, so the field goes back to it.
+    await act(async () => finish());
+    expect(input).toHaveValue("1");
+  });
+
+  it("round only a decimal the user typed, in range and in the locale", async () => {
+    const onChange = vi.fn();
+    const field = () => screen.getByRole("spinbutton", { name: "Replicas" });
+    const type = async (text: string) => {
+      await userEvent.tripleClick(field());
+      await userEvent.keyboard(text);
+      onChange.mockClear();
+      await userEvent.tab();
+    };
+    const base = { "aria-label": "Replicas", isIntegerOnly: true, onChange };
+
+    // A stored fraction in a field nobody typed in.
+    const { rerender } = render(<NumberInput {...base} value={2.5} isReadOnly />);
+    await userEvent.click(field());
+    await userEvent.tab();
+    expect(onChange).not.toHaveBeenCalled();
+
+    // No integer fits.
+    rerender(<NumberInput {...base} key="range" min={1} max={0} />);
+    await type("2.6");
+    expect(onChange).not.toHaveBeenCalled();
+
+    rerender(
+      <InternationalizationProvider locale="de-DE">
+        <NumberInput {...base} />
+      </InternationalizationProvider>,
+    );
+    await type("2,6");
+    expect(onChange.mock.calls).toEqual([[3]]);
+    await type("1.234");
+    expect(onChange.mock.calls).toEqual([[1234]]);
+  });
+
+  it("focus the first RadioList option that is not disabled", () => {
+    const form: { current?: FormInstance } = {};
+    function Harness() {
+      const [instance] = Form.useForm();
+      form.current = instance;
+      return (
+        <Form form={instance}>
+          <Form.Item label="Plan" name="plan">
+            <RadioList>
+              <RadioListItem label="Free" value="free" isDisabled />
+              <RadioListItem label="Team" value="team" />
+            </RadioList>
+          </Form.Item>
+        </Form>
+      );
+    }
+    render(<Harness />);
+    act(() => form.current?.focusField("plan"));
+    expect(screen.getByRole("radio", { name: "Team" })).toHaveFocus();
   });
 });
 

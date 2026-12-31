@@ -10,8 +10,8 @@
  * - Each Astryx layer-order statement gains `ui-common`; an entry stylesheet
  *   and an `index.html` that declare none get one (../codemods/adopt/layers.mjs).
  * - Each package that used Astryx gets ui-common in its package.json
- *   (../codemods/adopt/package-json.mjs); a pnpm project declines the Astryx
- *   and esbuild postinstalls in `allowBuilds`, and `/lab` brings the lab
+ *   (../codemods/adopt/package-json.mjs); a pnpm project declines the
+ *   Astryx and esbuild postinstalls in `allowBuilds`, and `/lab` brings the lab
  *   override.
  * - The report lists what needs a person (../codemods/adopt/scan.mjs).
  *

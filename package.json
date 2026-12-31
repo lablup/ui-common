@@ -237,6 +237,10 @@
       "types": "./dist/astryx/CodeBlock.d.ts",
       "import": "./dist/astryx/CodeBlock.js"
     },
+    "./CodeDiff": {
+      "types": "./dist/astryx/CodeDiff.d.ts",
+      "import": "./dist/astryx/CodeDiff.js"
+    },
     "./Collapsible": {
       "types": "./dist/astryx/Collapsible.d.ts",
       "import": "./dist/astryx/Collapsible.js"
@@ -617,6 +621,10 @@
       "types": "./dist/astryx/internal/reorderHandle.stylex.d.ts",
       "import": "./dist/astryx/internal/reorderHandle.stylex.js"
     },
+    "./internal/scrollbarPresentation.stylex": {
+      "types": "./dist/astryx/internal/scrollbarPresentation.stylex.d.ts",
+      "import": "./dist/astryx/internal/scrollbarPresentation.stylex.js"
+    },
     "./internal/touchHitArea.stylex": {
       "types": "./dist/astryx/internal/touchHitArea.stylex.d.ts",
       "import": "./dist/astryx/internal/touchHitArea.stylex.js"
@@ -797,8 +805,8 @@
     "verify": "pnpm run typecheck && pnpm run lint && pnpm run format:check && pnpm run check:boundary && pnpm run theme:check && pnpm run test && pnpm run build && pnpm run check:pack && pnpm run check:integration"
   },
   "dependencies": {
-    "@astryxdesign/core": "0.7.26",
-    "@astryxdesign/theme-neutral": "0.7.26",
+    "@astryxdesign/core": "0.7.36",
+    "@astryxdesign/theme-neutral": "0.7.36",
     "@dnd-kit/core": "6.3.1",
     "@dnd-kit/modifiers": "9.0.0",
     "@dnd-kit/sortable": "10.0.0",
@@ -808,7 +816,7 @@
   },
   "peerDependencies": {
     "@astryxdesign/cli": ">=0.6.7",
-    "@astryxdesign/lab": "0.7.26-canary.g7dfb1fb",
+    "@astryxdesign/lab": "0.7.36-canary.g0be4555",
     "@stylexjs/stylex": "^0.19.0",
     "react": "^19.2.0",
     "react-dom": "^19.2.0"
@@ -822,8 +830,8 @@
     }
   },
   "devDependencies": {
-    "@astryxdesign/cli": "0.7.26",
-    "@astryxdesign/lab": "0.7.26-canary.g7dfb1fb",
+    "@astryxdesign/cli": "0.7.36",
+    "@astryxdesign/lab": "0.7.36-canary.g0be4555",
     "@eslint/js": "^10.0.1",
     "@storybook/addon-docs": "11.0.5",
     "@storybook/addon-vitest": "11.0.5",

@@ -22,6 +22,36 @@ const OPTIONS = [
 ];
 
 describe("Selector onOpenChange", () => {
+  it("follows a renderTrigger that swaps its element", async () => {
+    const user = userEvent.setup();
+    const onOpenChange = vi.fn();
+    const renderSort = (hasValue: boolean) => (
+      <Selector
+        aria-label="Sort"
+        options={OPTIONS}
+        onOpenChange={onOpenChange}
+        renderTrigger={(props) =>
+          hasValue ? (
+            <button key="token" {...props}>
+              Token
+            </button>
+          ) : (
+            <button key="add" {...props}>
+              Add
+            </button>
+          )
+        }
+      />
+    );
+    const { rerender } = render(renderSort(false));
+    rerender(renderSort(true));
+    await user.click(screen.getByText("Token"));
+    await waitFor(() => expect(onOpenChange).toHaveBeenLastCalledWith(true));
+    await user.keyboard("{Escape}");
+    await waitFor(() => expect(onOpenChange).toHaveBeenLastCalledWith(false));
+    expect(onOpenChange).toHaveBeenCalledTimes(2);
+  });
+
   it("is called when the trigger opens and closes the panel", async () => {
     const user = userEvent.setup();
     const onOpenChange = vi.fn();

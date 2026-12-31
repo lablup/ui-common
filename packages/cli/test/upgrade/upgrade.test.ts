@@ -67,7 +67,7 @@ function copyFixture(name: string) {
 
 const quiet = { log: () => {}, warn: () => {} };
 
-/** The block the fixture/ consumer carries, as a pnpm 11 project needs it. */
+/** The block a pnpm 11 project gets, one that still holds an old Astryx too. */
 const ALLOW_BUILDS = `allowBuilds:\n  "@astryxdesign/core": false\n  "@astryxdesign/cli": false\n  "esbuild": false`;
 
 const cases = readdirSync(FIXTURES).filter((name) =>
@@ -206,7 +206,7 @@ describe("ui-common upgrade fixtures", () => {
   });
 
   describe("pnpm allowBuilds", () => {
-    it("matches the block the repository's fixture/ consumer carries", () => {
+    it("covers what the repository's fixture/ consumer carries, plus old Astryx", () => {
       const fixture = readFileSync(
         join(here, "../../../../fixture/pnpm-workspace.yaml"),
         "utf8",
@@ -219,10 +219,12 @@ describe("ui-common upgrade fixtures", () => {
       const keys = [
         ...(block ?? "").matchAll(/^[ \t]+"?([@\w/.-]+)"?:[ \t]*false/gm),
       ].map((m) => m[1]);
-      expect(keys).toEqual(DECLINED_BUILDS);
-      expect(ALLOW_BUILDS).toBe(
-        `allowBuilds:\n${keys.map((k) => `  "${k}": false`).join("\n")}`,
-      );
+      // The fixture is on the pinned Astryx, whose packages have no postinstall.
+      expect(DECLINED_BUILDS).toEqual([
+        "@astryxdesign/core",
+        "@astryxdesign/cli",
+        ...keys,
+      ]);
     });
 
     it("declines the Astryx and esbuild postinstalls in a pnpm project", async () => {

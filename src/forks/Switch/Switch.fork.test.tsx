@@ -11,6 +11,7 @@ import userEvent from "@testing-library/user-event";
 import { Switch as UpstreamSwitch } from "@astryxdesign/core/Switch";
 
 import { Form } from "../../components/Form";
+import { Switch as FormSwitch } from "../../formControls/Switch";
 import { comparableMarkup } from "../../test/forkParity";
 import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
@@ -75,6 +76,33 @@ describe("Switch fork: a passed id", () => {
     expect(control).toHaveAttribute("id", "flag");
     await userEvent.click(screen.getByText("Flag"));
     expect(control).toBeChecked();
+  });
+});
+
+describe("Switch fork: Form.Item's required state", () => {
+  it("is announced on the native checkbox, not on the field around it", () => {
+    const { container } = render(
+      <Form>
+        <Form.Item label="Accept" name="accept" required>
+          <FormSwitch />
+        </Form.Item>
+      </Form>,
+    );
+    expect(screen.getByRole("switch")).toHaveAttribute("aria-required", "true");
+    expect(container.querySelectorAll("[aria-required]")).toHaveLength(1);
+  });
+
+  // When this fails, Astryx keeps a caller's aria-required too.
+  it("still differs from Astryx's, which drops a caller's aria-required", () => {
+    render(
+      <UpstreamSwitch
+        label="Notifications"
+        value={false}
+        onChange={() => {}}
+        aria-required
+      />,
+    );
+    expect(screen.getByRole("switch")).not.toHaveAttribute("aria-required");
   });
 });
 

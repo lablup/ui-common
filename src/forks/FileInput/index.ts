@@ -5,4 +5,9 @@
  * src/formControls/FileInput, which renders this.
  */
 export { FileInput } from "./FileInput";
-export type { FileInputProps, FileInputStatus, FileInputStatusType } from "./FileInput";
+export type {
+  FileInputProps,
+  FileInputSize,
+  FileInputStatus,
+  FileInputStatusType,
+} from "./FileInput";

@@ -207,5 +207,25 @@
     "name": "internal/module-loader",
     "replacedBy": null,
     "reason": "Astryx's internal entry for its own packages (lab imports it), outside Astryx's public API and compatibility promise; consumers never import it."
+  },
+  {
+    "name": "internal/component-translator",
+    "replacedBy": null,
+    "reason": "Astryx's internal entry for its own packages (Astryx reserves it for core, lab and charts), outside Astryx's public API and compatibility promise; consumers never import it."
+  },
+  {
+    "name": "internal/outside-press",
+    "replacedBy": null,
+    "reason": "Astryx's internal entry for its own packages (Astryx reserves it for core, lab and charts), outside Astryx's public API and compatibility promise; consumers never import it."
+  },
+  {
+    "name": "internal/characters",
+    "replacedBy": null,
+    "reason": "Astryx's internal entry for its own packages (Astryx reserves it for core, lab and charts), outside Astryx's public API and compatibility promise; consumers never import it."
+  },
+  {
+    "name": "internal/text-direction",
+    "replacedBy": null,
+    "reason": "Astryx's internal entry for its own packages (Astryx reserves it for core, lab and charts), outside Astryx's public API and compatibility promise; consumers never import it."
   }
 ]

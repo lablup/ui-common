@@ -6,6 +6,7 @@
 import { describe, expect, it, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { StatusDot } from "@astryxdesign/core/StatusDot";
 import { ComplexSelector as UpstreamComplexSelector } from "@astryxdesign/core/ComplexSelector";
 
 import { comparableMarkup } from "../../test/forkParity";
@@ -103,6 +104,11 @@ describe("ComplexSelector fork: parity with Astryx", () => {
       { status: { type: "error", message: "Pick one" }, description: "Help" },
     ],
     ["a start icon, required", { startIcon: "search", isRequired: true }],
+    // The dot is a focus stop of its own, except inside a button.
+    [
+      "a status dot with a tooltip",
+      { triggerLabel: <StatusDot variant="success" label="Up" tooltip="Running" /> },
+    ],
   ];
 
   it.each(cases)("renders Astryx's markup with %s", (_, props) => {
@@ -127,6 +133,15 @@ describe("ComplexSelector fork: parity with Astryx", () => {
       </UpstreamComplexSelector>,
     );
     expect(comparableMarkup(fork.container)).toBe(comparableMarkup(upstream.container));
+  });
+
+  it("keeps the trigger one focus stop around a status dot with a tooltip", () => {
+    renderSelector({
+      triggerLabel: <StatusDot variant="success" label="Up" tooltip="Running" />,
+    });
+    const trigger = screen.getByRole("img", { name: "Up" }).closest("button");
+    expect(trigger).not.toBeNull();
+    expect(trigger!.querySelector("[tabindex]")).toBeNull();
   });
 
   // When this fails, Astryx has shipped the fix: delete the fork and its

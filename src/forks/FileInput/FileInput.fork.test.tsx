@@ -144,6 +144,8 @@ describe("FileInput fork: parity with Astryx", () => {
     ],
     ["a hidden label, required", { isLabelHidden: true, isRequired: true }],
     ["busy", { isLoading: true }],
+    ["small", { size: "sm" }],
+    ["large", { size: "lg" }],
   ];
 
   it.each(cases)("renders Astryx's markup with %s", (_, props) => {
