@@ -8,7 +8,7 @@
  * number, and with `isIntegerOnly` a typed decimal is rounded on blur instead
  * of being dropped.
  */
-import type { FocusEvent } from "react";
+import { useTransition, type FocusEvent } from "react";
 import {
   NumberInput as AstryxNumberInput,
   type NumberInputProps as AstryxNumberInputProps,
@@ -78,15 +78,25 @@ export function NumberInput({
     undefined,
   );
   const numericValue = toNumber(mergedValue);
+  const [, startTransition] = useTransition();
   // Astryx reverts a decimal typed into an integer field; antd rounds it.
-  // The text is still in the input when the blur reaches us.
+  // The text is still in the input when the blur reaches us. Astryx runs
+  // neither handler for a value it reverts, so changeAction runs here too.
   const handleBlur = (event: FocusEvent<HTMLInputElement>) => {
     const typed = event.target.value.trim() === "" ? NaN : Number(event.target.value);
     if (rest.isIntegerOnly && Number.isFinite(typed) && !Number.isInteger(typed)) {
       let rounded = Math.round(typed);
       if (rest.min != null && rounded < rest.min) rounded = Math.ceil(rest.min);
       if (rest.max != null && rounded > rest.max) rounded = Math.floor(rest.max);
-      if (rounded !== numericValue) handleChange(rounded);
+      if (rounded !== numericValue) {
+        handleChange(rounded);
+        const { changeAction } = rest;
+        if (changeAction) {
+          startTransition(async () => {
+            await changeAction(rounded);
+          });
+        }
+      }
     }
     rest.onBlur?.(event);
   };

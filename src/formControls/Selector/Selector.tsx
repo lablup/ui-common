@@ -64,8 +64,8 @@ export type SelectorProps<T extends SelectorOptionType = SelectorOptionType> =
      * A tooltip on the trigger with the selected option's full label, shown on
      * hover or on focus (the keyboard's included) while the trigger cuts the
      * label off with an ellipsis. None while nothing is selected, while the
-     * control is disabled, while the listbox is open, or with `renderValue`,
-     * whose content the caller draws.
+     * control is disabled, while the listbox is open, or with `renderValue` or
+     * `renderTrigger`, whose content the caller draws.
      * @default false
      */
     showTooltipOnEllipsis?: boolean;
@@ -73,30 +73,29 @@ export type SelectorProps<T extends SelectorOptionType = SelectorOptionType> =
 
 /** Calls `onOpenChange` when the trigger's `aria-expanded` changes. */
 function useOpenChange(
+  trigger: HTMLButtonElement | null,
   onOpenChange: ((isOpen: boolean) => void) | undefined,
-): Ref<HTMLButtonElement> {
-  const triggerRef = useRef<HTMLButtonElement>(null);
+) {
+  // The panel starts closed; `isDefaultOpen` may have opened it already. A ref,
+  // so a trigger that replaces another goes on from the state last reported.
+  const isOpenRef = useRef(false);
   const onOpenChangeRef = useRef(onOpenChange);
   useEffect(() => {
     onOpenChangeRef.current = onOpenChange;
   });
   useEffect(() => {
-    const trigger = triggerRef.current;
     if (!trigger) return;
-    // The panel starts closed; `isDefaultOpen` may have opened it already.
-    let isOpen = false;
     const sync = () => {
       const next = trigger.getAttribute("aria-expanded") === "true";
-      if (next === isOpen) return;
-      isOpen = next;
+      if (next === isOpenRef.current) return;
+      isOpenRef.current = next;
       onOpenChangeRef.current?.(next);
     };
     sync();
     const observer = new MutationObserver(sync);
     observer.observe(trigger, { attributeFilter: ["aria-expanded"] });
     return () => observer.disconnect();
-  }, []);
-  return triggerRef;
+  }, [trigger]);
 }
 
 export function Selector<T extends SelectorOptionType = SelectorOptionType>({
@@ -110,16 +109,15 @@ export function Selector<T extends SelectorOptionType = SelectorOptionType>({
   onOpenChange,
   ...rest
 }: SelectorProps<T>) {
-  const openChangeRef = useOpenChange(onOpenChange);
-  // Only with showTooltipOnEllipsis: the trigger element (state, so the
-  // tooltip follows a replaced element) and the tooltip's id, which
-  // TriggerTooltip reports.
+  // The trigger element, kept only when something here reads it. State, so
+  // both readers follow a `renderTrigger` that swaps its element.
   const [trigger, setTrigger] = useState<HTMLButtonElement | null>(null);
+  useOpenChange(trigger, onOpenChange);
+  // The tooltip's id, which TriggerTooltip reports.
   const [tooltipId, setTooltipId] = useState<string>();
   const triggerRef = useMergedRefs<HTMLButtonElement>(
     rest.ref as Ref<HTMLButtonElement> | undefined,
-    openChangeRef,
-    showTooltipOnEllipsis ? setTrigger : undefined,
+    showTooltipOnEllipsis || onOpenChange ? setTrigger : undefined,
   );
   const { required, field, width } = useFormControl({
     component: "Selector",
@@ -148,7 +146,8 @@ export function Selector<T extends SelectorOptionType = SelectorOptionType>({
           ),
     [showTooltipOnEllipsis, options, mergedValue],
   );
-  const hasTooltip = !!selectedOption && !field.isDisabled && !rest.renderValue;
+  const hasTooltip =
+    !!selectedOption && !field.isDisabled && !rest.renderValue && !rest.renderTrigger;
   const isClipped = useClippedContent(trigger, hasTooltip);
   const reasoned = withOptionDisabledReason<T, AstryxSelectorOptionData>({
     options,

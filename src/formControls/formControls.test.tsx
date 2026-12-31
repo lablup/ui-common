@@ -738,6 +738,44 @@ describe("what a host app's adapter used to add", () => {
     await userEvent.tab();
     expect(onChange).toHaveBeenLastCalledWith(3);
   });
+
+  it("run changeAction once for the rounded number", async () => {
+    const changeAction = vi.fn();
+    render(
+      <NumberInput
+        aria-label="Replicas"
+        isIntegerOnly
+        defaultValue={1}
+        changeAction={changeAction}
+      />,
+    );
+    await userEvent.tripleClick(screen.getByRole("spinbutton", { name: "Replicas" }));
+    await userEvent.keyboard("2.6");
+    changeAction.mockClear();
+    await userEvent.tab();
+    expect(changeAction.mock.calls).toEqual([[3]]);
+  });
+
+  it("focus the first RadioList option that is not disabled", () => {
+    const form: { current?: FormInstance } = {};
+    function Harness() {
+      const [instance] = Form.useForm();
+      form.current = instance;
+      return (
+        <Form form={instance}>
+          <Form.Item label="Plan" name="plan">
+            <RadioList>
+              <RadioListItem label="Free" value="free" isDisabled />
+              <RadioListItem label="Team" value="team" />
+            </RadioList>
+          </Form.Item>
+        </Form>
+      );
+    }
+    render(<Harness />);
+    act(() => form.current?.focusField("plan"));
+    expect(screen.getByRole("radio", { name: "Team" })).toHaveFocus();
+  });
 });
 
 describe("TagsInput", () => {

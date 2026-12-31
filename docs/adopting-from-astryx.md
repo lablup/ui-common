@@ -89,8 +89,8 @@ project of the user. Or paste this:
   ui-common pins; `@astryxdesign/theme-neutral` and an unused
   `@astryxdesign/lab` go; a used lab is pinned to ui-common's canary, with the
   override when nothing else gives its core peer a target. pnpm projects get
-  an `allowBuilds` entry for the postinstall of esbuild, which the Astryx CLI
-  brings.
+  `allowBuilds` entries for the postinstalls Astryx had before 0.7.35 and for
+  esbuild's, which the Astryx CLI brings.
 
 A second run changes nothing.
 

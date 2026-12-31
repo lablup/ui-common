@@ -67,8 +67,8 @@ function copyFixture(name: string) {
 
 const quiet = { log: () => {}, warn: () => {} };
 
-/** The block the fixture/ consumer carries, as a pnpm 11 project needs it. */
-const ALLOW_BUILDS = `allowBuilds:\n  "esbuild": false`;
+/** The block a pnpm 11 project gets, one that still holds an old Astryx too. */
+const ALLOW_BUILDS = `allowBuilds:\n  "@astryxdesign/core": false\n  "@astryxdesign/cli": false\n  "esbuild": false`;
 
 const cases = readdirSync(FIXTURES).filter((name) =>
   existsSync(join(FIXTURES, name, "input")),
@@ -206,7 +206,7 @@ describe("ui-common upgrade fixtures", () => {
   });
 
   describe("pnpm allowBuilds", () => {
-    it("matches the block the repository's fixture/ consumer carries", () => {
+    it("covers what the repository's fixture/ consumer carries, plus old Astryx", () => {
       const fixture = readFileSync(
         join(here, "../../../../fixture/pnpm-workspace.yaml"),
         "utf8",
@@ -219,13 +219,15 @@ describe("ui-common upgrade fixtures", () => {
       const keys = [
         ...(block ?? "").matchAll(/^[ \t]+"?([@\w/.-]+)"?:[ \t]*false/gm),
       ].map((m) => m[1]);
-      expect(keys).toEqual(DECLINED_BUILDS);
-      expect(ALLOW_BUILDS).toBe(
-        `allowBuilds:\n${keys.map((k) => `  "${k}": false`).join("\n")}`,
-      );
+      // The fixture is on the pinned Astryx, whose packages have no postinstall.
+      expect(DECLINED_BUILDS).toEqual([
+        "@astryxdesign/core",
+        "@astryxdesign/cli",
+        ...keys,
+      ]);
     });
 
-    it("declines esbuild's postinstall in a pnpm project", async () => {
+    it("declines the Astryx and esbuild postinstalls in a pnpm project", async () => {
       const dir = copyFixture("root-barrel");
       writeFileSync(join(dir, "pnpm-lock.yaml"), "lockfileVersion: '9.0'\n");
       const result = await runUpgrade({ cwd: dir, paths: ["src"], to: TO, ...quiet });
@@ -235,18 +237,18 @@ describe("ui-common upgrade fixtures", () => {
       );
     });
 
-    it("keeps the project's own decisions, and settles pnpm's placeholder", async () => {
+    it("declines only what is undecided, pnpm's placeholder included", async () => {
       const dir = copyFixture("root-barrel");
       writeFileSync(join(dir, "pnpm-lock.yaml"), "lockfileVersion: '9.0'\n");
-      const yaml = `# workspace settings\nallowBuilds:\n  sharp: true\n  '@astryxdesign/core': true\n  esbuild: set this to true or false\n`;
+      const yaml = `# workspace settings\nallowBuilds:\n  esbuild: true\n  '@astryxdesign/core': true\n  '@astryxdesign/cli': set this to true or false\n`;
       writeFileSync(join(dir, "pnpm-workspace.yaml"), yaml);
       const result = await runUpgrade({ cwd: dir, paths: ["src"], to: TO, ...quiet });
       expect(result.code, JSON.stringify(result.errors)).toBe(0);
       expect(readFileSync(join(dir, "pnpm-workspace.yaml"), "utf8")).toBe(
-        `# workspace settings\nallowBuilds:\n  sharp: true\n  '@astryxdesign/core': true\n  esbuild: false\n`,
+        `# workspace settings\nallowBuilds:\n  esbuild: true\n  '@astryxdesign/core': true\n  '@astryxdesign/cli': false\n`,
       );
       expect(result.report).toContain(
-        'allowBuilds["esbuild"] was "set this to true or false"',
+        'allowBuilds["@astryxdesign/cli"] was "set this to true or false"',
       );
     });
 

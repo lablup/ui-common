@@ -241,6 +241,26 @@ describe("Selector showTooltipOnEllipsis", () => {
     expect(trigger()).not.toHaveAttribute("aria-describedby");
   });
 
+  it("is absent with renderTrigger, whose content the caller draws", async () => {
+    clipped = { scrollWidth: 200, clientWidth: 100 };
+    render(
+      <Selector
+        aria-label="Region"
+        options={OPTIONS}
+        defaultValue="south"
+        renderTrigger={(props) => (
+          <button {...props}>
+            <span>South</span>
+          </button>
+        )}
+        showTooltipOnEllipsis
+      />,
+    );
+    await act(async () => {});
+    expect(tooltip()).toBeNull();
+    expect(trigger()).not.toHaveAttribute("aria-describedby");
+  });
+
   it("joins the caller's aria-describedby with the tooltip's id", async () => {
     clipped = { scrollWidth: 200, clientWidth: 100 };
     render(

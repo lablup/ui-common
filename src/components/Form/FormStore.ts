@@ -160,6 +160,10 @@ class WatcherCenter {
 /** What `focusField` lands on when the handle sits on a wrapper. */
 const EDITABLE =
   'input:not([type="hidden"]):not([disabled]),select:not([disabled]),textarea:not([disabled]),[contenteditable="true"],[role="combobox"],[role="textbox"],[role="spinbutton"]';
+/** The same without the ones that stay focusable while disabled (RadioList's). */
+const EDITABLE_ENABLED = EDITABLE.split(",")
+  .map((selector) => `${selector}:not([aria-disabled="true"])`)
+  .join(",");
 
 export class FormStore {
   private forceRootUpdate: () => void;
@@ -1002,7 +1006,8 @@ export class FormStore {
     // selector list matches in document order, not in the list's order.
     let target = node.matches(EDITABLE)
       ? node
-      : (node.querySelector<HTMLElement>(EDITABLE) ??
+      : (node.querySelector<HTMLElement>(EDITABLE_ENABLED) ??
+        node.querySelector<HTMLElement>(EDITABLE) ??
         node.querySelector<HTMLElement>(
           '[role="radio"][aria-checked="true"]:not([aria-disabled="true"])',
         ) ??

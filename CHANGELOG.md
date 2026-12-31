@@ -25,7 +25,8 @@ Astryx 0.7.26 → 0.7.36 (`@astryxdesign/lab` 0.7.36-canary.g0be4555). Astryx's 
   - `SelectableCard` draws a radio or checkbox at its start (`renderIndicator={() => null}` for the old look);
   - `FileInput` and `ToggleButton` without a `size` follow the nearest size provider (`SizeProvider`, `Toolbar`, `ButtonGroup`, …);
   - a horizontal `Slider` in a container that sizes to its content takes a text field's width;
-  - a ghost or secondary `Selector`, `MultiSelector` or `ComplexSelector` trigger no longer shrinks when pressed.
+  - a ghost or secondary `Selector`, `MultiSelector` or `ComplexSelector` trigger no longer shrinks when pressed;
+  - `DataGrid`'s page-size list opens over its trigger, selected row on the trigger, as every other `Selector` without a `placement` does, and slides to stay inside the viewport. It opened below the trigger or flipped above it.
 - **Markup that a test or a selector can meet:**
   - `Skeleton` renders a `span`, not a `div`;
   - a labelled `Spinner` has `role="progressbar"` on its outer element;
@@ -34,7 +35,7 @@ Astryx 0.7.26 → 0.7.36 (`@astryxdesign/lab` 0.7.36-canary.g0be4555). Astryx's 
   - a caller's `aria-*` on `Switch` goes to the switch input, not the element around it;
   - `DropdownMenu` and `MoreMenu` triggers carry `aria-controls` only while the menu is open.
 - **Astryx formats its strings with its own ICU formatter,** not `intl-messageformat`. An override without values now reads apostrophes as ICU does too, as one with values did: `Don''t save` shows "Don't save".
-- **Fewer pnpm `allowBuilds` entries:** `@astryxdesign/core` and `@astryxdesign/cli` have no install script since 0.7.35, so only `esbuild`, which the CLI brings, still needs a decision. `ui-common adopt` and `upgrade` write that one entry; entries a project already has are harmless.
+- **Fewer pnpm `allowBuilds` entries:** `@astryxdesign/core` and `@astryxdesign/cli` have no install script since 0.7.35, so on the pinned Astryx only `esbuild`, which the CLI brings, still needs a decision. `ui-common adopt` and `upgrade` still write all three, since a project can keep an older Astryx CLI; the extra entries are harmless.
 - The `ComplexSelector`, `Drawer`, `Switch`, `FileInput` and `Stat` forks follow Astryx 0.7.36 and keep their fixes; upstream has not taken any of them. The `Switch` fork also keeps a caller's `aria-required` on the switch, so a required `Form.Item` is announced on the control itself; Astryx drops it.
 
 ### Removed

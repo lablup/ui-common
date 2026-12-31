@@ -41,7 +41,7 @@ Ran the codemods over 13 files under `.`; searched 17 files under the project ro
 - `.storybook/preview.ts`: +2 −2, specifiers
 - `index.html`: +1 −0, layer-order
 - `package.json`: +4 −3, package-json
-- `pnpm-workspace.yaml`: +3 −0, package-json
+- `pnpm-workspace.yaml`: +5 −0, package-json
 - `src/App.test.tsx`: +2 −2, specifiers
 - `src/App.tsx`: +6 −6, dialog-to-modal, specifiers, drawer-from-lab
 - `src/ConfirmDelete.tsx`: +3 −3, dialog-to-modal
@@ -59,7 +59,7 @@ Ran the codemods over 13 files under `.`; searched 17 files under the project ro
 - removed @astryxdesign/theme-neutral from dependencies: @lablup/ui-common depends on it and mirrors it as @lablup/ui-common/theme/neutral.
 - dependencies["@astryxdesign/lab"]: "0.6.2-canary.c9fb1ad" → "0.7.36-canary.g0be4555", the version @lablup/ui-common 0.2.0 pins.
 - devDependencies["@astryxdesign/cli"] is "0.6.2"; @lablup/ui-common-cli wraps @astryxdesign/cli 0.7.36. Use `ui-common <command>` and drop it, or keep it at 0.7.36.
-- added allowBuilds declining esbuild to pnpm-workspace.yaml: esbuild's postinstall checks for the binary its platform package brings (allow it instead if the project installs without optional dependencies); pnpm 11 stops the install (ERR_PNPM_IGNORED_BUILDS) until each is allowed or declined.
+- added allowBuilds declining @astryxdesign/core, @astryxdesign/cli, esbuild to pnpm-workspace.yaml: the postinstalls Astryx had before 0.7.35 only print an `astryx init` nudge; esbuild's checks for the binary its platform package brings (allow it instead if the project installs without optional dependencies); pnpm 11 stops the install (ERR_PNPM_IGNORED_BUILDS) until each is allowed or declined.
 
 ## Manual review
 
