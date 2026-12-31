@@ -9,6 +9,14 @@ Astryx 0.7.26 → 0.7.36 (`@astryxdesign/lab` 0.7.36-canary.g0be4555). Astryx's 
 
 ### Added
 
+- **`NameActionCell`** (#167): a table row's name with its actions beside it.
+  Icon buttons with tooltips, always shown or on hover, that fold into a "more"
+  menu as the cell narrows. An action takes `onClick` and `clickAction`, as
+  `Button` does, a `tone`, a reason when it is disabled, and `confirm` for a
+  question before a reversible action: a `ConfirmPopover` on the button, an
+  `AlertModal` from the menu. The name is `children`, so its link, truncation
+  and copy button stay the caller's. Moved from backend.ai-ui's
+  `BAINameActionCell` and Quill's `NameActionCell`.
 - **`CodeDiff`** (`@lablup/ui-common/CodeDiff` and the root entry, with `splitUnifiedDiff` and their types), Astryx's diff view, which moved from lab.
 - New Astryx exports on the root entry: `tableAccessibilityGrid` (keyboard grid for `Table`'s new `accessibility` prop), `SelectableCardIndicatorState`, and the types beside them, `FileInputSize`, `SelectorRenderTriggerProps`, `TooltipClickTrigger` and `TooltipTriggerProps`. `internal/scrollbarPresentation.stylex` is mirrored; the new `internal/characters`, `internal/component-translator`, `internal/outside-press` and `internal/text-direction` entries are not (`exports.exclude.json`). New in `@lablup/ui-common/lab`: `Rating`, `RubyAnnotation` and `segmentsToText`.
 - **Form controls take Astryx's new props:** `NumberInput` `isLoading` and `changeAction` (which gets `null` when the field is emptied, as `onChange` does), `RadioList` `isClearable` (clearing reports `null`), `Selector` `renderTrigger`, `FileInput` `size`. `Tooltip` and `useTooltip` take `maxWidth` (default 300 px), and `useTooltip` `clickTrigger` and returns `triggerProps`.

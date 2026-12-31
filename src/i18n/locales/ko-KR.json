@@ -115,6 +115,10 @@
     "defaultMessage": "이 작업은 되돌릴 수 없습니다.",
     "description": "Warning that the deletion is permanent"
   },
+  "uic.NameActionCell.more": {
+    "defaultMessage": "추가 작업",
+    "description": "Accessible name and tooltip of the button beside a table row's name that opens a menu of the actions that did not fit"
+  },
   "uic.NotificationStack.progress": {
     "defaultMessage": "작업 진행률",
     "description": "Accessible name of a notice's progress bar when the notice title is not plain text"

@@ -1,0 +1,97 @@
+/* NameActionCell: a row's name, and its actions beside it. */
+@layer ui-common {
+  .uic-name-action-cell {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-2);
+    width: 100%;
+    min-width: 0;
+  }
+
+  .uic-name-action-cell__name {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-1);
+    min-width: 0;
+  }
+
+  .uic-name-action-cell__icon {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+  }
+
+  .uic-name-action-cell__actions {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-0-5);
+  }
+
+  /* Hidden actions keep their width: a group that unfolds on hover widens the
+     cell, and an auto-layout table then resizes the column under the pointer. */
+  @media (hover: hover) {
+    .uic-name-action-cell--reveal .uic-name-action-cell__actions {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.15s ease;
+    }
+
+    /* `aria-expanded`: an open menu or question keeps its trigger, and its clicks. */
+    .uic-name-action-cell--reveal:hover .uic-name-action-cell__actions,
+    .uic-name-action-cell--reveal
+      .uic-name-action-cell__actions:has([aria-expanded="true"]),
+    .uic-name-action-cell--reveal:has(:focus-visible) .uic-name-action-cell__actions {
+      opacity: 1;
+      pointer-events: auto;
+    }
+  }
+
+  .uic-name-action-cell__button--info,
+  .uic-name-action-cell__button--danger {
+    background-color: transparent;
+    transition:
+      background-color 0.2s ease,
+      color 0.2s ease;
+  }
+
+  .uic-name-action-cell__button--info {
+    color: var(--color-info, var(--color-accent));
+  }
+
+  .uic-name-action-cell__button--info:hover {
+    background-color: var(
+      --name-action-cell-info-hover,
+      color-mix(in srgb, var(--color-info, var(--color-accent)) 12%, transparent)
+    );
+  }
+
+  .uic-name-action-cell__button--danger {
+    color: var(--color-error);
+  }
+
+  .uic-name-action-cell__button--danger:hover {
+    background-color: var(--name-action-cell-danger-hover, var(--color-error-muted));
+  }
+
+  .uic-name-action-cell__button--disabled {
+    color: var(--color-text-disabled);
+    background-color: var(--color-background-muted);
+  }
+
+  .uic-name-action-cell__menu-icon {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .uic-name-action-cell__menu-icon--info {
+    color: var(--color-info, var(--color-accent));
+  }
+
+  /* No box of its own: an empty flex item would add a gap to the row. */
+  .uic-name-action-cell__modal {
+    display: contents;
+  }
+}

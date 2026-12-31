@@ -317,6 +317,7 @@ import { Modal } from "@lablup/ui-common/Modal";
 | `BulkEditFormItem`                                             | A form item that edits one field across many records        | `/components/BulkEditFormItem`   |
 | `DataGrid`, `DataGridSettingsModal`, `DataGridExportModal`     | A table with paging, sorting, selection and column settings | `/components/DataGrid`           |
 | `BulkErrorModal`                                               | The failed items of a bulk operation, in a grid             | `/components/BulkErrorModal`     |
+| `NameActionCell`                                               | A row's name, and its actions folding into a menu           | `/components/NameActionCell`     |
 | `ProgressWithLabel`                                            | A bar that carries its label and value label                | `/components/ProgressWithLabel`  |
 | `TextHighlighter`                                              | Marks a search keyword in a string                          | `/components/TextHighlighter`    |
 | `CountdownBorder`                                              | A border that fills as a countdown to a refresh             | `/components/CountdownBorder`    |

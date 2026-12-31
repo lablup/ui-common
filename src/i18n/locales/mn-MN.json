@@ -434,5 +434,9 @@
   "uic.PasswordInput.hidePassword": {
     "defaultMessage": "Нууц үг нуух",
     "description": "Accessible name of the button in a password field that masks the shown password again"
+  },
+  "uic.NameActionCell.more": {
+    "defaultMessage": "Бусад үйлдэл",
+    "description": "Accessible name and tooltip of the button beside a table row's name that opens a menu of the actions that did not fit"
   }
 }

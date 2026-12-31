@@ -137,14 +137,21 @@ describe("component stylesheets", () => {
     expect(literals).toEqual([]);
   });
 
-  // The one exception: a clickable DataGrid row shows the focus of its visually
-  // hidden button (CONTRIBUTING, "Styling").
+  // The two exceptions (CONTRIBUTING, "Styling"): a clickable DataGrid row shows
+  // the focus of its visually hidden button, and a NameActionCell that hides its
+  // actions shows them while one has focus.
   const ROW_FOCUS =
     /\.uic-data-grid__row--clickable:has\(\.uic-data-grid__row-button:focus-visible\)\s*\{[^}]*\}/;
+  const REVEAL =
+    /\.uic-name-action-cell--reveal:has\(:focus-visible\) \.uic-name-action-cell__actions(?=\s*\{)/;
+  const EXCEPTIONS: Record<string, RegExp> = {
+    [join("DataGrid", "DataGrid.css")]: ROW_FOCUS,
+    [join("NameActionCell", "NameActionCell.css")]: REVEAL,
+  };
 
   it.each(FILES)("$name leaves focus to Astryx", ({ name, css }) => {
-    const rest =
-      name === join("DataGrid", "DataGrid.css") ? css.replace(ROW_FOCUS, "") : css;
+    const exception = EXCEPTIONS[name];
+    const rest = exception ? css.replace(exception, "") : css;
     expect(rest).not.toMatch(/:focus/);
     expect(rest).not.toMatch(/\boutline\s*:/);
   });
