@@ -1966,6 +1966,10 @@ export type {
 export { Statistic } from "./components/Statistic";
 export type { StatisticProps } from "./components/Statistic";
 
+// StatusLabel
+export { StatusLabel } from "./components/StatusLabel";
+export type { StatusLabelProps } from "./components/StatusLabel";
+
 // StepNumberInput
 export {
   NumberStepper,
@@ -1989,6 +1993,10 @@ export type {
 // TagsInput
 export { TagsInput } from "./formControls/TagsInput";
 export type { TagsInputProps } from "./formControls/TagsInput";
+
+// TabView
+export { TabView } from "./components/TabView";
+export type { TabViewItem, TabViewProps, TabViewVariant } from "./components/TabView";
 
 // TextArea: ui-common's Form.Item wrapper, in place of Astryx's.
 export { TextArea } from "./formControls/TextArea";

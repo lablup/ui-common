@@ -324,6 +324,8 @@ import { Modal } from "@lablup/ui-common/Modal";
 | `CountdownBorder`                                              | A border that fills as a countdown to a refresh             | `/components/CountdownBorder`    |
 | `DoubleToken`                                                  | A run of Tokens welded into one chip                        | `/components/DoubleToken`        |
 | `ListBanner`                                                   | A Banner that lists items, scrolling past a height          | `/components/ListBanner`         |
+| `TabView`                                                      | A tab strip with its panels                                 | `/TabView`                       |
+| `StatusLabel`                                                  | A status in words: a Badge with a StatusDot                 | `/StatusLabel`                   |
 | `usePrefersReducedMotion`                                      | The `prefers-reduced-motion` media query, as a hook         | root only                        |
 
 Their styles live in `@layer ui-common`, under `uic-` class names.
@@ -546,14 +548,14 @@ Removed in 0.2, each replaced by Astryx:
 | `Badge`       | `Badge`, or `Token` for a chip           |
 | `BaseCard`    | `Card`, or `ClickableCard`               |
 | `Button`      | `Button`, or `IconButton`                |
-| `DataTable`   | `Table`                                  |
+| `DataTable`   | `Table`, or `DataGrid`                   |
 | `Drawer`      | `Drawer` from `@lablup/ui-common/Drawer` |
 | `EmptyState`  | `EmptyState`                             |
 | `ProgressBar` | `ProgressBar`                            |
 | `Select`      | `Selector`                               |
 | `Skeleton`    | `Skeleton` (the composites stay)         |
-| `StatusTag`   | `StatusDot`                              |
-| `Tabs`        | `TabList`                                |
+| `StatusTag`   | `StatusDot`, or `StatusLabel` with text  |
+| `Tabs`        | `TabView`, or `TabList` for the strip    |
 | `Tooltip`     | `Tooltip`                                |
 
 The kept components keep their 0.1 props. Their class names moved to `uic-`

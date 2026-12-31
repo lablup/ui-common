@@ -34,7 +34,7 @@ export default {
       name: "columns",
       type: "ReadonlyArray<DataGridColumn<T>>",
       description:
-        "key, header, renderCell(item, index), width (px), minWidth, align, sortKey (sortable), compare (client sort), pin ('start' | 'end'), isAlwaysVisible, isHiddenByDefault, exportKeys, groupHeader, label, getCellProps.",
+        "key, header, renderCell(item, index), width (px), minWidth, align, isResizable (false fixes this column's border), sortKey (sortable), compare (client sort), pin ('start' | 'end'), isAlwaysVisible, isHiddenByDefault, exportKeys, groupHeader, label, getCellProps.",
     },
     {
       name: "idKey",
@@ -75,7 +75,7 @@ export default {
       name: "columnSettings",
       type: "DataGridColumnSettings",
       description:
-        "Shows the settings button. overrides / defaultOverrides / onOverridesChange hold { hidden, order, width } per column key; resized widths persist there too. isReorderable (default true).",
+        "Shows the settings button. overrides / defaultOverrides / onOverridesChange hold { hidden, order, width } per column key; resized widths persist there too. isReorderable (default true). hasButton: false keeps the overrides and widths without the button.",
     },
     {
       name: "csvExport",
@@ -129,6 +129,24 @@ export default {
       name: "getRowProps",
       type: "(item: T, index?: number) => HTMLAttributes<HTMLTableRowElement>",
       description: "Extra attributes for a body row.",
+    },
+    {
+      name: "onRowClick",
+      type: "(item: T, index: number) => void",
+      description:
+        "Opens a row: a click on it outside any control, or the visually hidden button in its first cell.",
+    },
+    {
+      name: "getIsRowClickable",
+      type: "(item: T, index: number) => boolean",
+      description: "With onRowClick: whether a row opens.",
+      default: "every row",
+    },
+    {
+      name: "getRowClickLabel",
+      type: "(item: T, index: number) => string",
+      description: "Accessible name of the button that opens a row.",
+      default: "the catalog's uic.DataGrid.openRow",
     },
     {
       name: "density",

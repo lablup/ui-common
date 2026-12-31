@@ -32,7 +32,7 @@ export function DataTableWrapper({
 }) {
   return (
     <>
-      {/* TODO(ui-common-upgrade): TabList renders the strip only. `tabs` (id, label, content) becomes <Tab value={id} label={label} /> children, and the active panel is rendered by the caller. */}
+      {/* TODO(ui-common-upgrade): TabView (ui-common after 0.3.0) renders the strip and the panels. TabList renders the strip only: `tabs` (id, label, content) becomes <Tab value={id} label={label} /> children, and the active panel is rendered by the caller. */}
       <TabList
         tabs={[{ id: "all", label: "All", content: null }]}
         value={tab}
@@ -51,7 +51,7 @@ export function DataTableWrapper({
       {/* TODO(ui-common-upgrade): Table idKey: idKey takes (item) or a property name; the index argument is gone. */}
       {/* TODO(ui-common-upgrade): Table columns: rename id→key, render→renderCell, initialWidth→width; renderCell takes the row item, and width is pixel()/proportional() from @lablup/ui-common/Table. */}
       {/* TODO(ui-common-upgrade): loading, loadingState and emptyState: render them around the Table. */}
-      {/* TODO(ui-common-upgrade): onRowClick, isRowClickable and rowClassName: use the row-interaction plugin or children mode. */}
+      {/* TODO(ui-common-upgrade): onRowClick and isRowClickable: Table has no row click; use DataGrid with onRowClick and getIsRowClickable (ui-common after 0.3.0). rowClassName: DataGrid getRowProps. */}
       <Table
         columns={columns}
         data={rows}

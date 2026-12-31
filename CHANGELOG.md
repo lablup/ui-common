@@ -16,6 +16,43 @@ Astryx 0.7.26 → 0.7.27 (`@astryxdesign/lab` 0.7.27-canary.g6276357). Astryx's 
 - `SideNavHeading`'s suite link takes the pointer across a taller area in the expanded rail (facebook/astryx#14080).
 - The `ComplexSelector`, `Drawer`, `Switch`, `FileInput` and `Stat` forks are re-taken on 0.7.27; the upstream files they use are unchanged, so only their recorded versions move.
 
+### Fixed
+
+- **`Form.Item`: a message no longer flickers when a field in its `dependencies`
+  changes (#164).** That change re-validates the item: its errors and warnings
+  are emptied, and the rules run a frame later, so a message that stayed the
+  same disappeared and came back. The item now shows the messages it had until
+  that validation settles, each source on its own (a `noStyle` child included).
+  Editing the item itself, submitting, `validateFields`, `resetFields` and
+  `setFieldsValue` still clear them at once, and `setFields` replaces at once
+  the lists it is given. `getFieldError()`, `getFieldWarning()`, the item's
+  status and submitting are unchanged.
+
+## [0.3.2] - 2026-12-25 (Astryx 0.7.26)
+
+### Added
+
+- **`TabView`**: `stripEndContent`, a slot on the strip's line for a menu of
+  every tab (`MoreMenu`) or an action.
+- **`DataGrid`**: `isResizable` on a column fixes that column's border while the
+  others resize, and `columnSettings.hasButton: false` keeps the overrides and
+  resized widths without the settings button.
+
+## [0.3.1] - 2026-12-24 (Astryx 0.7.26)
+
+### Added
+
+- **`TabView`** (#216): a tab strip with its panels, for code moving from 0.1's
+  `Tabs`. Built on `TabList` and `Tab`: it adds the panels and their ids, an
+  uncontrolled mode, a `segmented` look and `hasPanel={false}`. Arrow keys move
+  focus and Enter or Space selects, as in `TabList`; 0.1 selected on arrow.
+- **`StatusLabel`** (#216): a `Badge` with a `StatusDot`, for code moving from
+  0.1's `StatusTag`. The status is read once.
+- **`DataGrid`** (#216): `onRowClick`, `getIsRowClickable` and
+  `getRowClickLabel` open a row (0.1's `DataTable` `onRowClick` and
+  `isRowClickable`). Keyboard and screen readers get a visually hidden button
+  in the first cell, so the row keeps its table semantics.
+
 ## [0.3.0] - 2026-12-16 (Astryx 0.7.26)
 
 Astryx 0.7.17 → 0.7.26 (`@astryxdesign/lab` 0.7.26-canary.g7dfb1fb), taken inside its first day ahead of the repository's release-age quarantine (`pnpm-workspace.yaml` exempts the four exact versions). Astryx's own release notes: https://github.com/facebook/astryx/releases/tag/v0.7.18 through https://github.com/facebook/astryx/releases/tag/v0.7.26. `ui-common upgrade` across this version runs Astryx's one codemod for the span, `migrate-tablist-full-bleed-to-edge` (0.7.23), and moves the lab pin and its core override. **Breaking:** lab drops names that moved to core or were removed, lab's `Tour` has a new API, rendering defaults change (see Changed), and consumers set the `@astryxdesign/lab` core override to `0.7.26`.
@@ -2723,7 +2760,9 @@ mid-migration.
   validation, and a clean external React install fixture.
 - Apache-2.0 license and the initial public boundary rules.
 
-[Unreleased]: https://github.com/lablup/ui-common/compare/v0.3.0...HEAD
+[Unreleased]: https://github.com/lablup/ui-common/compare/v0.3.2...HEAD
+[0.3.2]: https://github.com/lablup/ui-common/compare/v0.3.1...v0.3.2
+[0.3.1]: https://github.com/lablup/ui-common/compare/v0.3.0...v0.3.1
 [0.3.0]: https://github.com/lablup/ui-common/compare/v0.2.2...v0.3.0
 [0.2.2]: https://github.com/lablup/ui-common/compare/v0.2.1...v0.2.2
 [0.2.1]: https://github.com/lablup/ui-common/compare/v0.2.0...v0.2.1
