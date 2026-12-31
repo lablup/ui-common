@@ -1,0 +1,376 @@
+{
+  "components": {
+    "components-deleteconfirmmodal": {
+      "id": "components-deleteconfirmmodal",
+      "name": "DeleteConfirmModal",
+      "path": "./src/components/DeleteConfirmModal/DeleteConfirmModal.stories.tsx",
+      "import": "import { Button, DeleteConfirmModal } from '@lablup/ui-common';\nimport { CheckboxInput } from '@astryxdesign/core/CheckboxInput';\nimport { fn } from 'storybook/test';",
+      "stories": {
+        "components-deleteconfirmmodal--default": {
+          "id": "components-deleteconfirmmodal--default",
+          "name": "Default",
+          "snippet": "const Default = (args) => {\n  const [isOpen, setOpen] = useOpenState(args.isOpen, args.onOpenChange);\n  return (\n    <>\n      <Button label=\"Delete\" variant=\"destructive\" onClick={() => setOpen(true)} />\n      <DeleteConfirmModal\n        onAction={fn()}\n        items={[{ key: \"folder-1\", label: \"training-data\" }]}\n        isOpen={isOpen}\n        onOpenChange={setOpen}\n      />\n    </>\n  );\n};",
+          "template": [
+            "const Default = (args) => {\n  const [isOpen, setOpen] = useOpenState(args.isOpen, args.onOpenChange);\n  return (\n    <>\n      <Button label=\"Delete\" variant=\"destructive\" onClick={() => setOpen(true)} />\n      <DeleteConfirmModal",
+            {
+              "kind": "attr",
+              "arg": "onAction",
+              "text": "\n        onAction={fn()}",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "items",
+              "text": "\n        items={[{ key: \"folder-1\", label: \"training-data\" }]}",
+              "space": "\n        "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "isOpen",
+                "onOpenChange",
+                "onAction",
+                "items"
+              ],
+              "separator": "\n        ",
+              "text": "",
+              "space": "\n        "
+            },
+            "\n        isOpen={isOpen}\n        onOpenChange={setOpen}\n      />\n    </>\n  );\n};"
+          ]
+        },
+        "components-deleteconfirmmodal--with-target": {
+          "id": "components-deleteconfirmmodal--with-target",
+          "name": "With Target",
+          "snippet": "const WithTarget = (args) => {\n  const [isOpen, setOpen] = useOpenState(args.isOpen, args.onOpenChange);\n  return (\n    <>\n      <Button label=\"Delete\" variant=\"destructive\" onClick={() => setOpen(true)} />\n      <DeleteConfirmModal\n        onAction={fn()}\n        items={[{ key: \"folder-1\", label: \"training-data\" }]}\n        target=\"Folder\"\n        isOpen={isOpen}\n        onOpenChange={setOpen}\n      />\n    </>\n  );\n};",
+          "template": [
+            "const WithTarget = (args) => {\n  const [isOpen, setOpen] = useOpenState(args.isOpen, args.onOpenChange);\n  return (\n    <>\n      <Button label=\"Delete\" variant=\"destructive\" onClick={() => setOpen(true)} />\n      <DeleteConfirmModal",
+            {
+              "kind": "attr",
+              "arg": "onAction",
+              "text": "\n        onAction={fn()}",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "items",
+              "text": "\n        items={[{ key: \"folder-1\", label: \"training-data\" }]}",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "target",
+              "text": "\n        target=\"Folder\"",
+              "space": "\n        "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "isOpen",
+                "onOpenChange",
+                "onAction",
+                "items",
+                "target"
+              ],
+              "separator": "\n        ",
+              "text": "",
+              "space": "\n        "
+            },
+            "\n        isOpen={isOpen}\n        onOpenChange={setOpen}\n      />\n    </>\n  );\n};"
+          ]
+        },
+        "components-deleteconfirmmodal--multiple-items": {
+          "id": "components-deleteconfirmmodal--multiple-items",
+          "name": "Multiple Items",
+          "snippet": "const MultipleItems = (args) => {\n  const [isOpen, setOpen] = useOpenState(args.isOpen, args.onOpenChange);\n  return (\n    <>\n      <Button label=\"Delete\" variant=\"destructive\" onClick={() => setOpen(true)} />\n      <DeleteConfirmModal\n        onAction={fn()}\n        items={folders(3)}\n        target=\"Folder\"\n        isOpen={isOpen}\n        onOpenChange={setOpen}\n      />\n    </>\n  );\n};",
+          "template": [
+            "const MultipleItems = (args) => {\n  const [isOpen, setOpen] = useOpenState(args.isOpen, args.onOpenChange);\n  return (\n    <>\n      <Button label=\"Delete\" variant=\"destructive\" onClick={() => setOpen(true)} />\n      <DeleteConfirmModal",
+            {
+              "kind": "attr",
+              "arg": "onAction",
+              "text": "\n        onAction={fn()}",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "items",
+              "text": "\n        items={folders(3)}",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "target",
+              "text": "\n        target=\"Folder\"",
+              "space": "\n        "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "isOpen",
+                "onOpenChange",
+                "onAction",
+                "items",
+                "target"
+              ],
+              "separator": "\n        ",
+              "text": "",
+              "space": "\n        "
+            },
+            "\n        isOpen={isOpen}\n        onOpenChange={setOpen}\n      />\n    </>\n  );\n};"
+          ],
+          "description": "Several items: the user types the confirm text before the action enables.",
+          "warning": "Incomplete snippet: `folders` could not be resolved statically."
+        },
+        "components-deleteconfirmmodal--many-items": {
+          "id": "components-deleteconfirmmodal--many-items",
+          "name": "Many Items",
+          "snippet": "const ManyItems = (args) => {\n  const [isOpen, setOpen] = useOpenState(args.isOpen, args.onOpenChange);\n  return (\n    <>\n      <Button label=\"Delete\" variant=\"destructive\" onClick={() => setOpen(true)} />\n      <DeleteConfirmModal\n        onAction={fn()}\n        items={folders(20)}\n        target=\"Folder\"\n        isOpen={isOpen}\n        onOpenChange={setOpen}\n      />\n    </>\n  );\n};",
+          "template": [
+            "const ManyItems = (args) => {\n  const [isOpen, setOpen] = useOpenState(args.isOpen, args.onOpenChange);\n  return (\n    <>\n      <Button label=\"Delete\" variant=\"destructive\" onClick={() => setOpen(true)} />\n      <DeleteConfirmModal",
+            {
+              "kind": "attr",
+              "arg": "onAction",
+              "text": "\n        onAction={fn()}",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "items",
+              "text": "\n        items={folders(20)}",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "target",
+              "text": "\n        target=\"Folder\"",
+              "space": "\n        "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "isOpen",
+                "onOpenChange",
+                "onAction",
+                "items",
+                "target"
+              ],
+              "separator": "\n        ",
+              "text": "",
+              "space": "\n        "
+            },
+            "\n        isOpen={isOpen}\n        onOpenChange={setOpen}\n      />\n    </>\n  );\n};"
+          ],
+          "description": "A long selection scrolls inside `itemListMaxHeight`.",
+          "warning": "Incomplete snippet: `folders` could not be resolved statically."
+        },
+        "components-deleteconfirmmodal--confirm-input-required": {
+          "id": "components-deleteconfirmmodal--confirm-input-required",
+          "name": "Confirm Input Required",
+          "snippet": "const ConfirmInputRequired = (args) => {\n  const [isOpen, setOpen] = useOpenState(args.isOpen, args.onOpenChange);\n  return (\n    <>\n      <Button label=\"Delete\" variant=\"destructive\" onClick={() => setOpen(true)} />\n      <DeleteConfirmModal\n        onAction={fn()}\n        items={[{ key: \"folder-1\", label: \"training-data\" }]}\n        target=\"Folder\"\n        isConfirmInputRequired\n        isOpen={isOpen}\n        onOpenChange={setOpen}\n      />\n    </>\n  );\n};",
+          "template": [
+            "const ConfirmInputRequired = (args) => {\n  const [isOpen, setOpen] = useOpenState(args.isOpen, args.onOpenChange);\n  return (\n    <>\n      <Button label=\"Delete\" variant=\"destructive\" onClick={() => setOpen(true)} />\n      <DeleteConfirmModal",
+            {
+              "kind": "attr",
+              "arg": "onAction",
+              "text": "\n        onAction={fn()}",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "items",
+              "text": "\n        items={[{ key: \"folder-1\", label: \"training-data\" }]}",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "target",
+              "text": "\n        target=\"Folder\"",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "isConfirmInputRequired",
+              "text": "\n        isConfirmInputRequired",
+              "space": "\n        "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "isOpen",
+                "onOpenChange",
+                "onAction",
+                "items",
+                "target",
+                "isConfirmInputRequired"
+              ],
+              "separator": "\n        ",
+              "text": "",
+              "space": "\n        "
+            },
+            "\n        isOpen={isOpen}\n        onOpenChange={setOpen}\n      />\n    </>\n  );\n};"
+          ]
+        },
+        "components-deleteconfirmmodal--reversible": {
+          "id": "components-deleteconfirmmodal--reversible",
+          "name": "Reversible",
+          "snippet": "const Reversible = (args) => {\n  const [isOpen, setOpen] = useOpenState(args.isOpen, args.onOpenChange);\n  return (\n    <>\n      <Button label=\"Delete\" variant=\"destructive\" onClick={() => setOpen(true)} />\n      <DeleteConfirmModal\n        onAction={fn()}\n        items={folders(2)}\n        title=\"Revoke access\"\n        description=\"Revoke access to these folders? They can be shared again later.\"\n        actionLabel=\"Revoke\"\n        isReversible\n        isOpen={isOpen}\n        onOpenChange={setOpen}\n      />\n    </>\n  );\n};",
+          "template": [
+            "const Reversible = (args) => {\n  const [isOpen, setOpen] = useOpenState(args.isOpen, args.onOpenChange);\n  return (\n    <>\n      <Button label=\"Delete\" variant=\"destructive\" onClick={() => setOpen(true)} />\n      <DeleteConfirmModal",
+            {
+              "kind": "attr",
+              "arg": "onAction",
+              "text": "\n        onAction={fn()}",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "items",
+              "text": "\n        items={folders(2)}",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": "\n        title=\"Revoke access\"",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "description",
+              "text": "\n        description=\"Revoke access to these folders? They can be shared again later.\"",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "actionLabel",
+              "text": "\n        actionLabel=\"Revoke\"",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "isReversible",
+              "text": "\n        isReversible",
+              "space": "\n        "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "isOpen",
+                "onOpenChange",
+                "onAction",
+                "items",
+                "title",
+                "description",
+                "actionLabel",
+                "isReversible"
+              ],
+              "separator": "\n        ",
+              "text": "",
+              "space": "\n        "
+            },
+            "\n        isOpen={isOpen}\n        onOpenChange={setOpen}\n      />\n    </>\n  );\n};"
+          ],
+          "warning": "Incomplete snippet: `folders` could not be resolved statically."
+        },
+        "components-deleteconfirmmodal--with-extra-content": {
+          "id": "components-deleteconfirmmodal--with-extra-content",
+          "name": "With Extra Content",
+          "snippet": "const WithExtraContent = (args) => {\n  const [isOpen, setOpen] = useOpenState(args.isOpen, args.onOpenChange);\n  return (\n    <>\n      <Button label=\"Delete\" variant=\"destructive\" onClick={() => setOpen(true)} />\n      <DeleteConfirmModal\n        onAction={fn()}\n        items={folders(2)}\n        extraContent={<BackupOption />}\n        isOpen={isOpen}\n        onOpenChange={setOpen}\n      />\n    </>\n  );\n};",
+          "template": [
+            "const WithExtraContent = (args) => {\n  const [isOpen, setOpen] = useOpenState(args.isOpen, args.onOpenChange);\n  return (\n    <>\n      <Button label=\"Delete\" variant=\"destructive\" onClick={() => setOpen(true)} />\n      <DeleteConfirmModal",
+            {
+              "kind": "attr",
+              "arg": "onAction",
+              "text": "\n        onAction={fn()}",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "items",
+              "text": "\n        items={folders(2)}",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "extraContent",
+              "text": "\n        extraContent={<BackupOption />}",
+              "space": "\n        "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "isOpen",
+                "onOpenChange",
+                "onAction",
+                "items",
+                "extraContent"
+              ],
+              "separator": "\n        ",
+              "text": "",
+              "space": "\n        "
+            },
+            "\n        isOpen={isOpen}\n        onOpenChange={setOpen}\n      />\n    </>\n  );\n};"
+          ],
+          "warning": "Incomplete snippet: `folders`, `BackupOption` could not be resolved statically."
+        },
+        "components-deleteconfirmmodal--plain-items": {
+          "id": "components-deleteconfirmmodal--plain-items",
+          "name": "Plain Items",
+          "snippet": "const PlainItems = (args) => {\n  const [isOpen, setOpen] = useOpenState(args.isOpen, args.onOpenChange);\n  return (\n    <>\n      <Button label=\"Delete\" variant=\"destructive\" onClick={() => setOpen(true)} />\n      <DeleteConfirmModal\n        onAction={fn()}\n        items={folders(2)}\n        isReversible\n        hasPlainItems\n        isOpen={isOpen}\n        onOpenChange={setOpen}\n      />\n    </>\n  );\n};",
+          "template": [
+            "const PlainItems = (args) => {\n  const [isOpen, setOpen] = useOpenState(args.isOpen, args.onOpenChange);\n  return (\n    <>\n      <Button label=\"Delete\" variant=\"destructive\" onClick={() => setOpen(true)} />\n      <DeleteConfirmModal",
+            {
+              "kind": "attr",
+              "arg": "onAction",
+              "text": "\n        onAction={fn()}",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "items",
+              "text": "\n        items={folders(2)}",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "isReversible",
+              "text": "\n        isReversible",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "hasPlainItems",
+              "text": "\n        hasPlainItems",
+              "space": "\n        "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "isOpen",
+                "onOpenChange",
+                "onAction",
+                "items",
+                "isReversible",
+                "hasPlainItems"
+              ],
+              "separator": "\n        ",
+              "text": "",
+              "space": "\n        "
+            },
+            "\n        isOpen={isOpen}\n        onOpenChange={setOpen}\n      />\n    </>\n  );\n};"
+          ],
+          "warning": "Incomplete snippet: `folders` could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

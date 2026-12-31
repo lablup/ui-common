@@ -1,0 +1,165 @@
+{
+  "components": {
+    "form-controls-checkboxlist": {
+      "id": "form-controls-checkboxlist",
+      "name": "CheckboxList",
+      "path": "./src/formControls/CheckboxList/CheckboxList.stories.tsx",
+      "import": "import { CheckboxList, CheckboxListItem, FormItemDemo, ValueReadout } from '@lablup/ui-common';\nimport { fn } from 'storybook/test';",
+      "stories": {
+        "form-controls-checkboxlist--default": {
+          "id": "form-controls-checkboxlist--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <CheckboxList aria-label=\"Resources\" onChange={fn()}>\n    <>\n      <CheckboxListItem value=\"cpu\" label=\"CPU\" />\n      <CheckboxListItem value=\"gpu\" label=\"GPU\" />\n    </>\n  </CheckboxList>\n);",
+          "template": [
+            "const Default = () => (\n  <CheckboxList",
+            {
+              "kind": "attr",
+              "arg": "aria-label",
+              "text": " aria-label=\"Resources\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "onChange",
+              "text": " onChange={fn()}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "aria-label",
+                "onChange",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    <>\n      <CheckboxListItem value=\"cpu\" label=\"CPU\" />\n      <CheckboxListItem value=\"gpu\" label=\"GPU\" />\n    </>",
+              "space": "\n    "
+            },
+            "\n  </CheckboxList>\n);"
+          ],
+          "description": "On its own and uncontrolled: no `value`, so it keeps what the user enters."
+        },
+        "form-controls-checkboxlist--controlled": {
+          "id": "form-controls-checkboxlist--controlled",
+          "name": "Controlled",
+          "snippet": "const Controlled = () => {\n  const [value, setValue] = useState<string[] | undefined>([\"cpu\"]);\n  return (\n    <>\n      <CheckboxList\n        aria-label=\"Resources\"\n        value={value}\n        onChange={(next) => setValue(next)}\n      >\n        <>\n          <CheckboxListItem value=\"cpu\" label=\"CPU\" />\n          <CheckboxListItem value=\"gpu\" label=\"GPU\" />\n        </>\n      </CheckboxList>\n      <ValueReadout value={value} />\n    </>\n  );\n};",
+          "template": [
+            "const Controlled = () => {\n  const [value, setValue] = useState<string[] | undefined>([\"cpu\"]);\n  return (\n    <>\n      <CheckboxList",
+            {
+              "kind": "attr",
+              "arg": "aria-label",
+              "text": "\n        aria-label=\"Resources\"",
+              "space": "\n        "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "value",
+                "onChange",
+                "aria-label",
+                "children"
+              ],
+              "separator": "\n        ",
+              "text": "",
+              "space": "\n        "
+            },
+            "\n        value={value}\n        onChange={(next) => setValue(next)}\n      >",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n        <>\n          <CheckboxListItem value=\"cpu\" label=\"CPU\" />\n          <CheckboxListItem value=\"gpu\" label=\"GPU\" />\n        </>",
+              "space": "\n        "
+            },
+            "\n      </CheckboxList>\n      <ValueReadout value={value} />\n    </>\n  );\n};"
+          ],
+          "description": "On its own and controlled, through `value` and `onChange`."
+        },
+        "form-controls-checkboxlist--disabled": {
+          "id": "form-controls-checkboxlist--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = () => (\n  <CheckboxList aria-label=\"Resources\" onChange={fn()} disabled>\n    <>\n      <CheckboxListItem value=\"cpu\" label=\"CPU\" />\n      <CheckboxListItem value=\"gpu\" label=\"GPU\" />\n    </>\n  </CheckboxList>\n);",
+          "template": [
+            "const Disabled = () => (\n  <CheckboxList",
+            {
+              "kind": "attr",
+              "arg": "aria-label",
+              "text": " aria-label=\"Resources\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "onChange",
+              "text": " onChange={fn()}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": " disabled",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "aria-label",
+                "onChange",
+                "disabled",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    <>\n      <CheckboxListItem value=\"cpu\" label=\"CPU\" />\n      <CheckboxListItem value=\"gpu\" label=\"GPU\" />\n    </>",
+              "space": "\n    "
+            },
+            "\n  </CheckboxList>\n);"
+          ],
+          "description": "On its own, disabled."
+        },
+        "form-controls-checkboxlist--in-form-item": {
+          "id": "form-controls-checkboxlist--in-form-item",
+          "name": "In Form Item",
+          "snippet": "const InFormItem = () => (\n  <FormItemDemo label=\"Resources\">\n    <CheckboxList>\n      <CheckboxListItem value=\"cpu\" label=\"CPU\" />\n      <CheckboxListItem value=\"gpu\" label=\"GPU\" />\n    </CheckboxList>\n  </FormItemDemo>\n);",
+          "template": [
+            "const InFormItem = () => (\n  <FormItemDemo label=\"Resources\">\n    <CheckboxList>\n      <CheckboxListItem value=\"cpu\" label=\"CPU\" />\n      <CheckboxListItem value=\"gpu\" label=\"GPU\" />\n    </CheckboxList>\n  </FormItemDemo>\n);"
+          ],
+          "description": "Inside a `Form.Item`: the item's label names the control, and a required\nrule shows its one message when the form is submitted empty."
+        },
+        "form-controls-checkboxlist--in-form-item-with-value": {
+          "id": "form-controls-checkboxlist--in-form-item-with-value",
+          "name": "In Form Item With Value",
+          "snippet": "const InFormItemWithValue = () => (\n  <FormItemDemo label=\"Resources\" initialValue={[\"cpu\"]}>\n    <CheckboxList>\n      <CheckboxListItem value=\"cpu\" label=\"CPU\" />\n      <CheckboxListItem value=\"gpu\" label=\"GPU\" />\n    </CheckboxList>\n  </FormItemDemo>\n);",
+          "template": [
+            "const InFormItemWithValue = () => (\n  <FormItemDemo label=\"Resources\" initialValue={[\"cpu\"]}>\n    <CheckboxList>\n      <CheckboxListItem value=\"cpu\" label=\"CPU\" />\n      <CheckboxListItem value=\"gpu\" label=\"GPU\" />\n    </CheckboxList>\n  </FormItemDemo>\n);"
+          ],
+          "description": "Inside a `Form.Item`, starting from the form's `initialValues`. Reset puts\nthe value back."
+        },
+        "form-controls-checkboxlist--form-disabled": {
+          "id": "form-controls-checkboxlist--form-disabled",
+          "name": "Form Disabled",
+          "snippet": "const FormDisabled = () => (\n  <FormItemDemo label=\"Resources\" disabled initialValue={[\"cpu\"]}>\n    <CheckboxList>\n      <CheckboxListItem value=\"cpu\" label=\"CPU\" />\n      <CheckboxListItem value=\"gpu\" label=\"GPU\" />\n    </CheckboxList>\n  </FormItemDemo>\n);",
+          "template": [
+            "const FormDisabled = () => (\n  <FormItemDemo label=\"Resources\" disabled initialValue={[\"cpu\"]}>\n    <CheckboxList>\n      <CheckboxListItem value=\"cpu\" label=\"CPU\" />\n      <CheckboxListItem value=\"gpu\" label=\"GPU\" />\n    </CheckboxList>\n  </FormItemDemo>\n);"
+          ],
+          "description": "Inside a disabled form: `<Form disabled>` disables the control."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

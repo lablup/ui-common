@@ -1,0 +1,289 @@
+{
+  "components": {
+    "components-pagedselector": {
+      "id": "components-pagedselector",
+      "name": "PagedSelector",
+      "path": "./src/components/PagedSelector/PagedSelector.stories.tsx",
+      "import": "import { PagedSelector } from '@lablup/ui-common';\nimport { fn } from 'storybook/test';",
+      "stories": {
+        "components-pagedselector--default": {
+          "id": "components-pagedselector--default",
+          "name": "Default",
+          "snippet": "const Default = () => <SingleSelector\n  label=\"Item\"\n  options={[]}\n  onChange={fn()}\n  onOpenChange={fn()}\n/>;",
+          "template": [
+            "const Default = () => <SingleSelector",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n  label=\"Item\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "options",
+              "text": "\n  options={[]}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "onChange",
+              "text": "\n  onChange={fn()}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "onOpenChange",
+              "text": "\n  onOpenChange={fn()}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "options",
+                "onChange",
+                "onOpenChange"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n/>;"
+          ]
+        },
+        "components-pagedselector--with-clear": {
+          "id": "components-pagedselector--with-clear",
+          "name": "With Clear",
+          "snippet": "const WithClear = () => <SingleSelector\n  label=\"Item\"\n  options={[]}\n  onChange={fn()}\n  onOpenChange={fn()}\n  value=\"item-003\"\n  hasClear\n/>;",
+          "template": [
+            "const WithClear = () => <SingleSelector",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n  label=\"Item\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "options",
+              "text": "\n  options={[]}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "onChange",
+              "text": "\n  onChange={fn()}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "onOpenChange",
+              "text": "\n  onOpenChange={fn()}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "value",
+              "text": "\n  value=\"item-003\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "hasClear",
+              "text": "\n  hasClear",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "options",
+                "onChange",
+                "onOpenChange",
+                "value",
+                "hasClear"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n/>;"
+          ]
+        },
+        "components-pagedselector--multiple": {
+          "id": "components-pagedselector--multiple",
+          "name": "Multiple",
+          "snippet": "const Multiple = (args) => (\n  <MultipleSelector\n    {...(args as Omit<PagedSelectorMultipleProps, \"isMultiple\">)}\n    value={[\"item-001\", \"item-002\", \"item-005\", \"item-008\"]}\n  />\n);",
+          "template": [
+            "const Multiple = (args) => (\n  <MultipleSelector\n    {...(args as Omit<PagedSelectorMultipleProps, \"isMultiple\">)}\n    value={[\"item-001\", \"item-002\", \"item-005\", \"item-008\"]}\n  />\n);"
+          ]
+        },
+        "components-pagedselector--multiple-with-badges": {
+          "id": "components-pagedselector--multiple-with-badges",
+          "name": "Multiple With Badges",
+          "snippet": "const MultipleWithBadges = (args) => (\n  <MultipleSelector\n    {...(args as Omit<PagedSelectorMultipleProps, \"isMultiple\">)}\n    value={[\"item-001\", \"item-002\"]}\n    triggerDisplay=\"badges\"\n    selectionIndicator=\"checkbox\"\n  />\n);",
+          "template": [
+            "const MultipleWithBadges = (args) => (\n  <MultipleSelector\n    {...(args as Omit<PagedSelectorMultipleProps, \"isMultiple\">)}\n    value={[\"item-001\", \"item-002\"]}\n    triggerDisplay=\"badges\"\n    selectionIndicator=\"checkbox\"\n  />\n);"
+          ]
+        },
+        "components-pagedselector--labels-for-unloaded-values": {
+          "id": "components-pagedselector--labels-for-unloaded-values",
+          "name": "Labels For Unloaded Values",
+          "snippet": "const LabelsForUnloadedValues = () => <SingleSelector\n  label=\"Item\"\n  options={[]}\n  onChange={fn()}\n  onOpenChange={fn()}\n  value=\"item-110\"\n  labels={{ \"item-110\": \"Item 110\" }}\n/>;",
+          "template": [
+            "const LabelsForUnloadedValues = () => <SingleSelector",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n  label=\"Item\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "options",
+              "text": "\n  options={[]}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "onChange",
+              "text": "\n  onChange={fn()}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "onOpenChange",
+              "text": "\n  onOpenChange={fn()}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "value",
+              "text": "\n  value=\"item-110\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "labels",
+              "text": "\n  labels={{ \"item-110\": \"Item 110\" }}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "options",
+                "onChange",
+                "onOpenChange",
+                "value",
+                "labels"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n/>;"
+          ]
+        },
+        "components-pagedselector--empty": {
+          "id": "components-pagedselector--empty",
+          "name": "Empty",
+          "snippet": "const Empty = () => <PagedSelector\n  label=\"Item\"\n  onChange={fn()}\n  onOpenChange={fn()}\n  options={[]}\n  totalCount={0}\n/>;",
+          "template": [
+            "const Empty = () => <PagedSelector",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n  label=\"Item\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "onChange",
+              "text": "\n  onChange={fn()}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "onOpenChange",
+              "text": "\n  onOpenChange={fn()}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "options",
+                "totalCount",
+                "label",
+                "onChange",
+                "onOpenChange"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n  options={[]}\n  totalCount={0}\n/>;"
+          ]
+        },
+        "components-pagedselector--disabled": {
+          "id": "components-pagedselector--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = () => <SingleSelector\n  label=\"Item\"\n  options={[]}\n  onChange={fn()}\n  onOpenChange={fn()}\n  isDisabled\n/>;",
+          "template": [
+            "const Disabled = () => <SingleSelector",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n  label=\"Item\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "options",
+              "text": "\n  options={[]}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "onChange",
+              "text": "\n  onChange={fn()}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "onOpenChange",
+              "text": "\n  onOpenChange={fn()}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "isDisabled",
+              "text": "\n  isDisabled",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "options",
+                "onChange",
+                "onOpenChange",
+                "isDisabled"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n/>;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}
