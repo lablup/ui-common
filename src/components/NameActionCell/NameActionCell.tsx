@@ -203,6 +203,9 @@ export function NameActionCell({
   const iconRef = useRef<HTMLSpanElement>(null);
   const actionsRef = useRef<HTMLDivElement>(null);
   const iconButtonWidthRef = useRef(DEFAULT_BUTTON_WIDTH);
+  // As the observer reports it. `clientWidth` rounds and counts padding, and two
+  // measures that disagree about what fits would fold and unfold for ever.
+  const cellWidthRef = useRef<number | null>(null);
   // By action key, kept while the action is folded away.
   const buttonWidthsRef = useRef(new Map<string, number>());
 
@@ -268,14 +271,15 @@ export function NameActionCell({
         }),
       );
     };
-    measure(cell.clientWidth);
+    measure(cellWidthRef.current ?? cell.clientWidth);
 
     let frame = 0;
     const observer = new ResizeObserver((entries) => {
       cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(() =>
-        measure(entries[0]?.contentRect.width ?? cell.clientWidth),
-      );
+      frame = requestAnimationFrame(() => {
+        cellWidthRef.current = entries[0]?.contentRect.width ?? cell.clientWidth;
+        measure(cellWidthRef.current);
+      });
     });
     observer.observe(cell);
     return () => {
@@ -391,39 +395,42 @@ export function NameActionCell({
     );
   };
 
-  const toMenuItem = (action: NameAction): DropdownMenuItemData => ({
-    id: action.key,
-    label:
-      action.isDisabled && action.disabledMessage ? (
-        <DisabledRowLabel label={action.label} message={action.disabledMessage} />
-      ) : (
-        action.label
-      ),
-    variant: action.tone === "danger" ? "destructive" : "default",
-    icon: action.isLoading ? (
-      <Spinner size="sm" />
-    ) : action.icon ? (
-      <span
-        className={cx(
-          "uic-name-action-cell__menu-icon",
-          action.tone === "info" && "uic-name-action-cell__menu-icon--info",
-        )}
-      >
-        {action.icon}
-      </span>
-    ) : undefined,
-    isDisabled: action.isDisabled || action.isLoading,
-    onClick: () => {
-      if (action.confirm) {
-        setAsking({ key: action.key, from: "menu" });
-        return;
-      }
-      action.onClick?.();
-      if (action.clickAction) {
-        startMenuTransition(() => run(action));
-      }
-    },
-  });
+  const toMenuItem = (action: NameAction): DropdownMenuItemData => {
+    const isBusy = action.isLoading || running.has(action.key);
+    return {
+      id: action.key,
+      label:
+        action.isDisabled && action.disabledMessage ? (
+          <DisabledRowLabel label={action.label} message={action.disabledMessage} />
+        ) : (
+          action.label
+        ),
+      variant: action.tone === "danger" ? "destructive" : "default",
+      icon: isBusy ? (
+        <Spinner size="sm" />
+      ) : action.icon ? (
+        <span
+          className={cx(
+            "uic-name-action-cell__menu-icon",
+            action.tone === "info" && "uic-name-action-cell__menu-icon--info",
+          )}
+        >
+          {action.icon}
+        </span>
+      ) : undefined,
+      isDisabled: action.isDisabled || isBusy,
+      onClick: () => {
+        if (action.confirm) {
+          setAsking({ key: action.key, from: "menu" });
+          return;
+        }
+        action.onClick?.();
+        if (action.clickAction) {
+          startMenuTransition(() => run(action));
+        }
+      },
+    };
+  };
 
   const menuItems: DropdownMenuOption[] = [
     ...folded.map(toMenuItem),

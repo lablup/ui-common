@@ -213,6 +213,14 @@ describe("NameActionCell folding", () => {
     expect(screen.getAllByRole("button")).toHaveLength(3);
   });
 
+  it("settles when the cell's rounded and real widths disagree about what fits", async () => {
+    render(<NameActionCell actions={[edit, share, remove]}>report</NameActionCell>);
+    // Three buttons of 28 beside a name of 40 need 124.
+    vi.spyOn(HTMLElement.prototype, "clientWidth", "get").mockReturnValue(124);
+    await resizeTo(123.6);
+    expect(button("More actions")).toBeInTheDocument();
+  });
+
   it("keeps minNameWidth for the name and minVisibleActions as buttons", () => {
     cellWidth = 200;
     const { rerender } = render(
@@ -613,6 +621,28 @@ describe("NameActionCell in progress", () => {
     await waitFor(() =>
       expect(button("More actions")).not.toHaveAttribute("aria-busy"),
     );
+    expect(clickAction).toHaveBeenCalledTimes(1);
+  });
+
+  it("does not offer it again in a menu that is already open", async () => {
+    const work = deferred();
+    const clickAction = vi.fn(() => work.promise);
+    render(
+      <NameActionCell
+        actions={[
+          { ...edit, clickAction },
+          { ...share, isMenuOnly: true },
+        ]}
+      >
+        report
+      </NameActionCell>,
+    );
+    await userEvent.click(button("Edit"));
+    await openMenu();
+    await resizeTo(60);
+    expect(menuItem("Edit")).toHaveAttribute("aria-disabled", "true");
+    await userEvent.click(menuItem("Edit"), { pointerEventsCheck: 0 });
+    await act(async () => work.resolve());
     expect(clickAction).toHaveBeenCalledTimes(1);
   });
 
