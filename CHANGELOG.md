@@ -5,6 +5,17 @@ Versioning follows the policy in [CONTRIBUTING.md](CONTRIBUTING.md#versioning).
 
 ## [Unreleased]
 
+### Added
+
+- **`NameActionCell`** (#167): a table row's name with its actions beside it.
+  Icon buttons with tooltips, always shown or on hover, that fold into a "more"
+  menu as the cell narrows. An action takes `onClick` and `clickAction`, as
+  `Button` does, a `tone`, a reason when it is disabled, and `confirm` for a
+  question before a reversible action: a `ConfirmPopover` on the button, an
+  `AlertModal` from the menu. The name is `children`, so its link, truncation
+  and copy button stay the caller's. Moved from backend.ai-ui's
+  `BAINameActionCell` and Quill's `NameActionCell`.
+
 ### Fixed
 
 - **`Form.Item`: a message no longer flickers when a field in its `dependencies`

@@ -245,52 +245,53 @@ ui-common's own components keep importing Astryx's controls from
 
 ## Components
 
-| Component                                                      | Source                               | Built on                                            |
-| -------------------------------------------------------------- | ------------------------------------ | --------------------------------------------------- |
-| `Modal`                                                        | `src/components/Modal/`              | `Dialog` (inline), `DialogHeader`, `Layout`         |
-| `PageLayout`                                                   | `src/components/PageLayout/`         | plain CSS                                           |
-| `PageHeader`                                                   | `src/components/PageHeader/`         | `Heading`, `Text`, `Button`, `IconButton`           |
-| `StatCard`                                                     | `src/components/StatCard/`           | `Card`, `ClickableCard`, `Text`, `Skeleton`         |
-| `ErrorState`                                                   | `src/components/ErrorState/`         | `Icon`, `Heading`, `Text`, `Button`                 |
-| `SkeletonCard`, `SkeletonText`, `SkeletonChart`, `SkeletonRow` | `src/components/Skeleton/`           | `Skeleton`                                          |
-| `SmoothHeight`                                                 | `src/components/SmoothHeight/`       | plain CSS                                           |
-| `DigitPopIn`                                                   | `src/components/DigitPopIn/`         | plain CSS                                           |
-| `CountBadge`                                                   | `src/components/CountBadge/`         | `Badge`                                             |
-| `DoubleBadge`                                                  | `src/components/DoubleBadge/`        | `Badge`, `HStack`                                   |
-| `BooleanToken`                                                 | `src/components/BooleanToken/`       | `Token`                                             |
-| `IconWithTooltip`                                              | `src/components/IconWithTooltip/`    | `Tooltip`, `Text`                                   |
-| `ImageWithFallback`                                            | `src/components/ImageWithFallback/`  | plain `<img>`, plain CSS                            |
-| `NotificationStack`                                            | `src/components/NotificationStack/`  | `Banner`, `Button`, `ProgressBar`, `Stack`, `Text`  |
-| `OverlayScrollbar`                                             | `src/components/OverlayScrollbar/`   | plain CSS                                           |
-| `ConfirmPopover`                                               | `src/components/ConfirmPopover/`     | `Popover`, `Button`, `Stack`, `Text`                |
-| `PagedSelector`                                                | `src/components/PagedSelector/`      | `ComplexSelector` (fork), `SelectorOption`, `Token` |
-| `PasswordInput`                                                | `src/components/PasswordInput/`      | `TextInput`, `IconButton`, plain CSS                |
-| `SelectionLabel`                                               | `src/components/SelectionLabel/`     | `Text`, `IconButton`, `HStack`                      |
-| `UncontrolledInput`                                            | `src/components/UncontrolledInput/`  | `TextInput`, `NumberInput`                          |
-| `AlertModal`                                                   | `src/components/AlertModal/`         | `Modal`, `Heading`, `Text`, `Button`, `Layout`      |
-| `DeleteConfirmModal`                                           | `src/components/DeleteConfirmModal/` | `Modal`, `TextInput`, `Token`, `Banner`, `Text`     |
-| `StepNumberInput`, `NumberStepper`                             | `src/components/StepNumberInput/`    | `InputGroup`, `NumberInput`, `Icon`                 |
-| `Board`                                                        | `src/components/Board/`              | `IconButton`, `VisuallyHidden`, plain CSS           |
-| `BoardItemTitle`                                               | `src/components/BoardItemTitle/`     | `HStack`, `Heading`, `Icon`, `IconWithTooltip`      |
-| `Statistic`                                                    | `src/components/Statistic/`          | `Stack`, `Text`, `Tooltip`                          |
-| `DividedRow`                                                   | `src/components/DividedRow/`         | plain CSS                                           |
-| `TokenList`                                                    | `src/components/TokenList/`          | `Token`, `Badge`, `Link`, `HoverCard`, `Popover`    |
-| `TokenRow`                                                     | `src/components/TokenRow/`           | `Token`, `HStack`                                   |
-| `NotificationItem`                                             | `src/components/NotificationItem/`   | `Stack`, `Text`                                     |
-| `UnitGrid`, `UnitGridSkeleton`                                 | `src/components/UnitGrid/`           | `Stack`, `Text`, `VisuallyHidden`, `Skeleton`       |
-| `ColorPicker`                                                  | `src/components/ColorPicker/`        | `Popover`, `TextInput`, `Button`                    |
-| `DateTimeRangeInput`, `TimeRangeInput`                         | `src/components/DateTimeRangeInput/` | `usePopover`, `Calendar`, `Button`, plain CSS       |
-| `Form` (engine, `Form.Item` shell, hooks)                      | `src/components/Form/`               | `Tooltip`, plain CSS                                |
-| `BulkEditFormItem`                                             | `src/components/BulkEditFormItem/`   | `Form.Item`, `TextInput`, `Link`, `HStack`          |
-| `DataGrid`, `DataGridSettingsModal`, `DataGridExportModal`     | `src/components/DataGrid/`           | `Table` + plugins, `Pagination`, `Modal`, dnd-kit   |
-| `BulkErrorModal`                                               | `src/components/BulkErrorModal/`     | `Modal`, `Banner`, `DataGrid`                       |
-| `ProgressWithLabel`                                            | `src/components/ProgressWithLabel/`  | `Text`, plain CSS                                   |
-| `TextHighlighter`                                              | `src/components/TextHighlighter/`    | plain CSS                                           |
-| `CountdownBorder`                                              | `src/components/CountdownBorder/`    | SVG, plain CSS                                      |
-| `DoubleToken`                                                  | `src/components/DoubleToken/`        | `Token`, `HStack`, `TextHighlighter`                |
-| `ListBanner`                                                   | `src/components/ListBanner/`         | `Banner`                                            |
-| `TabView`                                                      | `src/components/TabView/`            | `TabList`, `Tab`                                    |
-| `StatusLabel`                                                  | `src/components/StatusLabel/`        | `Badge`, `StatusDot`                                |
+| Component                                                      | Source                               | Built on                                                     |
+| -------------------------------------------------------------- | ------------------------------------ | ------------------------------------------------------------ |
+| `Modal`                                                        | `src/components/Modal/`              | `Dialog` (inline), `DialogHeader`, `Layout`                  |
+| `PageLayout`                                                   | `src/components/PageLayout/`         | plain CSS                                                    |
+| `PageHeader`                                                   | `src/components/PageHeader/`         | `Heading`, `Text`, `Button`, `IconButton`                    |
+| `StatCard`                                                     | `src/components/StatCard/`           | `Card`, `ClickableCard`, `Text`, `Skeleton`                  |
+| `ErrorState`                                                   | `src/components/ErrorState/`         | `Icon`, `Heading`, `Text`, `Button`                          |
+| `SkeletonCard`, `SkeletonText`, `SkeletonChart`, `SkeletonRow` | `src/components/Skeleton/`           | `Skeleton`                                                   |
+| `SmoothHeight`                                                 | `src/components/SmoothHeight/`       | plain CSS                                                    |
+| `DigitPopIn`                                                   | `src/components/DigitPopIn/`         | plain CSS                                                    |
+| `CountBadge`                                                   | `src/components/CountBadge/`         | `Badge`                                                      |
+| `DoubleBadge`                                                  | `src/components/DoubleBadge/`        | `Badge`, `HStack`                                            |
+| `BooleanToken`                                                 | `src/components/BooleanToken/`       | `Token`                                                      |
+| `IconWithTooltip`                                              | `src/components/IconWithTooltip/`    | `Tooltip`, `Text`                                            |
+| `ImageWithFallback`                                            | `src/components/ImageWithFallback/`  | plain `<img>`, plain CSS                                     |
+| `NotificationStack`                                            | `src/components/NotificationStack/`  | `Banner`, `Button`, `ProgressBar`, `Stack`, `Text`           |
+| `OverlayScrollbar`                                             | `src/components/OverlayScrollbar/`   | plain CSS                                                    |
+| `ConfirmPopover`                                               | `src/components/ConfirmPopover/`     | `Popover`, `Button`, `Stack`, `Text`                         |
+| `PagedSelector`                                                | `src/components/PagedSelector/`      | `ComplexSelector` (fork), `SelectorOption`, `Token`          |
+| `PasswordInput`                                                | `src/components/PasswordInput/`      | `TextInput`, `IconButton`, plain CSS                         |
+| `SelectionLabel`                                               | `src/components/SelectionLabel/`     | `Text`, `IconButton`, `HStack`                               |
+| `UncontrolledInput`                                            | `src/components/UncontrolledInput/`  | `TextInput`, `NumberInput`                                   |
+| `AlertModal`                                                   | `src/components/AlertModal/`         | `Modal`, `Heading`, `Text`, `Button`, `Layout`               |
+| `DeleteConfirmModal`                                           | `src/components/DeleteConfirmModal/` | `Modal`, `TextInput`, `Token`, `Banner`, `Text`              |
+| `StepNumberInput`, `NumberStepper`                             | `src/components/StepNumberInput/`    | `InputGroup`, `NumberInput`, `Icon`                          |
+| `Board`                                                        | `src/components/Board/`              | `IconButton`, `VisuallyHidden`, plain CSS                    |
+| `BoardItemTitle`                                               | `src/components/BoardItemTitle/`     | `HStack`, `Heading`, `Icon`, `IconWithTooltip`               |
+| `Statistic`                                                    | `src/components/Statistic/`          | `Stack`, `Text`, `Tooltip`                                   |
+| `DividedRow`                                                   | `src/components/DividedRow/`         | plain CSS                                                    |
+| `TokenList`                                                    | `src/components/TokenList/`          | `Token`, `Badge`, `Link`, `HoverCard`, `Popover`             |
+| `TokenRow`                                                     | `src/components/TokenRow/`           | `Token`, `HStack`                                            |
+| `NotificationItem`                                             | `src/components/NotificationItem/`   | `Stack`, `Text`                                              |
+| `UnitGrid`, `UnitGridSkeleton`                                 | `src/components/UnitGrid/`           | `Stack`, `Text`, `VisuallyHidden`, `Skeleton`                |
+| `ColorPicker`                                                  | `src/components/ColorPicker/`        | `Popover`, `TextInput`, `Button`                             |
+| `DateTimeRangeInput`, `TimeRangeInput`                         | `src/components/DateTimeRangeInput/` | `usePopover`, `Calendar`, `Button`, plain CSS                |
+| `Form` (engine, `Form.Item` shell, hooks)                      | `src/components/Form/`               | `Tooltip`, plain CSS                                         |
+| `BulkEditFormItem`                                             | `src/components/BulkEditFormItem/`   | `Form.Item`, `TextInput`, `Link`, `HStack`                   |
+| `DataGrid`, `DataGridSettingsModal`, `DataGridExportModal`     | `src/components/DataGrid/`           | `Table` + plugins, `Pagination`, `Modal`, dnd-kit            |
+| `BulkErrorModal`                                               | `src/components/BulkErrorModal/`     | `Modal`, `Banner`, `DataGrid`                                |
+| `NameActionCell`                                               | `src/components/NameActionCell/`     | `IconButton`, `DropdownMenu`, `ConfirmPopover`, `AlertModal` |
+| `ProgressWithLabel`                                            | `src/components/ProgressWithLabel/`  | `Text`, plain CSS                                            |
+| `TextHighlighter`                                              | `src/components/TextHighlighter/`    | plain CSS                                                    |
+| `CountdownBorder`                                              | `src/components/CountdownBorder/`    | SVG, plain CSS                                               |
+| `DoubleToken`                                                  | `src/components/DoubleToken/`        | `Token`, `HStack`, `TextHighlighter`                         |
+| `ListBanner`                                                   | `src/components/ListBanner/`         | `Banner`                                                     |
+| `TabView`                                                      | `src/components/TabView/`            | `TabList`, `Tab`                                             |
+| `StatusLabel`                                                  | `src/components/StatusLabel/`        | `Badge`, `StatusDot`                                         |
 
 Each has tests beside it. `src/components/componentStyles.test.ts` holds every
 stylesheet to the styling rules below.
@@ -472,8 +473,9 @@ A string with no prop is a bug. So is a prop with no catalog default.
   comment saying so.
 - `light-dark()` ships as is, as Astryx's does: the build keeps it, and
   `check:pack` fails on any `--lightningcss-*` variable in the tarball.
-- No focus styling. Astryx primitives draw focus. One exception: a clickable
-  `DataGrid` row outlines itself while its visually hidden button has focus.
+- No focus styling. Astryx primitives draw focus. Two exceptions: a clickable
+  `DataGrid` row outlines itself while its visually hidden button has focus, and
+  a `NameActionCell` that hides its actions shows them while focus is in it.
 - Restyle an Astryx primitive through a `uic-` class you pass it, never through
   its `astryx-` class. The Tooltip bubble takes no class, so `Tooltip.css`
   finds it by its role and the `uic-` host ui-common renders inside it, and

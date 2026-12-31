@@ -9,6 +9,7 @@
   { "name": "BooleanToken", "source": "components/BooleanToken/index.ts" },
   { "name": "BulkEditFormItem", "source": "components/BulkEditFormItem/index.ts" },
   { "name": "BulkErrorModal", "source": "components/BulkErrorModal/index.ts" },
+  { "name": "NameActionCell", "source": "components/NameActionCell/index.ts" },
   {
     "name": "CheckboxInput",
     "source": "formControls/CheckboxInput/index.ts",

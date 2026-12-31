@@ -1,0 +1,45 @@
+/** How many of a `NameActionCell`'s actions fit beside the name as buttons. */
+
+export interface ActionFit {
+  /** Actions that may show as buttons; menu-only ones are not counted. */
+  count: number;
+  /** Width left for the buttons once the name has its minimum. */
+  available: number;
+  /** Width of one icon button, and of the "more" button. */
+  buttonWidth: number;
+  /** Gap between two buttons. */
+  gap: number;
+  /** Buttons kept however narrow the cell gets. */
+  minVisible: number;
+  /** The "more" button is there anyway, for menu-only actions. */
+  hasMenuOnly: boolean;
+  /** The last action has an icon, so its button is as wide as the "more" button. */
+  isLastIconOnly: boolean;
+}
+
+export function fitActionCount({
+  count,
+  available,
+  buttonWidth,
+  gap,
+  minVisible,
+  hasMenuOnly,
+  isLastIconOnly,
+}: ActionFit): number {
+  if (count <= 0) return 0;
+  const rowWidth = (n: number) => n * buttonWidth + Math.max(0, n - 1) * gap;
+  const more = buttonWidth + gap;
+
+  const room = hasMenuOnly ? available - more : available;
+  if (room > 0 && rowWidth(count) <= room) return count;
+
+  const roomBesideMore = hasMenuOnly ? room : room - more;
+  let shown = 0;
+  while (shown < count && rowWidth(shown + 1) <= roomBesideMore) shown++;
+  shown = Math.min(count, Math.max(shown, minVisible));
+
+  // Folding the last icon button alone would only swap it for a "more" button
+  // of the same width.
+  if (!hasMenuOnly && isLastIconOnly && count - shown === 1) return count;
+  return shown;
+}

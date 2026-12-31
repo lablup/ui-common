@@ -1493,6 +1493,15 @@ export type { BulkEditFormItemProps } from "./components/BulkEditFormItem";
 export { BulkErrorModal } from "./components/BulkErrorModal";
 export type { BulkErrorModalProps } from "./components/BulkErrorModal";
 
+// NameActionCell
+export { NameActionCell } from "./components/NameActionCell";
+export type {
+  NameAction,
+  NameActionCellProps,
+  NameActionConfirm,
+  NameActionTone,
+} from "./components/NameActionCell";
+
 // CheckboxInput: ui-common's Form.Item wrapper, in place of Astryx's.
 export { CheckboxInput } from "./formControls/CheckboxInput";
 export type {

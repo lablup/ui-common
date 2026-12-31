@@ -35,6 +35,7 @@ import { dataGridMessages } from "../components/DataGrid/DataGrid.messages";
 import { dateTimeRangeInputMessages } from "../components/DateTimeRangeInput/DateTimeRangeInput.messages";
 import { deleteConfirmModalMessages } from "../components/DeleteConfirmModal/DeleteConfirmModal.messages";
 import { formMessages } from "../components/Form/Form.messages";
+import { nameActionCellMessages } from "../components/NameActionCell/NameActionCell.messages";
 import { notificationStackMessages } from "../components/NotificationStack/NotificationStack.messages";
 import { pageHeaderMessages } from "../components/PageHeader/PageHeader.messages";
 import { pagedSelectorMessages } from "../components/PagedSelector/PagedSelector.messages";
@@ -63,6 +64,7 @@ export const uiCommonCatalog: Catalog = {
   ...dateTimeRangeInputMessages,
   ...deleteConfirmModalMessages,
   ...formMessages,
+  ...nameActionCellMessages,
   ...notificationStackMessages,
   ...numberStepperMessages,
   ...pageHeaderMessages,

@@ -83,6 +83,7 @@ export const docs = {
             "`Form` (`@lablup/ui-common/Form`): a form engine with antd's form API (Form.Item, Form.List, Form.useForm, Form.useWatch, rules), its messages from the catalog, its item shell on Astryx tokens. `BulkEditFormItem`: a Form.Item that edits one field across many records (keep / edit / clear).",
             "`DataGrid`: Astryx Table with a page bar, client or server sorting, row selection, resizable and pinnable columns, expandable rows, per-user column settings and a CSV export picker; `DataGridSettingsModal` and `DataGridExportModal` are its dialogs.",
             "`BulkErrorModal`: the failed items of a bulk operation in a DataGrid, under an optional error banner.",
+            "`NameActionCell`: a table row's name with its actions beside it as icon buttons, folding into a more menu as the cell narrows; `confirm` asks before a reversible action.",
             "`ProgressWithLabel`: a bar carrying its label and value label. `TextHighlighter`: marks a search keyword in a string.",
             "`CountdownBorder`: a border that fills clockwise as a countdown to the next refresh.",
             "`DoubleToken`: welded Tokens for a settled pair. `ListBanner`: a Banner listing items, scrolling past a height.",
