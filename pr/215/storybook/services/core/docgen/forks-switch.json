@@ -21,7 +21,7 @@
             "type": {
               "name": "Ref<HTMLInputElement> | undefined"
             },
-            "description": "Ref forwarded to the root element",
+            "description": "Ref forwarded to the native switch input",
             "defaultValue": null,
             "parent": {
               "name": "SwitchProps",
@@ -486,12 +486,12 @@
             "defaultValue": null,
             "parent": {
               "name": "BaseProps",
-              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/BaseProps.d.ts"
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.36_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/BaseProps.d.ts"
             },
             "declarations": [
               {
                 "name": "BaseProps",
-                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/BaseProps.d.ts"
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.36_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/BaseProps.d.ts"
               }
             ]
           }
@@ -500,7 +500,7 @@
       "argTypes": {
         "ref": {
           "name": "ref",
-          "description": "Ref forwarded to the root element",
+          "description": "Ref forwarded to the native switch input",
           "type": {
             "required": false,
             "name": "other",

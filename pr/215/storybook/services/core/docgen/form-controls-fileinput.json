@@ -167,6 +167,39 @@
               }
             ]
           },
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"sm\" | \"md\" | \"lg\"",
+              "value": [
+                {
+                  "value": "\"sm\""
+                },
+                {
+                  "value": "\"md\""
+                },
+                {
+                  "value": "\"lg\""
+                }
+              ]
+            },
+            "description": "The size of the input.\n- 'sm': Small size\n- 'md': Default size\n- 'lg': Large size\n\nApplies to input mode, where the row height matches same-size\nsingle-line inputs. Dropzone mode keeps its own geometry.",
+            "defaultValue": {
+              "value": "the surrounding SizeProvider size, else 'md'"
+            },
+            "parent": {
+              "name": "FileInputProps",
+              "fileName": "src/forks/FileInput/FileInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FileInputProps",
+                "fileName": "src/forks/FileInput/FileInput.tsx"
+              }
+            ]
+          },
           "placeholder": {
             "name": "placeholder",
             "required": false,
@@ -247,12 +280,12 @@
             "defaultValue": null,
             "parent": {
               "name": "FieldContainerStyleProps",
-              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.36_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
             },
             "declarations": [
               {
                 "name": "FieldContainerStyleProps",
-                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.36_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
               }
             ]
           },
@@ -266,12 +299,12 @@
             "defaultValue": null,
             "parent": {
               "name": "FieldContainerStyleProps",
-              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.36_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
             },
             "declarations": [
               {
                 "name": "FieldContainerStyleProps",
-                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.36_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
               }
             ]
           },
@@ -285,12 +318,12 @@
             "defaultValue": null,
             "parent": {
               "name": "FieldContainerStyleProps",
-              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.36_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
             },
             "declarations": [
               {
                 "name": "FieldContainerStyleProps",
-                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.36_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
               }
             ]
           },
@@ -304,12 +337,12 @@
             "defaultValue": null,
             "parent": {
               "name": "FieldControlStyleProps",
-              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.36_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
             },
             "declarations": [
               {
                 "name": "FieldControlStyleProps",
-                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.36_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
               }
             ]
           },
@@ -323,12 +356,12 @@
             "defaultValue": null,
             "parent": {
               "name": "FieldControlStyleProps",
-              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.36_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
             },
             "declarations": [
               {
                 "name": "FieldControlStyleProps",
-                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.36_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
               }
             ]
           },
@@ -342,12 +375,12 @@
             "defaultValue": null,
             "parent": {
               "name": "FieldControlStyleProps",
-              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.36_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
             },
             "declarations": [
               {
                 "name": "FieldControlStyleProps",
-                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.27_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.36_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
               }
             ]
           },
@@ -570,6 +603,28 @@
             },
             "defaultValue": {
               "summary": "false"
+            }
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "The size of the input.\n- 'sm': Small size\n- 'md': Default size\n- 'lg': Large size\n\nApplies to input mode, where the row height matches same-size\nsingle-line inputs. Dropzone mode keeps its own geometry.",
+          "type": {
+            "required": false,
+            "raw": "\"sm\" | \"md\" | \"lg\"",
+            "name": "enum",
+            "value": [
+              "sm",
+              "md",
+              "lg"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"sm\" | \"md\" | \"lg\""
+            },
+            "defaultValue": {
+              "summary": "the surrounding SizeProvider size, else 'md'"
             }
           }
         },
