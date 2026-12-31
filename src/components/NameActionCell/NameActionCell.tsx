@@ -250,6 +250,7 @@ export function NameActionCell({
           const { width } = button.getBoundingClientRect();
           if (width) widths.set(button.dataset.actionKey ?? "", width);
         });
+      const cellGap = px(getComputedStyle(cell).columnGap);
       const nameGap = nameRef.current
         ? px(getComputedStyle(nameRef.current).columnGap)
         : 0;
@@ -262,7 +263,11 @@ export function NameActionCell({
             (key) => widths.get(key) ?? iconButtonWidthRef.current,
           ),
           available:
-            cellWidth - (iconRef.current?.clientWidth ?? 0) - nameGap - minNameWidth,
+            cellWidth -
+            cellGap -
+            (iconRef.current?.clientWidth ?? 0) -
+            nameGap -
+            minNameWidth,
           moreWidth: iconButtonWidthRef.current,
           gap,
           minVisible: minVisibleActions,

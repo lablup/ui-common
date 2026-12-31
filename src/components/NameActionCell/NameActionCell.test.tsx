@@ -213,6 +213,19 @@ describe("NameActionCell folding", () => {
     expect(screen.getAllByRole("button")).toHaveLength(3);
   });
 
+  it("counts the gap between the name and the actions", async () => {
+    render(
+      <NameActionCell actions={[edit, share, remove]} style={{ columnGap: 8 }}>
+        report
+      </NameActionCell>,
+    );
+    // 40 for the name, 8 for the gap, three buttons of 28.
+    await resizeTo(132);
+    expect(screen.queryByRole("button", { name: "More actions" })).toBeNull();
+    await resizeTo(131);
+    expect(button("More actions")).toBeInTheDocument();
+  });
+
   it("settles when the cell's rounded and real widths disagree about what fits", async () => {
     render(<NameActionCell actions={[edit, share, remove]}>report</NameActionCell>);
     // Three buttons of 28 beside a name of 40 need 124.
