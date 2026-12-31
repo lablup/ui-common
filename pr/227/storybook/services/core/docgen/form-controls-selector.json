@@ -15,18 +15,18 @@
             "name": "ref",
             "required": false,
             "type": {
-              "name": "Ref<HTMLButtonElement> | undefined"
+              "name": "Ref<HTMLElement> | undefined"
             },
-            "description": "Ref to the trigger button: the element that shows the value and carries\nthe accessible name. It also carries the combobox role, except with\n`hasSearch` on a selector that is not read-only, where the search input\nin the open list is the combobox.",
+            "description": "Ref to the trigger button: the element that shows the value and carries\nthe accessible name. It also carries the combobox role, except with\n`hasSearch` on a selector that is not read-only, where the search input\nin the open list is the combobox. With `renderTrigger`, the ref receives\nthe control you render.",
             "defaultValue": null,
             "parent": {
               "name": "SelectorPropsBase",
-              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Selector/Selector.d.ts"
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.36_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Selector/Selector.d.ts"
             },
             "declarations": [
               {
                 "name": "SelectorPropsBase",
-                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Selector/Selector.d.ts"
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.36_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Selector/Selector.d.ts"
               }
             ]
           },
@@ -40,12 +40,12 @@
             "defaultValue": null,
             "parent": {
               "name": "SelectorPropsBase",
-              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Selector/Selector.d.ts"
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.36_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Selector/Selector.d.ts"
             },
             "declarations": [
               {
                 "name": "SelectorPropsBase",
-                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Selector/Selector.d.ts"
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.36_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Selector/Selector.d.ts"
               }
             ]
           },
@@ -59,12 +59,12 @@
             "defaultValue": null,
             "parent": {
               "name": "SelectorPropsBase",
-              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Selector/Selector.d.ts"
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.36_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Selector/Selector.d.ts"
             },
             "declarations": [
               {
                 "name": "SelectorPropsBase",
-                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Selector/Selector.d.ts"
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.36_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Selector/Selector.d.ts"
               }
             ]
           },
@@ -78,12 +78,12 @@
             "defaultValue": null,
             "parent": {
               "name": "SelectorPropsBase",
-              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Selector/Selector.d.ts"
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.36_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Selector/Selector.d.ts"
             },
             "declarations": [
               {
                 "name": "SelectorPropsBase",
-                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Selector/Selector.d.ts"
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.36_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Selector/Selector.d.ts"
               }
             ]
           },
@@ -99,12 +99,12 @@
             },
             "parent": {
               "name": "SelectorPropsBase",
-              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Selector/Selector.d.ts"
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.36_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Selector/Selector.d.ts"
             },
             "declarations": [
               {
                 "name": "SelectorPropsBase",
-                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Selector/Selector.d.ts"
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.36_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Selector/Selector.d.ts"
               }
             ]
           },
@@ -118,12 +118,12 @@
             "defaultValue": null,
             "parent": {
               "name": "SelectorPropsBase",
-              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Selector/Selector.d.ts"
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.36_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Selector/Selector.d.ts"
             },
             "declarations": [
               {
                 "name": "SelectorPropsBase",
-                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Selector/Selector.d.ts"
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.36_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Selector/Selector.d.ts"
               }
             ]
           },
@@ -139,12 +139,12 @@
             },
             "parent": {
               "name": "SelectorPropsBase",
-              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Selector/Selector.d.ts"
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.36_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Selector/Selector.d.ts"
             },
             "declarations": [
               {
                 "name": "SelectorPropsBase",
-                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Selector/Selector.d.ts"
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.36_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Selector/Selector.d.ts"
               }
             ]
           },
@@ -156,16 +156,16 @@
             },
             "description": "Placeholder text when no value is selected.",
             "defaultValue": {
-              "value": "'Select...'"
+              "value": "'Select…'"
             },
             "parent": {
               "name": "SelectorPropsBase",
-              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Selector/Selector.d.ts"
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.36_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Selector/Selector.d.ts"
             },
             "declarations": [
               {
                 "name": "SelectorPropsBase",
-                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Selector/Selector.d.ts"
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.36_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Selector/Selector.d.ts"
               }
             ]
           },
@@ -193,12 +193,12 @@
             },
             "parent": {
               "name": "SelectorPropsBase",
-              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Selector/Selector.d.ts"
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.36_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Selector/Selector.d.ts"
             },
             "declarations": [
               {
                 "name": "SelectorPropsBase",
-                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Selector/Selector.d.ts"
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.36_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Selector/Selector.d.ts"
               }
             ]
           },
@@ -226,12 +226,12 @@
             },
             "parent": {
               "name": "SelectorPropsBase",
-              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Selector/Selector.d.ts"
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.36_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Selector/Selector.d.ts"
             },
             "declarations": [
               {
                 "name": "SelectorPropsBase",
-                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Selector/Selector.d.ts"
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.36_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Selector/Selector.d.ts"
               }
             ]
           },
@@ -245,12 +245,12 @@
             "defaultValue": null,
             "parent": {
               "name": "SelectorPropsBase",
-              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Selector/Selector.d.ts"
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.36_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Selector/Selector.d.ts"
             },
             "declarations": [
               {
                 "name": "SelectorPropsBase",
-                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Selector/Selector.d.ts"
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.36_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Selector/Selector.d.ts"
               }
             ]
           },
@@ -264,12 +264,12 @@
             "defaultValue": null,
             "parent": {
               "name": "SelectorPropsBase",
-              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Selector/Selector.d.ts"
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.36_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Selector/Selector.d.ts"
             },
             "declarations": [
               {
                 "name": "SelectorPropsBase",
-                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Selector/Selector.d.ts"
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.36_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Selector/Selector.d.ts"
               }
             ]
           },
@@ -283,12 +283,12 @@
             "defaultValue": null,
             "parent": {
               "name": "SelectorPropsBase",
-              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Selector/Selector.d.ts"
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.36_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Selector/Selector.d.ts"
             },
             "declarations": [
               {
                 "name": "SelectorPropsBase",
-                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Selector/Selector.d.ts"
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.36_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Selector/Selector.d.ts"
               }
             ]
           },
@@ -302,12 +302,12 @@
             "defaultValue": null,
             "parent": {
               "name": "SelectorPropsBase",
-              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Selector/Selector.d.ts"
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.36_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Selector/Selector.d.ts"
             },
             "declarations": [
               {
                 "name": "SelectorPropsBase",
-                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Selector/Selector.d.ts"
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.36_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Selector/Selector.d.ts"
               }
             ]
           },
@@ -332,12 +332,12 @@
             },
             "parent": {
               "name": "SelectorPropsBase",
-              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Selector/Selector.d.ts"
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.36_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Selector/Selector.d.ts"
             },
             "declarations": [
               {
                 "name": "SelectorPropsBase",
-                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Selector/Selector.d.ts"
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.36_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Selector/Selector.d.ts"
               }
             ]
           },
@@ -353,12 +353,12 @@
             },
             "parent": {
               "name": "SelectorPropsBase",
-              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Selector/Selector.d.ts"
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.36_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Selector/Selector.d.ts"
             },
             "declarations": [
               {
                 "name": "SelectorPropsBase",
-                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Selector/Selector.d.ts"
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.36_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Selector/Selector.d.ts"
               }
             ]
           },
@@ -370,16 +370,16 @@
             },
             "description": "Placeholder text for the search input.",
             "defaultValue": {
-              "value": "'Search...'"
+              "value": "'Search…'"
             },
             "parent": {
               "name": "SelectorPropsBase",
-              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Selector/Selector.d.ts"
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.36_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Selector/Selector.d.ts"
             },
             "declarations": [
               {
                 "name": "SelectorPropsBase",
-                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Selector/Selector.d.ts"
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.36_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Selector/Selector.d.ts"
               }
             ]
           },
@@ -395,12 +395,12 @@
             },
             "parent": {
               "name": "SelectorPropsBase",
-              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Selector/Selector.d.ts"
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.36_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Selector/Selector.d.ts"
             },
             "declarations": [
               {
                 "name": "SelectorPropsBase",
-                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Selector/Selector.d.ts"
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.36_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Selector/Selector.d.ts"
               }
             ]
           },
@@ -416,12 +416,12 @@
             },
             "parent": {
               "name": "SelectorPropsBase",
-              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Selector/Selector.d.ts"
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.36_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Selector/Selector.d.ts"
             },
             "declarations": [
               {
                 "name": "SelectorPropsBase",
-                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Selector/Selector.d.ts"
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.36_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Selector/Selector.d.ts"
               }
             ]
           },
@@ -450,12 +450,12 @@
             "defaultValue": null,
             "parent": {
               "name": "SelectorPropsBase",
-              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Selector/Selector.d.ts"
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.36_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Selector/Selector.d.ts"
             },
             "declarations": [
               {
                 "name": "SelectorPropsBase",
-                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Selector/Selector.d.ts"
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.36_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Selector/Selector.d.ts"
               }
             ]
           },
@@ -483,12 +483,12 @@
             },
             "parent": {
               "name": "SelectorPropsBase",
-              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Selector/Selector.d.ts"
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.36_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Selector/Selector.d.ts"
             },
             "declarations": [
               {
                 "name": "SelectorPropsBase",
-                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Selector/Selector.d.ts"
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.36_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Selector/Selector.d.ts"
               }
             ]
           },
@@ -504,12 +504,12 @@
             },
             "parent": {
               "name": "SelectorPropsBase",
-              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Selector/Selector.d.ts"
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.36_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Selector/Selector.d.ts"
             },
             "declarations": [
               {
                 "name": "SelectorPropsBase",
-                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Selector/Selector.d.ts"
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.36_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Selector/Selector.d.ts"
               }
             ]
           },
@@ -523,12 +523,31 @@
             "defaultValue": null,
             "parent": {
               "name": "SelectorPropsBase",
-              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Selector/Selector.d.ts"
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.36_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Selector/Selector.d.ts"
             },
             "declarations": [
               {
                 "name": "SelectorPropsBase",
-                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Selector/Selector.d.ts"
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.36_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Selector/Selector.d.ts"
+              }
+            ]
+          },
+          "renderTrigger": {
+            "name": "renderTrigger",
+            "required": false,
+            "type": {
+              "name": "(props: SelectorRenderTriggerProps) => ReactNode"
+            },
+            "description": "Renders your own control as the selector's only opener, in place of the\nField and the built-in trigger. Spread the given props onto one element:\nit gets the role, popup state and name the built-in trigger has in the\nsame state, opens the list, anchors it, and gets focus back when the list closes on a pick, Escape or a press outside it,\nwhile it is in the document. Tab and Shift+Tab close the list and move\nfocus on. Its accessible name is the one\nthe built-in trigger has with the same props, for example the label with\nits Required or Optional marker. `description`, the status message, the clear action, the spinner and the\nchevron do not render, and `container*` and `control*` have no effect.\n`htmlName` still submits the selected value.\n\nHover and pressed paint stay yours. The open state reaches your control\nas `aria-expanded` on the given props, so style it from the rendered\nattribute. A pressed look keyed to `:active` is not a substitute:\n`:active` does not behave the same under a coarse pointer.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SelectorPropsBase",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.36_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Selector/Selector.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "SelectorPropsBase",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.36_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Selector/Selector.d.ts"
               }
             ]
           },
@@ -580,12 +599,12 @@
             "defaultValue": null,
             "parent": {
               "name": "SelectorPropsNonClearable",
-              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Selector/Selector.d.ts"
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.36_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Selector/Selector.d.ts"
             },
             "declarations": [
               {
                 "name": "TypeLiteral",
-                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Selector/Selector.d.ts"
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.36_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Selector/Selector.d.ts"
               }
             ]
           },
@@ -599,12 +618,12 @@
             "defaultValue": null,
             "parent": {
               "name": "SelectorPropsNonClearable",
-              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Selector/Selector.d.ts"
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.36_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Selector/Selector.d.ts"
             },
             "declarations": [
               {
                 "name": "TypeLiteral",
-                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Selector/Selector.d.ts"
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.36_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Selector/Selector.d.ts"
               }
             ]
           },
@@ -618,12 +637,12 @@
             "defaultValue": null,
             "parent": {
               "name": "SelectorPropsNonClearable",
-              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Selector/Selector.d.ts"
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.36_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Selector/Selector.d.ts"
             },
             "declarations": [
               {
                 "name": "TypeLiteral",
-                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Selector/Selector.d.ts"
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.36_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Selector/Selector.d.ts"
               }
             ]
           },
@@ -687,12 +706,12 @@
             "defaultValue": null,
             "parent": {
               "name": "FieldContainerStyleProps",
-              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.36_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
             },
             "declarations": [
               {
                 "name": "FieldContainerStyleProps",
-                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.36_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
               }
             ]
           },
@@ -706,12 +725,12 @@
             "defaultValue": null,
             "parent": {
               "name": "FieldContainerStyleProps",
-              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.36_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
             },
             "declarations": [
               {
                 "name": "FieldContainerStyleProps",
-                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.36_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
               }
             ]
           },
@@ -725,12 +744,12 @@
             "defaultValue": null,
             "parent": {
               "name": "FieldContainerStyleProps",
-              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.36_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
             },
             "declarations": [
               {
                 "name": "FieldContainerStyleProps",
-                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.36_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
               }
             ]
           },
@@ -744,12 +763,12 @@
             "defaultValue": null,
             "parent": {
               "name": "FieldControlStyleProps",
-              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.36_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
             },
             "declarations": [
               {
                 "name": "FieldControlStyleProps",
-                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.36_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
               }
             ]
           },
@@ -763,12 +782,12 @@
             "defaultValue": null,
             "parent": {
               "name": "FieldControlStyleProps",
-              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.36_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
             },
             "declarations": [
               {
                 "name": "FieldControlStyleProps",
-                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.36_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
               }
             ]
           },
@@ -782,12 +801,12 @@
             "defaultValue": null,
             "parent": {
               "name": "FieldControlStyleProps",
-              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.36_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
             },
             "declarations": [
               {
                 "name": "FieldControlStyleProps",
-                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.36_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
               }
             ]
           },
@@ -838,7 +857,7 @@
             "type": {
               "name": "boolean"
             },
-            "description": "A tooltip on the trigger with the selected option's full label, shown on\nhover or on focus (the keyboard's included) while the trigger cuts the\nlabel off with an ellipsis. None while nothing is selected, while the\ncontrol is disabled, while the listbox is open, or with `renderValue`,\nwhose content the caller draws.",
+            "description": "A tooltip on the trigger with the selected option's full label, shown on\nhover or on focus (the keyboard's included) while the trigger cuts the\nlabel off with an ellipsis. None while nothing is selected, while the\ncontrol is disabled, while the listbox is open, or with `renderValue` or\n`renderTrigger`, whose content the caller draws.",
             "defaultValue": {
               "value": "false"
             },
@@ -858,15 +877,15 @@
       "argTypes": {
         "ref": {
           "name": "ref",
-          "description": "Ref to the trigger button: the element that shows the value and carries\nthe accessible name. It also carries the combobox role, except with\n`hasSearch` on a selector that is not read-only, where the search input\nin the open list is the combobox.",
+          "description": "Ref to the trigger button: the element that shows the value and carries\nthe accessible name. It also carries the combobox role, except with\n`hasSearch` on a selector that is not read-only, where the search input\nin the open list is the combobox. With `renderTrigger`, the ref receives\nthe control you render.",
           "type": {
             "required": false,
             "name": "other",
-            "value": "Ref<HTMLButtonElement> | undefined"
+            "value": "Ref<HTMLElement> | undefined"
           },
           "table": {
             "type": {
-              "summary": "Ref<HTMLButtonElement> | undefined"
+              "summary": "Ref<HTMLElement> | undefined"
             }
           }
         },
@@ -969,7 +988,7 @@
               "summary": "string"
             },
             "defaultValue": {
-              "summary": "'Select...'"
+              "summary": "'Select…'"
             }
           }
         },
@@ -1122,7 +1141,7 @@
               "summary": "string"
             },
             "defaultValue": {
-              "summary": "'Search...'"
+              "summary": "'Search…'"
             }
           }
         },
@@ -1228,6 +1247,20 @@
           "table": {
             "type": {
               "summary": "string"
+            }
+          }
+        },
+        "renderTrigger": {
+          "name": "renderTrigger",
+          "description": "Renders your own control as the selector's only opener, in place of the\nField and the built-in trigger. Spread the given props onto one element:\nit gets the role, popup state and name the built-in trigger has in the\nsame state, opens the list, anchors it, and gets focus back when the list closes on a pick, Escape or a press outside it,\nwhile it is in the document. Tab and Shift+Tab close the list and move\nfocus on. Its accessible name is the one\nthe built-in trigger has with the same props, for example the label with\nits Required or Optional marker. `description`, the status message, the clear action, the spinner and the\nchevron do not render, and `container*` and `control*` have no effect.\n`htmlName` still submits the selected value.\n\nHover and pressed paint stay yours. The open state reaches your control\nas `aria-expanded` on the given props, so style it from the rendered\nattribute. A pressed look keyed to `:active` is not a substitute:\n`:active` does not behave the same under a coarse pointer.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(props: SelectorRenderTriggerProps) => ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "(props: SelectorRenderTriggerProps) => ReactNode"
             }
           }
         },
@@ -1448,7 +1481,7 @@
         },
         "showTooltipOnEllipsis": {
           "name": "showTooltipOnEllipsis",
-          "description": "A tooltip on the trigger with the selected option's full label, shown on\nhover or on focus (the keyboard's included) while the trigger cuts the\nlabel off with an ellipsis. None while nothing is selected, while the\ncontrol is disabled, while the listbox is open, or with `renderValue`,\nwhose content the caller draws.",
+          "description": "A tooltip on the trigger with the selected option's full label, shown on\nhover or on focus (the keyboard's included) while the trigger cuts the\nlabel off with an ellipsis. None while nothing is selected, while the\ncontrol is disabled, while the listbox is open, or with `renderValue` or\n`renderTrigger`, whose content the caller draws.",
           "type": {
             "required": false,
             "name": "boolean"
