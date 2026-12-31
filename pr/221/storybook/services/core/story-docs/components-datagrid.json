@@ -299,6 +299,61 @@
           ],
           "warning": "Incomplete snippet: `makeResources`, `byString`, `byNumber` could not be resolved statically."
         },
+        "components-datagrid--fixed-width-column": {
+          "id": "components-datagrid--fixed-width-column",
+          "name": "Fixed Width Column",
+          "snippet": "const FixedWidthColumn = () => (\n  <DataGrid\n    data={makeResources(30)}\n    columns={COLUMNS.map((column) => ({\n      ...column,\n      width: column.width ?? 160,\n      isResizable: column.key !== \"createdAt\",\n    }))}\n    idKey=\"id\"\n    onSortChange={fn()}\n    isResizable\n  />\n);",
+          "template": [
+            "const FixedWidthColumn = () => (\n  <DataGrid",
+            {
+              "kind": "attr",
+              "arg": "data",
+              "text": "\n    data={makeResources(30)}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "columns",
+              "text": "\n    columns={COLUMNS.map((column) => ({\n      ...column,\n      width: column.width ?? 160,\n      isResizable: column.key !== \"createdAt\",\n    }))}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "idKey",
+              "text": "\n    idKey=\"id\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onSortChange",
+              "text": "\n    onSortChange={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "isResizable",
+              "text": "\n    isResizable",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "data",
+                "columns",
+                "idKey",
+                "onSortChange",
+                "isResizable"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "One column keeps its width while the others can be resized.",
+          "warning": "Incomplete snippet: `makeResources`, `COLUMNS` could not be resolved statically."
+        },
         "components-datagrid--pinned-columns": {
           "id": "components-datagrid--pinned-columns",
           "name": "Pinned Columns",
@@ -567,6 +622,61 @@
             },
             "\n  />\n);"
           ],
+          "warning": "Incomplete snippet: `makeResources`, `byString`, `byNumber` could not be resolved statically."
+        },
+        "components-datagrid--column-settings-without-button": {
+          "id": "components-datagrid--column-settings-without-button",
+          "name": "Column Settings Without Button",
+          "snippet": "const ColumnSettingsWithoutButton = () => (\n  <DataGrid\n    data={makeResources(30)}\n    columns={[\n      {\n        key: \"name\",\n        header: \"Name\",\n        renderCell: (r) => r.name,\n        sortKey: \"name\",\n        compare: byString(\"name\"),\n        isAlwaysVisible: true,\n        exportKeys: [\"name\"],\n      },\n      {\n        key: \"kind\",\n        header: \"Kind\",\n        renderCell: (r) => r.kind,\n        sortKey: \"kind\",\n        compare: byString(\"kind\"),\n        exportKeys: [\"kind\"],\n      },\n      {\n        key: \"status\",\n        header: \"Status\",\n        renderCell: (r) => r.status,\n        sortKey: \"status\",\n        compare: byString(\"status\"),\n        exportKeys: [\"status\"],\n      },\n      {\n        key: \"region\",\n        header: \"Region\",\n        renderCell: (r) => r.region,\n        exportKeys: [\"region\"],\n      },\n      {\n        key: \"cpu\",\n        header: \"CPU\",\n        renderCell: (r) => r.cpu,\n        align: \"end\",\n        width: 90,\n        sortKey: \"cpu\",\n        compare: byNumber(\"cpu\"),\n        exportKeys: [\"cpu\"],\n      },\n      {\n        key: \"memory\",\n        header: \"Memory\",\n        renderCell: (r) => `${r.memoryGiB} GiB`,\n        align: \"end\",\n        width: 110,\n        sortKey: \"memory\",\n        compare: byNumber(\"memoryGiB\"),\n        exportKeys: [\"memory_gib\"],\n      },\n      {\n        key: \"createdAt\",\n        header: \"Created\",\n        renderCell: (r) => r.createdAt,\n        width: 130,\n        sortKey: \"createdAt\",\n        compare: byString(\"createdAt\"),\n        exportKeys: [\"created_at\"],\n      },\n    ]}\n    idKey=\"id\"\n    onSortChange={fn()}\n    columnSettings={{\n      hasButton: false,\n      defaultOverrides: { region: { hidden: true } },\n      onOverridesChange: fn(),\n    }}\n  />\n);",
+          "template": [
+            "const ColumnSettingsWithoutButton = () => (\n  <DataGrid",
+            {
+              "kind": "attr",
+              "arg": "data",
+              "text": "\n    data={makeResources(30)}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "columns",
+              "text": "\n    columns={[\n      {\n        key: \"name\",\n        header: \"Name\",\n        renderCell: (r) => r.name,\n        sortKey: \"name\",\n        compare: byString(\"name\"),\n        isAlwaysVisible: true,\n        exportKeys: [\"name\"],\n      },\n      {\n        key: \"kind\",\n        header: \"Kind\",\n        renderCell: (r) => r.kind,\n        sortKey: \"kind\",\n        compare: byString(\"kind\"),\n        exportKeys: [\"kind\"],\n      },\n      {\n        key: \"status\",\n        header: \"Status\",\n        renderCell: (r) => r.status,\n        sortKey: \"status\",\n        compare: byString(\"status\"),\n        exportKeys: [\"status\"],\n      },\n      {\n        key: \"region\",\n        header: \"Region\",\n        renderCell: (r) => r.region,\n        exportKeys: [\"region\"],\n      },\n      {\n        key: \"cpu\",\n        header: \"CPU\",\n        renderCell: (r) => r.cpu,\n        align: \"end\",\n        width: 90,\n        sortKey: \"cpu\",\n        compare: byNumber(\"cpu\"),\n        exportKeys: [\"cpu\"],\n      },\n      {\n        key: \"memory\",\n        header: \"Memory\",\n        renderCell: (r) => `${r.memoryGiB} GiB`,\n        align: \"end\",\n        width: 110,\n        sortKey: \"memory\",\n        compare: byNumber(\"memoryGiB\"),\n        exportKeys: [\"memory_gib\"],\n      },\n      {\n        key: \"createdAt\",\n        header: \"Created\",\n        renderCell: (r) => r.createdAt,\n        width: 130,\n        sortKey: \"createdAt\",\n        compare: byString(\"createdAt\"),\n        exportKeys: [\"created_at\"],\n      },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "idKey",
+              "text": "\n    idKey=\"id\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onSortChange",
+              "text": "\n    onSortChange={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "columnSettings",
+              "text": "\n    columnSettings={{\n      hasButton: false,\n      defaultOverrides: { region: { hidden: true } },\n      onOverridesChange: fn(),\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "data",
+                "columns",
+                "idKey",
+                "onSortChange",
+                "columnSettings"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "The overrides apply, and the grid shows no settings button of its own.",
           "warning": "Incomplete snippet: `makeResources`, `byString`, `byNumber` could not be resolved statically."
         },
         "components-datagrid--csv-export": {

@@ -262,6 +262,25 @@
               }
             ]
           },
+          "stripEndContent": {
+            "name": "stripEndContent",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "After the strip, on its line: a menu of every tab, an action.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TabViewProps",
+              "fileName": "src/components/TabView/TabView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TabViewProps",
+                "fileName": "src/components/TabView/TabView.tsx"
+              }
+            ]
+          },
           "stripClassName": {
             "name": "stripClassName",
             "required": false,
@@ -480,6 +499,20 @@
             },
             "defaultValue": {
               "summary": "false"
+            }
+          }
+        },
+        "stripEndContent": {
+          "name": "stripEndContent",
+          "description": "After the strip, on its line: a menu of every tab, an action.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
             }
           }
         },

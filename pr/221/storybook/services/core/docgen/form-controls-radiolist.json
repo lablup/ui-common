@@ -20,13 +20,13 @@
             "description": "Ref forwarded to the `role=\"radiogroup\"` element.",
             "defaultValue": null,
             "parent": {
-              "name": "RadioListProps",
-              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/RadioList/RadioList.d.ts"
+              "name": "RadioListBaseProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.36_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/RadioList/RadioList.d.ts"
             },
             "declarations": [
               {
-                "name": "RadioListProps",
-                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/RadioList/RadioList.d.ts"
+                "name": "RadioListBaseProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.36_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/RadioList/RadioList.d.ts"
               }
             ]
           },
@@ -50,13 +50,13 @@
               "value": "\"vertical\""
             },
             "parent": {
-              "name": "RadioListProps",
-              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/RadioList/RadioList.d.ts"
+              "name": "RadioListBaseProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.36_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/RadioList/RadioList.d.ts"
             },
             "declarations": [
               {
-                "name": "RadioListProps",
-                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/RadioList/RadioList.d.ts"
+                "name": "RadioListBaseProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.36_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/RadioList/RadioList.d.ts"
               }
             ]
           },
@@ -69,13 +69,13 @@
             "description": "The HTML name attribute shared by the radio inputs in the group.\nUseful for form submissions; when omitted, a unique internal name is\ngenerated so the group still roves correctly.",
             "defaultValue": null,
             "parent": {
-              "name": "RadioListProps",
-              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/RadioList/RadioList.d.ts"
+              "name": "RadioListBaseProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.36_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/RadioList/RadioList.d.ts"
             },
             "declarations": [
               {
-                "name": "RadioListProps",
-                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/RadioList/RadioList.d.ts"
+                "name": "RadioListBaseProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.36_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/RadioList/RadioList.d.ts"
               }
             ]
           },
@@ -88,13 +88,13 @@
             "description": "Explains why the radio group is disabled. Applies to the whole-group\ndisabled state (`isDisabled`), not individual items. When set together with\n`isDisabled`, the group shows a tooltip with this text on hover and keyboard\nfocus, and each radio is described by it.\n\nUse this instead of wrapping a disabled group in `Tooltip` — disabled\ncontrols don't emit the pointer events an external tooltip needs.",
             "defaultValue": null,
             "parent": {
-              "name": "RadioListProps",
-              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/RadioList/RadioList.d.ts"
+              "name": "RadioListBaseProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.36_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/RadioList/RadioList.d.ts"
             },
             "declarations": [
               {
-                "name": "RadioListProps",
-                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/RadioList/RadioList.d.ts"
+                "name": "RadioListBaseProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.36_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/RadioList/RadioList.d.ts"
               }
             ]
           },
@@ -118,13 +118,13 @@
               "value": "'md'"
             },
             "parent": {
-              "name": "RadioListProps",
-              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/RadioList/RadioList.d.ts"
+              "name": "RadioListBaseProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.36_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/RadioList/RadioList.d.ts"
             },
             "declarations": [
               {
-                "name": "RadioListProps",
-                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/RadioList/RadioList.d.ts"
+                "name": "RadioListBaseProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.36_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/RadioList/RadioList.d.ts"
               }
             ]
           },
@@ -137,13 +137,13 @@
             "description": "Width of the field. Numbers are treated as pixels, strings are used as-is\n(e.g. `'100%'`). Sizes the whole field (label, control, and status) so they\nstay aligned, unlike setting width via `xstyle`/`className`/`style`.",
             "defaultValue": null,
             "parent": {
-              "name": "RadioListProps",
-              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/RadioList/RadioList.d.ts"
+              "name": "RadioListBaseProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.36_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/RadioList/RadioList.d.ts"
             },
             "declarations": [
               {
-                "name": "RadioListProps",
-                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/RadioList/RadioList.d.ts"
+                "name": "RadioListBaseProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.36_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/RadioList/RadioList.d.ts"
               }
             ]
           },
@@ -156,13 +156,13 @@
             "description": "Radio list items to render.",
             "defaultValue": null,
             "parent": {
-              "name": "RadioListProps",
-              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/RadioList/RadioList.d.ts"
+              "name": "RadioListBaseProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.36_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/RadioList/RadioList.d.ts"
             },
             "declarations": [
               {
-                "name": "RadioListProps",
-                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/RadioList/RadioList.d.ts"
+                "name": "RadioListBaseProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.36_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/RadioList/RadioList.d.ts"
               }
             ]
           },
@@ -176,12 +176,12 @@
             "defaultValue": null,
             "parent": {
               "name": "FieldContainerStyleProps",
-              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.36_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
             },
             "declarations": [
               {
                 "name": "FieldContainerStyleProps",
-                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.36_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
               }
             ]
           },
@@ -195,12 +195,12 @@
             "defaultValue": null,
             "parent": {
               "name": "FieldContainerStyleProps",
-              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.36_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
             },
             "declarations": [
               {
                 "name": "FieldContainerStyleProps",
-                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.36_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
               }
             ]
           },
@@ -214,12 +214,12 @@
             "defaultValue": null,
             "parent": {
               "name": "FieldContainerStyleProps",
-              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.36_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
             },
             "declarations": [
               {
                 "name": "FieldContainerStyleProps",
-                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.36_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
               }
             ]
           },
@@ -233,12 +233,12 @@
             "defaultValue": null,
             "parent": {
               "name": "FieldControlStyleProps",
-              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.36_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
             },
             "declarations": [
               {
                 "name": "FieldControlStyleProps",
-                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.36_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
               }
             ]
           },
@@ -252,12 +252,12 @@
             "defaultValue": null,
             "parent": {
               "name": "FieldControlStyleProps",
-              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.36_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
             },
             "declarations": [
               {
                 "name": "FieldControlStyleProps",
-                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.36_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
               }
             ]
           },
@@ -271,12 +271,33 @@
             "defaultValue": null,
             "parent": {
               "name": "FieldControlStyleProps",
-              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.36_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
             },
             "declarations": [
               {
                 "name": "FieldControlStyleProps",
-                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.36_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Field/fieldParts.d.ts"
+              }
+            ]
+          },
+          "isClearable": {
+            "name": "isClearable",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether a click, a tap, or Space on the checked radio clears the group.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "RadioListSelection",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.36_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/RadioList/RadioList.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "RadioListSelection",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.36_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/RadioList/RadioList.d.ts"
               }
             ]
           },
@@ -334,7 +355,7 @@
             "name": "value",
             "required": false,
             "type": {
-              "name": "string"
+              "name": "string | null | undefined"
             },
             "description": "",
             "defaultValue": null,
@@ -353,7 +374,7 @@
             "name": "defaultValue",
             "required": false,
             "type": {
-              "name": "string"
+              "name": "string | null | undefined"
             },
             "description": "The starting value when `value` is not set (uncontrolled), as in antd.",
             "defaultValue": null,
@@ -372,7 +393,7 @@
             "name": "onChange",
             "required": false,
             "type": {
-              "name": "(value: string) => void"
+              "name": "((value: string) => void) | ((value: string | null) => void) | undefined"
             },
             "description": "",
             "defaultValue": null,
@@ -582,6 +603,22 @@
             }
           }
         },
+        "isClearable": {
+          "name": "isClearable",
+          "description": "Whether a click, a tap, or Space on the checked radio clears the group.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
         "status": {
           "name": "status",
           "description": "The border state. Inside a `Form.Item` it follows the item's validation\nunless set here.",
@@ -619,11 +656,12 @@
           "description": "",
           "type": {
             "required": false,
-            "name": "string"
+            "name": "other",
+            "value": "string | null | undefined"
           },
           "table": {
             "type": {
-              "summary": "string"
+              "summary": "string | null | undefined"
             }
           }
         },
@@ -632,11 +670,12 @@
           "description": "The starting value when `value` is not set (uncontrolled), as in antd.",
           "type": {
             "required": false,
-            "name": "string"
+            "name": "other",
+            "value": "string | null | undefined"
           },
           "table": {
             "type": {
-              "summary": "string"
+              "summary": "string | null | undefined"
             }
           }
         },
@@ -646,11 +685,11 @@
           "type": {
             "required": false,
             "name": "function",
-            "value": "(value: string) => void"
+            "value": "((value: string) => void) | ((value: string | null) => void) | undefined"
           },
           "table": {
             "type": {
-              "summary": "(value: string) => void"
+              "summary": "((value: string) => void) | ((value: string | null) => void) | undefined"
             }
           }
         }
