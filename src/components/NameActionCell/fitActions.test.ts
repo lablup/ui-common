@@ -3,11 +3,11 @@ import { describe, expect, it } from "vitest";
 import { fitActionCount, type ActionFit } from "./fitActions";
 
 // Buttons of 24 and gaps of 2: two take 50, three 76, four 102.
-const fit = (over: Partial<ActionFit>) =>
+const fit = ({ count = 4, ...over }: Partial<ActionFit> & { count?: number }) =>
   fitActionCount({
-    count: 4,
+    widths: Array<number>(count).fill(24),
     available: 200,
-    buttonWidth: 24,
+    moreWidth: 24,
     gap: 2,
     minVisible: 0,
     hasMenuOnly: false,
@@ -41,6 +41,13 @@ describe("fitActionCount", () => {
   it("reserves the more button that menu-only actions need anyway", () => {
     expect(fit({ available: 128, hasMenuOnly: true })).toBe(4);
     expect(fit({ available: 127, hasMenuOnly: true })).toBe(3);
+  });
+
+  it("counts a wide text button at its own width", () => {
+    // 90 + 2 + 85 needs 177; one of them and the more button needs 116.
+    expect(fit({ widths: [90, 85], available: 177, isLastIconOnly: false })).toBe(2);
+    expect(fit({ widths: [90, 85], available: 176, isLastIconOnly: false })).toBe(1);
+    expect(fit({ widths: [90, 85], available: 115, isLastIconOnly: false })).toBe(0);
   });
 
   it("does not fold a last icon button alone, which would save nothing", () => {

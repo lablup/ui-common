@@ -31,16 +31,21 @@
 
   /* Hidden actions keep their width: a group that unfolds on hover widens the
      cell, and an auto-layout table then resizes the column under the pointer. */
-  .uic-name-action-cell--reveal .uic-name-action-cell__actions {
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.15s ease;
-  }
+  @media (hover: hover) {
+    .uic-name-action-cell--reveal .uic-name-action-cell__actions {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.15s ease;
+    }
 
-  .uic-name-action-cell--reveal:hover .uic-name-action-cell__actions,
-  .uic-name-action-cell--reveal:has(:focus-visible) .uic-name-action-cell__actions {
-    opacity: 1;
-    pointer-events: auto;
+    /* `aria-expanded`: an open menu or question keeps its trigger, and its clicks. */
+    .uic-name-action-cell--reveal:hover .uic-name-action-cell__actions,
+    .uic-name-action-cell--reveal
+      .uic-name-action-cell__actions:has([aria-expanded="true"]),
+    .uic-name-action-cell--reveal:has(:focus-visible) .uic-name-action-cell__actions {
+      opacity: 1;
+      pointer-events: auto;
+    }
   }
 
   .uic-name-action-cell__button--info,

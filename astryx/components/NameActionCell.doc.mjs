@@ -24,7 +24,7 @@ export default {
       name: "actions",
       type: "ReadonlyArray<NameAction | false | null | undefined>",
       description:
-        "The row's actions, in order; falsy entries are skipped. Each has `key`, `label`, `icon` (without one the button shows its label), `onClick` (runs at once), `clickAction` (runs in a transition; a promise keeps the button pending), `tone` ('default' | 'info' | 'danger'), `isDisabled` with `disabledMessage`, `isLoading`, `isMenuOnly`, `confirm` and `data-testid`.",
+        "The row's actions, in order; falsy entries are skipped. Each has `key`, `label`, `icon` (without one the button shows its label), `onClick` (runs at once), `clickAction` (runs in a transition; a promise keeps the button pending), `tone` ('default' | 'info' | 'danger'), `isDisabled` with `disabledMessage`, `isLoading`, `isMenuOnly`, `confirm` and `data-testid`. A press on an action does not reach the row's own handlers.",
     },
     {
       name: "actions[].confirm",
@@ -36,7 +36,7 @@ export default {
       name: "actionsVisibility",
       type: "'always' | 'hover'",
       description:
-        "`hover` shows the actions while the pointer or keyboard focus is in the cell. Their width is reserved either way, so the column does not move.",
+        "`hover` shows the actions while the pointer or keyboard focus is in the cell. Their width is reserved either way, so the column does not move. A touch screen, which cannot hover, always shows them.",
       default: "'always'",
     },
     {

@@ -10,6 +10,7 @@
  * - An action has the two handlers of Astryx's `Button`. `onClick` runs at
  *   once; `clickAction` may return a promise, and keeps the button (or, from
  *   the menu, the "more" button) pending until it settles.
+ * - Clicks on the actions stay out of the row, which may open on click.
  * - `confirm` asks first, in a `ConfirmPopover` on the button or, from the
  *   menu, in an `AlertModal`. It is for actions that can be undone. One that
  *   cannot opens a `DeleteConfirmModal` from `onClick` instead.
@@ -32,12 +33,15 @@
  * </NameActionCell>
  */
 import {
+  startTransition,
   useLayoutEffect,
   useRef,
   useState,
   useTransition,
   type HTMLAttributes,
+  type KeyboardEvent,
   type ReactNode,
+  type SyntheticEvent,
 } from "react";
 import { Button } from "@astryxdesign/core/Button";
 import {
@@ -46,6 +50,7 @@ import {
   type DropdownMenuOption,
 } from "@astryxdesign/core/DropdownMenu";
 import { IconButton } from "@astryxdesign/core/IconButton";
+import { Spinner } from "@astryxdesign/core/Spinner";
 import { EllipsisVertical } from "lucide-react";
 
 import { useUicTranslator } from "../../i18n/useUicTranslator";
@@ -118,7 +123,8 @@ export interface NameActionCellProps extends HTMLAttributes<HTMLDivElement> {
   actions?: ReadonlyArray<NameAction | false | null | undefined>;
   /**
    * `hover` shows the actions while the pointer or keyboard focus is in the
-   * cell; their width is reserved either way. @default "always"
+   * cell; their width is reserved either way. A touch screen always shows them.
+   * @default "always"
    */
   actionsVisibility?: "always" | "hover";
   /** Width (px) the name keeps before an action folds into the menu. @default 40 */
@@ -138,6 +144,43 @@ export interface NameActionCellProps extends HTMLAttributes<HTMLDivElement> {
 const DEFAULT_BUTTON_WIDTH = 28;
 
 const px = (value: string) => Number.parseFloat(value) || 0;
+
+const returnTrue = () => true;
+
+/** Astryx's layer boundary: only React's ancestors miss the event, so document
+ * listeners (Escape, light dismiss) still get it. */
+const stopInReactTree = (event: SyntheticEvent) => {
+  event.isPropagationStopped = returnTrue;
+};
+
+/** Keeps a press on an action from also opening, selecting or dragging the row. */
+const rowBoundary = {
+  onClick: stopInReactTree,
+  onDoubleClick: stopInReactTree,
+  onMouseDown: stopInReactTree,
+  onPointerDown: stopInReactTree,
+  onTouchStart: stopInReactTree,
+  onKeyDown: (event: KeyboardEvent) => {
+    if (event.key === "Enter" || event.key === " ") stopInReactTree(event);
+  },
+};
+
+/** A disabled menu row's label. The tooltip is the row's, which takes the focus. */
+function DisabledRowLabel({ label, message }: { label: string; message: string }) {
+  const rowRef = useRef<HTMLElement | null>(null);
+  return (
+    <>
+      <span
+        ref={(node) => {
+          rowRef.current = node?.closest<HTMLElement>('[role="menuitem"]') ?? null;
+        }}
+      >
+        {label}
+      </span>
+      <Tooltip anchorRef={rowRef} content={message} placement="end" />
+    </>
+  );
+}
 
 const cx = (...names: Array<string | false | undefined>) =>
   names.filter(Boolean).join(" ");
@@ -159,7 +202,9 @@ export function NameActionCell({
   const nameRef = useRef<HTMLDivElement>(null);
   const iconRef = useRef<HTMLSpanElement>(null);
   const actionsRef = useRef<HTMLDivElement>(null);
-  const buttonWidthRef = useRef(DEFAULT_BUTTON_WIDTH);
+  const iconButtonWidthRef = useRef(DEFAULT_BUTTON_WIDTH);
+  // By action key, kept while the action is folded away.
+  const buttonWidthsRef = useRef(new Map<string, number>());
 
   const list = (actions ?? []).filter((action): action is NameAction => !!action);
   const foldable = list.filter((action) => !action.isMenuOnly);
@@ -167,18 +212,21 @@ export function NameActionCell({
   const foldableCount = foldable.length;
   const hasMenuOnly = menuOnly.length > 0;
   const isLastIconOnly = !!foldable[foldableCount - 1]?.icon;
+  const foldableKeys = JSON.stringify(foldable.map((action) => action.key));
 
   const [shownCount, setShownCount] = useState(foldableCount);
   const buttons = foldable.slice(0, shownCount);
   const folded = foldable.slice(shownCount);
 
-  const [isMenuActionPending, startTransition] = useTransition();
+  const [, startMenuTransition] = useTransition();
+  // The actions in progress. Known to the cell, so one that folds into the
+  // menu while it runs cannot be started again from there.
+  const [running, setRunning] = useState<ReadonlySet<string>>(new Set());
   // The open question. It lives here, not on the button or the menu row, so it
   // outlasts a refresh of the table and a change in what fits.
   const [asking, setAsking] = useState<{ key: string; from: "button" | "menu" } | null>(
     null,
   );
-  const [confirmingKey, setConfirmingKey] = useState<string | null>(null);
 
   const askingAction = asking && list.find((action) => action.key === asking.key);
   if (asking && !askingAction?.confirm) setAsking(null);
@@ -187,11 +235,18 @@ export function NameActionCell({
     const cell = cellRef.current;
     if (!cell || foldableCount === 0) return;
     const measure = (cellWidth: number) => {
-      const button = actionsRef.current?.querySelector(
+      const iconButton = actionsRef.current?.querySelector(
         ".uic-name-action-cell__icon-button",
       );
-      buttonWidthRef.current =
-        button?.getBoundingClientRect().width || buttonWidthRef.current;
+      iconButtonWidthRef.current =
+        iconButton?.getBoundingClientRect().width || iconButtonWidthRef.current;
+      const widths = buttonWidthsRef.current;
+      actionsRef.current
+        ?.querySelectorAll<HTMLElement>("[data-action-key]")
+        .forEach((button) => {
+          const { width } = button.getBoundingClientRect();
+          if (width) widths.set(button.dataset.actionKey ?? "", width);
+        });
       const nameGap = nameRef.current
         ? px(getComputedStyle(nameRef.current).columnGap)
         : 0;
@@ -200,10 +255,12 @@ export function NameActionCell({
         : 0;
       setShownCount(
         fitActionCount({
-          count: foldableCount,
+          widths: (JSON.parse(foldableKeys) as string[]).map(
+            (key) => widths.get(key) ?? iconButtonWidthRef.current,
+          ),
           available:
             cellWidth - (iconRef.current?.clientWidth ?? 0) - nameGap - minNameWidth,
-          buttonWidth: buttonWidthRef.current,
+          moreWidth: iconButtonWidthRef.current,
           gap,
           minVisible: minVisibleActions,
           hasMenuOnly,
@@ -225,21 +282,48 @@ export function NameActionCell({
       observer.disconnect();
       cancelAnimationFrame(frame);
     };
-  }, [foldableCount, hasMenuOnly, isLastIconOnly, minNameWidth, minVisibleActions]);
+    // `shownCount`: a button that has just appeared has a width to learn.
+  }, [
+    foldableCount,
+    foldableKeys,
+    hasMenuOnly,
+    isLastIconOnly,
+    minNameWidth,
+    minVisibleActions,
+    shownCount,
+  ]);
 
   const stopAsking = (key: string) =>
     setAsking((current) => (current?.key === key ? null : current));
 
-  /** The handlers of a confirmed action. Rejects as `clickAction` does. */
-  const runConfirmed = async (action: NameAction) => {
-    // ConfirmPopover calls this in a transition, which would hold the update
-    // back until the action has ended.
-    queueMicrotask(() => setConfirmingKey(action.key));
+  /**
+   * Runs `clickAction`, after `onClick` when the user has confirmed, and marks
+   * the action as running. Rejects as `clickAction` does.
+   */
+  const run = async (action: NameAction, isConfirmed = false) => {
+    // Leaves the caller's transition, which would hold the updates below back
+    // until the action has ended.
+    await null;
+    setRunning((keys) => new Set(keys).add(action.key));
     try {
-      action.onClick?.();
-      await action.clickAction?.();
+      if (isConfirmed) action.onClick?.();
+      await new Promise<void>((resolve, reject) => {
+        startTransition(async () => {
+          try {
+            await action.clickAction?.();
+            resolve();
+          } catch (error) {
+            reject(error);
+          }
+        });
+      });
     } finally {
-      setConfirmingKey((current) => (current === action.key ? null : current));
+      const clear = () =>
+        setRunning((keys) => new Set([...keys].filter((key) => key !== action.key)));
+      // In a transition the action stays pending until what it opened has
+      // rendered. A question must be answerable again at once.
+      if (isConfirmed) clear();
+      else startTransition(clear);
     }
   };
 
@@ -259,7 +343,8 @@ export function NameActionCell({
       variant: "ghost",
       size: "sm",
       isDisabled: action.isDisabled,
-      isLoading: action.isLoading,
+      // While the question is open, its confirm button shows the progress.
+      isLoading: action.isLoading || (running.has(action.key) && !isAsking),
       className: cx(
         action.isDisabled
           ? "uic-name-action-cell__button--disabled"
@@ -267,11 +352,12 @@ export function NameActionCell({
         !!action.icon && "uic-name-action-cell__icon-button",
       ),
       "data-testid": action["data-testid"],
+      "data-action-key": action.key,
       ...(asks
         ? undefined
         : {
             onClick: action.onClick && (() => action.onClick?.()),
-            clickAction: action.clickAction && (() => action.clickAction?.()),
+            clickAction: action.clickAction && (() => run(action)),
           }),
     } as const;
     const button = action.icon ? (
@@ -292,7 +378,7 @@ export function NameActionCell({
         isActionDisabled={confirm.isActionDisabled || action.isDisabled}
         cancelLabel={confirm.cancelLabel}
         onCancel={() => confirm.onCancel?.()}
-        onAction={() => runConfirmed(action)}
+        onAction={() => run(action, true)}
         isOpen={isAsking}
         onOpenChange={(isOpen) =>
           isOpen
@@ -307,17 +393,16 @@ export function NameActionCell({
 
   const toMenuItem = (action: NameAction): DropdownMenuItemData => ({
     id: action.key,
-    // A disabled row still takes the pointer, so its label can say why.
     label:
       action.isDisabled && action.disabledMessage ? (
-        <Tooltip content={action.disabledMessage} placement="end">
-          <span>{action.label}</span>
-        </Tooltip>
+        <DisabledRowLabel label={action.label} message={action.disabledMessage} />
       ) : (
         action.label
       ),
     variant: action.tone === "danger" ? "destructive" : "default",
-    icon: action.icon ? (
+    icon: action.isLoading ? (
+      <Spinner size="sm" />
+    ) : action.icon ? (
       <span
         className={cx(
           "uic-name-action-cell__menu-icon",
@@ -327,7 +412,7 @@ export function NameActionCell({
         {action.icon}
       </span>
     ) : undefined,
-    isDisabled: action.isDisabled,
+    isDisabled: action.isDisabled || action.isLoading,
     onClick: () => {
       if (action.confirm) {
         setAsking({ key: action.key, from: "menu" });
@@ -335,9 +420,7 @@ export function NameActionCell({
       }
       action.onClick?.();
       if (action.clickAction) {
-        startTransition(async () => {
-          await action.clickAction?.();
-        });
+        startMenuTransition(() => run(action));
       }
     },
   });
@@ -376,6 +459,7 @@ export function NameActionCell({
       </div>
       {list.length > 0 ? (
         <div
+          {...rowBoundary}
           ref={actionsRef}
           className={cx("uic-name-action-cell__actions", actionsClassName)}
         >
@@ -391,7 +475,9 @@ export function NameActionCell({
                 icon: <EllipsisVertical size="1em" />,
                 label: moreText,
                 tooltip: moreText,
-                isLoading: isMenuActionPending,
+                isLoading: [...folded, ...menuOnly].some(
+                  (action) => running.has(action.key) && asking?.key !== action.key,
+                ),
                 className: "uic-name-action-cell__icon-button",
               }}
             />
@@ -399,12 +485,9 @@ export function NameActionCell({
         </div>
       ) : null}
       {modalAction ? (
-        // The modal is portalled, but React still bubbles its clicks through
-        // the row, which may open or select on click.
-        <span
-          className="uic-name-action-cell__modal"
-          onClick={(event) => event.stopPropagation()}
-        >
+        // The modal is portalled, but React still bubbles its events through
+        // the row.
+        <span className="uic-name-action-cell__modal" {...rowBoundary}>
           <AlertModal
             isOpen
             onOpenChange={(isOpen) => {
@@ -419,11 +502,11 @@ export function NameActionCell({
             isActionDisabled={
               modalAction.confirm.isActionDisabled || modalAction.isDisabled
             }
-            isActionLoading={confirmingKey === modalAction.key}
+            isActionLoading={running.has(modalAction.key)}
             cancelLabel={modalAction.confirm.cancelLabel}
             onAction={async () => {
               try {
-                await runConfirmed(modalAction);
+                await run(modalAction, true);
                 stopAsking(modalAction.key);
               } catch (error) {
                 // As ConfirmPopover: the question stays open, and the

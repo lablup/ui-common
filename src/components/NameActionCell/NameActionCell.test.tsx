@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { act, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
@@ -320,7 +321,33 @@ describe("NameActionCell folding", () => {
     const label = screen.getByText("Edit");
     expect(label.closest('[aria-disabled="true"]')).not.toBeNull();
     await userEvent.hover(label, { pointerEventsCheck: 0 });
-    expect(await screen.findByText("Not allowed")).toBeInTheDocument();
+    expect(await screen.findByRole("tooltip")).toHaveTextContent("Not allowed");
+  });
+
+  it("says it to the keyboard too, on the row that takes the focus", async () => {
+    render(
+      <NameActionCell
+        actions={[
+          { ...share, isMenuOnly: true },
+          {
+            ...edit,
+            isMenuOnly: true,
+            isDisabled: true,
+            disabledMessage: "Not allowed",
+          },
+        ]}
+      >
+        report
+      </NameActionCell>,
+    );
+    button("More actions").focus();
+    await userEvent.keyboard("{Enter}");
+    await waitFor(() => expect(menuItem("Share")).toHaveFocus());
+    await userEvent.keyboard("{ArrowDown}");
+    const row = screen.getByRole("menuitem", { name: /^Edit/ });
+    expect(row).toHaveFocus();
+    expect(row).toHaveAccessibleDescription("Not allowed");
+    expect(screen.getByRole("tooltip")).toBeInTheDocument();
   });
 });
 
@@ -511,20 +538,170 @@ describe("NameActionCell confirm", () => {
     await userEvent.click(button("Yes, remove"), { pointerEventsCheck: 0 });
     expect(onClick).not.toHaveBeenCalled();
   });
+});
 
-  it("does not click the row through the dialog", async () => {
-    const onRowClick = vi.fn();
+describe("NameActionCell in a row", () => {
+  const events = ["onClick", "onDoubleClick", "onPointerDown", "onMouseDown"] as const;
+  const renderRow = (actions: NameAction[]) => {
+    const handlers = Object.fromEntries(events.map((name) => [name, vi.fn()]));
+    const onKeyDown = vi.fn((event: React.KeyboardEvent) => event.key);
     render(
-      <div onClick={onRowClick}>
-        <NameActionCell actions={[asking({ isMenuOnly: true })]}>report</NameActionCell>
+      <div {...handlers} onKeyDown={onKeyDown}>
+        <NameActionCell actions={actions}>report</NameActionCell>
       </div>,
     );
-    await openMenu();
-    await userEvent.click(menuItem("Remove"));
-    await screen.findByRole("alertdialog");
-    onRowClick.mockClear();
-    await userEvent.click(button("Yes, remove"));
-    await waitFor(() => expect(screen.queryByRole("alertdialog")).toBeNull());
-    expect(onRowClick).not.toHaveBeenCalled();
+    return { handlers, onKeyDown };
+  };
+
+  it("keeps a press on an action out of the row", async () => {
+    const onClick = vi.fn();
+    const { handlers, onKeyDown } = renderRow([{ ...edit, onClick }]);
+
+    await userEvent.dblClick(button("Edit"));
+    button("Edit").focus();
+    await userEvent.keyboard("{Enter}");
+    expect(onClick).toHaveBeenCalledTimes(3);
+    for (const name of events) expect(handlers[name]).not.toHaveBeenCalled();
+    expect(onKeyDown).not.toHaveBeenCalled();
+
+    await userEvent.click(screen.getByText("report"));
+    expect(handlers.onClick).toHaveBeenCalledTimes(1);
   });
+
+  it("keeps the dialog's keys out of the row, and Escape still closes it", async () => {
+    const { handlers, onKeyDown } = renderRow([
+      { ...edit, isMenuOnly: true, confirm: { title: "Sure?" } },
+    ]);
+    const ask = async () => {
+      await openMenu();
+      await userEvent.click(menuItem("Edit"));
+      return screen.findByRole("alertdialog");
+    };
+
+    await ask();
+    onKeyDown.mockClear();
+    await waitFor(() => expect(button("Cancel")).toHaveFocus());
+    await userEvent.keyboard("{Enter}");
+    await waitFor(() => expect(screen.queryByRole("alertdialog")).toBeNull());
+    expect(onKeyDown).not.toHaveBeenCalled();
+
+    await ask();
+    await userEvent.keyboard("{Escape}");
+    await waitFor(() => expect(screen.queryByRole("alertdialog")).toBeNull());
+    expect(handlers.onPointerDown).not.toHaveBeenCalled();
+  });
+});
+
+describe("NameActionCell in progress", () => {
+  it("does not start a running action again after it folds into the menu", async () => {
+    const work = deferred();
+    const clickAction = vi.fn(() => work.promise);
+    render(
+      <NameActionCell actions={[{ ...edit, clickAction }, share, remove]}>
+        report
+      </NameActionCell>,
+    );
+    await userEvent.click(button("Edit"));
+    await waitFor(() => expect(clickAction).toHaveBeenCalledTimes(1));
+
+    await resizeTo(60);
+    expect(button("More actions")).toHaveAttribute("aria-busy", "true");
+    await userEvent.click(button("More actions"), { pointerEventsCheck: 0 });
+    expect(screen.queryByRole("menuitem", { name: "Edit" })).toBeNull();
+
+    await act(async () => work.resolve());
+    await waitFor(() =>
+      expect(button("More actions")).not.toHaveAttribute("aria-busy"),
+    );
+    expect(clickAction).toHaveBeenCalledTimes(1);
+  });
+
+  it("does not run a loading action from the menu", async () => {
+    const onClick = vi.fn();
+    render(
+      <NameActionCell
+        actions={[{ ...edit, isMenuOnly: true, isLoading: true, onClick }]}
+      >
+        report
+      </NameActionCell>,
+    );
+    await openMenu();
+    expect(menuItem("Edit")).toHaveAttribute("aria-disabled", "true");
+    await userEvent.click(menuItem("Edit"), { pointerEventsCheck: 0 });
+    expect(onClick).not.toHaveBeenCalled();
+  });
+
+  it("shows what a confirmed onClick changes while clickAction still runs", async () => {
+    const work = deferred();
+    function Row() {
+      const [isBusy, setIsBusy] = useState(false);
+      return (
+        <NameActionCell
+          actions={[
+            {
+              ...edit,
+              confirm: { title: "Sure?" },
+              onClick: () => setIsBusy(true),
+              clickAction: () => work.promise,
+            },
+          ]}
+        >
+          {isBusy ? "busy" : "idle"}
+        </NameActionCell>
+      );
+    }
+    render(<Row />);
+    await userEvent.click(button("Edit"));
+    await userEvent.click(button("Confirm"));
+    expect(await screen.findByText("busy")).toBeInTheDocument();
+    await act(async () => work.resolve());
+  });
+
+  it("can be answered again after a handler throws at once", async () => {
+    const rejections = captureUnhandledRejections();
+    render(
+      <NameActionCell
+        actions={[
+          {
+            ...edit,
+            isMenuOnly: true,
+            confirm: { title: "Sure?" },
+            onClick: () => {
+              throw new Error("no");
+            },
+          },
+        ]}
+      >
+        report
+      </NameActionCell>,
+    );
+    await openMenu();
+    await userEvent.click(menuItem("Edit"));
+    await screen.findByRole("alertdialog");
+    await userEvent.click(button("Confirm"));
+    await waitFor(() => expect(rejections).toHaveLength(1));
+    await userEvent.click(button("Cancel"));
+    await waitFor(() => expect(screen.queryByRole("alertdialog")).toBeNull());
+  });
+});
+
+it("folds text buttons by their own width", () => {
+  vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockImplementation(function (
+    this: HTMLElement,
+  ) {
+    return { width: this.matches("[data-action-key]") ? 85 : 0 } as DOMRect;
+  });
+  cellWidth = 200;
+  render(
+    <NameActionCell
+      actions={[
+        { key: "deactivate", label: "Deactivate" },
+        { key: "duplicate", label: "Duplicate" },
+      ]}
+    >
+      report
+    </NameActionCell>,
+  );
+  expect(button("Deactivate")).toBeInTheDocument();
+  expect(screen.queryByRole("button", { name: "Duplicate" })).toBeNull();
 });
