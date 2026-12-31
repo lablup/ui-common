@@ -5,6 +5,8 @@ Versioning follows the policy in [CONTRIBUTING.md](CONTRIBUTING.md#versioning).
 
 ## [Unreleased]
 
+Astryx 0.7.26 → 0.7.36 (`@astryxdesign/lab` 0.7.36-canary.g0be4555). Astryx's own release notes: https://github.com/facebook/astryx/releases/tag/v0.7.27 through https://github.com/facebook/astryx/releases/tag/v0.7.36. Astryx ships no codemod for this span; `ui-common upgrade` across it moves the lab pin and its core override. **Breaking:** lab's `DiffViewer` is gone (core's `CodeDiff` replaces it), rendering and accessibility markup change (see Changed), and consumers set the `@astryxdesign/lab` core override to `0.7.36`. No name leaves the root entry or a core subpath.
+
 ### Added
 
 - **`NameActionCell`** (#167): a table row's name with its actions beside it.
@@ -15,9 +17,42 @@ Versioning follows the policy in [CONTRIBUTING.md](CONTRIBUTING.md#versioning).
   `AlertModal` from the menu. The name is `children`, so its link, truncation
   and copy button stay the caller's. Moved from backend.ai-ui's
   `BAINameActionCell` and Quill's `NameActionCell`.
+- **`CodeDiff`** (`@lablup/ui-common/CodeDiff` and the root entry, with `splitUnifiedDiff` and their types), Astryx's diff view, which moved from lab.
+- New Astryx exports on the root entry: `tableAccessibilityGrid` (keyboard grid for `Table`'s new `accessibility` prop), `SelectableCardIndicatorState`, and the types beside them, `FileInputSize`, `SelectorRenderTriggerProps`, `TooltipClickTrigger` and `TooltipTriggerProps`. `internal/scrollbarPresentation.stylex` is mirrored; the new `internal/characters`, `internal/component-translator`, `internal/outside-press` and `internal/text-direction` entries are not (`exports.exclude.json`). New in `@lablup/ui-common/lab`: `Rating`, `RubyAnnotation` and `segmentsToText`.
+- **Form controls take Astryx's new props:** `NumberInput` `isLoading` and `changeAction` (which gets `null` when the field is emptied, as `onChange` does), `RadioList` `isClearable` (clearing reports `null`), `Selector` `renderTrigger`, `FileInput` `size`. `Tooltip` and `useTooltip` take `maxWidth` (default 300 px), and `useTooltip` `clickTrigger` and returns `triggerProps`.
+
+### Changed
+
+- **Astryx 0.7.27 to 0.7.36** (see the heading above for the notes). What a consumer can see:
+  - the selected `Item`, `List`, `TreeList` and `CommandPalette` row, the current `Pagination` page and selected `Calendar` dates draw semibold; the selected `SideNav` item draws semibold and unselected `SegmentedControl` labels regular;
+  - the Lablup theme takes Neutral's own chart (data) palette and inverted error background; token names stay the same;
+  - the Lablup theme's stylesheet sets `color-scheme: light dark` on `:root`, in the `reset` layer, and its `:hover` rules apply only where the primary input can hover;
+  - a `Table` or `DataGrid` that hides columns sideways fades its hidden edge, with a mouse too;
+  - a `ModalHeader` or `DialogHeader` placed by hand in a `Modal` sits 16 px closer to its edges (a `Modal` with a `title` does not change);
+  - `DropdownMenu` checkbox and radio rows are as tall as action rows (28, 32 and 36 px for `sm`, `md` and `lg`), with a 20 px indicator at every size;
+  - `SelectableCard` draws a radio or checkbox at its start (`renderIndicator={() => null}` for the old look);
+  - `FileInput` and `ToggleButton` without a `size` follow the nearest size provider (`SizeProvider`, `Toolbar`, `ButtonGroup`, …);
+  - a horizontal `Slider` in a container that sizes to its content takes a text field's width;
+  - a ghost or secondary `Selector`, `MultiSelector` or `ComplexSelector` trigger no longer shrinks when pressed;
+  - `DataGrid`'s page-size list opens over its trigger, selected row on the trigger, as every other `Selector` without a `placement` does, and slides to stay inside the viewport. It opened below the trigger or flipped above it.
+- **Markup that a test or a selector can meet:**
+  - `Skeleton` renders a `span`, not a `div`;
+  - a labelled `Spinner` has `role="progressbar"` on its outer element;
+  - a disabled `RadioList` option carries `aria-disabled`, not native `disabled`;
+  - a `StatusDot` with a tooltip is a focus stop outside another control;
+  - a caller's `aria-*` on `Switch` goes to the switch input, not the element around it;
+  - `DropdownMenu` and `MoreMenu` triggers carry `aria-controls` only while the menu is open.
+- **Astryx formats its strings with its own ICU formatter,** not `intl-messageformat`. An override without values now reads apostrophes as ICU does too, as one with values did: `Don''t save` shows "Don't save".
+- **Fewer pnpm `allowBuilds` entries:** `@astryxdesign/core` and `@astryxdesign/cli` have no install script since 0.7.35, so on the pinned Astryx only `esbuild`, which the CLI brings, still needs a decision. `ui-common adopt` and `upgrade` still write all three, since a project can keep an older Astryx CLI; the extra entries are harmless.
+- The `ComplexSelector`, `Drawer`, `Switch`, `FileInput` and `Stat` forks follow Astryx 0.7.36 and keep their fixes; upstream has not taken any of them. The `Switch` fork also keeps a caller's `aria-required` on the switch, so a required `Form.Item` is announced on the control itself; Astryx drops it.
+
+### Removed
+
+- From `@lablup/ui-common/lab`, because Astryx replaced them with core's `CodeDiff`: `DiffViewer`, `createDiffFile`, `parseUnifiedDiff` and their types (`CreateDiffFileOptions`, `DiffViewerProps` and the other `DiffViewer*` types). There is no codemod: `file={createDiffFile({ oldValue, newValue, path })}` becomes `source={{ before, after, path }}` on `CodeDiff`, a patch goes in `source={{ patch }}`, and `splitUnifiedDiff` splits a multi-file one. Their strings move from `@astryx.diffViewer.*` to `@astryx.codeDiff.*`.
 
 ### Fixed
 
+- **`NumberInput` with `isIntegerOnly` rounds a typed decimal as Astryx read it:** in the locale's format, on Enter as well as on blur, only when someone typed, and only to a whole number between `min` and `max`. In a locale that groups digits with a full stop, `1.234` was committed as 1234 and then overwritten with 1. The field now shows the rounded number; it kept the typed decimal with an "Invalid number" error.
 - **`Form.Item`: a message no longer flickers when a field in its `dependencies`
   changes (#164).** That change re-validates the item: its errors and warnings
   are emptied, and the rules run a frame later, so a message that stayed the

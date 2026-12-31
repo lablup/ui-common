@@ -79,26 +79,24 @@ the theme.
 
 ### pnpm 10 and later
 
-`@astryxdesign/core` and `@astryxdesign/cli` have `postinstall` scripts, and
-so does `esbuild`, a dependency of `@astryxdesign/cli` since 0.7.17. pnpm 10
-and later run no dependency's install scripts until the project decides
-about each one: pnpm 10 installs and prints a warning, pnpm 11 fails
-`pnpm install` with `ERR_PNPM_IGNORED_BUILDS`. The Astryx scripts only print
-an `astryx init` hint, and esbuild's checks that the binary from its
-platform package is in place, fetching the binary itself only when that
-optional package was not installed, so decline them, in `pnpm-workspace.yaml`
-(keep `esbuild: true` if the project already allows it or installs without
-optional dependencies):
+`esbuild`, which `@lablup/ui-common-cli` brings through `@astryxdesign/cli`,
+has a `postinstall` script. pnpm 10 and later run no dependency's install
+scripts until the project decides about each one: pnpm 10 installs and prints
+a warning, pnpm 11 fails `pnpm install` with `ERR_PNPM_IGNORED_BUILDS`. The
+script checks that the binary from esbuild's platform package is in place,
+fetching the binary itself only when that optional package was not installed,
+so decline it, in `pnpm-workspace.yaml` (keep `esbuild: true` if the project
+already allows it or installs without optional dependencies):
 
 ```yaml
 allowBuilds:
-  "@astryxdesign/cli": false
-  "@astryxdesign/core": false
   esbuild: false
 ```
 
 This repository's own `pnpm-workspace.yaml` does the same. npm runs the
-scripts, or asks about them, and needs nothing.
+script, or asks about it, and needs nothing. `@astryxdesign/core` and
+`@astryxdesign/cli` have no install script since Astryx 0.7.35, so the entries
+a project added for them with an earlier ui-common can go.
 
 ### With `@lablup/ui-common/lab`
 
@@ -113,14 +111,14 @@ there):
 
 ```yaml
 overrides:
-  "@astryxdesign/lab>@astryxdesign/core": "0.7.26"
+  "@astryxdesign/lab>@astryxdesign/core": "0.7.36"
 ```
 
 npm, in the root `package.json`:
 
 ```json
 "overrides": {
-  "@astryxdesign/lab": { "@astryxdesign/core": "0.7.26" }
+  "@astryxdesign/lab": { "@astryxdesign/core": "0.7.36" }
 }
 ```
 
@@ -633,19 +631,17 @@ to the same version as `@lablup/ui-common`, and bump the two together:
 pnpm add -D @lablup/ui-common-cli@<the @lablup/ui-common version>
 ```
 
-Under pnpm 11, allow or decline the Astryx packages' postinstall (it only
-prints an `astryx init` nudge) in `pnpm-workspace.yaml`, or the install stops
-with `ERR_PNPM_IGNORED_BUILDS`. Decide `esbuild` there too, a dependency of
-`@astryxdesign/cli` since 0.7.17 whose postinstall checks its platform
-binary and fetches it only when optional dependencies were skipped.
-`ui-common adopt` and `ui-common upgrade --from 0.1` add the entries a pnpm
-project does not decide yet, `esbuild` included; an upgrade from an earlier
-0.2 prerelease does not add `esbuild`:
+Under pnpm 11, allow or decline `esbuild`, a dependency of
+`@astryxdesign/cli`, in `pnpm-workspace.yaml`, or the install stops with
+`ERR_PNPM_IGNORED_BUILDS`. Its postinstall checks its platform binary and
+fetches it only when optional dependencies were skipped. `ui-common adopt`
+and `ui-common upgrade --from 0.1` add the entry when a pnpm project does not
+decide it yet, and decline `@astryxdesign/core` and `@astryxdesign/cli` with it
+for a project that still holds an Astryx older than 0.7.35; an upgrade from an
+earlier 0.2 prerelease adds nothing:
 
 ```yaml
 allowBuilds:
-  "@astryxdesign/core": false
-  "@astryxdesign/cli": false
   esbuild: false
 ```
 
