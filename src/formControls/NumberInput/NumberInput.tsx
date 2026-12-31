@@ -27,7 +27,7 @@ type NumberInputValue = number | string | null;
 
 export type NumberInputProps = DistributiveOmit<
   AstryxNumberInputProps,
-  FormControlChromeProps | "value" | "onChange" | "hasClear"
+  FormControlChromeProps | "value" | "onChange" | "changeAction" | "hasClear"
 > &
   FormControlProps & {
     /** A number, or a string that reads as one. */
@@ -36,6 +36,8 @@ export type NumberInputProps = DistributiveOmit<
     defaultValue?: NumberInputValue;
     /** `null` when the field is emptied. */
     onChange?: (value: number | null) => void;
+    /** Astryx's async change action; `null` when the field is emptied. */
+    changeAction?: (value: number | null) => void | Promise<void>;
     /**
      * Shows a clear button, and lets an emptied field report `null`.
      * `false` keeps the last number when the text is erased.

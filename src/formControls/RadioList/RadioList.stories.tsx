@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { useState } from "react";
 import { fn } from "storybook/test";
 
-import { RadioListItem, RadioList } from "./index";
+import { RadioListItem, RadioList, type RadioListProps } from "./index";
 import { FormItemDemo, ValueReadout } from "../../stories/formControlStories";
 import { withMaxWidth } from "../../stories/helpers";
 
@@ -22,7 +22,7 @@ const ITEMS = (
  * It draws no border for `status`, as antd's checkbox, radio and switch draw
  * none: an error shows as the item's message, and as `aria-invalid`.
  */
-const meta = {
+const meta: Meta<RadioListProps> = {
   title: "Form Controls/RadioList",
   component: RadioList,
   args: { "aria-label": "Visibility", children: ITEMS, onChange: fn() },
@@ -31,11 +31,11 @@ const meta = {
     children: { control: false },
   },
   decorators: [withMaxWidth(400)],
-} satisfies Meta<typeof RadioList>;
+};
 
 export default meta;
 
-type Story = StoryObj<typeof meta>;
+type Story = StoryObj<RadioListProps>;
 
 /** On its own and uncontrolled: no `value`, so it keeps what the user enters. */
 export const Default: Story = {};

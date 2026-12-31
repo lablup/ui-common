@@ -369,6 +369,28 @@ describe("form-control parts", () => {
     ).toBeInTheDocument();
   });
 
+  it("report null from a clearable RadioList, and show the group empty", async () => {
+    const onFinish = vi.fn();
+    render(
+      <Form initialValues={{ role: "a" }} onFinish={onFinish}>
+        <Form.Item name="role" label="Role">
+          <RadioList isClearable>
+            <RadioListItem value="a" label="Alpha" />
+          </RadioList>
+        </Form.Item>
+        <button type="submit">Save</button>
+      </Form>,
+    );
+    const radio = screen.getByRole("radio", { name: "Alpha" });
+    expect(radio).toBeChecked();
+    await userEvent.click(radio);
+    expect(radio).not.toBeChecked();
+    await userEvent.click(screen.getByRole("button", { name: "Save" }));
+    await waitFor(() =>
+      expect(onFinish).toHaveBeenCalledExactlyOnceWith({ role: null }),
+    );
+  });
+
   it("name NumberInput's steppers after the item's label", () => {
     renderItem(<NumberInput hasNumberSteppers />);
     expect(

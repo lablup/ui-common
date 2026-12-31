@@ -32,6 +32,17 @@ export type RadioListProps = DistributiveOmit<
     onChange?: AstryxRadioListProps["onChange"];
   };
 
+/** With `isClearable`, clearing the group reports `null`, as in Astryx. */
+type ClearableRadioListProps = Omit<
+  RadioListProps,
+  "isClearable" | "value" | "defaultValue" | "onChange"
+> & {
+  isClearable: true;
+  value?: string | null;
+  defaultValue?: string | null;
+  onChange?: (value: string | null) => void;
+};
+
 export function RadioList({
   value,
   defaultValue,
@@ -39,7 +50,7 @@ export function RadioList({
   status,
   disabled,
   ...rest
-}: RadioListProps) {
+}: RadioListProps | ClearableRadioListProps) {
   const { required, field, width } = useFormControl({
     component: "RadioList",
     caller: rest,
@@ -51,7 +62,12 @@ export function RadioList({
     sizing: "RadioList",
     width: rest.width,
   });
-  const [mergedValue, handleChange] = useMergedValue(value, defaultValue, onChange, "");
+  const [mergedValue, handleChange] = useMergedValue<string | null>(
+    value,
+    defaultValue,
+    onChange,
+    "",
+  );
   const props = {
     ...rest,
     ...field,
