@@ -1,0 +1,1 @@
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{Ur as t,ui as n}from"./iframe-Ca16E5Tu.js";import{n as r,t as i}from"./interactiveHost-BE-HHxp9.js";function a({children:e}){let t=(0,o.use)(i);return(0,s.jsx)(i,{value:t===!0||`static`,children:e})}var o,s;function c(){return(c=e((()=>{o=n(),r(),s=t()})))()}export{c as n,a as t};
