@@ -19,6 +19,8 @@ Astryx 0.7.26 → 0.7.36 (`@astryxdesign/lab` 0.7.36-canary.g0be4555). Astryx's 
   - the selected `Item`, `List`, `TreeList` and `CommandPalette` row, the current `Pagination` page and selected `Calendar` dates draw semibold; the selected `SideNav` item draws semibold and unselected `SegmentedControl` labels regular;
   - the Lablup theme takes Neutral's own chart (data) palette and inverted error background; token names stay the same;
   - the Lablup theme's stylesheet sets `color-scheme: light dark` on `:root`, in the `reset` layer, and its `:hover` rules apply only where the primary input can hover;
+  - a `Table` or `DataGrid` that hides columns sideways fades its hidden edge, with a mouse too;
+  - a `ModalHeader` or `DialogHeader` placed by hand in a `Modal` sits 16 px closer to its edges (a `Modal` with a `title` does not change);
   - `DropdownMenu` checkbox and radio rows are as tall as action rows (28, 32 and 36 px for `sm`, `md` and `lg`), with a 20 px indicator at every size;
   - `SelectableCard` draws a radio or checkbox at its start (`renderIndicator={() => null}` for the old look);
   - `FileInput` and `ToggleButton` without a `size` follow the nearest size provider (`SizeProvider`, `Toolbar`, `ButtonGroup`, …);
