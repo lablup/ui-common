@@ -10,8 +10,8 @@
  * - Each Astryx layer-order statement gains `ui-common`; an entry stylesheet
  *   and an `index.html` that declare none get one (../codemods/adopt/layers.mjs).
  * - Each package that used Astryx gets ui-common in its package.json
- *   (../codemods/adopt/package-json.mjs); a pnpm project declines the Astryx
- *   and esbuild postinstalls in `allowBuilds`, and `/lab` brings the lab
+ *   (../codemods/adopt/package-json.mjs); a pnpm project declines
+ *   esbuild's postinstall in `allowBuilds`, and `/lab` brings the lab
  *   override.
  * - The report lists what needs a person (../codemods/adopt/scan.mjs).
  *
@@ -785,7 +785,7 @@ covered. \`ui-common upgrade --from astryx\` is the same command.
 - package.json: adds @lablup/ui-common and @lablup/ui-common-cli at this CLI's
   version, keeps @astryxdesign/core only where declared and at ui-common's
   pin, drops @astryxdesign/theme-neutral and an unused @astryxdesign/lab, and
-  (pnpm) declines the Astryx and esbuild postinstalls in allowBuilds.
+  (pnpm) declines esbuild's postinstall in allowBuilds.
 - Runs Astryx's own codemods when the project is on an older Astryx than
   ui-common pins.
 - Writes ui-common-adopt-report.md: what changed, and what needs a person

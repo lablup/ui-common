@@ -68,7 +68,7 @@ function copyFixture(name: string) {
 const quiet = { log: () => {}, warn: () => {} };
 
 /** The block the fixture/ consumer carries, as a pnpm 11 project needs it. */
-const ALLOW_BUILDS = `allowBuilds:\n  "@astryxdesign/core": false\n  "@astryxdesign/cli": false\n  "esbuild": false`;
+const ALLOW_BUILDS = `allowBuilds:\n  "esbuild": false`;
 
 const cases = readdirSync(FIXTURES).filter((name) =>
   existsSync(join(FIXTURES, name, "input")),
@@ -225,7 +225,7 @@ describe("ui-common upgrade fixtures", () => {
       );
     });
 
-    it("declines the Astryx and esbuild postinstalls in a pnpm project", async () => {
+    it("declines esbuild's postinstall in a pnpm project", async () => {
       const dir = copyFixture("root-barrel");
       writeFileSync(join(dir, "pnpm-lock.yaml"), "lockfileVersion: '9.0'\n");
       const result = await runUpgrade({ cwd: dir, paths: ["src"], to: TO, ...quiet });
@@ -235,18 +235,18 @@ describe("ui-common upgrade fixtures", () => {
       );
     });
 
-    it("declines only what is undecided, pnpm's placeholder included", async () => {
+    it("keeps the project's own decisions, and settles pnpm's placeholder", async () => {
       const dir = copyFixture("root-barrel");
       writeFileSync(join(dir, "pnpm-lock.yaml"), "lockfileVersion: '9.0'\n");
-      const yaml = `# workspace settings\nallowBuilds:\n  esbuild: true\n  '@astryxdesign/core': true\n  '@astryxdesign/cli': set this to true or false\n`;
+      const yaml = `# workspace settings\nallowBuilds:\n  sharp: true\n  '@astryxdesign/core': true\n  esbuild: set this to true or false\n`;
       writeFileSync(join(dir, "pnpm-workspace.yaml"), yaml);
       const result = await runUpgrade({ cwd: dir, paths: ["src"], to: TO, ...quiet });
       expect(result.code, JSON.stringify(result.errors)).toBe(0);
       expect(readFileSync(join(dir, "pnpm-workspace.yaml"), "utf8")).toBe(
-        `# workspace settings\nallowBuilds:\n  esbuild: true\n  '@astryxdesign/core': true\n  '@astryxdesign/cli': false\n`,
+        `# workspace settings\nallowBuilds:\n  sharp: true\n  '@astryxdesign/core': true\n  esbuild: false\n`,
       );
       expect(result.report).toContain(
-        'allowBuilds["@astryxdesign/cli"] was "set this to true or false"',
+        'allowBuilds["esbuild"] was "set this to true or false"',
       );
     });
 

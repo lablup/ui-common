@@ -5,8 +5,8 @@
  *   exactly the target version (0.1 shipped the bin inside ui-common);
  * - add the @stylexjs/stylex peer ui-common 0.2 needs, when missing;
  * - in a library, drop React 18 from the react / react-dom peer ranges;
- * - in a pnpm project, decline the postinstalls of Astryx and of esbuild,
- *   which @astryxdesign/cli brings, in `allowBuilds`;
+ * - in a pnpm project, decline the postinstall of esbuild, which
+ *   @astryxdesign/cli brings, in `allowBuilds`;
  * - add @astryxdesign/lab, pinned to the canary ui-common is built against,
  *   when a moved component needs it (`requiresPackages` in the migration map;
  *   none since the Drawer moved to core in Astryx 0.7.2), and point its core
@@ -64,10 +64,10 @@ export function bumpSpec(spec, to) {
 }
 
 /**
- * Packages whose postinstall pnpm 11 must be told to run or skip: Astryx's
- * two, and esbuild, a dependency of @astryxdesign/cli since 0.7.17.
+ * Packages whose postinstall pnpm 11 must be told to run or skip: esbuild, a
+ * dependency of @astryxdesign/cli. (Astryx's own have none since 0.7.35.)
  */
-export const DECLINED_BUILDS = ["@astryxdesign/core", "@astryxdesign/cli", "esbuild"];
+export const DECLINED_BUILDS = ["esbuild"];
 
 /**
  * `pnpm-workspace.yaml` with `allowBuilds` declining each of `names` it does
@@ -86,10 +86,8 @@ export function applyAllowBuilds(yaml, names) {
   /** Why each of `list` can be declined, and why pnpm needs it decided. */
   const reasons = (/** @type {string[]} */ list) =>
     [
-      list.some((n) => n.startsWith("@astryxdesign/")) &&
-        "the Astryx postinstalls only print an `astryx init` nudge",
       list.includes("esbuild") &&
-        "esbuild's checks for the binary its platform package brings (allow it instead if the project installs without optional dependencies)",
+        "esbuild's postinstall checks for the binary its platform package brings (allow it instead if the project installs without optional dependencies)",
       "pnpm 11 stops the install (ERR_PNPM_IGNORED_BUILDS) until each is allowed or declined",
     ]
       .filter(Boolean)
@@ -319,8 +317,7 @@ export function transformPackageJson(text, ctx) {
     }
   }
 
-  // pnpm 11 refuses to install until the Astryx and esbuild postinstalls are
-  // decided.
+  // pnpm 11 refuses to install until esbuild's postinstall is decided.
   if (ctx.projectDir && ctx.editFile) {
     const { manager, workspaceYaml } = detectPackageManager(ctx.projectDir, pkg);
     if (manager === "pnpm" && workspaceYaml) {
