@@ -629,12 +629,12 @@
             "defaultValue": null,
             "parent": {
               "name": "BaseProps",
-              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/BaseProps.d.ts"
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.36_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/BaseProps.d.ts"
             },
             "declarations": [
               {
                 "name": "BaseProps",
-                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/BaseProps.d.ts"
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.36_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/BaseProps.d.ts"
               }
             ]
           },
@@ -662,12 +662,12 @@
             },
             "parent": {
               "name": "TableAppearanceProps",
-              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Table/Table.d.ts"
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.36_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Table/Table.d.ts"
             },
             "declarations": [
               {
                 "name": "TableAppearanceProps",
-                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Table/Table.d.ts"
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.36_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Table/Table.d.ts"
               }
             ]
           },
@@ -698,12 +698,12 @@
             },
             "parent": {
               "name": "TableAppearanceProps",
-              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Table/Table.d.ts"
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.36_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Table/Table.d.ts"
             },
             "declarations": [
               {
                 "name": "TableAppearanceProps",
-                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Table/Table.d.ts"
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.36_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Table/Table.d.ts"
               }
             ]
           },
@@ -719,12 +719,12 @@
             },
             "parent": {
               "name": "TableAppearanceProps",
-              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Table/Table.d.ts"
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.36_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Table/Table.d.ts"
             },
             "declarations": [
               {
                 "name": "TableAppearanceProps",
-                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Table/Table.d.ts"
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.36_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Table/Table.d.ts"
               }
             ]
           },
@@ -740,12 +740,12 @@
             },
             "parent": {
               "name": "TableAppearanceProps",
-              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Table/Table.d.ts"
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.36_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Table/Table.d.ts"
             },
             "declarations": [
               {
                 "name": "TableAppearanceProps",
-                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Table/Table.d.ts"
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.36_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Table/Table.d.ts"
               }
             ]
           },
@@ -773,12 +773,12 @@
             },
             "parent": {
               "name": "TableAppearanceProps",
-              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Table/Table.d.ts"
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.36_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Table/Table.d.ts"
             },
             "declarations": [
               {
                 "name": "TableAppearanceProps",
-                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Table/Table.d.ts"
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.36_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Table/Table.d.ts"
               }
             ]
           },
@@ -803,12 +803,12 @@
             },
             "parent": {
               "name": "TableAppearanceProps",
-              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Table/Table.d.ts"
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.36_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Table/Table.d.ts"
             },
             "declarations": [
               {
                 "name": "TableAppearanceProps",
-                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Table/Table.d.ts"
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.36_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Table/Table.d.ts"
               }
             ]
           },
@@ -822,12 +822,31 @@
             "defaultValue": null,
             "parent": {
               "name": "TableProps",
-              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Table/Table.d.ts"
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.36_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Table/Table.d.ts"
             },
             "declarations": [
               {
                 "name": "TableProps",
-                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Table/Table.d.ts"
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.36_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Table/Table.d.ts"
+              }
+            ]
+          },
+          "accessibility": {
+            "name": "accessibility",
+            "required": false,
+            "type": {
+              "name": "TableAccessibilityModule | null | undefined"
+            },
+            "description": "The accessibility module: `tableAccessibilityGrid` makes a flat data table\none grid with a single row Tab stop and arrow keys. `null` keeps a native\ntable and ignores a plugin's default module; absent, a plugin's default\nmodule applies, else the native table.",
+            "defaultValue": null,
+            "parent": {
+              "name": "BaseTableProps",
+              "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.36_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Table/types.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "BaseTableProps",
+                "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.36_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Table/types.d.ts"
               }
             ]
           }
@@ -1052,12 +1071,12 @@
                 "defaultValue": null,
                 "parent": {
                   "name": "DialogProps",
-                  "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Dialog/Dialog.d.ts"
+                  "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.36_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Dialog/Dialog.d.ts"
                 },
                 "declarations": [
                   {
                     "name": "DialogProps",
-                    "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Dialog/Dialog.d.ts"
+                    "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.36_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Dialog/Dialog.d.ts"
                   }
                 ]
               },
@@ -1071,12 +1090,12 @@
                 "defaultValue": null,
                 "parent": {
                   "name": "DialogProps",
-                  "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Dialog/Dialog.d.ts"
+                  "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.36_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Dialog/Dialog.d.ts"
                 },
                 "declarations": [
                   {
                     "name": "DialogProps",
-                    "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Dialog/Dialog.d.ts"
+                    "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.36_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Dialog/Dialog.d.ts"
                   }
                 ]
               },
@@ -1505,12 +1524,12 @@
                 "defaultValue": null,
                 "parent": {
                   "name": "DialogProps",
-                  "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Dialog/Dialog.d.ts"
+                  "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.36_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Dialog/Dialog.d.ts"
                 },
                 "declarations": [
                   {
                     "name": "DialogProps",
-                    "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Dialog/Dialog.d.ts"
+                    "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.36_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Dialog/Dialog.d.ts"
                   }
                 ]
               },
@@ -1524,12 +1543,12 @@
                 "defaultValue": null,
                 "parent": {
                   "name": "DialogProps",
-                  "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Dialog/Dialog.d.ts"
+                  "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.36_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Dialog/Dialog.d.ts"
                 },
                 "declarations": [
                   {
                     "name": "DialogProps",
-                    "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.26_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Dialog/Dialog.d.ts"
+                    "fileName": "node_modules/.pnpm/@astryxdesign+core@0.7.36_@stylexjs+stylex@0.19.2_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@astryxdesign/core/dist/Dialog/Dialog.d.ts"
                   }
                 ]
               },
@@ -2339,6 +2358,20 @@
           "table": {
             "type": {
               "summary": "TableVirtualizationCapability | readonly TableVirtualizationCapability[] | undefined"
+            }
+          }
+        },
+        "accessibility": {
+          "name": "accessibility",
+          "description": "The accessibility module: `tableAccessibilityGrid` makes a flat data table\none grid with a single row Tab stop and arrow keys. `null` keeps a native\ntable and ignores a plugin's default module; absent, a plugin's default\nmodule applies, else the native table.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "TableAccessibilityModule | null | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "TableAccessibilityModule | null | undefined"
             }
           }
         }

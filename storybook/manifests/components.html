@@ -5304,7 +5304,7 @@ import { RotateCw } from 'lucide-react';</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> DataGrid&lt;Resource&gt;</h2>
       <div class="badges">
-        <label for="c-16-components-datagrid-props" class="badge ok as-toggle">39 prop types</label>
+        <label for="c-16-components-datagrid-props" class="badge ok as-toggle">40 prop types</label>
         <label for="c-16-components-datagrid-info" class="badge info as-toggle">1 info</label>
         <label for="c-16-components-datagrid-stories" class="badge ok as-toggle">23 stories · 23 incomplete</label>
         
@@ -5340,11 +5340,19 @@ import { RotateCw } from 'lucide-react';</code></pre>
           <div class="note ok">
             <div class="row">
               <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
-              <span class="badge ok">39 prop types</span>
+              <span class="badge ok">40 prop types</span>
             </div>
             <pre><code>Component: src/components/DataGrid/DataGrid.tsx::DataGrid</code></pre>
             <pre><code>Props:</code></pre>
-            <pre><code>className?: string
+            <pre><code>/**
+ * The accessibility module: `tableAccessibilityGrid` makes a flat data table
+ * one grid with a single row Tab stop and arrow keys. `null` keeps a native
+ * table and ignores a plugin&#39;s default module; absent, a plugin&#39;s default
+ * module applies, else the native table.
+ */
+accessibility?: TableAccessibilityModule | null | undefined
+
+className?: string
 
 columns?: readonly DataGridColumn&lt;Resource&gt;[] = []
 
@@ -10842,7 +10850,7 @@ import { fn } from 'storybook/test';</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> FileInput</h2>
       <div class="badges">
-        <label for="c-28-forks-fileinput-props" class="badge ok as-toggle">28 prop types</label>
+        <label for="c-28-forks-fileinput-props" class="badge ok as-toggle">29 prop types</label>
         
         <label for="c-28-forks-fileinput-stories" class="badge ok as-toggle">4 stories</label>
         
@@ -10874,7 +10882,7 @@ button. `Hint` describes the trigger with a passed `aria-describedby`.</div>
           <div class="note ok">
             <div class="row">
               <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
-              <span class="badge ok">28 prop types</span>
+              <span class="badge ok">29 prop types</span>
             </div>
             <pre><code>Component: src/forks/FileInput/FileInput.tsx::FileInput</code></pre>
             <pre><code>Props:</code></pre>
@@ -11017,6 +11025,17 @@ placeholder?: string = &quot;Choose file&quot; or &quot;Choose files&quot;
 ref?: Ref&lt;HTMLInputElement&gt; | undefined
 
 /**
+ * The size of the input.
+ * - &#39;sm&#39;: Small size
+ * - &#39;md&#39;: Default size
+ * - &#39;lg&#39;: Large size
+ * 
+ * Applies to input mode, where the row height matches same-size
+ * single-line inputs. Dropzone mode keeps its own geometry.
+ */
+size?: &quot;sm&quot; | &quot;md&quot; | &quot;lg&quot; = the surrounding SizeProvider size, else &#39;md&#39;
+
+/**
  * Validation status for the input.
  */
 status?: InputStatus
@@ -11148,7 +11167,7 @@ import { fn } from 'storybook/test';</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> FileInput</h2>
       <div class="badges">
-        <label for="c-29-form-controls-fileinput-props" class="badge ok as-toggle">22 prop types</label>
+        <label for="c-29-form-controls-fileinput-props" class="badge ok as-toggle">23 prop types</label>
         
         <label for="c-29-form-controls-fileinput-stories" class="badge ok as-toggle">7 stories</label>
         
@@ -11180,7 +11199,7 @@ message, and supplies the value (src/formControls).</div>
           <div class="note ok">
             <div class="row">
               <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
-              <span class="badge ok">22 prop types</span>
+              <span class="badge ok">23 prop types</span>
             </div>
             <pre><code>Component: src/formControls/FileInput/index.ts::FileInput</code></pre>
             <pre><code>Props:</code></pre>
@@ -11293,6 +11312,17 @@ placeholder?: string = &quot;Choose file&quot; or &quot;Choose files&quot;
  * Ref to the native file input.
  */
 ref?: Ref&lt;HTMLInputElement&gt; | undefined
+
+/**
+ * The size of the input.
+ * - &#39;sm&#39;: Small size
+ * - &#39;md&#39;: Default size
+ * - &#39;lg&#39;: Large size
+ * 
+ * Applies to input mode, where the row height matches same-size
+ * single-line inputs. Dropzone mode keeps its own geometry.
+ */
+size?: &quot;sm&quot; | &quot;md&quot; | &quot;lg&quot; = the surrounding SizeProvider size, else &#39;md&#39;
 
 /**
  * The border state. Inside a `Form.Item` it follows the item&#39;s validation
@@ -11960,7 +11990,7 @@ warnings?: ReactNode[] = []</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> IconWithTooltip</h2>
       <div class="badges">
-        <label for="c-31-components-iconwithtooltip-props" class="badge ok as-toggle">16 prop types</label>
+        <label for="c-31-components-iconwithtooltip-props" class="badge ok as-toggle">17 prop types</label>
         <label for="c-31-components-iconwithtooltip-info" class="badge info as-toggle">1 info</label>
         <label for="c-31-components-iconwithtooltip-stories" class="badge ok as-toggle">5 stories</label>
         
@@ -11996,7 +12026,7 @@ warnings?: ReactNode[] = []</code></pre>
           <div class="note ok">
             <div class="row">
               <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
-              <span class="badge ok">16 prop types</span>
+              <span class="badge ok">17 prop types</span>
             </div>
             <pre><code>Component: src/components/IconWithTooltip/IconWithTooltip.tsx::IconWithTooltip</code></pre>
             <pre><code>Props:</code></pre>
@@ -12020,7 +12050,9 @@ className?: string
 content: ReactNode
 
 /**
- * Delay before showing on hover (ms)
+ * Delay before showing on hover (ms). While a tooltip that a hover opened is
+ * still open, and keyboard focus has not reached its trigger since, moving
+ * the pointer to this trigger in the same document shows at once.
  */
 delay?: number = 200
 
@@ -12085,6 +12117,16 @@ isEnabled?: boolean = true
  * `isOpen`.
  */
 isOpen?: boolean
+
+/**
+ * Maximum width of the tooltip, padding included, before its content wraps.
+ * A number is pixels. A string is a plain positive length: an unsigned
+ * number with no exponent, then a unit, such as `&#39;24rem&#39;` or `&#39;50vw&#39;`. Any other value keeps the default
+ * cap: a number that is not positive and finite, or a string such as a
+ * percentage, a keyword, a function (`calc()`, `var()`), a zero or negative
+ * length, a number without a unit, or a unit the browser rejects.
+ */
+maxWidth?: SizeValue | undefined = 300
 
 /**
  * Callback fired when tooltip visibility changes.
@@ -14011,7 +14053,7 @@ import { fn } from 'storybook/test';</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> NumberInput</h2>
       <div class="badges">
-        <label for="c-38-form-controls-numberinput-props" class="badge ok as-toggle">36 prop types</label>
+        <label for="c-38-form-controls-numberinput-props" class="badge ok as-toggle">38 prop types</label>
         
         <label for="c-38-form-controls-numberinput-stories" class="badge ok as-toggle">8 stories</label>
         
@@ -14043,7 +14085,7 @@ message, and supplies the value (src/formControls).</div>
           <div class="note ok">
             <div class="row">
               <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
-              <span class="badge ok">36 prop types</span>
+              <span class="badge ok">38 prop types</span>
             </div>
             <pre><code>Component: src/formControls/NumberInput/index.ts::NumberInput</code></pre>
             <pre><code>Props:</code></pre>
@@ -14051,6 +14093,11 @@ message, and supplies the value (src/formControls).</div>
  * The HTML autocomplete attribute for the input.
  */
 autoComplete?: string
+
+/**
+ * Astryx&#39;s async change action; `null` when the field is emptied.
+ */
+changeAction?: (value: number | null) =&gt; void | Promise&lt;void&gt;
 
 /**
  * Class name for the field container. Same targeting as `containerXstyle`.
@@ -14161,6 +14208,11 @@ htmlName?: string
  * Whether to only allow integer values (no floating point).
  */
 isIntegerOnly?: boolean = false
+
+/**
+ * Whether the input is in a loading state. Shows a loading spinner and sets aria-busy.
+ */
+isLoading?: boolean = false
 
 /**
  * Whether the input is read-only.
@@ -16423,7 +16475,7 @@ width?: Width&lt;string | number&gt; | undefined</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> RadioList</h2>
       <div class="badges">
-        <label for="c-46-form-controls-radiolist-props" class="badge ok as-toggle">18 prop types</label>
+        <label for="c-46-form-controls-radiolist-props" class="badge ok as-toggle">19 prop types</label>
         
         <label for="c-46-form-controls-radiolist-stories" class="badge ok as-toggle">6 stories</label>
         
@@ -16458,7 +16510,7 @@ none: an error shows as the item&#39;s message, and as `aria-invalid`.</div>
           <div class="note ok">
             <div class="row">
               <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
-              <span class="badge ok">18 prop types</span>
+              <span class="badge ok">19 prop types</span>
             </div>
             <pre><code>Component: src/formControls/RadioList/index.ts::RadioList</code></pre>
             <pre><code>Props:</code></pre>
@@ -16505,7 +16557,7 @@ controlXstyle?: StyleXStyles
 /**
  * The starting value when `value` is not set (uncontrolled), as in antd.
  */
-defaultValue?: string
+defaultValue?: string | null | undefined
 
 /**
  * Set by `&lt;Form disabled&gt;` through `Form.Item`.
@@ -16530,7 +16582,12 @@ disabledMessage?: string
  */
 htmlName?: string
 
-onChange?: (value: string) =&gt; void
+/**
+ * Whether a click, a tap, or Space on the checked radio clears the group.
+ */
+isClearable?: boolean = false
+
+onChange?: ((value: string) =&gt; void) | ((value: string | null) =&gt; void) | undefined
 
 /**
  * Layout direction of the radio items.
@@ -16555,7 +16612,7 @@ size?: &quot;sm&quot; | &quot;md&quot; = &#39;md&#39;
  */
 status?: &quot;error&quot; | &quot;warning&quot; | &quot;&quot;
 
-value?: string
+value?: string | null | undefined
 
 /**
  * Width of the field. Numbers are treated as pixels, strings are used as-is
@@ -17105,7 +17162,7 @@ import { fn } from 'storybook/test';</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Selector</h2>
       <div class="badges">
-        <label for="c-49-form-controls-selector-props" class="badge ok as-toggle">39 prop types</label>
+        <label for="c-49-form-controls-selector-props" class="badge ok as-toggle">40 prop types</label>
         
         <label for="c-49-form-controls-selector-stories" class="badge ok as-toggle">10 stories</label>
         
@@ -17137,7 +17194,7 @@ message, and supplies the value (src/formControls).</div>
           <div class="note ok">
             <div class="row">
               <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
-              <span class="badge ok">39 prop types</span>
+              <span class="badge ok">40 prop types</span>
             </div>
             <pre><code>Component: src/formControls/Selector/index.ts::Selector</code></pre>
             <pre><code>Props:</code></pre>
@@ -17293,7 +17350,7 @@ options: SelectorOptionType[]
 /**
  * Placeholder text when no value is selected.
  */
-placeholder?: string = &#39;Select...&#39;
+placeholder?: string = &#39;Select…&#39;
 
 /**
  * Position placement relative to the trigger.
@@ -17317,15 +17374,35 @@ presentation?: &quot;popover&quot; | &quot;bottom-sheet&quot; | &quot;adaptive&q
  * Ref to the trigger button: the element that shows the value and carries
  * the accessible name. It also carries the combobox role, except with
  * `hasSearch` on a selector that is not read-only, where the search input
- * in the open list is the combobox.
+ * in the open list is the combobox. With `renderTrigger`, the ref receives
+ * the control you render.
  */
-ref?: Ref&lt;HTMLButtonElement&gt; | undefined
+ref?: Ref&lt;HTMLElement&gt; | undefined
 
 /**
  * Custom render function for options.
  * Only called for selectable options (not dividers/sections).
  */
 renderOption?: (option: SelectorOptionData) =&gt; ReactNode
+
+/**
+ * Renders your own control as the selector&#39;s only opener, in place of the
+ * Field and the built-in trigger. Spread the given props onto one element:
+ * it gets the role, popup state and name the built-in trigger has in the
+ * same state, opens the list, anchors it, and gets focus back when the list closes on a pick, Escape or a press outside it,
+ * while it is in the document. Tab and Shift+Tab close the list and move
+ * focus on. Its accessible name is the one
+ * the built-in trigger has with the same props, for example the label with
+ * its Required or Optional marker. `description`, the status message, the clear action, the spinner and the
+ * chevron do not render, and `container*` and `control*` have no effect.
+ * `htmlName` still submits the selected value.
+ * 
+ * Hover and pressed paint stay yours. The open state reaches your control
+ * as `aria-expanded` on the given props, so style it from the rendered
+ * attribute. A pressed look keyed to `:active` is not a substitute:
+ * `:active` does not behave the same under a coarse pointer.
+ */
+renderTrigger?: (props: SelectorRenderTriggerProps) =&gt; ReactNode
 
 /**
  * Custom render function for the selected option inside the closed trigger.
@@ -17344,14 +17421,14 @@ renderValue?: (option: SelectorOptionData) =&gt; ReactNode
 /**
  * Placeholder text for the search input.
  */
-searchPlaceholder?: string = &#39;Search...&#39;
+searchPlaceholder?: string = &#39;Search…&#39;
 
 /**
  * A tooltip on the trigger with the selected option&#39;s full label, shown on
  * hover or on focus (the keyboard&#39;s included) while the trigger cuts the
  * label off with an ellipsis. None while nothing is selected, while the
- * control is disabled, while the listbox is open, or with `renderValue`,
- * whose content the caller draws.
+ * control is disabled, while the listbox is open, or with `renderValue` or
+ * `renderTrigger`, whose content the caller draws.
  */
 showTooltipOnEllipsis?: boolean = false
 
@@ -19543,7 +19620,7 @@ onChange?: (checked: boolean, e: ChangeEvent&lt;HTMLInputElement, Element&gt;) =
 onFocus?: (e: FocusEvent&lt;HTMLInputElement, Element&gt;) =&gt; void
 
 /**
- * Ref forwarded to the root element
+ * Ref forwarded to the native switch input
  */
 ref?: Ref&lt;HTMLInputElement&gt; | undefined
 
@@ -19801,7 +19878,7 @@ onChange?: (checked: boolean, e: ChangeEvent&lt;HTMLInputElement, Element&gt;) =
 onFocus?: (e: FocusEvent&lt;HTMLInputElement, Element&gt;) =&gt; void
 
 /**
- * Ref forwarded to the root element
+ * Ref forwarded to the native switch input
  */
 ref?: Ref&lt;HTMLInputElement&gt; | undefined
 
@@ -20381,11 +20458,11 @@ disabled?: boolean
 disabledMessage?: string
 
 /**
- * Content shown when the query matched nothing (`spec:AST-056` FR1).
+ * Content shown when the query matched nothing.
  * Takes a `ReactNode`, so a dead end can carry a link or a create row.
  * 
  * The message is announced in a polite live region as the text it renders,
- * read from the DOM, so an element is announced as written and anything
+ * read from the DOM. So an element is announced as written, and anything
  * marked `aria-hidden` is left out of both. Content that renders no text
  * announces nothing, matching the screen.
  * 
@@ -21987,11 +22064,11 @@ presentation?: &quot;text-input&quot; | &quot;popover&quot; | &quot;bottom-sheet
 ref?: Ref&lt;HTMLInputElement&gt; | undefined
 
 /**
- * The size of the input.
- * - &#39;sm&#39;: Compact size (18px height)
- * - &#39;md&#39;: Default size (26px height)
+ * The size of the input. The field height follows the theme&#39;s element-size
+ * token for the chosen size (`--size-element-sm`, `--size-element-md`, or
+ * `--size-element-lg`).
  */
-size?: &quot;lg&quot; | &quot;md&quot; | &quot;sm&quot; = &#39;md&#39;
+size?: &quot;lg&quot; | &quot;md&quot; | &quot;sm&quot; = the surrounding SizeProvider size, else &#39;md&#39;
 
 /**
  * The border state. Inside a `Form.Item` it follows the item&#39;s validation
@@ -22265,11 +22342,11 @@ disabled?: boolean
 disabledMessage?: string
 
 /**
- * Content shown when the query matched nothing (`spec:AST-056` FR1).
+ * Content shown when the query matched nothing.
  * Takes a `ReactNode`, so a dead end can carry a link or a create row.
  * 
  * The message is announced in a polite live region as the text it renders,
- * read from the DOM, so an element is announced as written and anything
+ * read from the DOM. So an element is announced as written, and anything
  * marked `aria-hidden` is left out of both. Content that renders no text
  * announces nothing, matching the screen.
  * 
@@ -23038,7 +23115,7 @@ totalCount?: number = items.length</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Tooltip</h2>
       <div class="badges">
-        <label for="c-69-components-tooltip-props" class="badge ok as-toggle">14 prop types</label>
+        <label for="c-69-components-tooltip-props" class="badge ok as-toggle">15 prop types</label>
         
         <label for="c-69-components-tooltip-stories" class="badge ok as-toggle">9 stories · 1 incomplete</label>
         
@@ -23074,7 +23151,7 @@ stays open while the pointer is over the bubble.</div>
           <div class="note ok">
             <div class="row">
               <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
-              <span class="badge ok">14 prop types</span>
+              <span class="badge ok">15 prop types</span>
             </div>
             <pre><code>Component: src/components/Tooltip/Tooltip.tsx::Tooltip</code></pre>
             <pre><code>Props:</code></pre>
@@ -23108,7 +23185,9 @@ children?: ReactNode
 content: ReactNode
 
 /**
- * Delay before showing on hover (ms)
+ * Delay before showing on hover (ms). While a tooltip that a hover opened is
+ * still open, and keyboard focus has not reached its trigger since, moving
+ * the pointer to this trigger in the same document shows at once.
  */
 delay?: number = 200
 
@@ -23162,6 +23241,16 @@ isEnabled?: boolean = true
  * `isOpen`.
  */
 isOpen?: boolean
+
+/**
+ * Maximum width of the tooltip, padding included, before its content wraps.
+ * A number is pixels. A string is a plain positive length: an unsigned
+ * number with no exponent, then a unit, such as `&#39;24rem&#39;` or `&#39;50vw&#39;`. Any other value keeps the default
+ * cap: a number that is not positive and finite, or a string such as a
+ * percentage, a keyword, a function (`calc()`, `var()`), a zero or negative
+ * length, a number without a unit, or a unit the browser rejects.
+ */
+maxWidth?: SizeValue | undefined = 300
 
 /**
  * Callback fired when tooltip visibility changes.
@@ -23483,11 +23572,11 @@ disabled?: boolean
 disabledMessage?: string
 
 /**
- * Content shown when the query matched nothing (`spec:AST-056` FR1).
+ * Content shown when the query matched nothing.
  * Takes a `ReactNode`, so a dead end can carry a link or a create row.
  * 
  * The message is announced in a polite live region as the text it renders,
- * read from the DOM, so an element is announced as written and anything
+ * read from the DOM. So an element is announced as written, and anything
  * marked `aria-hidden` is left out of both. Content that renders no text
  * announces nothing, matching the screen.
  * 
